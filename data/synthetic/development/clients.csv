@@ -1,0 +1,11 @@
+﻿client_id,name,email,synthetic
+CLI-001,합성 고객사 001,client-001@example.invalid,true
+CLI-002,합성 고객사 002,client-002@example.invalid,true
+CLI-003,합성 고객사 003,client-003@example.invalid,true
+CLI-004,합성 고객사 004,client-004@example.invalid,true
+CLI-005,합성 고객사 005,client-005@example.invalid,true
+CLI-006,합성 고객사 006,client-006@example.invalid,true
+CLI-007,합성 고객사 007,client-007@example.invalid,true
+CLI-008,합성 고객사 008,client-008@example.invalid,true
+CLI-009,합성 고객사 009,client-009@example.invalid,true
+CLI-010,합성 고객사 010,client-010@example.invalid,true
