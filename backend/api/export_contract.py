@@ -88,6 +88,45 @@ def history_examples():
     return {"evidence": "EXPECTED", "examples": examples, "errors": errors}
 
 
+def estimate_examples():
+    from backend.api import estimate_schemas as schema
+    from backend.api.core import WRITE_ERRORS
+    from backend.api.estimate_write import DEMO_POLICY
+    from backend.rag.policy_documents import load_policies
+    from backend.finance.estimate import EstimateLine, RateSnapshot, calculate_estimate
+
+    rows = [dict(rate_id=key, rate_version=1, quantity=2, days=1)
+            for key in ("RATE-P-03", "RATE-E-01")]
+    request = schema.CreateEstimate(items=rows, fee_bps=1000, tax_bps=1000,
+                                    evidence_ids=[load_policies()["POL-01"].chunk_id])
+    revision = schema.ReviseEstimate(**request.model_dump(), expected_target_version=1,
+                                     change_reason="Synthetic example revision")
+    result = calculate_estimate([EstimateLine(RateSnapshot(key, 1, price), 2, 1)
+                                 for key, price in (("RATE-P-03", 600000), ("RATE-E-01", 200000))],
+                                fee_bps=1000, tax_bps=1000, policy=DEMO_POLICY)
+    meta = read.Meta(request_id="req_example")
+    totals = {key: getattr(result, key) for key in (
+        "currency", "fee_bps", "tax_bps", "subtotal_krw", "fee_krw", "taxable_krw", "tax_krw", "total_krw")}
+    results = {}
+    for operation, path, version, body in (
+        ("B14", "/projects/PRJ-003/estimates", 1, request),
+        ("B15", "/estimates/DOC-EST-EXAMPLE-1/versions", 2, revision),
+    ):
+        data = schema.EstimateCreated(document_version_id=f"DOC-EST-EXAMPLE-{version}",
+                    project_id="PRJ-003", target_id="EST-EXAMPLE", target_version=version,
+                    target_type="ESTIMATE", status="draft", materialization_status="ready",
+                    pricing_date=date(2026, 12, 2), content_hash=content_hash({"example_version": version}), **totals)
+        results[operation] = {"method": "POST", "path": "/api/v1" + path, "status": 201,
+            "request": body.model_dump(mode="json"),
+            "response": read.Success(data=data, meta=meta).model_dump(mode="json")}
+    errors = {code: {"status": status, "response": read.Failure(request_id=meta.request_id,
+        error=read.ErrorDetail(code=code, message=WRITE_ERRORS[code], details={})
+    ).model_dump(mode="json")} for code, status in (
+        ("INVALID_INPUT", 422), ("VALIDATION_FAILED", 422), ("STALE_VERSION", 409),
+        ("INVALID_TRANSITION", 409), ("IDEMPOTENCY_CONFLICT", 409))}
+    return {"evidence": "EXPECTED", "examples": results, "errors": errors}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -95,7 +134,8 @@ def main():
     target.mkdir(parents=True, exist_ok=True)
     for filename, payload in (("openapi.json", create_app().openapi()),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
-                              ("be03-history-expected.json", history_examples())):
+                              ("be03-history-expected.json", history_examples()),
+                              ("be05-estimate-expected.json", estimate_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
