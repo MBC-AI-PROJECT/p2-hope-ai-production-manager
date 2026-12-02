@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from backend.api import estimate_schemas as estimates, estimate_write
+from backend.api import rag_search
 from backend.api import schemas as read, write_schemas as s, write_service as service
 from backend.api.core import ApiError
 from backend.db.hashing import content_hash
@@ -103,3 +104,10 @@ def create_estimate(request: Request, id: ProjectId, actor: Actor, digest: BodyH
 def revise_estimate(request: Request, id: ProjectId, actor: Actor, digest: BodyHash,
                     key: Key, body: estimates.ReviseEstimate):
     return service.run_write(request, actor, key, digest, 201, estimate_write.revise, body, id)
+
+
+@router.post("/rag/search", operation_id="B12", response_model=read.Success[rag_search.SearchResponse])
+def search_policies(request: Request, actor: Actor, digest: BodyHash, key: Key,
+                    body: rag_search.SearchRequest):
+    return service.run_write(request, actor, key, digest, 200, rag_search.search, body,
+                             check_replay=rag_search.revalidate_replay)

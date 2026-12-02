@@ -1,0 +1,7 @@
+# CPU model/runtime pins verified on Windows. Install torch from the official CPU wheel index when provisioning.
+torch==2.15.0+cpu
+sentence-transformers==6.3.0
+transformers==5.25.0
+faiss-cpu==1.16.0
+numpy==2.5.5
+huggingface-hub==2.5.0

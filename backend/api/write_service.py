@@ -18,7 +18,7 @@ EDITABLE_STATES = {"inquiry", "needs_info", "planning"}
 REQUIREMENT_KEYS = tuple(key for key in RequirementsInput.model_fields if key != "missing_fields")
 
 
-def run_write(request, actor, key, body_hash, status, operation, payload, project_id=None):
+def run_write(request, actor, key, body_hash, status, operation, payload, project_id=None, *, check_replay=None):
     state = request.app.state
     if state.engine is None or not state.config.valid:
         raise ApiError(503)
@@ -49,6 +49,9 @@ def run_write(request, actor, key, body_hash, status, operation, payload, projec
                     raise ApiError(409, code="IDEMPOTENCY_CONFLICT")
                 if prior["http_status"] != status or prior["response_json"] is None:
                     raise ApiError(500)
+                if check_replay is not None:
+                    check_replay(db, principal_id, request.state.request_id, payload,
+                                 project_id, prior["response_json"])
                 return prior["response_json"]
             data = operation(db, principal_id, request.state.request_id, payload, project_id)
             packed = success(request, data).model_dump(mode="json")

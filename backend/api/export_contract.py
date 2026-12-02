@@ -127,15 +127,47 @@ def estimate_examples():
     return {"evidence": "EXPECTED", "examples": results, "errors": errors}
 
 
+def rag_examples():
+    from backend.api.rag_search import Match, SearchRequest, SearchResponse
+    from backend.rag.policy_documents import load_policies
+
+    policy = load_policies()["POL-01"]
+    request = SearchRequest(query="견적 수수료와 세금은 각각 얼마인가요?", top_k=1)
+    meta = read.Meta(request_id="req_example")
+    hit = Match(chunk_id=policy.chunk_id, source_id=policy.source_id, text=policy.text,
+                uri=policy.uri, score=0.55)
+    success = read.Success(data=SearchResponse(matches=[hit], needs_review=False), meta=meta)
+    no_match = read.Success(data=SearchResponse(matches=[], needs_review=True), meta=meta)
+    errors = {}
+    for status in (401, 403, 404, 409, 422, 503):
+        code, message = ERRORS[status]
+        if status == 422:
+            from backend.api.core import WRITE_ERRORS
+            code, message = "INVALID_INPUT", WRITE_ERRORS["INVALID_INPUT"]
+        failure = read.Failure(error=read.ErrorDetail(code=code, message=message, details={}),
+                               request_id=meta.request_id)
+        errors[str(status)] = failure.model_dump(mode="json")
+    return {"evidence": "EXPECTED", "method": "POST", "path": "/api/v1/rag/search",
+            "examples": {"relevant": {"request": request.model_dump(mode="json"),
+                                      "response": success.model_dump(mode="json")},
+                         "no_match": {"request": SearchRequest(query="달의 반지름").model_dump(mode="json"),
+                                      "response": no_match.model_dump(mode="json")}},
+            "errors": errors}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
-    for filename, payload in (("openapi.json", create_app().openapi()),
+    openapi = create_app().openapi()
+    candidate = dict(openapi, **{"x-handoff-version": "0.5-candidate"})
+    for filename, payload in (("openapi.json", openapi),
+                              ("openapi-v0.5-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
-                              ("be05-estimate-expected.json", estimate_examples())):
+                              ("be05-estimate-expected.json", estimate_examples()),
+                              ("be04-rag-expected.json", rag_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
