@@ -17,6 +17,8 @@ from backend.api.schemas import ErrorDetail, Failure, Meta, Success
 from backend.db.connection import DEV, TEST, verify_target
 
 bearer = HTTPBearer(auto_error=False, scheme_name="DemoReadToken")
+DEMO_WRITE_BINDINGS = (("OPERATOR", "human", "operator"), ("AGENT", "agent", "agent"),
+                       ("APPROVER", "human", "approver"))
 ERRORS = {
     401: ("UNAUTHENTICATED", "A valid DEMO Bearer token is required."),
     403: ("FORBIDDEN", "Access denied."),
@@ -71,6 +73,10 @@ def authorize(config, credentials):
     if not secrets.compare_digest(credentials.credentials.encode("utf-8"),
                                    config.read_token.encode("utf-8")):
         raise ApiError(401, "invalid_token")
+    token = config.read_token.encode("utf-8")
+    if any(secrets.compare_digest(token, os.getenv(f"P2_DEMO_{slot}_TOKEN", "").encode("utf-8"))
+           for slot, _, _ in DEMO_WRITE_BINDINGS):
+        raise ApiError(403)
 
 
 @contextmanager

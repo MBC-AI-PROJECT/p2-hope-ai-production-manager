@@ -185,20 +185,60 @@ def transition_examples():
             "response": read.Success(data=data, meta=meta).model_dump(mode="json"), "errors": errors}
 
 
+def approval_examples():
+    from backend.api import approval_schemas as schema
+    from backend.api.core import WRITE_ERRORS
+
+    digest = content_hash({"synthetic_example": "DOC-EXAMPLE"})
+    meta = read.Meta(request_id="req_example")
+    timestamp = datetime(2026, 12, 2, tzinfo=UTC)
+    binding = {"expected_target_version": 1, "content_hash": digest}
+    rows = (
+        ("B18", "/documents/DOC-EXAMPLE/validations", 200, schema.ValidateDocument(**binding),
+         schema.ValidationResult(validation_id="VAL-EXAMPLE", result="passed", errors=[])),
+        ("B19", "/approvals", 201,
+         schema.RequestApproval(document_version_id="DOC-EXAMPLE", validation_id="VAL-EXAMPLE"),
+         schema.ApprovalRequested(approval_id="APR-EXAMPLE", approval_status="pending")),
+        ("B20", "/approvals/APR-EXAMPLE/decision", 200,
+         schema.DecideApproval(**binding, decision="approved", comment="Synthetic review"),
+         h.Approval(approval_id="APR-EXAMPLE", project_id="PRJ-EXAMPLE", document_version_id="DOC-EXAMPLE",
+                    target_type="EMAIL", target_id="EMAIL-EXAMPLE", target_version=1, content_hash=digest,
+                    validation_id="VAL-EXAMPLE", approval_status="approved", requested_by="example-operator",
+                    approved_by="example-approver", approved_at=timestamp,
+                    decided_by="example-approver", decided_at=timestamp, comment="Synthetic review", created_at=timestamp)),
+    )
+    result = {}
+    for operation, path, status, request, response in rows:
+        result[operation] = {"method": "POST", "path": "/api/v1" + path, "status": status,
+                             "request": request.model_dump(mode="json"),
+                             "response": read.Success(data=response, meta=meta).model_dump(mode="json")}
+    failed = schema.ValidationResult(validation_id="VAL-FAILED-EXAMPLE", result="failed",
+                                    errors=[{"code": "estimate_snapshot_missing"}])
+    result["B18_FAILED"] = dict(result["B18"], response=read.Success(data=failed, meta=meta).model_dump(mode="json"))
+    errors = {}
+    for code, status in (("UNAUTHENTICATED", 401), ("FORBIDDEN", 403), ("NOT_FOUND", 404),
+                         ("STALE_VERSION", 409), ("DUPLICATE_RESOURCE", 409),
+                         ("INVALID_TRANSITION", 409), ("VALIDATION_FAILED", 422), ("SERVICE_UNAVAILABLE", 503)):
+        error = read.ErrorDetail(code=code, message=WRITE_ERRORS.get(code, ERRORS[status][1]), details={})
+        errors[code] = {"status": status, "response": read.Failure(error=error, request_id=meta.request_id).model_dump(mode="json")}
+    return {"evidence": "EXPECTED", "examples": result, "errors": errors}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.6-candidate"})
+    candidate = dict(openapi, **{"x-handoff-version": "0.7-candidate"})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.6-candidate.json", candidate),
+                              ("openapi-v0.7-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
                               ("be04-rag-expected.json", rag_examples()),
-                              ("be03-transition-expected.json", transition_examples())):
+                              ("be03-transition-expected.json", transition_examples()),
+                              ("be03-approval-expected.json", approval_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

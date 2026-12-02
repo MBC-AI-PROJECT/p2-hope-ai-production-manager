@@ -40,6 +40,8 @@ def test_full_openapi_inventory():
         ("get", "/clients"): "B01", ("get", "/rates"): "B13", ("post", "/projects"): "B02",
         ("post", "/emails"): "B05", ("patch", "/projects/{id}/requirements"): "B07",
         ("post", "/email-drafts"): "B08",
+        ("post", "/documents/{id}/validations"): "B18", ("post", "/approvals"): "B19",
+        ("post", "/approvals/{id}/decision"): "B20",
         ("post", "/projects/{id}/transitions"): "B29", ("post", "/rag/search"): "B12",
         ("post", "/projects/{id}/estimates"): "B14", ("post", "/estimates/{id}/versions"): "B15",
     }
