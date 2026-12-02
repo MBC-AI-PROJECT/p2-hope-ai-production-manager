@@ -1,0 +1,152 @@
+name: TEAM HOPE - Repository CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/shared-repo-setup
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-check:
+    name: Repository Structure and Security Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Verify Required Directories
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for dir in frontend backend agent-service shared fixtures docs .github; do
+            if [ ! -d "$dir" ]; then
+              echo "FAIL: Missing directory: $dir"
+              exit 1
+            fi
+            echo "PASS: $dir"
+          done
+
+      - name: Verify Required Documents
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for file in README.md AGENTS.md CONTRIBUTING.md .github/PULL_REQUEST_TEMPLATE.md .gitignore .env.example; do
+            if [ ! -s "$file" ]; then
+              echo "FAIL: Missing or empty file: $file"
+              exit 1
+            fi
+            echo "PASS: $file"
+          done
+
+      - name: Check Tracked Sensitive Files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import PurePosixPath
+
+          output = subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          )
+
+          paths = output.decode("utf-8").split("\0")
+          violations = []
+
+          for path in filter(None, paths):
+              name = PurePosixPath(path).name.lower()
+
+              if name == ".env.example":
+                  continue
+
+              if (
+                  name == ".env"
+                  or name.startswith(".env.")
+                  or name == ".envrc"
+                  or name in {
+                      "credentials.json",
+                      "token.json"
+                  }
+                  or (
+                      name.startswith("service-account")
+                      and name.endswith(".json")
+                  )
+                  or name.endswith((
+                      ".pem", ".key", ".p12", ".pfx",
+                      ".db", ".sqlite", ".sqlite3",
+                      ".db-wal", ".db-shm",
+                      ".sqlite3-wal", ".sqlite3-shm"
+                  ))
+              ):
+                  violations.append(path)
+
+          if violations:
+              for path in violations:
+                  print(f"FAIL: Sensitive file path: {path}")
+              raise SystemExit(1)
+
+          print("PASS: No prohibited tracked file paths")
+          PY
+
+      - name: Check Environment Template
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          required_empty = {
+              "GEMINI_API_KEY",
+              "OPENAI_API_KEY",
+              "DATABASE_URL",
+              "BACKEND_SERVICE_TOKEN"
+          }
+
+          found = set()
+
+          for line in Path(".env.example").read_text(
+              encoding="utf-8-sig"
+          ).splitlines():
+
+              line = line.strip()
+
+              if not line or line.startswith("#"):
+                  continue
+
+              if "=" not in line:
+                  continue
+
+              key, value = line.split("=", 1)
+              key = key.strip()
+
+              if key in required_empty:
+                  found.add(key)
+
+                  if value.strip():
+                      print(f"FAIL: {key} must be empty")
+                      raise SystemExit(1)
+
+          missing = required_empty - found
+
+          if missing:
+              print("FAIL: Required placeholders missing")
+              raise SystemExit(1)
+
+          print("PASS: Environment placeholders are empty")
+          PY
+
+      - name: CI Summary
+        run: |
+          echo "TEAM HOPE repository checks passed."
+          echo "Application tests are not configured yet."
