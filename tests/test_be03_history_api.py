@@ -40,6 +40,7 @@ def test_full_openapi_inventory():
         ("get", "/clients"): "B01", ("get", "/rates"): "B13", ("post", "/projects"): "B02",
         ("post", "/emails"): "B05", ("patch", "/projects/{id}/requirements"): "B07",
         ("post", "/email-drafts"): "B08",
+        ("post", "/projects/{id}/estimates"): "B14", ("post", "/estimates/{id}/versions"): "B15",
     }
     expected = existing | {("get", key): value for key, value in NEW.items()}
     assert {(verb, path.removeprefix(BASE)): operation["operationId"]

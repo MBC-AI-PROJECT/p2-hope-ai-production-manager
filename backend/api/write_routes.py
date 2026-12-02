@@ -7,6 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Header, Path, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+from backend.api import estimate_schemas as estimates, estimate_write
 from backend.api import schemas as read, write_schemas as s, write_service as service
 from backend.api.core import ApiError
 from backend.db.hashing import content_hash
@@ -88,3 +89,17 @@ def update_requirements(request: Request, id: ProjectId, actor: Actor, digest: B
 @router.post("/email-drafts", operation_id="B08", status_code=201, response_model=read.Success[s.DraftCreated])
 def create_draft(request: Request, actor: Actor, digest: BodyHash, key: Key, body: s.CreateDraft):
     return service.run_write(request, actor, key, digest, 201, service.create_draft, body)
+
+
+@router.post("/projects/{id}/estimates", operation_id="B14", status_code=201,
+             response_model=read.Success[estimates.EstimateCreated])
+def create_estimate(request: Request, id: ProjectId, actor: Actor, digest: BodyHash,
+                    key: Key, body: estimates.CreateEstimate):
+    return service.run_write(request, actor, key, digest, 201, estimate_write.create, body, id)
+
+
+@router.post("/estimates/{id}/versions", operation_id="B15", status_code=201,
+             response_model=read.Success[estimates.EstimateCreated])
+def revise_estimate(request: Request, id: ProjectId, actor: Actor, digest: BodyHash,
+                    key: Key, body: estimates.ReviseEstimate):
+    return service.run_write(request, actor, key, digest, 201, estimate_write.revise, body, id)
