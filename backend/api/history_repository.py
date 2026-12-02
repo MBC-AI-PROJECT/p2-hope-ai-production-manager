@@ -1,5 +1,5 @@
 """Bound SELECTs for scoped documents, approvals and historical payloads."""
-from sqlalchemy import or_, select
+from sqlalchemy import select
 
 from backend.api.repository import PROJECTS, SYNTHETIC, contract_totals_statement, page
 from backend.db import models as m
@@ -76,14 +76,17 @@ def estimate_items(connection, key):
                               .order_by(item.c.id)).mappings().all()
 
 
-def evidence(connection, key, project_id):
+def estimate_evidence_snapshot(connection, key):
+    # Keep missing, non-synthetic and out-of-scope rows visible to verification.
     link, chunk, source = m.evidence_link, m.chunk, m.source
-    query = select(link.c.id.label("evidence_link_id"), link.c.chunk_id, source.c.id.label("source_id"), link.c.claim)
-    query = query.select_from(link.join(chunk, link.c.chunk_id == chunk.c.id).join(
-        source, chunk.c.source_id == source.c.id)).where(
-        link.c.document_version_id == key, source.c.synthetic.is_(True),
-        or_(source.c.project_id.is_(None), source.c.project_id == project_id))
-    return connection.execute(query.order_by(link.c.id)).mappings().all()
+    joined = link.outerjoin(chunk, link.c.chunk_id == chunk.c.id).outerjoin(source, chunk.c.source_id == source.c.id)
+    query = select(link.c.id.label("evidence_link_id"), link.c.chunk_id, link.c.claim,
+                   chunk.c.id.label("resolved_chunk_id"), chunk.c.source_id.label("chunk_source_id"),
+                   chunk.c.source_hash, chunk.c.text, chunk.c.ordinal,
+                   source.c.id.label("source_id"), source.c.source_hash.label("registered_source_hash"),
+                   source.c.project_id, source.c.uri, source.c.synthetic, source.c.review_status)
+    query = query.select_from(joined).where(link.c.document_version_id == key).order_by(link.c.id)
+    return connection.execute(query).mappings().all()
 
 
 def approvals(connection, target_type, project_id, approval_status, after, limit):

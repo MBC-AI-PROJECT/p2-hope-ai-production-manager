@@ -185,10 +185,11 @@ def test_postgres_estimate_evidence_and_invoice_balance(database, credentials):
 
     listed = get(client, auth, "/projects/PRJ-003/estimates")
     assert {(row["target_id"], row["target_version"]) for row in listed["items"]} == {("FIN", 1), ("FIN", 2)}
-    estimate = get(client, auth, "/estimates/EST-02")
-    assert [(row["rate_version"], row["unit_price_krw"]) for row in estimate["items"]] == [(1, 200000), (1, 600000)]
-    assert [row["source_id"] for row in estimate["evidence_refs"]] == ["SAME"]
-    assert estimate["pricing_date"] == date(2026, 12, 1).isoformat()
+    legacy = client.get(BASE + "/estimates/EST-02", headers=auth)
+    assert legacy.status_code == 409
+    assert legacy.json()["error"]["code"] == "REVIEW_REQUIRED"
+    assert legacy.json()["error"]["details"]["reason"] == "estimate_snapshot_missing"
+    assert "data" not in legacy.json()
     invoice = get(client, auth, "/invoices?project_id=PRJ-003&contract_id=FIN&status=draft")["items"][0]
     assert invoice["amount_due_krw"] == 1436000 and "current_contract" not in invoice
     get(client, auth, "/invoices?project_id=PRJ-002&contract_id=FIN", 404)
@@ -267,10 +268,13 @@ def test_postgres_estimate_rate_scope_guard(database, credentials):
             ready(db, key)
         watched = (m.document_version, m.estimate_item, m.rate)
         before = [db.execute(select(table).order_by(*table.primary_key.columns)).all() for table in watched]
-    assert len(get(client, auth, "/estimates/GUARD-EST-OK")["items"]) == 2
+    legacy = client.get(BASE + "/estimates/GUARD-EST-OK", headers=auth)
+    assert legacy.status_code == 409
+    assert legacy.json()["error"]["details"]["reason"] == "estimate_snapshot_missing"
     response = client.get(BASE + "/estimates/GUARD-EST-BAD", headers=auth)
     assert response.status_code == 409
     assert response.json()["error"]["code"] == "REVIEW_REQUIRED"
+    assert response.json()["error"]["details"]["reason"] == "invalid_estimate_rate_scope"
     assert "data" not in response.json()
     with engine.connect() as db:
         assert [db.execute(select(table).order_by(*table.primary_key.columns)).all() for table in watched] == before
