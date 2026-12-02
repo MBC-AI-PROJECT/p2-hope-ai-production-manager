@@ -3,6 +3,7 @@ from datetime import UTC
 
 from backend.api import history_repository as repo, history_schemas as s
 from backend.api.core import ApiError
+from backend.finance.estimate_integrity import EstimateIntegrityError, verify_stored_estimate
 from backend.api.service import contract_dto, decode_cursor, dto, paginated, require_project
 
 
@@ -44,7 +45,11 @@ def estimate_detail(connection, key):
     items = repo.estimate_items(connection, key)
     if not items:
         raise ApiError(409, "missing_estimate_items")
-    refs = repo.evidence(connection, key, row["project_id"])
+    references = repo.estimate_evidence_snapshot(connection, key)
+    try:
+        refs = verify_stored_estimate(row, items, references)
+    except EstimateIntegrityError as error:
+        raise ApiError(409, str(error)) from None
     return dto(s.EstimateDetail, dict(row, items=items, evidence_refs=refs))
 
 

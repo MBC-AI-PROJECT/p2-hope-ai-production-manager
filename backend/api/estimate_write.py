@@ -10,16 +10,15 @@ from backend.api.core import ApiError
 from backend.api.estimate_schemas import EstimateCreated
 from backend.api.write_service import audit, require_project
 from backend.db import models as m
-from backend.db.hashing import content_hash
+from backend.finance.estimate_integrity import (
+    POLICY_SOURCE_ID, POLICY_SOURCE_HASH, REFERENCE_CLAIM, estimate_content_hash,
+)
 from backend.rag.policy_documents import load_policies, verify_reference, PolicyError
 from backend.finance.estimate import (
     MAX_DB_INT, EstimateError, EstimateLine, RatePolicy, RateSnapshot, calculate_estimate,
 )
 
 DEMO_POLICY = RatePolicy(frozenset({1000}), frozenset({1000}))
-POLICY_SOURCE_ID = "POL-01"
-POLICY_SOURCE_HASH = "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
-REFERENCE_CLAIM = "reference_only"
 D = m.document_version
 
 
@@ -135,8 +134,8 @@ def persist(db, actor, trace, payload, project_id, target_id, version, previous=
              "evidence_text_hashes": {row["chunk_id"]: row["text_hash"] for row in references}}
     if previous is not None:
         scope.update(previous_document_version_id=previous, change_reason=payload.change_reason)
-    digest = content_hash(dict(identity, status="draft", pricing_date=effective.isoformat(),
-                               items=items, evidence_refs=evidence, scope=scope, **amounts))
+    digest = estimate_content_hash(dict(identity, pricing_date=effective, scope=scope, **amounts),
+                                   items, evidence)
 
     db.execute(D.insert().values(id=doc_id, project_id=project_id, target_type="ESTIMATE",
                target_id=target_id, target_version=version, content_hash=digest,
