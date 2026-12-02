@@ -7,15 +7,16 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Header, Path, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+from backend.api import approval_schemas as approvals, approval_service
+from backend.api.history_schemas import Approval
 from backend.api import estimate_schemas as estimates, estimate_write
 from backend.api import rag_search, transition_service
 from backend.api import schemas as read, write_schemas as s, write_service as service
-from backend.api.core import ApiError
+from backend.api.core import ApiError, DEMO_WRITE_BINDINGS
 from backend.db.hashing import content_hash
 
 write_bearer = HTTPBearer(auto_error=False, scheme_name="DemoWriteToken")
 Identity = tuple[str, str, str]
-BINDINGS = (("OPERATOR", "human", "operator"), ("AGENT", "agent", "agent"))
 router = APIRouter(responses={status: {"model": read.Failure}
                               for status in (401, 403, 404, 409, 422, 500, 503)})
 
@@ -32,7 +33,7 @@ def authenticate(request: Request,
     if matches(token, request.app.state.config.read_token):
         raise ApiError(403)
     identities = [(os.getenv(f"P2_DEMO_{slot}_PRINCIPAL_ID"), kind, role)
-                  for slot, kind, role in BINDINGS
+                  for slot, kind, role in DEMO_WRITE_BINDINGS
                   if matches(token, os.getenv(f"P2_DEMO_{slot}_TOKEN"))]
     if not identities:
         raise ApiError(401, "invalid_token")
@@ -64,7 +65,22 @@ async def request_hash(request: Request):
         raise ApiError(422, code="INVALID_INPUT") from None
 
 
-Actor = Annotated[Identity, Depends(authenticate)]
+Authenticated = Annotated[Identity, Depends(authenticate)]
+
+
+def ordinary_actor(actor: Authenticated):
+    if actor[1:] not in (("human", "operator"), ("agent", "agent")):
+        raise ApiError(403)
+    return actor
+
+
+def approver_only(actor: Authenticated):
+    if actor[1:] != ("human", "approver"):
+        raise ApiError(403)
+    return actor
+
+
+Actor = Annotated[Identity, Depends(ordinary_actor)]
 BodyHash = Annotated[str, Depends(request_hash)]
 Key = Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=128,
                             pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]*$")]
@@ -125,3 +141,21 @@ def transition_project(request: Request, id: ProjectId,
                        digest: BodyHash, key: Key, body: s.ProjectTransition):
     return service.run_write(request, actor, key, digest, 200,
                              transition_service.transition_project, body, id)
+
+
+@router.post("/documents/{id}/validations", operation_id="B18", response_model=read.Success[approvals.ValidationResult])
+def validate_document(request: Request, id: ProjectId, actor: Authenticated,
+                      digest: BodyHash, key: Key, body: approvals.ValidateDocument):
+    return service.run_write(request, actor, key, digest, 200, approval_service.validate, body, id)
+
+
+@router.post("/approvals", operation_id="B19", status_code=201,
+             response_model=read.Success[approvals.ApprovalRequested])
+def request_approval(request: Request, actor: Actor, digest: BodyHash, key: Key, body: approvals.RequestApproval):
+    return service.run_write(request, actor, key, digest, 201, approval_service.request_approval, body)
+
+
+@router.post("/approvals/{id}/decision", operation_id="B20", response_model=read.Success[Approval])
+def decide_approval(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(approver_only)],
+                    digest: BodyHash, key: Key, body: approvals.DecideApproval):
+    return service.run_write(request, actor, key, digest, 200, approval_service.decide, body, id)
