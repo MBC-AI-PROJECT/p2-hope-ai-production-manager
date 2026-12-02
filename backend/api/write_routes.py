@@ -1,0 +1,90 @@
+"""Write routes and local operator/Agent credential binding."""
+import json
+import os
+import secrets
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Header, Path, Request, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from backend.api import schemas as read, write_schemas as s, write_service as service
+from backend.api.core import ApiError
+from backend.db.hashing import content_hash
+
+write_bearer = HTTPBearer(auto_error=False, scheme_name="DemoWriteToken")
+Identity = tuple[str, str, str]
+BINDINGS = (("OPERATOR", "human", "operator"), ("AGENT", "agent", "agent"))
+router = APIRouter(responses={status: {"model": read.Failure}
+                              for status in (401, 403, 404, 409, 422, 500, 503)})
+
+
+def matches(token, configured):
+    return bool(configured) and secrets.compare_digest(token.encode("utf-8"), configured.encode("utf-8"))
+
+
+def authenticate(request: Request,
+                 credentials: Annotated[HTTPAuthorizationCredentials | None, Security(write_bearer)]):
+    if credentials is None:
+        raise ApiError(401, "bearer_required")
+    token = credentials.credentials
+    if matches(token, request.app.state.config.read_token):
+        raise ApiError(403)
+    identities = [(os.getenv(f"P2_DEMO_{slot}_PRINCIPAL_ID"), kind, role)
+                  for slot, kind, role in BINDINGS
+                  if matches(token, os.getenv(f"P2_DEMO_{slot}_TOKEN"))]
+    if not identities:
+        raise ApiError(401, "invalid_token")
+    if len(identities) != 1 or not identities[0][0]:
+        raise ApiError(403)
+    return identities[0]
+
+
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def reject_json_constant(value):
+    raise ValueError("Non-standard JSON constant")
+
+
+async def request_hash(request: Request):
+    try:
+        # Inspect the original bytes; Request.json() has already collapsed duplicates.
+        parsed = json.loads(await request.body(), object_pairs_hook=unique_json_object,
+                            parse_constant=reject_json_constant)
+        return content_hash(parsed)
+    except (TypeError, ValueError, UnicodeError, RecursionError):
+        raise ApiError(422, code="INVALID_INPUT") from None
+
+
+Actor = Annotated[Identity, Depends(authenticate)]
+BodyHash = Annotated[str, Depends(request_hash)]
+Key = Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=128,
+                            pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]*$")]
+ProjectId = Annotated[read.Identifier, Path()]
+
+
+@router.post("/projects", operation_id="B02", status_code=201, response_model=read.Success[s.ProjectCreated])
+def create_project(request: Request, actor: Actor, digest: BodyHash, key: Key, body: s.CreateProject):
+    return service.run_write(request, actor, key, digest, 201, service.create_project, body)
+
+
+@router.post("/emails", operation_id="B05", status_code=201, response_model=read.Success[s.EmailCreated])
+def create_email(request: Request, actor: Actor, digest: BodyHash, key: Key, body: s.CreateEmail):
+    return service.run_write(request, actor, key, digest, 201, service.create_email, body)
+
+
+@router.patch("/projects/{id}/requirements", operation_id="B07", response_model=read.Success[read.Project])
+def update_requirements(request: Request, id: ProjectId, actor: Actor, digest: BodyHash,
+                        key: Key, body: s.UpdateRequirements):
+    return service.run_write(request, actor, key, digest, 200, service.update_requirements, body, id)
+
+
+@router.post("/email-drafts", operation_id="B08", status_code=201, response_model=read.Success[s.DraftCreated])
+def create_draft(request: Request, actor: Actor, digest: BodyHash, key: Key, body: s.CreateDraft):
+    return service.run_write(request, actor, key, digest, 201, service.create_draft, body)

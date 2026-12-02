@@ -30,10 +30,21 @@ ERRORS = {
 }
 
 
+WRITE_ERRORS = {
+    "IDEMPOTENCY_CONFLICT": "This key was used with a different request.",
+    "DUPLICATE_RESOURCE": "The resource already exists.",
+    "STALE_VERSION": "The current revision differs from the expected revision.",
+    "INVALID_TRANSITION": "The current project state does not allow this change.",
+    "INVALID_INPUT": "Invalid request parameters.",
+    "VALIDATION_FAILED": "The supplied references do not match.",
+}
+
+
 class ApiError(Exception):
-    def __init__(self, status, reason=None):
+    def __init__(self, status, reason=None, *, code=None):
         self.status = status
         self.reason = reason
+        self.code = code
 
 
 @dataclass(frozen=True)
@@ -103,8 +114,10 @@ def success(request, data):
     return Success(data=data, meta=Meta(request_id=request.state.request_id))
 
 
-def failure(request, status, reason=None, headers=None):
+def failure(request, status, reason=None, headers=None, *, override=None):
     code, message = ERRORS.get(status, ("HTTP_ERROR", "Request failed."))
+    if override is not None:
+        code, message = override, WRITE_ERRORS[override]
     body = Failure(error=ErrorDetail(code=code, message=message,
                                      details={"reason": reason} if reason else {}),
                    request_id=request.state.request_id)
@@ -127,11 +140,11 @@ def install_errors(app):
 
     @app.exception_handler(ApiError)
     async def business_error(request, error):
-        return failure(request, error.status, error.reason)
+        return failure(request, error.status, error.reason, override=error.code)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, error):
-        return failure(request, 422)
+        return failure(request, 422, override="INVALID_INPUT" if request.method in ("POST", "PATCH") else None)
 
     @app.exception_handler(HTTPException)
     async def http_error(request, error):
