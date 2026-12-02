@@ -1,0 +1,54 @@
+# SECURITY
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
+service-account*.json
+
+# PYTHON
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# FRONTEND / NODE.JS
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# LOCAL DATABASE
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# LOGS AND TEMP FILES
+*.log
+*.tmp
+*.bak
+temp/
+
+# OS FILES
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# LOCAL IDE SETTINGS
+.idea/
+.vscode/
