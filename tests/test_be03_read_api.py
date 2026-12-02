@@ -39,7 +39,7 @@ def error(response, status, code):
 def test_openapi():
     with TestClient(create_app()) as client:
         schema = client.get("/openapi.json").json()
-    assert {item["get"]["operationId"] for item in schema["paths"].values()} == IDS
+    assert {item["get"]["operationId"] for item in schema["paths"].values() if "get" in item} == IDS
     for path in ("/projects/{id}", "/projects/{id}/emails"):
         get = schema["paths"][BASE + path]["get"]
         assert get["security"] == [{"DemoReadToken": []}]
@@ -56,7 +56,7 @@ def test_auth_and_framework_errors(configured, monkeypatch):
         assert error(client.get(path, headers={"Authorization": "Bearer unknown"}), 401,
                      "UNAUTHENTICATED")["reason"] == "invalid_token"
         error(client.get(BASE + "/missing"), 404, "NOT_FOUND")
-        error(client.post(path), 405, "METHOD_NOT_ALLOWED")
+        error(client.put(path), 405, "METHOD_NOT_ALLOWED")
     monkeypatch.delenv("P2_DEMO_READ_TOKEN")
     with TestClient(app) as client:
         assert error(client.get(BASE + "/clients", headers=configured), 503,

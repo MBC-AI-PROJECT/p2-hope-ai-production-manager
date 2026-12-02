@@ -45,7 +45,7 @@ def engine():
             command.upgrade(cfg, "head")
             command.upgrade(cfg, "head")
             assert set(inspect(c).get_table_names()) == set(m.metadata.tables) | {"alembic_version"}
-            assert c.exec_driver_sql("select version_num from alembic_version").scalar_one() == "0001_be02"
+            assert c.exec_driver_sql("select version_num from alembic_version").scalar_one() == "0002_project_title"
         yield engine
     finally:
         engine.dispose()
@@ -230,6 +230,13 @@ def test_concurrent_confirmation(engine):
                     (ddl / name).read_text(encoding="utf-8"),
                     execution_options={"no_parameters": True}
                 )
+            from importlib import import_module
+            from alembic.migration import MigrationContext
+            from alembic.operations import Operations
+
+            migration = import_module("backend.migrations.versions.0002_project_title")
+            with Operations.context(MigrationContext.configure(setup)):
+                migration.upgrade()
             seed(setup)
             contract(setup, key)
 

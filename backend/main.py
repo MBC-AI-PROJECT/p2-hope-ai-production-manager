@@ -10,6 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from backend.api import repository as repo, schemas as s, service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
+from backend.api.write_routes import router as writes
 from backend.db.connection import engine_for
 
 
@@ -99,4 +100,5 @@ def rates(request: Request, as_of: Annotated[date, Depends(effective_date)], db:
 
 
 router.include_router(protected)
+router.include_router(writes)
 app = create_app()

@@ -55,8 +55,8 @@ def dto(model, values):
 def project_dto(row):
     values = dict(row)
     details = dto(s.Requirements, values.pop("requirements_json"))
-    return dto(s.Project, dict(values, requirements=details,
-                               title=details.video_type or values["project_id"]))
+    values.setdefault("title", details.video_type or values["project_id"])
+    return dto(s.Project, dict(values, requirements=details))
 
 
 def require_project(connection, key):

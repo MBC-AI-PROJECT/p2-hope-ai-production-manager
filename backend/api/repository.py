@@ -6,7 +6,7 @@ from backend.db import models as m
 PROJECTS = m.project.join(m.client, m.project.c.client_id == m.client.c.id)
 SYNTHETIC = (m.project.c.synthetic.is_(True), m.client.c.synthetic.is_(True))
 PROJECT_COLUMNS = (m.project.c.id.label("project_id"), m.project.c.client_id,
-                   m.project.c.project_family_id, m.project.c.status, m.project.c.revision,
+                   m.project.c.project_family_id, m.project.c.title, m.project.c.status, m.project.c.revision,
                    m.project.c.requirements_json, m.project.c.synthetic)
 
 

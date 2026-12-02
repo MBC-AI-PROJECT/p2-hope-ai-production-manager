@@ -33,8 +33,8 @@ def model(name, definitions, pk="id", unique=(), checks=(), refs=()):
 
 client = model("client", "id:t display_name:t email:t? synthetic:z",
                checks=("not synthetic or email is null or email like '%@example.invalid'",))
-project = model("project", "id:t client_id:t project_family_id:t status:t revision:i requirements_json:j synthetic:z",
-                refs=(("client_id", "client.id"),), checks=("revision > 0",))
+project = model("project", "id:t client_id:t project_family_id:t status:t revision:i requirements_json:j synthetic:z title:t",
+                refs=(("client_id", "client.id"),), checks=("revision > 0", "title ~ '[^[:space:]]'"))
 email = model("email", "id:t project_id:t source_message_id:t sender:t received_at:ts subject:t body:t synthetic:z",
               unique=("id project_id", "source_message_id"), refs=(("project_id", "project.id"),))
 rate = model("rate", "id:t version:i kind:t name:t unit:t unit_price_krw:b valid_from:d valid_until:d currency:t synthetic:z",
