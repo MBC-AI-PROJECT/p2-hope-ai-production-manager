@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from backend.api.schemas import Identifier, Money
+from backend.api.schemas import Identifier, Money, ProjectStatus
 
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200, pattern=r"^[^\x00]+$")]
 Body = Annotated[str, StringConstraints(min_length=1, max_length=50000, pattern=r"^[^\x00]+$")]
@@ -81,3 +81,10 @@ class DraftCreated(BaseModel):
     target_version: Literal[1]
     content_hash: str
     status: Literal["draft"]
+
+
+class ProjectTransition(Input):
+    expected_revision: Revision
+    to_status: ProjectStatus
+    evidence_id: Identifier | None = None
+    reason: Title
