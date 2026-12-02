@@ -55,16 +55,20 @@ def rates(connection, as_of, kind):
     return connection.execute(query).mappings().all()
 
 
-def contract_totals(connection, project_id=None):
+def contract_totals_statement():
     contract, payment = m.contract, m.payment
     paid = func.coalesce(func.sum(payment.c.amount_krw), 0)
     source = PROJECTS.join(contract, contract.c.project_id == m.project.c.id).outerjoin(
         payment, (payment.c.contract_id == contract.c.id) & (payment.c.confirmation_status == "confirmed"))
     query = select(contract.c.id.label("contract_id"), contract.c.status, contract.c.currency,
                    contract.c.total_krw, paid.label("confirmed_paid_krw")).select_from(source)
-    query = query.where(*SYNTHETIC).group_by(contract.c.id)
+    return query.where(*SYNTHETIC).group_by(contract.c.id)
+
+
+def contract_totals(connection, project_id=None):
+    query = contract_totals_statement()
     if project_id is not None:
-        query = query.where(contract.c.project_id == project_id).limit(2)
+        query = query.where(m.contract.c.project_id == project_id).limit(2)
     return connection.execute(query).mappings()
 
 

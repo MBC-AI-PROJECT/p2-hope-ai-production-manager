@@ -1,8 +1,11 @@
 """Export current OpenAPI and schema-checked expected STEP 04-6 examples."""
 import argparse
 import json
+from datetime import UTC, date, datetime
 from pathlib import Path
 
+from backend.api import history_schemas as h
+from backend.api.core import ERRORS
 from backend.api import schemas as read, write_schemas as write
 from backend.db.hashing import content_hash
 from backend.main import create_app
@@ -36,13 +39,63 @@ def examples():
             for operation, status, request, response in rows}
 
 
+def history_examples():
+    timestamp = datetime(2026, 12, 2, tzinfo=UTC)
+    digest = content_hash({"example": True})
+    meta = read.Meta(request_id="req_example")
+    common = dict(project_id="PRJ-EXAMPLE", target_version=1, content_hash=digest,
+                  status="draft", materialization_status="ready", created_at=timestamp)
+    draft = h.EmailDraft(**common, document_version_id="DOC-EMAIL-EXAMPLE",
+        target_id="EMAIL-EXAMPLE", target_type="EMAIL", recipients=["example@example.invalid"],
+        subject="Synthetic example", body="Synthetic draft", related_estimate_document_id=None,
+        approval_status=None, approval_history=[])
+    estimate = h.Estimate(**common, document_version_id="DOC-EST-EXAMPLE",
+        target_id="EST-EXAMPLE", target_type="ESTIMATE", currency="KRW", subtotal_krw=1600000,
+        fee_krw=160000, taxable_krw=1760000, tax_krw=176000, total_krw=1936000)
+    details = h.EstimateDetail(**estimate.model_dump(), pricing_date=date(2026, 12, 1),
+        fee_bps=1000, tax_bps=1000, scope={}, evidence_refs=[], items=[
+            h.EstimateItem(item_id="ITEM-CAMERA", rate_id="RATE-E-01", rate_version=1, quantity=2,
+                           days=1, unit_price_krw=200000, amount_krw=400000),
+            h.EstimateItem(item_id="ITEM-CREW", rate_id="RATE-P-03", rate_version=1, quantity=2,
+                           days=1, unit_price_krw=600000, amount_krw=1200000)])
+    approval = h.Approval(approval_id="APP-EXAMPLE", project_id=common["project_id"],
+        document_version_id=estimate.document_version_id, target_type=estimate.target_type,
+        target_id=estimate.target_id, target_version=1, content_hash=digest, validation_id="VAL-EXAMPLE",
+        approval_status="pending", requested_by="fixture", approved_by=None, approved_at=None,
+        decided_by=None, decided_at=None, comment=None, created_at=timestamp)
+    invoice = h.Invoice(**common, document_version_id="DOC-INV-EXAMPLE", target_id="INV-EXAMPLE",
+        target_type="INVOICE", contract_id="CONTRACT-EXAMPLE", kind="final", currency="KRW",
+        contract_total_krw=1936000, credited_paid_snapshot_krw=500000, amount_due_krw=1436000,
+        payment_snapshot_hash=digest)
+    balance = read.Contract(contract_id=invoice.contract_id, status="active", currency="KRW",
+                            total_krw=1936000, confirmed_paid_krw=900000, outstanding_krw=1036000)
+    rows = (
+        ("B09", "/email-drafts/DOC-EMAIL-EXAMPLE", draft),
+        ("B16", "/projects/PRJ-EXAMPLE/estimates", read.Page(items=[estimate], next_cursor=None)),
+        ("B17", "/estimates/DOC-EST-EXAMPLE", details),
+        ("B21", "/approvals?target_type=ESTIMATE", read.Page(items=[approval], next_cursor=None)),
+        ("B31", "/invoices?contract_id=CONTRACT-EXAMPLE", read.Page(items=[invoice], next_cursor=None)),
+        ("B32", "/invoices/DOC-INV-EXAMPLE", h.InvoiceDetail(**invoice.model_dump(), current_contract=balance)),
+    )
+    examples = {operation: {"method": "GET", "path": "/api/v1" + path, "status": 200,
+                            "response": read.Success(data=data, meta=meta).model_dump(mode="json")}
+                for operation, path, data in rows}
+    errors = {}
+    for status in (401, 404, 409, 422, 503):
+        code, message = ERRORS[status]
+        errors[str(status)] = read.Failure(error=read.ErrorDetail(code=code, message=message, details={}),
+                                           request_id=meta.request_id).model_dump(mode="json")
+    return {"evidence": "EXPECTED", "examples": examples, "errors": errors}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     for filename, payload in (("openapi.json", create_app().openapi()),
-                              ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()})):
+                              ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
+                              ("be03-history-expected.json", history_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
