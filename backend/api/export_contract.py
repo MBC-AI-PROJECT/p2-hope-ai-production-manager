@@ -155,19 +155,50 @@ def rag_examples():
             "errors": errors}
 
 
+def transition_examples():
+    from backend.api.core import WRITE_ERRORS
+    from backend.api.write_schemas import ProjectTransition
+
+    payload = ProjectTransition(expected_revision=1, to_status="planning", reason="Synthetic intake complete")
+    fields = read.Requirements(video_type="Synthetic video", budget_krw=50000, shoot_date=date(2026, 12, 2),
+        location_label="Synthetic site", delivery_date=date(2026, 12, 5),
+        deliverable_spec="One synthetic video", missing_fields=[])
+    data = read.Project(project_id="PRJ-EXAMPLE", client_id="CLI-EXAMPLE", project_family_id="FAM-EXAMPLE",
+                        title="Synthetic project", status="planning", revision=2,
+                        requirements=fields, synthetic=True)
+    meta = read.Meta(request_id="req_example")
+    errors = {}
+    for status, code, reason in (
+        (401, "UNAUTHENTICATED", None), (403, "FORBIDDEN", None), (404, "NOT_FOUND", None),
+        (409, "STALE_VERSION", None), (409, "IDEMPOTENCY_CONFLICT", None),
+        (409, "INVALID_TRANSITION", "requirements_incomplete"),
+        (409, "REVIEW_REQUIRED", "production_plan_evidence_unavailable"),
+        (422, "INVALID_INPUT", None), (422, "VALIDATION_FAILED", "invalid_transition_evidence"),
+    ):
+        message = WRITE_ERRORS.get(code, ERRORS[status][1])
+        error = read.ErrorDetail(code=code, message=message, details={"reason": reason} if reason else {})
+        errors[code] = {"status": status, "response": read.Failure(error=error,
+                        request_id=meta.request_id).model_dump(mode="json")}
+    return {"evidence": "EXPECTED", "operation": "B29", "method": "POST",
+            "path": "/api/v1/projects/PRJ-EXAMPLE/transitions", "status": 200,
+            "request": payload.model_dump(mode="json", exclude_none=True),
+            "response": read.Success(data=data, meta=meta).model_dump(mode="json"), "errors": errors}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.5-candidate"})
+    candidate = dict(openapi, **{"x-handoff-version": "0.6-candidate"})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.5-candidate.json", candidate),
+                              ("openapi-v0.6-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
-                              ("be04-rag-expected.json", rag_examples())):
+                              ("be04-rag-expected.json", rag_examples()),
+                              ("be03-transition-expected.json", transition_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

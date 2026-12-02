@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from backend.api import estimate_schemas as estimates, estimate_write
-from backend.api import rag_search
+from backend.api import rag_search, transition_service
 from backend.api import schemas as read, write_schemas as s, write_service as service
 from backend.api.core import ApiError
 from backend.db.hashing import content_hash
@@ -111,3 +111,17 @@ def search_policies(request: Request, actor: Actor, digest: BodyHash, key: Key,
                     body: rag_search.SearchRequest):
     return service.run_write(request, actor, key, digest, 200, rag_search.search, body,
                              check_replay=rag_search.revalidate_replay)
+
+
+def operator_only(actor: Actor):
+    if actor[1:] != ("human", "operator"):
+        raise ApiError(403)
+    return actor
+
+
+@router.post("/projects/{id}/transitions", operation_id="B29", response_model=read.Success[read.Project])
+def transition_project(request: Request, id: ProjectId,
+                       actor: Annotated[Identity, Depends(operator_only)],
+                       digest: BodyHash, key: Key, body: s.ProjectTransition):
+    return service.run_write(request, actor, key, digest, 200,
+                             transition_service.transition_project, body, id)
