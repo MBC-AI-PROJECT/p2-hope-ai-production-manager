@@ -8,6 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
+from backend.api import history_schemas as hs, history_service as history
 from backend.api import repository as repo, schemas as s, service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
 from backend.api.write_routes import router as writes
@@ -97,6 +98,47 @@ def effective_date(as_of: Annotated[str, Query(pattern=r"^[0-9]{4}-[0-9]{2}-[0-9
 def rates(request: Request, as_of: Annotated[date, Depends(effective_date)], db: DB,
           kind: s.RateKind | None = None):
     return success(request, {"items": [service.dto(s.Rate, row) for row in repo.rates(db, as_of, kind)]})
+
+
+
+@protected.get("/email-drafts/{id}", operation_id="B09", response_model=s.Success[hs.EmailDraft],
+               responses=error_models(404))
+def email_draft(request: Request, id: ProjectId, db: DB):
+    return success(request, history.email_draft(db, id))
+
+
+@protected.get("/projects/{id}/estimates", operation_id="B16", response_model=s.Success[s.Page[hs.Estimate]],
+               responses=error_models(404))
+def estimates(request: Request, id: ProjectId, db: DB, limit: Limit = 20, cursor: Cursor = None):
+    return success(request, history.estimate_list(db, id, limit, cursor))
+
+
+@protected.get("/estimates/{id}", operation_id="B17", response_model=s.Success[hs.EstimateDetail],
+               responses=error_models(404))
+def estimate(request: Request, id: ProjectId, db: DB):
+    return success(request, history.estimate_detail(db, id))
+
+
+@protected.get("/approvals", operation_id="B21", response_model=s.Success[s.Page[hs.Approval]],
+               responses=error_models(404))
+def approvals(request: Request, db: DB, target_type: hs.TargetType | None = None,
+              project_id: s.Identifier | None = None, approval_status: hs.ApprovalStatus | None = None,
+              limit: Limit = 20, cursor: Cursor = None):
+    return success(request, history.approval_list(db, target_type, project_id, approval_status, limit, cursor))
+
+
+@protected.get("/invoices", operation_id="B31", response_model=s.Success[s.Page[hs.Invoice]],
+               responses=error_models(404))
+def invoices(request: Request, db: DB, project_id: s.Identifier | None = None,
+             contract_id: s.Identifier | None = None, status: hs.DocumentStatus | None = None,
+             limit: Limit = 20, cursor: Cursor = None):
+    return success(request, history.invoice_list(db, project_id, contract_id, status, limit, cursor))
+
+
+@protected.get("/invoices/{id}", operation_id="B32", response_model=s.Success[hs.InvoiceDetail],
+               responses=error_models(404))
+def invoice(request: Request, id: ProjectId, db: DB):
+    return success(request, history.invoice_detail(db, id))
 
 
 router.include_router(protected)
