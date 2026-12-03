@@ -23,6 +23,17 @@ export type DemoProject = {
   balanceLabel: string
 }
 
+export type Portfolio = {
+  scenarioKey: string
+  projectKey?: DemoProject['key']
+  title: string
+  videoTypeLabel: string
+  completedAt: string
+  thumbnailUrl?: string
+  thumbnailTheme: 'brand' | 'product' | 'campaign' | 'culture' | 'documentary'
+  source: 'synthetic'
+}
+
 export type DemoInboxState = 'new' | 'analyzing' | 'waiting' | 'draft'
 
 export type DemoInboxItem = {

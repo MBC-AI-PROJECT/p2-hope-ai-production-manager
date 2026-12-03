@@ -15,8 +15,10 @@ import DataTable, {
   type DataTableColumn,
 } from '../../shared/ui/DataTable'
 import DemoBadge from '../../shared/ui/DemoBadge'
+import DemoNotice from '../../shared/ui/DemoNotice'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import MetricCard from '../../shared/ui/MetricCard'
+import PortfolioShowcase from './PortfolioShowcase'
 import StatePanel from '../../shared/ui/StatePanel'
 import StatusLabel from '../../shared/ui/StatusLabel'
 
@@ -65,7 +67,10 @@ function DashboardPage() {
     <FeaturePage
       title="Dashboard"
       description="샘플 프로젝트 현황, 사람 확인 대기, 고정 합성 수치를 한눈에 검토합니다."
+      showDemoNotice={false}
     >
+      <PortfolioShowcase />
+      <DemoNotice />
       <MetricCard
         label="프로젝트 현황"
         value="04"
