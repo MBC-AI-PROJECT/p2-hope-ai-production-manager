@@ -1,0 +1,70 @@
+{
+  "error": {
+    "code": "TOOL_LOOKUP_FAILED",
+    "message": "Harness stopped: TOOL_LOOKUP_FAILED",
+    "details": {}
+  },
+  "request_id": "mock_local_e5f65115fad445ec99c62d618d21ef61",
+  "execution": {
+    "kind": "live_llm_mock_backend",
+    "llm_called": true,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 1,
+    "tool_calls": 1,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 1406,
+        "name": "get_project",
+        "call_id": "call_72c0c6c16da14ba68447bba342f90cf4",
+        "arguments": {
+          "project_id": "PRJ-001"
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "stopped",
+        "elapsed_ms": 1406,
+        "code": "TOOL_LOOKUP_FAILED"
+      }
+    ],
+    "provider": "openai",
+    "usage": [
+      {
+        "input_tokens": 1555,
+        "output_tokens": 22,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "estimated_usd": 0.001665,
+        "reserved_usd": 0.031798,
+        "pricing_verified": true
+      }
+    ],
+    "provider_requests": 1,
+    "cost_reserved_usd": 0.096402,
+    "request_metadata": [
+      {
+        "attempt": 1,
+        "requested_model": "gpt-6.1-terra",
+        "response_model": "gpt-6.1-terra",
+        "response_id": "resp_0f93679f2d99bcf5016b10feab2c4087d094a13d295037545f",
+        "request_id": "req_9729cebd56014fbfa71c71aa35283792",
+        "response_status": "completed",
+        "tool_result_call_ids_in_request": [],
+        "elapsed_ms": 1406
+      }
+    ],
+    "elapsed_ms": 1453
+  }
+}

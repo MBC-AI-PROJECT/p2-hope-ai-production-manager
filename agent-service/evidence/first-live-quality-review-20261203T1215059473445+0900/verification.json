@@ -1,0 +1,17 @@
+{
+  "scope": "Saved evidence comparison and documentation verification only",
+  "requirements_match": {"status": "PASS", "count": 6},
+  "evidence_excerpt_match": {"status": "PASS", "count": 6},
+  "per_request_cost_recalculation": {"status": "PASS", "count": 3},
+  "structured_export_equals_saved_model_output_objects": true,
+  "complete_email_draft_present_in_review_document": true,
+  "preserved_existing_files": 200,
+  "unexpected_changes": 0,
+  "optional_followup_omission": "REVIEW_REQUIRED",
+  "original_model_quality": "REVIEW_REQUIRED",
+  "new_llm_requests": 0,
+  "agent_code_changed": false,
+  "regression_tests_this_task": "NOT_TESTED",
+  "provider_billing_ledger": "NOT_TESTED",
+  "official_drive_upload": "NOT_TESTED"
+}

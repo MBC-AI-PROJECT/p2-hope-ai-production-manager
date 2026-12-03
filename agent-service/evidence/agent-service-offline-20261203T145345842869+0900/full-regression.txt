@@ -1,0 +1,65 @@
+{
+  "evidence": "evidence\\phase03-openai-offline-20261203T145345994122+0900",
+  "records": [
+    {
+      "case": "regression",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "verify_mock.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\20261203T145346+0900"
+    },
+    {
+      "case": "fake-harness",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "verify_harness.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\phase02-20261203T145427+0900"
+    },
+    {
+      "case": "prepare",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "prepare"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": null
+    },
+    {
+      "case": "live-unapproved",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "live"
+      ],
+      "exit_code": 1,
+      "status": "PASS",
+      "nested_evidence": null
+    },
+    {
+      "case": "dependencies",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": null
+    }
+  ]
+}

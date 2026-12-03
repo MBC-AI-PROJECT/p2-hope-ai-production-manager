@@ -1,0 +1,42 @@
+﻿{
+    "scope":  "Communication Agent integration preparation and handover",
+    "branch":  "feature/ai-communication-mock",
+    "head":  "290525d572d3b1d772cf35f416984629aa52fec4",
+    "unit_tests":  {
+                       "passed":  211,
+                       "exit_code":  0,
+                       "failed":  0,
+                       "log":  "agent-service/evidence/20261203T153649+0900/unittest.txt",
+                       "errors":  0,
+                       "seconds":  45.736
+                   },
+    "fixture_cli_pass":  6,
+    "fake_harness_pass":  5,
+    "asgi_pass":  2,
+    "localhost_socket_pass":  2,
+    "localhost_workers_stopped":  true,
+    "producer_probe":  "PASS",
+    "preservation":  {
+                         "count":  309,
+                         "unchanged":  309
+                     },
+    "changed_source_test_dependency_doc_files":  16,
+    "backend_unauthenticated_requests":  1,
+    "backend_http_status":  503,
+    "backend_reason":  "UNKNOWN",
+    "authenticated_backend":  "NOT_TESTED",
+    "actual_backend_write":  "BLOCKED / NOT_TESTED",
+    "actual_frontend_browser":  "NOT_TESTED",
+    "human_clarification_store_resume":  "REVIEW_REQUIRED / NOT_IMPLEMENTED",
+    "additional_paid_model_requests":  0,
+    "env_body_access":  false,
+    "api_key_access":  false,
+    "git_commit_push_merge":  false,
+    "drive_uploaded":  false,
+    "drive_manifest_entries":  25,
+    "review":  {
+                   "original_core_modified":  false,
+                   "independent_followup":  "No additional material finding",
+                   "worker_retry_race":  "Reproduced HTTP202 after fatal worker; fixed readiness after await, queue discard, HTTP503"
+               }
+}

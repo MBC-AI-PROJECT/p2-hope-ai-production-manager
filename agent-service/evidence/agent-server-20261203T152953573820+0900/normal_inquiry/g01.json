@@ -1,0 +1,19 @@
+{
+  "http_status": 202,
+  "headers": {
+    "x-contract-status": "REVIEW_REQUIRED",
+    "access-control-allow-origin": "http://localhost:5173",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "response": {
+    "data": {
+      "run_id": "run_39faccb55bff41c9998fad7e5dfa7701",
+      "status": "queued",
+      "poll_path": "/agent/v1/runs/run_39faccb55bff41c9998fad7e5dfa7701"
+    },
+    "meta": {
+      "request_id": "agent_req_65b80e4d7e0e4e41b15fb7b6d004e78f",
+      "schema_version": "1.1"
+    }
+  }
+}

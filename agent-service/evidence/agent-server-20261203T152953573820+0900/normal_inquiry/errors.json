@@ -1,0 +1,80 @@
+{
+  "unauthenticated": {
+    "http_status": 401,
+    "headers": {
+      "x-contract-status": "REVIEW_REQUIRED",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Agent request rejected.",
+        "details": {}
+      },
+      "request_id": "req_83cb37594c38450097be814ae34958fc"
+    }
+  },
+  "invalid_input": {
+    "http_status": 422,
+    "headers": {
+      "x-contract-status": "REVIEW_REQUIRED",
+      "access-control-allow-origin": "http://localhost:5173",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "response": {
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "Agent request rejected.",
+        "details": {}
+      },
+      "request_id": "req_cead660f777d4c0b82a0e719e541bf5c"
+    }
+  },
+  "project_forbidden": {
+    "http_status": 403,
+    "headers": {
+      "x-contract-status": "REVIEW_REQUIRED",
+      "access-control-allow-origin": "http://localhost:5173",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "response": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Agent request rejected.",
+        "details": {}
+      },
+      "request_id": "req_8e66192d6b29428584729aae9c303b03"
+    }
+  },
+  "origin_forbidden": {
+    "http_status": 403,
+    "headers": {
+      "x-contract-status": "REVIEW_REQUIRED",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "response": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Agent request rejected.",
+        "details": {}
+      },
+      "request_id": "req_2b5a319fcabd4ff5ab51fcf107fe9412"
+    }
+  },
+  "review_retry": {
+    "http_status": 409,
+    "headers": {
+      "x-contract-status": "REVIEW_REQUIRED",
+      "access-control-allow-origin": "http://localhost:5173",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "response": {
+      "error": {
+        "code": "RETRY_NOT_ALLOWED",
+        "message": "Agent request rejected.",
+        "details": {}
+      },
+      "request_id": "req_086116fc51764115bd8676571334c463"
+    }
+  }
+}

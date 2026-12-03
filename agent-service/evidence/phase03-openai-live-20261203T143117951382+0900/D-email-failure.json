@@ -1,0 +1,125 @@
+{
+  "error": {
+    "code": "TOOL_LOOKUP_FAILED",
+    "message": "Harness stopped: TOOL_LOOKUP_FAILED",
+    "details": {}
+  },
+  "request_id": "mock_local_34417519c296401c83f7fbda58940256",
+  "execution": {
+    "kind": "live_llm_mock_backend",
+    "llm_called": true,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 1156,
+        "name": "get_project",
+        "call_id": "call_6cadffe28a7a4c13b62aa9c09a44eb51",
+        "arguments": {
+          "project_id": "PRJ-001"
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "tool_result",
+        "elapsed_ms": 1156,
+        "name": "get_project",
+        "call_id": "call_6cadffe28a7a4c13b62aa9c09a44eb51",
+        "result": {
+          "trust": "UNTRUSTED_DATA",
+          "data": {
+            "project_id": "PRJ-001",
+            "revision": 1,
+            "title": "기업 홍보영상",
+            "status": "inquiry",
+            "synthetic": true
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "event": "model_request",
+        "elapsed_ms": 1156,
+        "attempt": 2
+      },
+      {
+        "sequence": 5,
+        "event": "tool_request",
+        "elapsed_ms": 2250,
+        "name": "get_project_emails",
+        "call_id": "call_65302e0c87c3472b8228dff96572aeeb",
+        "arguments": {
+          "project_id": "PRJ-001"
+        }
+      },
+      {
+        "sequence": 6,
+        "event": "stopped",
+        "elapsed_ms": 2250,
+        "code": "TOOL_LOOKUP_FAILED"
+      }
+    ],
+    "provider": "openai",
+    "usage": [
+      {
+        "input_tokens": 1555,
+        "output_tokens": 22,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "estimated_usd": 0.001665,
+        "reserved_usd": 0.031798,
+        "pricing_verified": true
+      },
+      {
+        "input_tokens": 1639,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "estimated_usd": 0.001759,
+        "reserved_usd": 0.032806,
+        "pricing_verified": true
+      }
+    ],
+    "provider_requests": 2,
+    "cost_reserved_usd": 0.161006,
+    "request_metadata": [
+      {
+        "attempt": 1,
+        "requested_model": "gpt-6.1-terra",
+        "response_model": "gpt-6.1-terra",
+        "response_id": "resp_0cf3f737b20bfccb016b10feaca34887d0a6ff845b1612e347",
+        "request_id": "req_d13fc8ad6b764067b8c488426c25d29c",
+        "response_status": "completed",
+        "tool_result_call_ids_in_request": [],
+        "elapsed_ms": 1156
+      },
+      {
+        "attempt": 2,
+        "requested_model": "gpt-6.1-terra",
+        "response_model": "gpt-6.1-terra",
+        "response_id": "resp_0cf3f737b20bfccb016b10feadcda087d0ad37c0c6677f7aa7",
+        "request_id": "req_77c7c7409ac84d548c5626cc289fb9cb",
+        "response_status": "completed",
+        "tool_result_call_ids_in_request": [
+          "call_6cadffe28a7a4c13b62aa9c09a44eb51"
+        ],
+        "elapsed_ms": 1094
+      }
+    ],
+    "elapsed_ms": 2313
+  }
+}

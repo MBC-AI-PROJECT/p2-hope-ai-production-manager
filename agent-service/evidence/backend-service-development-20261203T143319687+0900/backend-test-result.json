@@ -1,0 +1,7 @@
+﻿{
+    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_backend_*.py -v",
+    "exit_code":  0,
+    "tests":  30,
+    "scope":  "Mock HTTP Transport only",
+    "actual_network_calls":  0
+}

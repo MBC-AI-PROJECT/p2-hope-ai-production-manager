@@ -1,0 +1,49 @@
+{
+  "error": {
+    "code": "MODEL_TRANSPORT_ERROR",
+    "message": "OpenAI adapter stopped: MODEL_TRANSPORT_ERROR",
+    "details": {}
+  },
+  "request_id": "mock_local_5c0245aa28b74be29628c3fd9f307f2f",
+  "execution": {
+    "kind": "live_llm_mock_backend",
+    "llm_called": true,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "stopped",
+        "elapsed_ms": 187,
+        "code": "MODEL_TRANSPORT_ERROR"
+      }
+    ],
+    "provider": "openai",
+    "usage": [],
+    "provider_requests": 1,
+    "cost_reserved_usd": 0.031798,
+    "request_metadata": [
+      {
+        "attempt": 1,
+        "requested_model": "gpt-6.1-terra",
+        "response_model": null,
+        "response_id": null,
+        "request_id": null,
+        "response_status": "transport_error",
+        "tool_result_call_ids_in_request": [],
+        "elapsed_ms": 187
+      }
+    ],
+    "elapsed_ms": 234
+  }
+}

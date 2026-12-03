@@ -1,0 +1,8 @@
+﻿{
+    "scope":  "OFFLINE TDD",
+    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_agent_service.py -v",
+    "exit_code":  1,
+    "observed_error":  "ModuleNotFoundError: No module named \u0027agent_service\u0027",
+    "loader_errors":  1,
+    "raw_transcript_saved":  false
+}

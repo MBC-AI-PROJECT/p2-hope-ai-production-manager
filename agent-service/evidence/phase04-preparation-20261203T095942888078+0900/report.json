@@ -1,0 +1,47 @@
+{
+  "scope": "DAY03 FIRST NORMAL CASE PREPARATION ONLY",
+  "records": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--help"
+      ],
+      "case": "help",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "prepare",
+        "--case",
+        "A-normal"
+      ],
+      "case": "normal-prepare",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "live",
+        "--case",
+        "A-normal"
+      ],
+      "case": "normal-unapproved",
+      "exit_code": 1,
+      "status": "PASS"
+    }
+  ],
+  "llm_called": false,
+  "backend_called": false,
+  "writes_performed": false
+}

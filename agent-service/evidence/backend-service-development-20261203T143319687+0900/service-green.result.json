@@ -1,0 +1,12 @@
+﻿{
+    "scope":  "OFFLINE MOCK HTTP + FAKE MODEL + REAL HARNESS/ADAPTER/SERVICE",
+    "command":  ".venv/Scripts/python.exe -X utf8 -B -m unittest discover -s tests -p test_agent_service.py -v",
+    "exit_code":  0,
+    "tests_run":  22,
+    "tests_passed":  22,
+    "elapsed_seconds":  13.348,
+    "raw_output":  "service-green.txt",
+    "paid_llm_calls":  0,
+    "real_backend_calls":  0,
+    "real_database_writes":  0
+}

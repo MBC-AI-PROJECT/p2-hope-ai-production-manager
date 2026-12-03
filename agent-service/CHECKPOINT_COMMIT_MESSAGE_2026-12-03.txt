@@ -1,0 +1,39 @@
+feat(ai): checkpoint communication agent live verification and service integration
+
+PROJECT
+- PROJECT 2 / AI PRODUCTION MANAGER / TEAM HOPE / AI-03 and AI-06.
+- Preserve the feature/ai-communication-mock development checkpoint.
+
+DEVELOPMENT
+- Add Fixture playback, Communication prompt/context, Fake Model, guarded tool-calling harness, and OpenAI Responses/Gemini adapters.
+- Implement B04/B06 reads and B07/B08/B09 adapters with principal, revision, idempotency, safe errors, and explicit Mock HTTP write boundaries.
+- Implement G01/G02/G03 ASGI intake/demo logic, in-memory checkpoints, retry ownership, and draft receipt reuse.
+- Add a loopback Fake Model + Mock Backend server and fail closed on the worker-exit/G03 admission race.
+- Verify reusable Producer protocol/runtime/B04 interfaces without claiming the Communication harness or SDK adapters are generic.
+
+VERIFICATION
+- Full offline regression: 211 PASS, 0 FAIL, 0 ERROR; 45.736 seconds; exit 0.
+- Fixture CLI 6 PASS; Fake Harness 5 PASS; ASGI 2 PASS; actual localhost HTTP 2 PASS with server/worker shutdown verified.
+- Preserve five user-run LIVE LLM + MOCK BACKEND cases: A/B output review and C/D safety/failure evidence.
+- C/D expected Agent failures satisfy harness safety checks; model-native injection defense and failure replanning remain NOT_TESTED.
+- Preserve original model_quality judgments and the first transport failure with unknown charge.
+- Existing Python source/test hashes match the recorded verification; no redundant test rerun for this documentation/Git checkpoint.
+
+DOCUMENTATION
+- Include README, dependency pins, technical/design records, DAY 02/DAY 03 logs, and synthetic execution evidence.
+- Include Frontend integration, Backend readiness, Producer reuse handovers, and exact local-to-Drive artifact mapping.
+- Preserve the three user-provided FE v0.2 handover/schema inputs as REVIEW_REQUIRED proposals.
+- Document the PROJECT/DEVELOPMENT/VERIFICATION/DOCUMENTATION/REMAINING/STATUS commit-message format in the Agent README.
+
+REMAINING
+- Authenticated real Backend reads, real TEST writes/DB integration, and real FE browser integration are NOT_TESTED.
+- Existing loopback Backend responded HTTP 503 to one unauthenticated probe; detailed cause is unconfirmed.
+- Common API approval, production authentication/project ACL, atomic B08 revision control, durable runs, and full intake completion require review.
+- Human Clarification answer storage/operator evidence/resume and Producer-specific schemas/harness integration remain pending.
+- Official Drive upload and team reproduction are not completed.
+
+STATUS
+- Verified development checkpoint only; not a declaration that the Communication Agent is DONE.
+- No additional paid LLM calls, real Backend writes, DB changes, email sending, or common contract changes.
+- Exclude real credentials, .env, virtual environments, caches, temporary logs, and unrelated developer/unsaved editor changes.
+- User authorized this feature-branch Commit/Push only; no main push, force push, merge, or pull request.

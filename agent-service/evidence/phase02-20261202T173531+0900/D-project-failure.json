@@ -1,0 +1,42 @@
+{
+  "error": {
+    "code": "TOOL_LOOKUP_FAILED",
+    "message": "Harness stopped: TOOL_LOOKUP_FAILED",
+    "details": {}
+  },
+  "request_id": "mock_local_e7caf12e5d064e389274917985439656",
+  "execution": {
+    "kind": "fake_model_harness",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 1,
+    "tool_calls": 1,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 0,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "arguments": {
+          "project_id": "PRJ-001"
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "stopped",
+        "elapsed_ms": 0,
+        "code": "TOOL_LOOKUP_FAILED"
+      }
+    ]
+  }
+}

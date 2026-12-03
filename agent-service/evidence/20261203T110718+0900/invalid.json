@@ -1,0 +1,18 @@
+{
+  "error": {
+    "code": "INVALID_INPUT",
+    "message": "요청 필드·자료형·revision을 확인하세요.",
+    "details": {}
+  },
+  "request_id": "mock_local_9bc564d9140e473fa236ca0d56a48d72",
+  "execution": {
+    "kind": "fixture_playback",
+    "transport": "mock",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "contract_status": "REVIEW_REQUIRED",
+    "scenario": "normal_inquiry",
+    "fixture_sha256": "faa97d678fa7cc24d1e3bb0c27df75ad44a1f3d08e070dafae331cffb0df0b79"
+  }
+}

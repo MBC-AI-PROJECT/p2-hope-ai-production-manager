@@ -1,0 +1,50 @@
+{
+  "scope": "OFFLINE FULL REGRESSION / MOCK HTTP / FAKE MODEL / ASGI",
+  "command": ".venv/Scripts/python.exe -B verify_agent_service.py",
+  "records": [
+    {
+      "case": "full-regression",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "verify_openai.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\phase03-openai-offline-20261203T153124188733+0900"
+    },
+    {
+      "case": "normal-service",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "agent_service_demo.py",
+        "--scenario",
+        "normal_inquiry"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\agent-service-demo-20261203T153220754191+0900"
+    },
+    {
+      "case": "missing-service",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "agent_service_demo.py",
+        "--scenario",
+        "missing_shoot_date"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\agent-service-demo-20261203T153222020256+0900"
+    }
+  ],
+  "unit_tests_run": 210,
+  "unit_test_log": "evidence\\20261203T153124+0900\\unittest.txt",
+  "llm_called": false,
+  "backend_called": false,
+  "writes_performed": false,
+  "credential_environment_inherited": false,
+  "contract_status": "REVIEW_REQUIRED"
+}

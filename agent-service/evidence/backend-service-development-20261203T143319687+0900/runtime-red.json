@@ -1,0 +1,10 @@
+{
+  "scope": "OFFLINE TDD INITIAL FAILURE",
+  "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_agent_runtime.py -v",
+  "exit_code": 1,
+  "observed_error": "ModuleNotFoundError: No module named 'agent_runtime'",
+  "tests_loaded": 0,
+  "loader_errors": 1,
+  "raw_transcript_saved": false,
+  "paid_model_calls": 0
+}

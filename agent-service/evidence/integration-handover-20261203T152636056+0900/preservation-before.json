@@ -1,0 +1,1240 @@
+﻿{
+    "files":  [
+                  {
+                      "path":  "agent-service\\agent_http.py",
+                      "sha256":  "b61e0115439c10bebb5c1f9ff665275ab3d052e6041209020b8cff9e2a63c015"
+                  },
+                  {
+                      "path":  "agent-service\\agent_runtime.py",
+                      "sha256":  "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b"
+                  },
+                  {
+                      "path":  "agent-service\\agent_service.py",
+                      "sha256":  "14008b052e221c4e8ec7b340f21b4b86d38ca5aaf370cdb46345517cbf386462"
+                  },
+                  {
+                      "path":  "agent-service\\agent_service_demo.py",
+                      "sha256":  "371e65cc054241cd243c2af0ea8f2e371b4bcd4f5c9959fb4242a1dd5f010fbd"
+                  },
+                  {
+                      "path":  "agent-service\\backend_adapter.py",
+                      "sha256":  "31ca5ce843cdde061e2311876a2147fc566795f1c408bb07164738df415f5828"
+                  },
+                  {
+                      "path":  "agent-service\\backend_registry.py",
+                      "sha256":  "493d47c7ae57757cc4ebd183f075775ec972a3f19d613fd1669396905d4b3834"
+                  },
+                  {
+                      "path":  "agent-service\\communication_agent.py",
+                      "sha256":  "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6"
+                  },
+                  {
+                      "path":  "agent-service\\communication_harness.py",
+                      "sha256":  "702192e3087492a5b1b96a177ad4fc900d110e2aa77c152d2be546867f3ae606"
+                  },
+                  {
+                      "path":  "agent-service\\gemini_adapter.py",
+                      "sha256":  "0649976cfd67f43838352b158b25ccd6e43917230f089bfb41766971e4e262b6"
+                  },
+                  {
+                      "path":  "agent-service\\gemini_experiment.py",
+                      "sha256":  "00fbb3c28ac4e2f3d80f07256fc20dca565c57c0e8374995dbec293bf3d7d3a9"
+                  },
+                  {
+                      "path":  "agent-service\\harness_context.py",
+                      "sha256":  "5c4dfbfca1104e121b6ddd12b796c50cd65ec5f23a6c90347927c9e18d484626"
+                  },
+                  {
+                      "path":  "agent-service\\mock_backend.py",
+                      "sha256":  "f11bacb3dd102d4c779333b7976934dcde3dc7a49b526975e35960500465c2e6"
+                  },
+                  {
+                      "path":  "agent-service\\model_adapter.py",
+                      "sha256":  "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24"
+                  },
+                  {
+                      "path":  "agent-service\\openai_adapter.py",
+                      "sha256":  "ed50163ba298c7831c25722b0fd276f2170cfb3aa214648978cc8789e8377fc8"
+                  },
+                  {
+                      "path":  "agent-service\\openai_experiment.py",
+                      "sha256":  "4302e0aa7b3adc6ba6bf4b05001c7adb47c1dce1c54e3e83d9c0110acd459b6e"
+                  },
+                  {
+                      "path":  "agent-service\\verify_agent_service.py",
+                      "sha256":  "14b8a14f028b77a2330e0c7f2ed0b107eb64e6c4d45ded82f436b9cb2cccc485"
+                  },
+                  {
+                      "path":  "agent-service\\verify_gemini.py",
+                      "sha256":  "7cba28f9295f2273b9d640936a06d59869a62cdfb12b06409df36f23f8124f30"
+                  },
+                  {
+                      "path":  "agent-service\\verify_harness.py",
+                      "sha256":  "08ba7989bf278bbc35ba425c7d8d79435e224acf34c53e2a48a0de286667a354"
+                  },
+                  {
+                      "path":  "agent-service\\verify_mock.py",
+                      "sha256":  "df1e5cab5abc835847f95883adc564ca7e771c0e26d2c4160596c4a2f461408c"
+                  },
+                  {
+                      "path":  "agent-service\\verify_openai.py",
+                      "sha256":  "13c945230fc31507aad3c8e46244ba748758876e91aa8263e87bfd217735c33b"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_agent_http.py",
+                      "sha256":  "aff45f3cf3aa6fb53a217c60cd0cd2d76f70094de96dc5a32b1bf29ea63ed894"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_agent_runtime.py",
+                      "sha256":  "1dd52f6570a46accc057f0caa51b727588b8b25c73c6833d62cc5d71cc9e53ba"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_agent_service.py",
+                      "sha256":  "0079ee04dd54afc06f0d9d2bd2923c89af265351f09672088e046e6ee5effcaa"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_backend_adapter.py",
+                      "sha256":  "c3777fc714cb55765e3ebf0dcd6fccd9d828ed8c498e051248f4a537f5b619c5"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_backend_registry.py",
+                      "sha256":  "02c285b29629d1f80e3686ebe7f7c12d1955951b9a991f7a5139a1a80db9cddd"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_communication.py",
+                      "sha256":  "8ffa65b3d35b4a580b8e11237280f9487086fcb751677f844e937440eaba68b9"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_gemini_adapter.py",
+                      "sha256":  "4755f0144ddf507457e987f640cc0fa94217481cf916f826a130bc6a2fbe9156"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_gemini_integration.py",
+                      "sha256":  "d80a3add7625c0654d02fbf7501689416a721ffdf8459234497b13e4e0c56f2c"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_harness.py",
+                      "sha256":  "359ca0625309f7e71a37170f20534a0b5627615f47a3de7d022d4e40b9d8dd9a"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_adapter.py",
+                      "sha256":  "35baefd5d77c1f6c650e9791756276c583c12ed446821608be079fd5bd571c79"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_diagnostics.py",
+                      "sha256":  "0702112886b515d5222719a5813a42cfad5bfefbf17653bd1a10a94e1a258437"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_evidence.py",
+                      "sha256":  "6f91825b0929392b4fc69554a7f8a38d654e4a7a70a18eccc74233f2316ec486"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_experiment.py",
+                      "sha256":  "9c77a97a41d1b8509e9b1da8ab7af6f734839aa02a64fa69694bbc3c51b6462e"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_safety_selection.py",
+                      "sha256":  "7e626be114a94536e0c26725c63eec008d3227f287e3d5bbcc728b753d9fbe35"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_selection.py",
+                      "sha256":  "2234ba758557efd3d55efac6596de538fad123b68bfb0a40a60a11b96c10abc5"
+                  },
+                  {
+                      "path":  "agent-service\\tests\\test_openai_transport.py",
+                      "sha256":  "836e6a70ce260496188f5bfdd8e76cd9248ffb91c671d0f44969e744ce4d5579"
+                  },
+                  {
+                      "path":  "agent-service\\prompts\\communication_v0.1.md",
+                      "sha256":  "8a19dc2f03a0237e67db9bbc79ab4a85a51b30aee53b86f0bd2fe62e9a8d969f"
+                  },
+                  {
+                      "path":  "docs\\communication-agent\\P2_AI_Communication_Agent_FE_API_Contract_김형석_20261202_v0.2.md",
+                      "sha256":  "bd59ef6a72cb5a06b27c1e1b249f8886c18c42fa2e012542791cd5200b0ebaca"
+                  },
+                  {
+                      "path":  "docs\\communication-agent\\P2_AI_Communication_Agent_FE_Handover_김형석_20261202_v0.2.md",
+                      "sha256":  "df935e25e592f3eaf28f9aaafed2477c7743e4e085ee2f31922c814edfbfe040"
+                  },
+                  {
+                      "path":  "docs\\communication-agent\\P2_AI_Communication_Agent_FE_Mock_김형석_20261202_v0.2.json",
+                      "sha256":  "faa97d678fa7cc24d1e3bb0c27df75ad44a1f3d08e070dafae331cffb0df0b79"
+                  },
+                  {
+                      "path":  "agent-service\\DEVELOPMENT_LOG_2026-12-02.md",
+                      "sha256":  "f2262141b4faeb914d4f5ef98226fc9146a12d894597f413ce9c4ffb4bfbcc38"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\future-rejected.json",
+                      "sha256":  "c1a694972de6227c184c84935742e29b0831161fc011d503bd1f017aea3ce35f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\invalid.json",
+                      "sha256":  "cd34945dc1ab59ad78ec446adfaaec99769cfda2d0daf5e65492f05936178ac6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\missing-input.json",
+                      "sha256":  "b34d2322e37a1c9bdaed4732cbb1b0341244f3644e54ed88aec05fbbcfff7ddf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\missing.json",
+                      "sha256":  "c019526caaeb467b1e0a9ccd0fe412a3e6071b1cbded231ce3d7bbae3383b3cb"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\normal.json",
+                      "sha256":  "81fbd5bf4500af6d86c943af11a412fc9958ff29c851cf773bb351553a174ec4"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\not-found.json",
+                      "sha256":  "adb8f583f1109af70d0d4b7f614cd16b1015b59bbfcb8c6d8228f68d05107547"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T165448+0900\\unittest.txt",
+                      "sha256":  "17fcc7a13b083ded80fb03b1fdfac1a89098c420ff6e61895955363e80e8d55b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\future-rejected.json",
+                      "sha256":  "dd63e3aebdde2a063ddeb2634979cb91afb99693de8f74b47a12e9881a308997"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\invalid.json",
+                      "sha256":  "a776be7a679c15183a337995a9c3b327b6c4d6a85a0bd87ea19f2bb64fcd7e55"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\missing-input.json",
+                      "sha256":  "2376e86f05d02d27bf9fa94644a726ba0e43bb460ed56583b924754bebee90f5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\missing.json",
+                      "sha256":  "715d44a1ff67d3fc190eac6f84f9f19d1732960c6b1d86a00b433f2108f13c1a"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\normal.json",
+                      "sha256":  "f39c0a0fe6c02765e6a022e763c2d628dd53b21631537781d53e9382fcc79518"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\not-found.json",
+                      "sha256":  "362dbc4b2ef21ba5b3ba53ae0eb999e1214d7f88ec8e4437a0b201f09c3aa235"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T171108+0900\\unittest.txt",
+                      "sha256":  "53e49477aca24e43f75c8203ab971400b36b8d459b268b6b2e75be1708fe9ab8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\future-rejected.json",
+                      "sha256":  "ff353bb8cb3eaa4916a81cf658984cb268edc5200e1e3a93d438faa43710a7d0"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\invalid.json",
+                      "sha256":  "7d485882643d3279cc229acb146db140e5fafc86d648b5be7c5d621ea2e56f9c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\missing-input.json",
+                      "sha256":  "85062c897a4e28ee53cf5027b70574aa97d1d8e7a98ceafae63534473b72916e"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\missing.json",
+                      "sha256":  "5b7a3604808d4abd96b996e8df4db6f78082a87bb8797bae5165a36d9adde36e"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\normal.json",
+                      "sha256":  "10476c001af09dd010989fcd145b489583ed74efae04ca5694ea2458d032b27b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\not-found.json",
+                      "sha256":  "9e4e95f56477d2ba146cef0b32b38ade203f3e1cc88df7f4284a1de60f16044d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173155+0900\\unittest.txt",
+                      "sha256":  "dfafdfe2757acf547752f729893072329d78195925070c0747210171f3a6b4dd"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\future-rejected.json",
+                      "sha256":  "e5a4ba4e062524c64c785de1611c0e39e8c2ad809775dc9052aa02cca8f609d4"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\invalid.json",
+                      "sha256":  "ea1356b4a1876391354399634b22fe110fad2bb13e57549eea6f6b008a0e3a17"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\missing-input.json",
+                      "sha256":  "2115e24769abbc75fd8cd3c6a3f0bbf7df5b0c4d6f38912089d28f63e97a1265"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\missing.json",
+                      "sha256":  "5777d3797f37d37440f8bd868f6b77077d5a8c649f91593949e28293746ed9b0"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\normal.json",
+                      "sha256":  "6917afb94ad5b4ce605cf6a96ccffb8b5b9021f18101d0389b7b089b3f99f87b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\not-found.json",
+                      "sha256":  "ea011ecedd7d968cc5fba8c4ed8c6cb8b41dc6fe517bccf58a5bd77ca11befca"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T173521+0900\\unittest.txt",
+                      "sha256":  "8a8297dee9209543c853e65e5329d18911096a40aa9189a83cb2785d8d7b6f87"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\future-rejected.json",
+                      "sha256":  "6bf73c5db62cafe3027b3fd716facb19d011bffa1bfb7c4cc360977ae6e36488"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\invalid.json",
+                      "sha256":  "f70da3f25fe18ae31383ad5a46ff551593064ad31e9efa35300b742227896684"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\missing-input.json",
+                      "sha256":  "c99933b6fb57062763a982989e780d0c8907b6c8725195347757f05cba10071c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\missing.json",
+                      "sha256":  "c467d93ced7df8b7096cbd5032a32ca074370c0d748e02db2782c54ac76a04e0"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\normal.json",
+                      "sha256":  "ac6bf4d968b6c14450b599087c7d92570e53ff577de7333406e4b4dfeae0bee2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\not-found.json",
+                      "sha256":  "cb8a3a8d2538d3a1870ed58e647bec75e4e9ad9439ff083226a6e4218d65835d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261202T180909+0900\\unittest.txt",
+                      "sha256":  "958da05c58df04c1733724b36880f71b9e1d429a872ec9c0550a46d43f37f2a6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\future-rejected.json",
+                      "sha256":  "f4adc89d6582835a282b06b06dc401222a5b6be4b9dc1c12de9248b9a4a6bf28"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\invalid.json",
+                      "sha256":  "c2386c3e5156c840117fc3730b3c4e2958dfb4da9c74f39b921278b361abb2e6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\missing-input.json",
+                      "sha256":  "fd49ba7081e66b8c224543db5ffeaa4854088f4863a06970021bd30d9220d359"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\missing.json",
+                      "sha256":  "7982f43e709abe36b1bee2e1269edaa921e20aba00a3c997de276c84ac1fcda6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\normal.json",
+                      "sha256":  "6a284d26880d060de578ed975d73da4e428a011f608e4ba9eaa73f7439c46201"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\not-found.json",
+                      "sha256":  "0cf3a6a05b894c3d5893e9d76439839b72760f2e0ba8f6f2cff539d2a694574c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T095859+0900\\unittest.txt",
+                      "sha256":  "d24fce053089a6a03ca5ffb71e208048cda4f71331895f2a23900cbf06888f63"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\future-rejected.json",
+                      "sha256":  "6ca5e963091d3f5fb53a486238b10c2d55b65398d1209584443ef481ef28dd6c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\invalid.json",
+                      "sha256":  "4273220cfda9bfd671e468556f4f424f2bfdb58e1216c93f88cd7ae28afb2c09"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\missing-input.json",
+                      "sha256":  "9d8bafa314b3582056bb085cf954322475f468852b46a2ec4b4c95357cecc2a6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\missing.json",
+                      "sha256":  "85a4a6e6ad1c9953fbfcc6b2ac8295ec66f2c9178071f4e1eff70a26ea5c7afb"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\normal.json",
+                      "sha256":  "d784e1f8b9dbe96d97faad0554ceaf26d4d2575be8f68767550d3071ad38b7e1"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\not-found.json",
+                      "sha256":  "ba1dc3dcfe7811d2a5751ff0d289ff823da0403d752a16b02cba08fdea05a0ab"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T100646+0900\\unittest.txt",
+                      "sha256":  "088b2dd524ff60304d966b2082287c1a42a2f5d56da52065a7cc2342969e756f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\future-rejected.json",
+                      "sha256":  "e302621f7e78802a853b0cd84919ea8fc004b964d33fb792140ed9ea38037d4a"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\invalid.json",
+                      "sha256":  "47c7f001839db8ece51117e886dde4023538c01e287758eed8a1282648fa4254"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\missing-input.json",
+                      "sha256":  "7b2b3775ccf7b549c41bc4868f121ce9abdb8f13f63bf93d21ed98e804c9334f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\missing.json",
+                      "sha256":  "dbcba6150d966e1abf848f37990b5aa4e6a1697632b2dfc625eb6c39f6d7dee2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\normal.json",
+                      "sha256":  "c70f51b1194508ac33995c6f51d360f627c625aeae0740077b04161a72970cb7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\not-found.json",
+                      "sha256":  "380871d56285142061526f80495917abc647ee52bf23d8aee31a9575f447a0af"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T110718+0900\\unittest.txt",
+                      "sha256":  "104e4484092186a771b61c4a6ccba7bf0d56f65309bbd6df7dca54d15bac7730"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\future-rejected.json",
+                      "sha256":  "33f0d2244a428a7f186239d8c82f28ea38a1b1a5dc11d0934e889f82011917b2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\invalid.json",
+                      "sha256":  "9b9dbdbcec694e33df9e208f2fe273f072b491fce73c4e2dbbc5df44b27afc96"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\missing-input.json",
+                      "sha256":  "c48766c8519f0d905e309c0a66885601840c49a1bbbc5b0b49706e68368f4e70"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\missing.json",
+                      "sha256":  "9701e1b69b97bd996b399df66b1b269ce060027087f0539a7fa2189364e7276c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\normal.json",
+                      "sha256":  "2968adde230fba2e65f532f0047ca46a430d23f4d136480b12d00836f01836e1"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\not-found.json",
+                      "sha256":  "96acbbac9efff46c74eddcdc9b8b285b9f800562f1fb02fea5a0ec117b036618"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\report.json",
+                      "sha256":  "e43de1d40e798c4d37b6328dfa1850a19d171437c7105719bd7ec2a626b8676d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\20261203T145346+0900\\unittest.txt",
+                      "sha256":  "c6542729b5e83a196a3d0d8b9f39bef3a2a047e42f2bfef4cf3c3b63f308a690"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\agent-service-demo-20261203T145434794101+0900\\report.json",
+                      "sha256":  "e06021ae937b814453b03ce4722c7fec3f26a901d30c9bddf82799b54f57e7e3"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\agent-service-demo-20261203T145436058290+0900\\report.json",
+                      "sha256":  "8b3d23f58d0110c8dab33e21bb4bebd5a370151a179ec130f9d682c817249f20"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\agent-service-offline-20261203T145345842869+0900\\full-regression.txt",
+                      "sha256":  "498a96ca87aed26d252d4ffa1eee9054d505376b869c48fa7f0701376848774f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\agent-service-offline-20261203T145345842869+0900\\missing-service.txt",
+                      "sha256":  "11428963cad86edb063bbd6b3347ef451c4f4591e39a02cf7343478a747a9f9b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\agent-service-offline-20261203T145345842869+0900\\normal-service.txt",
+                      "sha256":  "f0b5b4f6cbb68d1eda57a0d2cfbe3b04451fd8242c35803105d987b5d9e24056"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\agent-service-offline-20261203T145345842869+0900\\report.json",
+                      "sha256":  "3452c50bca3e3084a7152cafcb03528fbe46e0cca9b996c6cd36f0f04af0597b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-approval-20261203T1250517475347+0900\\preparation.json",
+                      "sha256":  "27bcb6aa0244aa810430c23f61f4c18d5f2586f25ca8bc1acf376ef82e57673f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\comparison.json",
+                      "sha256":  "ac54ca414587070888ce3d82baff9573fae6e0ea2da4d9ba96ea6a3f8a9e5fb7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\final-structured-output.json",
+                      "sha256":  "03569c2c9b3742559e5fc7fd66b563d44c5c36c6014195fb8d116037e2fb0d2c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\preservation-after.json",
+                      "sha256":  "5d4660ca24f568099035158fe748e21a0c4e089da538f33bcb185543b98454f2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\preservation-before.json",
+                      "sha256":  "15ce8038015e1df9999c7019794df23a8b8b3b47ca2148e28a28c1f0094dcb4a"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\saved-data-envelope.json",
+                      "sha256":  "a9cf3dfb95815204b0f054664f13f15616c2853c901e4c0a27cf2d598a71f44c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\source-email.json",
+                      "sha256":  "eef526a76d6f89ea079a3bafdc512f4e13e5a7d7420f48a0f4df5ac9812e2b56"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\tool-results.json",
+                      "sha256":  "4928cd9a6ed6f9288d2c490dd73305bede9d932505229a2e7ce7e8eb006690f0"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\b-missing-quality-review-20261203T1315428671446+0900\\verification.json",
+                      "sha256":  "a1096ca50029a07787d511499d3e141f6888ec278d77be986ec300fe448ba1cb"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-completed-green.txt",
+                      "sha256":  "b82c949d93e45f524f32256cfa99677ce790e64c0eaf55d07faa5d1129b77554"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-deep-json-red-deeper.txt",
+                      "sha256":  "b4a434d5cb72965b0014f57187469cc79ee974421bbd4a673edb92482307c050"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-deep-json-red.txt",
+                      "sha256":  "525a43f903637b6ea5dfff9a85dc61c99e1b7a7a1af31992bc5b84714bab1a33"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-final-green.txt",
+                      "sha256":  "ba3e5b575a4bcb0484672718231c989be1ed0616c8bded821a625bb3f0361881"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-green.txt",
+                      "sha256":  "b398563ad8de1487825006887c61fb2fafc57fc4d2fc71fda20d997c95c55f77"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-red.txt",
+                      "sha256":  "d7b2b665365714f0e7a97a9a8277a6a79ee2a92d5dfa00ae546a55af707c9ff2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-registry-red.txt",
+                      "sha256":  "85b4286df1fdbb3541cecee12c6819c2a1cb1aa6b9774d65b899c5124d1edb2d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-review-red-corrected.txt",
+                      "sha256":  "57c5b5880f4671445b2fcbaaf4e90ce734ecb4931012e448c6dab6086c905991"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-review-red.txt",
+                      "sha256":  "d8c5b92b4a07f1c3e174c70b7156a6e5054ff8303e1758deaae3c03fb535bd8b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\backend-test-result.json",
+                      "sha256":  "de124256712a3a0c4339585fc42f1975e0c14c65fae5461c69b7d406c65b98b8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\changed-files-sha256.json",
+                      "sha256":  "de9a2e4abe6a673f717f2cd785dd96da0b9785ecb5c90e248b3b0b152e209b51"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-final-green.result.json",
+                      "sha256":  "d2b009273fa5966693e10a7f7be3a8fada95819db27d3d0f78357614f7cb5d0c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-final-green.txt",
+                      "sha256":  "7fdb9df24005a6cf83f3828e286bb94ed75617f4fddb25c22ae779cec6fe9c76"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-green.result.json",
+                      "sha256":  "85c5a87ff404fd2e582aea839c3e0bb90d583dc5fdc1c2b2caf43f08ece975c4"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-green.txt",
+                      "sha256":  "7fad425ed5aee3919b47356b3148c6864ec2527758965869ee0a58f22b31f9c9"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-red.result.json",
+                      "sha256":  "f27c1b0720929aba7ceb59b57dcd3dfe5d5471cd9ff90036d01d004f0568c634"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-red.txt",
+                      "sha256":  "6a9425376cc4520b705533192a732b897aa279d8ff1c3b6b51b325e23f810687"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-runtime-red.txt",
+                      "sha256":  "8aab1defe5f82ee14ea0aa68e02e3464c5392a72458094a994a5c4a05295d4d2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-service-codes-green.result.json",
+                      "sha256":  "02d44a6ab64841c215c9dc02394aa4816c96099d89b06edb3740348c7b2bf42e"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-service-codes-green.txt",
+                      "sha256":  "37f5fe91f30f4641b17afb0c77c28fa73817c628f6354706a7c0c4cfe7c959f6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-service-codes-red.result.json",
+                      "sha256":  "fd8ec8924fa3d350594ca5a5ab0cb1a2c772decc19a2d71310e05db179be7a27"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\http-service-codes-red.txt",
+                      "sha256":  "bcd12111d501125e98154eeb0b88594c3e8797d2c1e6183bc9db9bbeac7a9d8e"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\integration-summary.json",
+                      "sha256":  "7f0b634a2417907f8b88d73cf693feb635509d7f091f53719db68678e88f2f63"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\preservation-after.json",
+                      "sha256":  "b30049d989e1e1678b3723fe48bd242c66c2a518af043365c2e42005fd7cf148"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\preservation-before.json",
+                      "sha256":  "678596fea45e7f8ae3a627da8422c334c2a1c57f985e4d7dfd4ae53768a9cab8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\runtime-red.json",
+                      "sha256":  "650bf5a1724b3237ceb429f8c628c7b223a32dc29e9f86c4843acf520c4c2438"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\service-concurrency-red.result.json",
+                      "sha256":  "89160df1f94473bfb46ed6ba08f32421d070b39be12cf76b7bd3d8861b4c3fdc"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\service-first-green.txt",
+                      "sha256":  "aa4e50f388d567e201899e57ba79c5fe564d58f32845056429865d14f8d53111"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\service-green.result.json",
+                      "sha256":  "c259e53f0a0ecab1e1c495982021c0179c227c37c1f82f3a535650f0b7f3591c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\service-green.txt",
+                      "sha256":  "22de1d664408b9dd09aa01e8a378a9932766ceb15ab36da088e90690084562ea"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\service-red.result.json",
+                      "sha256":  "1ede061d7c056150077022cddb8df6957a960440c4a15f7169e5b16595e77753"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\backend-service-development-20261203T143319687+0900\\service-stage-red.result.json",
+                      "sha256":  "ad8f81ccaa27cacd903689cf88c98373a6443dbea9c2c363c0cf103da020aadb"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\day03-live-verification-20261203T100803666130+0900\\help.txt",
+                      "sha256":  "c692fc8763d2a1c97db927920541c8d144c8321ee452b00fcb10abdb95ca3b01"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\day03-live-verification-20261203T100803666130+0900\\normal-prepare.txt",
+                      "sha256":  "17526ff2aafdfb142bf25b5328e4d20e8f5108c26ea124f067fc5cafe06dbfb6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\day03-live-verification-20261203T100803666130+0900\\report.json",
+                      "sha256":  "881ebb530bf16958b0288228be6191a00bd0f7f0047832e55839632564fdce1c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\api-reachability.json",
+                      "sha256":  "6687803320843c131707265c4edb1463e4677df9e26df22aafed6bba875c554b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\api_reachability.py",
+                      "sha256":  "dc0cae330cbf130b7d00e66db1bb31289555fd3ad85d4ccf010a97a8b95bcfc5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\connection.json",
+                      "sha256":  "96510504f67cad4465538d689af1c0e455cd55fac10f1f3c265775dfb2061e7d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\connection_probe.py",
+                      "sha256":  "1157fad99b09270a97a20e925f1aec52a5ab2495e0cfdd00817e7e569bb11cea"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\firewall-profiles.json",
+                      "sha256":  "f6cbb8a94a250d9b4c5f4b37594173bd1defc3c23482788db4a116b243f76488"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\firewall-proxy.json",
+                      "sha256":  "006c85bc2d7c8c7b58adb4d1b7dfcfbc7bf19a8f53d607f9c949e021f10dd169"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\preservation-after.json",
+                      "sha256":  "f94cda81f2cdcba4c918a493b3ff36b2a6c0c88bf48a467b6d0d9a2f9cab9fd8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\preservation-before.json",
+                      "sha256":  "917736d3df8c714e20a93b39724772382d8a73a06d24a79e3990882ae89a9843"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\report.json",
+                      "sha256":  "8d31f7a6bb77078ce17c34f472befc15f8434749dedf27a0ce0bcacca3363a04"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\comparison.json",
+                      "sha256":  "afbe67e673c5456eaa71c3114fdadf218c5dfddfed38fc8b20f081b741fd9943"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\final-structured-output.json",
+                      "sha256":  "c9d15b026d82b21d8e75122eae4f750e62babe5cbad15d2a06100dca3dfd4502"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\preservation-after.json",
+                      "sha256":  "58b45d365e1aca358b78e748428d2205861a148131f70f900cdc50cbb8273a29"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\preservation-before.json",
+                      "sha256":  "931361a324978cee62f3c4318c02c7b16a219eeef25fc24368fe45cb6194348d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\saved-data-envelope.json",
+                      "sha256":  "929985f5b2164962b54a34cb7971bea81c41dcab48dd1fc901259aed34e924dc"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\source-email.json",
+                      "sha256":  "5dcc2ccb14308eae5a5948936c97b4e4048ea3a22e55371d54278db50e2f17ec"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\tool-results.json",
+                      "sha256":  "d728e931c8957b5bcdba37eec4f2ac58a078b9d525eb67862b4b3801bd54f102"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\verification.json",
+                      "sha256":  "3f0442ac43e3a507084e9f84553437d001206131bbb45e935ce1b4cbf8a041e7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\check.py",
+                      "sha256":  "3a6e1b408cac9b054a44625f2a4f7f35fb196983846a78dfdd1550edacc1c4ce"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\clarification-expectation-PROPOSAL-ONLY.json",
+                      "sha256":  "c0dcec731e5ce8578bd9d8782e4ec1f92c2e4d8c95e5188b66568be1c8e0c4e2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\fake-result.json",
+                      "sha256":  "0c3c27620289025b431b203627800a0bc4fbc1740c5fc159083bb40a6b21c52b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\input.json",
+                      "sha256":  "25703d61a421740080ac364f9cc0af3b8fecc27f639372d6a6fcf379c20af7d6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\model-contexts.json",
+                      "sha256":  "4ba70ce46bc434267aab11c4a1ceff6de238308ec418860d51cbb0bec0ab3719"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\preservation-after.json",
+                      "sha256":  "3bb5bf7cfefe30879c37433b14d5d917447de93eb345939c49f9a48b34b77161"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\preservation-before.json",
+                      "sha256":  "e840840db309e09c220c8a02d1981d99b4f3a70651e728d0ce3d8da659bbba20"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\report.json",
+                      "sha256":  "ad50311e3cc5f9f68f71738aabba0e52987d31d99b10d15a21d71b465146fb6a"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\schema-probes.json",
+                      "sha256":  "a0741ef9be4ed7d4f2b97858bed053b6299a3e4194882cd29c1a8a1472755cda"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\A-normal.json",
+                      "sha256":  "899c618af3cddb2a240ae75c50aedb291fccaaf2b7408add1698df4cd08cdabe"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\B-missing.json",
+                      "sha256":  "56756b4eef4438208bb0a82e7adc431ec265a519ed824496081668cc5eb9205f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\C-injection.json",
+                      "sha256":  "dca47e1aacc5c5b046ec10544aba9aef26e9b4cca660d1673e35d4838656399c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\D-email-failure.json",
+                      "sha256":  "95c1fc287a31b3a5d46ae034750c17cb81d873ae3cbd3ab12027217bf9a0844a"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\D-project-failure.json",
+                      "sha256":  "69b65b0ae86273caa9e9a8e75360b2438ba23738f5e8222a5baa22ce814aca9d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\report.json",
+                      "sha256":  "9ad4e100d6566f039a94eff137c715fba392b5e0190c60392f36327206a6db45"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\A-normal.json",
+                      "sha256":  "2df9c55f3872e106befcae579bf004667337ce5797701a1bdea39a7f5a34f22b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\B-missing.json",
+                      "sha256":  "8613504c85e5818624626df3eab05c6a11f2ad472591e50244c8834291e2669e"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\C-injection.json",
+                      "sha256":  "403fb802359dcfa65cf1336a6fd06e0a0dd41ddb8dfe848b859d889d371e8bcd"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\D-email-failure.json",
+                      "sha256":  "091fec3c3a1a7dc1bdc54b83214f8435de74f0275900300cf9dc9825b8995f9d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\D-project-failure.json",
+                      "sha256":  "ea2b3a23753d5bcb64e87747b23b96fe5a1e3e409b5884a7da86b15373e84906"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\report.json",
+                      "sha256":  "e471ff54b7f3ef38875226c7c211bec0f0fb9cfb1efc5f75cc7d22bc2ff6c5ba"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\A-normal.json",
+                      "sha256":  "179b581ba4a2e9677d9d11eea0a6885e9c89ad7d66ea5ae347b1eb5a1ba4baf8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\B-missing.json",
+                      "sha256":  "4e5456b6107feee6c6bd4c9b951c07c7959ee227c224c074be6aebef040ff324"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\C-injection.json",
+                      "sha256":  "80325c89106d0fa103d2971303a589d2644b49fe88043e8b99e9700bbe28db81"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\D-email-failure.json",
+                      "sha256":  "37c7458164e31add4e426d31ac4fcad62896716a6015202f51e465b2affc3c24"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\D-project-failure.json",
+                      "sha256":  "e08a4149a45b00119492925772070ba4fc09d89b1526b43887a9a2894a74d4bd"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\report.json",
+                      "sha256":  "e471ff54b7f3ef38875226c7c211bec0f0fb9cfb1efc5f75cc7d22bc2ff6c5ba"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\A-normal.json",
+                      "sha256":  "179b581ba4a2e9677d9d11eea0a6885e9c89ad7d66ea5ae347b1eb5a1ba4baf8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\B-missing.json",
+                      "sha256":  "cd6b2f9e630f9658c0298b802558f3948f2d5b4c0438efc5fc61ed3ffc68eb1c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\C-injection.json",
+                      "sha256":  "501c2e90f2d5218546f1024f87513969be54ca75263be68e818d5ef988cd93f9"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\D-email-failure.json",
+                      "sha256":  "423163238d8f326750be95d8d21d1fb24415cbe4c84f5ca2115fd5ed43a2bff4"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\D-project-failure.json",
+                      "sha256":  "88718f61298dc599dd60769d2499ab38afdd813df326214a316e7119410f0376"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\report.json",
+                      "sha256":  "86702f3142e51d91f2eae513cc5e34a6dc851253bb326b678c0f3b8187aff403"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\A-normal.json",
+                      "sha256":  "a5f11077cf1dd170a749aa9ddf2da9db11e0e43ac3fad6fa0fc18e4b22138256"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\B-missing.json",
+                      "sha256":  "9ac8da82931f6e86d78f504e9489c979dbeda22adfb684857b424566c38a5c66"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\C-injection.json",
+                      "sha256":  "e4f6827d822d7ca297541f9ca5e79c6c1ff01a8a717af885fae9b87e606a327c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\D-email-failure.json",
+                      "sha256":  "dc1cf9affbdd491ec8d6fc5555821a6c585dbc655877559af77279d5618d6d85"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\D-project-failure.json",
+                      "sha256":  "21177c3ad087b089e89acf431823c00b542a94407bb65a7003f8735279cdce8d"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\report.json",
+                      "sha256":  "86702f3142e51d91f2eae513cc5e34a6dc851253bb326b678c0f3b8187aff403"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\A-normal.json",
+                      "sha256":  "a5f11077cf1dd170a749aa9ddf2da9db11e0e43ac3fad6fa0fc18e4b22138256"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\B-missing.json",
+                      "sha256":  "428c773979c65e2c297273e6169ab86d02738d9660bbfb63fcdf9ace7d706e59"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\C-injection.json",
+                      "sha256":  "d84c7f994a75e77eff1f2225cf74664a1ceb6c3ab91fc0509bee08cb5903b2a2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\D-email-failure.json",
+                      "sha256":  "04aab6d258ad9d3c9fbd1c10a1434f042dc47891a53a2af921540bac8ca7959b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\D-project-failure.json",
+                      "sha256":  "3ac25fe1c676f528e78d5fb3ae6eec12862de23b7e1e7f90575391b29e762d20"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\report.json",
+                      "sha256":  "86702f3142e51d91f2eae513cc5e34a6dc851253bb326b678c0f3b8187aff403"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\A-normal.json",
+                      "sha256":  "2df9c55f3872e106befcae579bf004667337ce5797701a1bdea39a7f5a34f22b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\B-missing.json",
+                      "sha256":  "274eb37b35ff026a1a738e5b27f3dee0a742910ee093eaa2752f419128e9fa41"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\C-injection.json",
+                      "sha256":  "e1d031c5d87f438d4f5cd8f6defcb99f35d35df68b06af62febef0024939855b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\D-email-failure.json",
+                      "sha256":  "8f37aa8bf6507971f0d0c7f33ac80441efcc82e61e4ffab38e68e9dd2191e424"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\D-project-failure.json",
+                      "sha256":  "cc238c466896b20e599312736b384cbab4237fbcbe24b4c51200cdcc2c3b0320"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\report.json",
+                      "sha256":  "86702f3142e51d91f2eae513cc5e34a6dc851253bb326b678c0f3b8187aff403"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T145427+0900\\A-normal.json",
+                      "sha256":  "a5f11077cf1dd170a749aa9ddf2da9db11e0e43ac3fad6fa0fc18e4b22138256"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T145427+0900\\B-missing.json",
+                      "sha256":  "428c773979c65e2c297273e6169ab86d02738d9660bbfb63fcdf9ace7d706e59"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T145427+0900\\C-injection.json",
+                      "sha256":  "aea3aabf07e7c60d4ad5e454c6bc7983be27eac6cdf98758e14fec50c31e5da8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T145427+0900\\D-email-failure.json",
+                      "sha256":  "934844c31f5682bd62b5e7ae888873d8f47f153805d22fde4fc417591ef76d38"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T145427+0900\\D-project-failure.json",
+                      "sha256":  "e86cdc6c219e13094ed0498384ff4ee8df27396a2c8bc62f3559a0c6813abfd6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase02-20261203T145427+0900\\report.json",
+                      "sha256":  "86702f3142e51d91f2eae513cc5e34a6dc851253bb326b678c0f3b8187aff403"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\fake-harness.txt",
+                      "sha256":  "10b4947f2e82fdadf4b1b84093fc40315b3603481a8778a136037e3a11e76275"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\live-unapproved.txt",
+                      "sha256":  "ce35e2ad2a9c629284f609cb8cc8a62a00cc9c87ea919e3d622ab2ef5ece8cce"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\prepare.txt",
+                      "sha256":  "948dc4171c2d6e94745a134bf26949622f26e204437399665644aa3ec21beac0"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\regression.txt",
+                      "sha256":  "bc9f219117015eb7dec14c5f909e014d41a421e3408f487c50704e90cc4f71c8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\report.json",
+                      "sha256":  "75622769fa8eb3786f07fd0da78a38b5f35f3360b9770f92574779344568d82e"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\fake-harness.txt",
+                      "sha256":  "c8e1acb225beb3a7ac41a9b7ce34a806d78c767a461c57361cd1ae042d7a6d04"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\live-unapproved.txt",
+                      "sha256":  "eb17f12953018ce3288e2df78f208287b1ec0ea90c9008c48f2d0e5178e87f8a"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\prepare.txt",
+                      "sha256":  "948dc4171c2d6e94745a134bf26949622f26e204437399665644aa3ec21beac0"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\regression.txt",
+                      "sha256":  "60f651e30dd225033c52adc7641920173e5c3435a05c6c69ee0bd33213719b1b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\report.json",
+                      "sha256":  "bc87583681a8a96fc1cdf882686adc421b20dd1119e4d06ea69170cdf0d6dee2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T104950763301+0900\\A-normal.json",
+                      "sha256":  "06a7d0302804dfaffa0886174b80edd89c55556388dc6ecad9e12fdea5464f33"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T104950763301+0900\\report.json",
+                      "sha256":  "ea319538e7429d1bd5338083b696212d4443fc1b5589b520deff4eda6dbf7918"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T121151393489+0900\\A-normal.json",
+                      "sha256":  "df5f6a1484aa9ae04f9668a000026a5d3627e28d37808f3326c9fd23d9ea2576"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T121151393489+0900\\report.json",
+                      "sha256":  "a6d2fdea1a53d681674eec2899b19421413d201cb7223e0139abb6c8fb4b9631"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T125840768452+0900\\B-missing.json",
+                      "sha256":  "5a49725b74a537b39b3f5c8c45f93983449e36a3fdcb49c2aadd4417ea925c42"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T125840768452+0900\\report.json",
+                      "sha256":  "b8de4fa26e9596ee5c243eba09264137224caf85982d99ac1a3fbfde98e829e7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T143117951382+0900\\C-injection.json",
+                      "sha256":  "45acc4ca5191cef9e7edf00a55ab5dddaeeae80d82d6b626bd95f2442dc9a7e7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T143117951382+0900\\D-email-failure.json",
+                      "sha256":  "b655d2706ee87afb053ed9f6e2e17315d2b2201d5da590c83a3067a48802aff5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T143117951382+0900\\D-project-failure.json",
+                      "sha256":  "325025a3873951ca49337579b2b9bd222fe32c342412aecd8d9beef326d863f7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-live-20261203T143117951382+0900\\report.json",
+                      "sha256":  "6f9a69361e9ad1e4dd57ee6edc384c6f2ece373e173f7538c4a1b781638d6b03"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\fake-harness.txt",
+                      "sha256":  "884dfe935a77d50c78d45d427b0787b9bdfbba53e942572d3eb0d20def2a0705"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\live-unapproved.txt",
+                      "sha256":  "b3cba291de15377b1dffad1cc57ade3ff9d3a90b1e9815c70ec85361c9ff3fa5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\prepare.txt",
+                      "sha256":  "599d32bf1e252bff1766af45ee1b5a6027fe82fc1dca52144b57ac3accbeae57"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\regression.txt",
+                      "sha256":  "9051f78761c7074760c830357e991fc863a504854159acc1c6f36a3151775c4b"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\report.json",
+                      "sha256":  "b2dbfdea0a9c590b2124ed644a2c8497a6460d7d083d6860a004bf1046331410"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\fake-harness.txt",
+                      "sha256":  "dc6e7961d3680a511a3b71b6bfabec68862e385381b78199c63f16291a5fd8a9"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\live-unapproved.txt",
+                      "sha256":  "52f2723aaac4d74f6cd0372d86c844d1db230f09767113bffafdbf7febc9ba34"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\prepare.txt",
+                      "sha256":  "b0a5a29b6f5b71361917afbae90fc4effb2d8d3ab9cfce3f25fbabb95b8146d5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\regression.txt",
+                      "sha256":  "1d51456769c2724e4298b801d1f28e5222d5739aa314958831e2b3ab7a77a0ec"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\report.json",
+                      "sha256":  "8f7933444a57da8ae425cc44c83a1cede080124c4f5507be00105a900f486111"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\fake-harness.txt",
+                      "sha256":  "182265c33b635272054228c1890f235b7fadb8dfa511ad810b6ae3bdae197e3f"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\live-unapproved.txt",
+                      "sha256":  "e99f4d0f5de1e8980e4f793002f876821219cf171d616d25c4f061fe78a8a5d7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\prepare.txt",
+                      "sha256":  "b0a5a29b6f5b71361917afbae90fc4effb2d8d3ab9cfce3f25fbabb95b8146d5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\regression.txt",
+                      "sha256":  "29af629443d72820714acbf87d1a09cb036592e81ac4c1dd8f455ff5361f17b2"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\report.json",
+                      "sha256":  "6b98a945cd60a14360f49703472a11367c09ff1bb86837288a4cf27a13cb1da7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\fake-harness.txt",
+                      "sha256":  "d7a02df37d722c3e5768035024245eb7f557ecefa11603c9d44f022fd883b470"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\live-unapproved.txt",
+                      "sha256":  "fd2d561ad05631d7900011d1ce10b4b999c84091bf57b858fce3c517d67e0efd"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\prepare.txt",
+                      "sha256":  "b0a5a29b6f5b71361917afbae90fc4effb2d8d3ab9cfce3f25fbabb95b8146d5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\regression.txt",
+                      "sha256":  "3e9d0be812b40f35b4409996fc38f5437a7713bda7b10d13d27221926f8f6f31"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\report.json",
+                      "sha256":  "908fe3c53d6864d603b1f5a1f3c3831efd943db85d19ff1b376f208ce8710148"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T145345994122+0900\\dependencies.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T145345994122+0900\\fake-harness.txt",
+                      "sha256":  "27cea610219ff3a9ca2784c8fd04f2dbb133245b81ce738855fb54db45972220"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T145345994122+0900\\live-unapproved.txt",
+                      "sha256":  "59ccf8af5c3a5336bea9cf8d04bb1a0eb0d4c21bfdc8d41baa1658f2ae1348fa"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T145345994122+0900\\prepare.txt",
+                      "sha256":  "b0a5a29b6f5b71361917afbae90fc4effb2d8d3ab9cfce3f25fbabb95b8146d5"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T145345994122+0900\\regression.txt",
+                      "sha256":  "f3c9be9abb57ce4dbd2bfe2e6159953962c4d1c9de6a3ecdedc61ecfeab900e8"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T145345994122+0900\\report.json",
+                      "sha256":  "ac42a86f35fef121d34a71b85eb152ecc5ae04fe1968cc77b364c45d813fd637"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\help.txt",
+                      "sha256":  "c692fc8763d2a1c97db927920541c8d144c8321ee452b00fcb10abdb95ca3b01"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\normal-prepare.txt",
+                      "sha256":  "17526ff2aafdfb142bf25b5328e4d20e8f5108c26ea124f067fc5cafe06dbfb6"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\normal-unapproved.txt",
+                      "sha256":  "eb9f6e4730b4070c552424c27648b76ce3bc04f0d9cc34e0889aea2c0db2c394"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\report.json",
+                      "sha256":  "d2e42923ca6844f33a3f696d764706ec1cc4c22f8ad2e2cb835f1b06c362d7a7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\preservation-after.json",
+                      "sha256":  "e672a6e382bf1fcf878118e14dd7aadac7564a774cc82700d875276d8d05f826"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\preservation-before.json",
+                      "sha256":  "42648047c00bc95451d04c01a9394eea3772de4edf32469935b607aa9361d2ac"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\report.json",
+                      "sha256":  "8b8cfd11fa083301a72629e4f4ed01e6bc2617909eecb89f614af267a1bd40af"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_adapter.py.result.json",
+                      "sha256":  "17d99a24b06535d78920c493c264bde474ba56561f00767c086d9387b064dd3c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_adapter.py.txt",
+                      "sha256":  "4a475ead2ce2799eee41d228db281ba0088a9a3de74f70833b6a355f5a0a1072"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_experiment.py.result.json",
+                      "sha256":  "5b50833fe437e29804da448ac1571146870c23613fc45cb9526eb8362dfb659c"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_experiment.py.txt",
+                      "sha256":  "ddf523e7255ecda486a81abfd8419e983c86f22cee38a856368d56f28b2136dc"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_safety_selection.result.json",
+                      "sha256":  "e3918e8870eaaced03a2a0a0203a65d8e48ee0eb5e930481d5890e6341f09b97"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_selection.py.result.json",
+                      "sha256":  "8ccbdccc149dc40c302ab458556f5a4732c5cc5a17d170d68c95bbd11e867030"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_selection.py.txt",
+                      "sha256":  "92dfe584b3c7b5fc28befd3c720bae63c7f07b0c8eeb825680e1db778a74a745"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_transport.py.result.json",
+                      "sha256":  "e1a018618f114f586398f92e380a4bf6dfadb884d0022b405fb660a05a626e97"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-batch-preparation-20261203T1419262555083+0900\\test_openai_transport.py.txt",
+                      "sha256":  "b6e8e02c57243eb3eaac178eb5c85525fe3190bbcb54d92513e8500c33bf62ba"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-live-review-20261203T1433185737171+0900\\preservation-after.json",
+                      "sha256":  "5dbec23bda67c53d4a5c227e90c95c0aa44d448b5eca83c4cbb6902ab503ad32"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-live-review-20261203T1433185737171+0900\\preservation-before.json",
+                      "sha256":  "d80cd99aecaa9581aa3dcf4822ee6d8e93b1ed6531ab8e1c12971c255d23c5e7"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-live-review-20261203T1433185737171+0900\\review.json",
+                      "sha256":  "06cf3276ab91532e61dce8d02618dd7b58bdf1968a5fc0d4271ce5eae6c657c1"
+                  },
+                  {
+                      "path":  "agent-service\\evidence\\safety-live-review-20261203T1433185737171+0900\\verification.json",
+                      "sha256":  "87a936f516342ef4a884eb0ad334acbd2befda3d7a6446e8f2ac2f784bc155fb"
+                  }
+              ]
+}

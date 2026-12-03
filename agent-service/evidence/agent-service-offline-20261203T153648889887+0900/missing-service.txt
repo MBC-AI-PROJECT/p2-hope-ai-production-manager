@@ -1,0 +1,18 @@
+{
+  "scope": "OFFLINE FAKE MODEL + MOCK HTTP BACKEND + ASGI TRANSPORT",
+  "status": "PASS",
+  "checks": {
+    "g01_queued": true,
+    "g01_idempotent": true,
+    "g02_schema_and_http": true,
+    "review_stop_explicit": true,
+    "missing_information_preserved": true,
+    "draft_receipt_preserved": true,
+    "no_fake_approval": true,
+    "review_is_not_retry_resume": true
+  },
+  "evidence": "evidence\\agent-service-demo-20261203T153748011372+0900",
+  "llm_called": false,
+  "backend_called": false,
+  "writes_performed": false
+}

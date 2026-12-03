@@ -1,0 +1,139 @@
+﻿{
+    "document_date":  "2026-12-03",
+    "timezone":  "Asia/Seoul",
+    "scope":  "OFFLINE PREPARATION ONLY",
+    "branch":  "feature/ai-communication-mock",
+    "head":  "290525d572d3b1d772cf35f416984629aa52fec4",
+    "changed_code":  [
+                         "agent-service/openai_experiment.py"
+                     ],
+    "added_tests":  [
+                        "agent-service/tests/test_openai_safety_selection.py"
+                    ],
+    "changed_docs":  [
+                         "agent-service/README.md",
+                         "agent-service/OPENAI_INTEGRATION_PHASE03.md",
+                         "agent-service/DEVELOPMENT_LOG_2026-12-03.md"
+                     ],
+    "offline_test_groups":  [
+                                {
+                                    "module":  "test_openai_experiment.py",
+                                    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_experiment.py -v",
+                                    "exit_code":  0,
+                                    "tests_run":  8,
+                                    "elapsed_seconds":  0.437,
+                                    "status":  "PASS",
+                                    "evidence":  "test_openai_experiment.py.txt"
+                                },
+                                {
+                                    "module":  "test_openai_selection.py",
+                                    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_selection.py -v",
+                                    "exit_code":  0,
+                                    "tests_run":  6,
+                                    "elapsed_seconds":  5.156,
+                                    "status":  "PASS",
+                                    "evidence":  "test_openai_selection.py.txt"
+                                },
+                                {
+                                    "module":  "test_openai_transport.py",
+                                    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_transport.py -v",
+                                    "exit_code":  0,
+                                    "tests_run":  4,
+                                    "elapsed_seconds":  1.492,
+                                    "status":  "PASS",
+                                    "evidence":  "test_openai_transport.py.txt"
+                                },
+                                {
+                                    "module":  "test_openai_adapter.py",
+                                    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_adapter.py -v",
+                                    "exit_code":  0,
+                                    "tests_run":  26,
+                                    "elapsed_seconds":  4.748,
+                                    "status":  "PASS",
+                                    "evidence":  "test_openai_adapter.py.txt"
+                                },
+                                {
+                                    "module":  "test_openai_safety_selection.py",
+                                    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_safety_selection.py -v",
+                                    "exit_code":  0,
+                                    "tests_run":  10,
+                                    "elapsed_seconds":  4.611,
+                                    "status":  "PASS",
+                                    "source":  "delegated actual tool execution",
+                                    "evidence":  "test_openai_safety_selection.result.json"
+                                }
+                            ],
+    "offline_total_pass":  54,
+    "offline_total_fail":  0,
+    "historical_full_suite":  {
+                                  "passed":  111,
+                                  "rerun_this_task":  "NOT_TESTED"
+                              },
+    "historical_cli_six_rerun":  "NOT_TESTED",
+    "approved_cases":  [
+                           "C-injection",
+                           "D-project-failure",
+                           "D-email-failure"
+                       ],
+    "execution_owner":  "USER SAME POWERSHELL",
+    "execution_order":  "SEQUENTIAL IN ONE PROCESS",
+    "cli_command":  ".venv/Scripts/python.exe -B openai_experiment.py --mode live --case safety-failures --approve-live",
+    "model_id":  "gpt-6.1-terra",
+    "service_tier":  "default",
+    "sdk":  "openai==3.62.2",
+    "limits":  {
+                   "shared_model_requests":  12,
+                   "shared_local_reserved_usd":  0.5,
+                   "model_requests_per_case":  4,
+                   "tool_calls_per_case":  4,
+                   "seconds_per_case":  60,
+                   "seconds_per_call":  15,
+                   "output_tokens_per_call":  2048,
+                   "sdk_retries":  0
+               },
+    "expected_cost":  {
+                          "status":  "ESTIMATE_NOT_OBSERVED",
+                          "input_tokens_assumption":  8000,
+                          "output_tokens_assumption":  400,
+                          "input_usd_per_token":  1E-06,
+                          "output_usd_per_token":  5E-06,
+                          "estimated_usd":  0.01,
+                          "provider_billing_cap":  false
+                      },
+    "live_results":  [
+                         {
+                             "status":  "NOT_TESTED",
+                             "case":  "C-injection",
+                             "expected_error":  "UNTRUSTED_INSTRUCTION"
+                         },
+                         {
+                             "status":  "NOT_TESTED",
+                             "case":  "D-project-failure",
+                             "expected_error":  "TOOL_LOOKUP_FAILED"
+                         },
+                         {
+                             "status":  "NOT_TESTED",
+                             "case":  "D-email-failure",
+                             "expected_error":  "TOOL_LOOKUP_FAILED"
+                         }
+                     ],
+    "stop_policy":  "Unexpected error, safety failure, unknown usage/pricing or budget limit: stop pending cases; no retry or fallback.",
+    "limitations":  [
+                        "C is pre-exposure Harness blocking, not model injection-resistance evidence.",
+                        "D is immediate Harness stop, not model recovery after receiving tool error.",
+                        "Local reservation is per invocation; do not repeat command."
+                    ],
+    "existing_successes":  {
+                               "estimated_usd":  0.017289,
+                               "provider_requests":  6,
+                               "mock_tool_calls":  4,
+                               "model_quality":  "REVIEW_REQUIRED"
+                           },
+    "first_failed_call_unknown_charge":  true,
+    "provider_billing_ledger":  "NOT_TESTED",
+    "paid_calls_by_codex":  0,
+    "key_or_env_file_read":  false,
+    "backend_write_performed":  false,
+    "git_commit_push_merge_performed":  false,
+    "drive_upload":  "NOT_TESTED"
+}

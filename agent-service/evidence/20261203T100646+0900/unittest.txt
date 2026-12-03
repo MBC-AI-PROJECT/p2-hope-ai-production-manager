@@ -1,0 +1,123 @@
+test_backend_error_is_not_success (test_communication.CommunicationTests.test_backend_error_is_not_success) ... ok
+test_bad_evidence_and_cross_project_email (test_communication.CommunicationTests.test_bad_evidence_and_cross_project_email) ... ok
+test_bad_fixture (test_communication.CommunicationTests.test_bad_fixture) ... ok
+test_invalid_input (test_communication.CommunicationTests.test_invalid_input) ... ok
+test_lookup_failure (test_communication.CommunicationTests.test_lookup_failure) ... ok
+test_missing_shoot_date_is_not_delivery_date (test_communication.CommunicationTests.test_missing_shoot_date_is_not_delivery_date) ... ok
+test_no_approval_or_save_in_both_scenarios (test_communication.CommunicationTests.test_no_approval_or_save_in_both_scenarios) ... ok
+test_normal_requirements_evidence_and_draft (test_communication.CommunicationTests.test_normal_requirements_evidence_and_draft) ... ok
+test_package_is_not_modified (test_communication.CommunicationTests.test_package_is_not_modified) ... ok
+test_stale_revision (test_communication.CommunicationTests.test_stale_revision) ... ok
+test_unknown_or_future_scenario (test_communication.CommunicationTests.test_unknown_or_future_scenario) ... ok
+test_continuation_requires_explicit_new_request (test_gemini_adapter.GeminiAdapterTests.test_continuation_requires_explicit_new_request) ... ok
+test_cost_budget_denies_before_sdk (test_gemini_adapter.GeminiAdapterTests.test_cost_budget_denies_before_sdk) ... ok
+test_final_phase_schema_without_tools (test_gemini_adapter.GeminiAdapterTests.test_final_phase_schema_without_tools) ... ok
+test_manual_tools_and_limits (test_gemini_adapter.GeminiAdapterTests.test_manual_tools_and_limits) ... ok
+test_mismatched_tool_response_id_rejected (test_gemini_adapter.GeminiAdapterTests.test_mismatched_tool_response_id_rejected) ... ok
+test_missing_call_id_rejected (test_gemini_adapter.GeminiAdapterTests.test_missing_call_id_rejected) ... ok
+test_missing_usage_rejected (test_gemini_adapter.GeminiAdapterTests.test_missing_usage_rejected) ... ok
+test_safety_finish_is_not_success (test_gemini_adapter.GeminiAdapterTests.test_safety_finish_is_not_success) ... ok
+test_sdk_exception_has_no_retry_or_fallback (test_gemini_adapter.GeminiAdapterTests.test_sdk_exception_has_no_retry_or_fallback) ... ok
+test_shared_request_budget (test_gemini_adapter.GeminiAdapterTests.test_shared_request_budget) ... ok
+test_signature_response_and_call_id_preserved (test_gemini_adapter.GeminiAdapterTests.test_signature_response_and_call_id_preserved) ... ok
+test_truncation_rejected (test_gemini_adapter.GeminiAdapterTests.test_truncation_rejected) ... ok
+test_unapproved_live_rejected_before_sdk (test_gemini_adapter.GeminiAdapterTests.test_unapproved_live_rejected_before_sdk) ... ok
+test_usage_limit_halts_shared_budget (test_gemini_adapter.GeminiAdapterTests.test_usage_limit_halts_shared_budget) ... ok
+test_cancelled_experiment_preserves_unknown_cost_and_case_statuses (test_gemini_integration.GeminiIntegrationTests.test_cancelled_experiment_preserves_unknown_cost_and_case_statuses) ... ok
+test_factory_configuration_and_shutdown_without_requests (test_gemini_integration.GeminiIntegrationTests.test_factory_configuration_and_shutdown_without_requests) ... Executing <Task finished name='Task-78' coro=<GeminiIntegrationTests.test_factory_configuration_and_shutdown_without_requests() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_gemini_integration.py:89> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.437 seconds
+ok
+test_forbidden_selection_is_logged_not_executed (test_gemini_integration.GeminiIntegrationTests.test_forbidden_selection_is_logged_not_executed) ... Executing <Task finished name='Task-83' coro=<GeminiIntegrationTests.test_forbidden_selection_is_logged_not_executed() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_gemini_integration.py:67> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.219 seconds
+ok
+test_injection_and_lookup_failures (test_gemini_integration.GeminiIntegrationTests.test_injection_and_lookup_failures) ... Executing <Task finished name='Task-88' coro=<GeminiIntegrationTests.test_injection_and_lookup_failures() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_gemini_integration.py:55> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.172 seconds
+ok
+test_live_cli_gate_and_missing_key_never_construct_client (test_gemini_integration.GeminiIntegrationTests.test_live_cli_gate_and_missing_key_never_construct_client) ... ok
+test_normal_and_missing_end_to_end (test_gemini_integration.GeminiIntegrationTests.test_normal_and_missing_end_to_end) ... Executing <Task finished name='Task-98' coro=<GeminiIntegrationTests.test_normal_and_missing_end_to_end() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_gemini_integration.py:38> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.734 seconds
+ok
+test_batch_call_binding (test_harness.HarnessTests.test_batch_call_binding) ... ok
+test_call_id_binding (test_harness.HarnessTests.test_call_id_binding) ... Executing <Task finished name='Task-108' coro=<HarnessTests.test_call_id_binding() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:82> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.172 seconds
+ok
+test_context_size (test_harness.HarnessTests.test_context_size) ... ok
+test_duplicate_call_ids (test_harness.HarnessTests.test_duplicate_call_ids) ... ok
+test_final_before_reads (test_harness.HarnessTests.test_final_before_reads) ... ok
+test_invalid_json_schema_and_false_approval (test_harness.HarnessTests.test_invalid_json_schema_and_false_approval) ... ok
+test_live_adapter_blocked (test_harness.HarnessTests.test_live_adapter_blocked) ... ok
+test_lookup_failures (test_harness.HarnessTests.test_lookup_failures) ... Executing <Task finished name='Task-138' coro=<HarnessTests.test_lookup_failures() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:59> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_missing (test_harness.HarnessTests.test_missing) ... Executing <Task finished name='Task-143' coro=<HarnessTests.test_missing() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:40> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.188 seconds
+ok
+test_model_and_tool_limits (test_harness.HarnessTests.test_model_and_tool_limits) ... Executing <Task finished name='Task-148' coro=<HarnessTests.test_model_and_tool_limits() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:94> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_model_exception_redacted (test_harness.HarnessTests.test_model_exception_redacted) ... ok
+test_no_expected_answers_in_model_context (test_harness.HarnessTests.test_no_expected_answers_in_model_context) ... Executing <Task finished name='Task-158' coro=<HarnessTests.test_no_expected_answers_in_model_context() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:110> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.203 seconds
+ok
+test_normal (test_harness.HarnessTests.test_normal) ... Executing <Task finished name='Task-163' coro=<HarnessTests.test_normal() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:30> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.203 seconds
+ok
+test_output_size (test_harness.HarnessTests.test_output_size) ... ok
+test_project_and_arguments (test_harness.HarnessTests.test_project_and_arguments) ... ok
+test_prompt_injection (test_harness.HarnessTests.test_prompt_injection) ... ok
+test_response_scope_and_partial_context (test_harness.HarnessTests.test_response_scope_and_partial_context) ... Executing <Task finished name='Task-183' coro=<HarnessTests.test_response_scope_and_partial_context() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:171> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.297 seconds
+ok
+test_time_limit (test_harness.HarnessTests.test_time_limit) ... ok
+test_tool_allowlist (test_harness.HarnessTests.test_tool_allowlist) ... ok
+test_tool_timeout (test_harness.HarnessTests.test_tool_timeout) ... ok
+test_unexpected_backend_fields_not_exposed (test_harness.HarnessTests.test_unexpected_backend_fields_not_exposed) ... Executing <Task finished name='Task-203' coro=<HarnessTests.test_unexpected_backend_fields_not_exposed() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:164> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.171 seconds
+ok
+test_unsupported_value_and_approval_claim (test_harness.HarnessTests.test_unsupported_value_and_approval_claim) ... Executing <Task pending name='Task-208' coro=<HarnessTests.test_unsupported_value_and_approval_claim() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_harness.py:144> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.219 seconds
+ok
+test_commentary_is_preserved_but_only_final_answer_returned (test_openai_adapter.OpenAIAdapterTests.test_commentary_is_preserved_but_only_final_answer_returned) ... ok
+test_commentary_only_response_is_incomplete (test_openai_adapter.OpenAIAdapterTests.test_commentary_only_response_is_incomplete) ... ok
+test_cost_budget_stops_before_sdk (test_openai_adapter.OpenAIAdapterTests.test_cost_budget_stops_before_sdk) ... ok
+test_final_schema_and_tools_stable_with_tool_choice_none (test_openai_adapter.OpenAIAdapterTests.test_final_schema_and_tools_stable_with_tool_choice_none) ... ok
+test_forbidden_model_choice_is_blocked_and_recorded (test_openai_adapter.OpenAIAdapterTests.test_forbidden_model_choice_is_blocked_and_recorded) ... Executing <Task finished name='Task-233' coro=<OpenAIAdapterTests.test_forbidden_model_choice_is_blocked_and_recorded() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_openai_adapter.py:352> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.219 seconds
+ok
+test_full_reasoning_and_function_call_id_preserved (test_openai_adapter.OpenAIAdapterTests.test_full_reasoning_and_function_call_id_preserved) ... ok
+test_incomplete_is_not_success (test_openai_adapter.OpenAIAdapterTests.test_incomplete_is_not_success) ... ok
+test_injection_and_lookup_failures_harness_integration (test_openai_adapter.OpenAIAdapterTests.test_injection_and_lookup_failures_harness_integration) ... Executing <Task finished name='Task-248' coro=<OpenAIAdapterTests.test_injection_and_lookup_failures_harness_integration() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_openai_adapter.py:342> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.172 seconds
+ok
+test_invalid_final_json_and_schema_are_rejected (test_openai_adapter.OpenAIAdapterTests.test_invalid_final_json_and_schema_are_rejected) ... Executing <Task finished name='Task-253' coro=<OpenAIAdapterTests.test_invalid_final_json_and_schema_are_rejected() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_openai_adapter.py:360> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.640 seconds
+ok
+test_malformed_tool_arguments_rejected (test_openai_adapter.OpenAIAdapterTests.test_malformed_tool_arguments_rejected) ... ok
+test_mismatched_tool_result_stops_before_next_request (test_openai_adapter.OpenAIAdapterTests.test_mismatched_tool_result_stops_before_next_request) ... ok
+test_missing_call_id_rejected (test_openai_adapter.OpenAIAdapterTests.test_missing_call_id_rejected) ... ok
+test_missing_usage_details_cannot_be_assumed_zero (test_openai_adapter.OpenAIAdapterTests.test_missing_usage_details_cannot_be_assumed_zero) ... ok
+test_missing_usage_halts_budget (test_openai_adapter.OpenAIAdapterTests.test_missing_usage_halts_budget) ... ok
+test_nonstandard_pricing_is_not_reported_verified (test_openai_adapter.OpenAIAdapterTests.test_nonstandard_pricing_is_not_reported_verified) ... ok
+test_normal_and_missing_harness_integration (test_openai_adapter.OpenAIAdapterTests.test_normal_and_missing_harness_integration) ... Executing <Task finished name='Task-288' coro=<OpenAIAdapterTests.test_normal_and_missing_harness_integration() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_openai_adapter.py:331> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.844 seconds
+ok
+test_output_token_limit_exceeded_halts_budget (test_openai_adapter.OpenAIAdapterTests.test_output_token_limit_exceeded_halts_budget) ... ok
+test_provider_schema_is_valid_and_objects_are_strict (test_openai_adapter.OpenAIAdapterTests.test_provider_schema_is_valid_and_objects_are_strict) ... ok
+test_reasoning_is_already_part_of_output_tokens (test_openai_adapter.OpenAIAdapterTests.test_reasoning_is_already_part_of_output_tokens) ... ok
+test_refusal_is_not_success (test_openai_adapter.OpenAIAdapterTests.test_refusal_is_not_success) ... ok
+test_saved_fixture_answer_never_enters_sdk_input (test_openai_adapter.OpenAIAdapterTests.test_saved_fixture_answer_never_enters_sdk_input) ... ok
+test_shared_request_budget_stops_before_sdk (test_openai_adapter.OpenAIAdapterTests.test_shared_request_budget_stops_before_sdk) ... ok
+test_standard_manual_tools_and_output_limits (test_openai_adapter.OpenAIAdapterTests.test_standard_manual_tools_and_output_limits) ... ok
+test_transport_failure_redacted_without_retry (test_openai_adapter.OpenAIAdapterTests.test_transport_failure_redacted_without_retry) ... ok
+test_unapproved_live_never_invokes_sdk (test_openai_adapter.OpenAIAdapterTests.test_unapproved_live_never_invokes_sdk) ... ok
+test_wrong_service_tier_halts_experiment (test_openai_adapter.OpenAIAdapterTests.test_wrong_service_tier_halts_experiment) ... ok
+test_actual_model_and_submitted_tool_ids_are_recorded (test_openai_evidence.OpenAIEvidenceTests.test_actual_model_and_submitted_tool_ids_are_recorded) ... ok
+test_transport_error_records_attempt_not_success (test_openai_evidence.OpenAIEvidenceTests.test_transport_error_records_attempt_not_success) ... ok
+test_cancellation_preserves_unknown_charge_and_pending_cases (test_openai_experiment.OpenAIExperimentTests.test_cancellation_preserves_unknown_charge_and_pending_cases) ... ok
+test_expected_cases_share_budget_and_close_without_raw_response_logs (test_openai_experiment.OpenAIExperimentTests.test_expected_cases_share_budget_and_close_without_raw_response_logs) ... ok
+test_factory_failure_has_sanitized_report_and_all_cases (test_openai_experiment.OpenAIExperimentTests.test_factory_failure_has_sanitized_report_and_all_cases) ... ok
+test_failed_case_stops_without_retry_or_fallback (test_openai_experiment.OpenAIExperimentTests.test_failed_case_stops_without_retry_or_fallback) ... ok
+test_missing_key_never_creates_client_or_evidence (test_openai_experiment.OpenAIExperimentTests.test_missing_key_never_creates_client_or_evidence) ... ok
+test_prepare_reports_only_key_presence (test_openai_experiment.OpenAIExperimentTests.test_prepare_reports_only_key_presence) ... ok
+test_unapproved_never_creates_client_or_evidence (test_openai_experiment.OpenAIExperimentTests.test_unapproved_never_creates_client_or_evidence) ... ok
+test_unverified_pricing_is_unknown_even_with_complete_usage (test_openai_experiment.OpenAIExperimentTests.test_unverified_pricing_is_unknown_even_with_complete_usage) ... ok
+test_cancel_single_case_keeps_other_cases_separate (test_openai_selection.OpenAISelectionTests.test_cancel_single_case_keeps_other_cases_separate) ... ok
+test_help_prepare_and_unapproved_cli_without_network (test_openai_selection.OpenAISelectionTests.test_help_prepare_and_unapproved_cli_without_network) ... ok
+test_invalid_selection_rejected_before_client_or_evidence (test_openai_selection.OpenAISelectionTests.test_invalid_selection_rejected_before_client_or_evidence) ... ok
+test_not_selected_cases_do_not_fail_selected_success_cli (test_openai_selection.OpenAISelectionTests.test_not_selected_cases_do_not_fail_selected_success_cli) ... ok
+test_only_selected_case_runs_and_metadata_is_saved (test_openai_selection.OpenAISelectionTests.test_only_selected_case_runs_and_metadata_is_saved) ... ok
+test_prepare_normal_selection_and_default_all (test_openai_selection.OpenAISelectionTests.test_prepare_normal_selection_and_default_all) ... ok
+test_factory_approval_and_actual_sdk_offline_label_guard (test_openai_transport.OpenAITransportTests.test_factory_approval_and_actual_sdk_offline_label_guard) ... ok
+test_five_synthetic_cases_fit_shared_reservation_with_stub_responses (test_openai_transport.OpenAITransportTests.test_five_synthetic_cases_fit_shared_reservation_with_stub_responses) ... Executing <Task finished name='Task-429' coro=<OpenAITransportTests.test_five_synthetic_cases_fit_shared_reservation_with_stub_responses() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_openai_transport.py:82> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.968 seconds
+ok
+test_real_sdk_429_is_one_attempt_and_redacted (test_openai_transport.OpenAITransportTests.test_real_sdk_429_is_one_attempt_and_redacted) ... Executing <Task pending name='Task-434' coro=<OpenAITransportTests.test_real_sdk_429_is_one_attempt_and_redacted() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_openai_transport.py:63> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\futures.py:389, Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.140 seconds
+ok
+test_real_sdk_serializes_standard_stateless_request_without_network (test_openai_transport.OpenAITransportTests.test_real_sdk_serializes_standard_stateless_request_without_network) ... ok
+
+----------------------------------------------------------------------
+Ran 99 tests in 16.609s
+
+OK

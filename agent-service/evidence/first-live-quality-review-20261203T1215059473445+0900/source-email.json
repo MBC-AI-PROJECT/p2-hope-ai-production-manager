@@ -1,0 +1,10 @@
+﻿{
+    "email_id":  "EML-001",
+    "project_id":  "PRJ-001",
+    "source_message_id":  "SYNTH-MSG-001",
+    "sender":  "client-001@example.invalid",
+    "received_at":  "2026-12-01T00:00:00Z",
+    "subject":  "[합성 문의] 기업 홍보영상 제작",
+    "body":  "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+    "synthetic":  true
+}

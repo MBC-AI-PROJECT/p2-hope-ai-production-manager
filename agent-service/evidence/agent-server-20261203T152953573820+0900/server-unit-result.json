@@ -1,0 +1,17 @@
+{
+    "red_phase":  {
+                      "raw_red_log_saved":  false,
+                      "reason":  "ModuleNotFoundError: agent_server before implementation",
+                      "errors":  1,
+                      "tests":  1,
+                      "exit_code":  1
+                  },
+    "exit_code":  0,
+    "no_actual_backend":  true,
+    "passed":  10,
+    "command":  ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests -p test_agent_server.py -v",
+    "elapsed_seconds":  2.968,
+    "no_env_body_access":  true,
+    "failed":  0,
+    "no_paid_llm":  true
+}

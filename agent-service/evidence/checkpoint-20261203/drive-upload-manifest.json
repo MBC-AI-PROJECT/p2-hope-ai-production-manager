@@ -1,0 +1,202 @@
+﻿{
+    "scope":  "Local artifact to verified Drive folder mapping only",
+    "uploaded":  false,
+    "entries":  [
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\INTEGRATION_HANDOVER_2026-12-03.md",
+                        "drive_folder":  "05_AI_Agent_Automation",
+                        "drive_url":  "https://drive.google.com/drive/folders/176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\BACKEND_SERVICE_INTEGRATION_2026-12-03.md",
+                        "drive_folder":  "05_AI_Agent_Automation",
+                        "drive_url":  "https://drive.google.com/drive/folders/176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\README.md",
+                        "drive_folder":  "05_AI_Agent_Automation",
+                        "drive_url":  "https://drive.google.com/drive/folders/176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\OPENAI_INTEGRATION_PHASE03.md",
+                        "drive_folder":  "05_AI_Agent_Automation",
+                        "drive_url":  "https://drive.google.com/drive/folders/176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\DEVELOPMENT_LOG_2026-12-03.md",
+                        "drive_folder":  "01_기획_협업/03_Daily_Development_Log",
+                        "drive_url":  "https://drive.google.com/drive/folders/18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\FRONTEND_INTEGRATION_GUIDE_2026-12-03.md",
+                        "drive_folder":  "01_기획_협업/06_Handover",
+                        "drive_url":  "https://drive.google.com/drive/folders/1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\BACKEND_CONNECTION_GUIDE_2026-12-03.md",
+                        "drive_folder":  "01_기획_협업/06_Handover",
+                        "drive_url":  "https://drive.google.com/drive/folders/1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\PRODUCER_MODULE_HANDOVER_2026-12-03.md",
+                        "drive_folder":  "01_기획_협업/06_Handover",
+                        "drive_url":  "https://drive.google.com/drive/folders/1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\FIRST_LIVE_OUTPUT_REVIEW_2026-12-03.md",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\B_MISSING_LIVE_OUTPUT_REVIEW_2026-12-03.md",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\SAFETY_FAILURE_LIVE_REVIEW_2026-12-03.md",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\phase03-openai-live-20261203T104950763301+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\phase03-openai-live-20261203T121151393489+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\phase03-openai-live-20261203T125840768452+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\phase03-openai-live-20261203T143117951382+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\producer-reuse-20261203T152554501116+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\agent-server-20261203T152953573820+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\agent-server-20261203T153522218612+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\integration-handover-20261203T152636056+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\agent-service-offline-20261203T153648889887+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\20261203T153649+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\phase03-openai-offline-20261203T153649065156+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\phase02-20261203T153740+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\agent-service-demo-20261203T153746728559+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\agent-service-demo-20261203T153748011372+0900",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\CHECKPOINT_COMMIT_MESSAGE_2026-12-03.txt",
+                        "drive_folder":  "05_AI_Agent_Automation",
+                        "drive_url":  "https://drive.google.com/drive/folders/176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    },
+                    {
+                        "local_path":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\evidence\\checkpoint-20261203",
+                        "drive_folder":  "07_테스트_검증",
+                        "drive_url":  "https://drive.google.com/drive/folders/1pc-r9JyfCK07C6FVNOvavc2vPkgjMWzA",
+                        "target_folder_verified":  true,
+                        "upload_status":  "NOT_UPLOADED"
+                    }
+                ],
+    "exclude":  [
+                    ".env",
+                    ".venv",
+                    "local databases",
+                    "actual credentials",
+                    "entire workspace archives"
+                ]
+}

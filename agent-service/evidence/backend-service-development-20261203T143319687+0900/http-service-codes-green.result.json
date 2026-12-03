@@ -1,0 +1,6 @@
+﻿{
+    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_agent_http.py -v",
+    "exit_code":  0,
+    "scope":  "OFFLINE ASGI SERVICE CODES",
+    "tests_run":  15
+}

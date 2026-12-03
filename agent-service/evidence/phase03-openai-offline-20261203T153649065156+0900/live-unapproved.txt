@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "LIVE_NOT_APPROVED",
+    "message": "Explicit human approval is required before LIVE calls.",
+    "details": {}
+  },
+  "request_id": "mock_local_97caa12bc21440caad279a5b7cae055c",
+  "execution": {
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false
+  }
+}

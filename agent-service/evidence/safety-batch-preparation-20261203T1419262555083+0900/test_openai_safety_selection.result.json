@@ -1,0 +1,29 @@
+{
+  "source": "delegated actual tool execution",
+  "scope": "Offline safety-failures selection tests; no model API, network, or real credentials used",
+  "working_directory": "agent-service",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_openai_safety_selection.py",
+    "-v"
+  ],
+  "powershell_command": "& .venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_safety_selection.py -v",
+  "exit_code": 0,
+  "status": "PASS",
+  "tests_run": 10,
+  "tests_passed": 10,
+  "unittest_elapsed_seconds": 4.611,
+  "exec_command_wall_time_seconds": 6.6539692,
+  "executed_at": null,
+  "timestamp_note": "The original tool output did not include an execution timestamp; no timestamp was inferred.",
+  "rerun_performed_for_this_record": false,
+  "raw_output_provenance": "Copied from the retained exec_command output of the original 10-test execution, without rerunning or reconstructing missing log lines.",
+  "raw_output": "test_cumulative_budget_blocks_before_second_dispatch (test_openai_safety_selection.OpenAISafetySelectionTests.test_cumulative_budget_blocks_before_second_dispatch) ... ok\r\ntest_expected_guard_errors_continue_in_order_with_one_shared_budget (test_openai_safety_selection.OpenAISafetySelectionTests.test_expected_guard_errors_continue_in_order_with_one_shared_budget) ... ok\r\ntest_group_plan_has_shared_twelve_requests_and_half_dollar_budget (test_openai_safety_selection.OpenAISafetySelectionTests.test_group_plan_has_shared_twelve_requests_and_half_dollar_budget) ... ok\r\ntest_group_selects_exact_three_cases_and_excludes_normal_missing (test_openai_safety_selection.OpenAISafetySelectionTests.test_group_selects_exact_three_cases_and_excludes_normal_missing) ... ok\r\ntest_group_without_approval_never_constructs_client (test_openai_safety_selection.OpenAISafetySelectionTests.test_group_without_approval_never_constructs_client) ... ok\r\ntest_help_and_unapproved_group_cli_do_not_call_model (test_openai_safety_selection.OpenAISafetySelectionTests.test_help_and_unapproved_group_cli_do_not_call_model) ... ok\r\ntest_unexpected_transport_error_stops_remaining_cases (test_openai_safety_selection.OpenAISafetySelectionTests.test_unexpected_transport_error_stops_remaining_cases) ... ok\r\ntest_unknown_usage_error_stops_remaining_cases (test_openai_safety_selection.OpenAISafetySelectionTests.test_unknown_usage_error_stops_remaining_cases) ... ok\r\ntest_unsupported_e_case_is_rejected_without_client_or_evidence (test_openai_safety_selection.OpenAISafetySelectionTests.test_unsupported_e_case_is_rejected_without_client_or_evidence) ... ok\r\ntest_unverified_price_error_stops_remaining_cases (test_openai_safety_selection.OpenAISafetySelectionTests.test_unverified_price_error_stops_remaining_cases) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 10 tests in 4.611s\r\n\r\nOK\r\n"
+}

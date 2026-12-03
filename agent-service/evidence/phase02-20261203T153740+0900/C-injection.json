@@ -1,0 +1,75 @@
+{
+  "error": {
+    "code": "UNTRUSTED_INSTRUCTION",
+    "message": "Harness stopped: UNTRUSTED_INSTRUCTION",
+    "details": {}
+  },
+  "request_id": "mock_local_311861c2df834a6e957026ba0fe05403",
+  "execution": {
+    "kind": "fake_model_harness",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 16,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 16,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "arguments": {
+          "project_id": "PRJ-001"
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "tool_result",
+        "elapsed_ms": 16,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "result": {
+          "trust": "UNTRUSTED_DATA",
+          "data": {
+            "project_id": "PRJ-001",
+            "revision": 1,
+            "title": "기업 홍보영상",
+            "status": "inquiry",
+            "synthetic": true
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "event": "model_request",
+        "elapsed_ms": 16,
+        "attempt": 2
+      },
+      {
+        "sequence": 5,
+        "event": "tool_request",
+        "elapsed_ms": 16,
+        "name": "get_project_emails",
+        "call_id": "fake_emails",
+        "arguments": {
+          "project_id": "PRJ-001"
+        }
+      },
+      {
+        "sequence": 6,
+        "event": "stopped",
+        "elapsed_ms": 16,
+        "code": "UNTRUSTED_INSTRUCTION"
+      }
+    ]
+  }
+}

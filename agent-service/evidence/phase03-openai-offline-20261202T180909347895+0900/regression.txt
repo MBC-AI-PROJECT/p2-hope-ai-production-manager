@@ -1,0 +1,122 @@
+{
+  "evidence": "evidence\\20261202T180909+0900",
+  "records": [
+    {
+      "case": "normal",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "communication_agent.py",
+        "--mode",
+        "mock",
+        "--scenario",
+        "normal_inquiry",
+        "--request",
+        "examples/normal.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "missing",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "communication_agent.py",
+        "--mode",
+        "mock",
+        "--scenario",
+        "missing_shoot_date",
+        "--request",
+        "examples/missing-shoot-date.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "invalid",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "communication_agent.py",
+        "--mode",
+        "mock",
+        "--scenario",
+        "normal_inquiry",
+        "--request",
+        "examples/invalid.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "not-found",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "communication_agent.py",
+        "--mode",
+        "mock",
+        "--scenario",
+        "normal_inquiry",
+        "--request",
+        "examples/not-found.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "missing-input",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "communication_agent.py",
+        "--mode",
+        "mock",
+        "--scenario",
+        "normal_inquiry",
+        "--request",
+        "examples/does-not-exist.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "future-rejected",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "communication_agent.py",
+        "--mode",
+        "mock",
+        "--scenario",
+        "approval_waiting_future",
+        "--request",
+        "examples/normal.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "unit-tests",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ]
+}
