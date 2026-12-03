@@ -110,6 +110,11 @@ def create_project(db, actor, trace, payload, project_id):
     return ProjectCreated(project_id=key, status="inquiry", revision=1)
 
 
+def received_email_hash(row):
+    fields = {key: row[key] for key in ("id", "project_id", "source_message_id", "sender", "subject", "body")}
+    return content_hash(dict(fields, received_at=row["received_at"].astimezone(UTC).isoformat()))
+
+
 def create_email(db, actor, trace, payload, project_id):
     key = payload.project_id
     if key is None:
@@ -120,10 +125,12 @@ def create_email(db, actor, trace, payload, project_id):
         if payload.client_id is not None and project["client_id"] != payload.client_id:
             raise ApiError(422, code="VALIDATION_FAILED")
     email_id = "EML-" + uuid4().hex
-    db.execute(m.email.insert().values(id=email_id, project_id=key, source_message_id=payload.source_message_id,
-               sender=payload.sender, received_at=datetime.now(UTC), subject=payload.subject,
-               body=payload.body, synthetic=True))
-    audit(db, actor, trace, "email.create", email_id, key, {"source_message_id": payload.source_message_id})
+    message = dict(id=email_id, project_id=key, source_message_id=payload.source_message_id,
+                   sender=payload.sender, received_at=datetime.now(UTC), subject=payload.subject,
+                   body=payload.body, synthetic=True)
+    db.execute(m.email.insert().values(**message))
+    audit(db, actor, trace, "email.create", email_id, key,
+          {"source_message_id": payload.source_message_id, "snapshot_hash": received_email_hash(message)})
     return EmailCreated(email_id=email_id, project_id=key)
 
 

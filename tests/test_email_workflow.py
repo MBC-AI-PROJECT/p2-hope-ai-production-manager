@@ -48,7 +48,10 @@ def test_candidate_contract_preserves_existing_operations(credentials, approver)
                for path, methods in previous["paths"].items() for method, operation in methods.items())
     for section, entries in previous["components"].items():
         assert all(current["components"][section][name] == schema for name, schema in entries.items())
-    assert sum(map(len, current["paths"].values())) == 30
+    before_customer_api = {op["operationId"] for methods in current["paths"].values()
+                           for op in methods.values()
+                           if op["operationId"] not in ("B22", "B23", "candidateCustomerReplyEvidence")}
+    assert len(before_customer_api) == 30
     with TestClient(app) as client:
         for op, suffix, body, bad in (
             ("B10", "versions", REVISION, dict(REVISION, recipients=["real@example.com"])),
