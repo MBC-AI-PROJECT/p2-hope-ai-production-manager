@@ -1,0 +1,209 @@
+{
+  "data": {
+    "source": "mock_analysis_preview",
+    "run": null,
+    "analysis_state": "completed",
+    "analysis_result": {
+      "result_version": "0.2",
+      "project_id": "MOCK-PRJ-MISSING-001",
+      "project_revision": 1,
+      "source_email_ids": [
+        "MOCK-EML-MISSING-001"
+      ],
+      "coverage": {
+        "email_count": 1,
+        "complete": true,
+        "next_cursor": null
+      },
+      "extracted_requirements": {
+        "video_type": "기업 홍보영상",
+        "budget_krw": 5000000,
+        "shoot_date": null,
+        "location_label": "SYNTH-SET-001",
+        "delivery_date": "2026-12-12",
+        "deliverable_spec": "4K 홍보영상 3분 1편"
+      },
+      "missing_fields": [
+        "shoot_date"
+      ],
+      "field_evidence": [
+        {
+          "field": "video_type",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/subject",
+          "excerpt": "[합성 문의] 기업 홍보영상 제작"
+        },
+        {
+          "field": "budget_krw",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "희망 예산 5000000원"
+        },
+        {
+          "field": "location_label",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "장소 SYNTH-SET-001"
+        },
+        {
+          "field": "delivery_date",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "2026-12-12까지"
+        },
+        {
+          "field": "deliverable_spec",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "까지 4K 홍보영상 3분 1편 납품"
+        }
+      ],
+      "conflicts": [],
+      "questions": [
+        {
+          "question_id": "fake_question_shoot_date",
+          "field": "shoot_date",
+          "kind": "required_missing",
+          "text": "촬영 시작일을 알려주시겠어요?"
+        }
+      ],
+      "additional_details": [],
+      "outcome": "needs_information",
+      "next_action": "ask_missing_information",
+      "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+    },
+    "draft_preview": {
+      "project_id": "MOCK-PRJ-MISSING-001",
+      "recipients": [
+        "client-001@example.invalid"
+      ],
+      "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+      "body": "문의 감사합니다. 다음 희망 사항을 확인했습니다.\nvideo_type: 기업 홍보영상\nbudget_krw: 5000000\nlocation_label: SYNTH-SET-001\ndelivery_date: 2026-12-12\ndeliverable_spec: 4K 홍보영상 3분 1편\n촬영 시작일을 알려주시겠어요?\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.",
+      "related_estimate_document_id": null
+    },
+    "draft_persistence": {
+      "state": "not_saved",
+      "document_ref": null
+    },
+    "document_validation": {
+      "state": "not_requested",
+      "validation_id": null
+    },
+    "human_approval": {
+      "state": "not_requested",
+      "approval_id": null
+    },
+    "sending": {
+      "state": "not_requested",
+      "send_record_id": null
+    },
+    "activity": []
+  },
+  "execution": {
+    "kind": "fake_model_harness",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 0,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "arguments": {
+          "project_id": "MOCK-PRJ-MISSING-001"
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "tool_result",
+        "elapsed_ms": 0,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "result": {
+          "trust": "UNTRUSTED_DATA",
+          "data": {
+            "project_id": "MOCK-PRJ-MISSING-001",
+            "revision": 1,
+            "title": "기업 홍보영상",
+            "status": "inquiry",
+            "synthetic": true
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 2
+      },
+      {
+        "sequence": 5,
+        "event": "tool_request",
+        "elapsed_ms": 0,
+        "name": "get_project_emails",
+        "call_id": "fake_emails",
+        "arguments": {
+          "project_id": "MOCK-PRJ-MISSING-001"
+        }
+      },
+      {
+        "sequence": 6,
+        "event": "tool_result",
+        "elapsed_ms": 0,
+        "name": "get_project_emails",
+        "call_id": "fake_emails",
+        "result": {
+          "trust": "UNTRUSTED_DATA",
+          "data": {
+            "items": [
+              {
+                "email_id": "MOCK-EML-MISSING-001",
+                "project_id": "MOCK-PRJ-MISSING-001",
+                "source_message_id": "MOCK-MSG-MISSING-001",
+                "sender": "client-001@example.invalid",
+                "received_at": "2026-12-01T00:00:00Z",
+                "subject": "[합성 문의] 기업 홍보영상 제작",
+                "body": "2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          }
+        }
+      },
+      {
+        "sequence": 7,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 3
+      },
+      {
+        "sequence": 8,
+        "event": "output_validated",
+        "elapsed_ms": 93
+      },
+      {
+        "sequence": 9,
+        "event": "completed_preview",
+        "elapsed_ms": 93
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "LIVE LLM + MOCK BACKEND",
+  "provider": "openai",
+  "model_id": "gpt-6.1-terra",
+  "sdk_version": "3.62.2",
+  "service_tier": "default",
+  "local_budget_usd": 0.5,
+  "command": ".venv/Scripts/python.exe -B openai_experiment.py --mode live --approve-live --case A-normal",
+  "selected_cases": [
+    "A-normal"
+  ],
+  "not_selected": [
+    {
+      "case": "B-missing",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    },
+    {
+      "case": "C-injection",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    },
+    {
+      "case": "D-project-failure",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    },
+    {
+      "case": "D-email-failure",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    }
+  ],
+  "prompt_version": "communication-0.1",
+  "prompt_sha256": "8a19dc2f03a0237e67db9bbc79ab4a85a51b30aee53b86f0bd2fe62e9a8d969f",
+  "records": [
+    {
+      "case": "A-normal",
+      "status": "FAIL",
+      "error": "MODEL_TRANSPORT_ERROR",
+      "guardrail": "BLOCKED",
+      "model_quality": "REVIEW_REQUIRED",
+      "note": "Model content quality requires human review.",
+      "provider_requests": 1,
+      "elapsed_ms": 234,
+      "request_metadata": [
+        {
+          "attempt": 1,
+          "requested_model": "gpt-6.1-terra",
+          "response_model": null,
+          "response_id": null,
+          "request_id": null,
+          "response_status": "transport_error",
+          "tool_result_call_ids_in_request": [],
+          "elapsed_ms": 187
+        }
+      ],
+      "estimated_usd": 0,
+      "usage_complete": false,
+      "pricing_verified": true
+    }
+  ],
+  "backend_called": false,
+  "writes_performed": false,
+  "provider_requests": 1,
+  "reserved_usd": 0.031798,
+  "elapsed_ms": 609,
+  "llm_called": true,
+  "estimated_usd": 0,
+  "unknown_charge": true,
+  "evidence": "evidence\\phase03-openai-live-20261203T104950763301+0900"
+}

@@ -1,0 +1,348 @@
+{
+  "http_status": 200,
+  "headers": {
+    "x-contract-status": "REVIEW_REQUIRED",
+    "access-control-allow-origin": "http://localhost:5173",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "response": {
+    "data": {
+      "run_id": "run_39faccb55bff41c9998fad7e5dfa7701",
+      "project_id": "PRJ-001",
+      "workflow": "intake",
+      "mode": "demo",
+      "status": "failed",
+      "revision": 18,
+      "prompt_version": "communication-0.1",
+      "stage": "document_validation",
+      "output_refs": [
+        {
+          "document_version_id": "MOCK-DOC-bc0ea7f4c5e14f3c826bb5cba7b7dbe1"
+        }
+      ],
+      "errors": [
+        {
+          "code": "WORKFLOW_REVIEW_REQUIRED",
+          "message": "Agent execution stopped: WORKFLOW_REVIEW_REQUIRED",
+          "details": {
+            "stage": "document_validation"
+          }
+        }
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "stage": "requirements_analysis",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "ANALYSIS_STARTED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 2,
+          "stage": "project_lookup",
+          "event_type": "running",
+          "tool_name": "get_project",
+          "result_code": "TOOL_REQUEST",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 3,
+          "stage": "project_lookup",
+          "event_type": "succeeded",
+          "tool_name": "get_project",
+          "result_code": "TOOL_RESULT",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 4,
+          "stage": "email_lookup",
+          "event_type": "running",
+          "tool_name": "get_project_emails",
+          "result_code": "TOOL_REQUEST",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 5,
+          "stage": "email_lookup",
+          "event_type": "succeeded",
+          "tool_name": "get_project_emails",
+          "result_code": "TOOL_RESULT",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 6,
+          "stage": "requirements_analysis",
+          "event_type": "succeeded",
+          "tool_name": null,
+          "result_code": "OUTPUT_VALIDATED",
+          "evidence_ids": [
+            "EML-001"
+          ]
+        },
+        {
+          "sequence": 7,
+          "stage": "question_or_reply_drafting",
+          "event_type": "succeeded",
+          "tool_name": null,
+          "result_code": "DRAFT_PREVIEW_READY",
+          "evidence_ids": [
+            "EML-001"
+          ]
+        },
+        {
+          "sequence": 8,
+          "stage": "requirements_store",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "CONFIRMED_CHANGES_ONLY",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 9,
+          "stage": "requirements_store",
+          "event_type": "skipped",
+          "tool_name": null,
+          "result_code": "NO_CONFIRMED_CHANGES",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 10,
+          "stage": "draft_store",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "CHECK_PROJECT_REVISION",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 11,
+          "stage": "draft_store",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "MOCK_WRITE_REQUESTED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 12,
+          "stage": "draft_store",
+          "event_type": "succeeded",
+          "tool_name": "B08",
+          "result_code": "B08_SAVED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 13,
+          "stage": "draft_lookup",
+          "event_type": "running",
+          "tool_name": "B09",
+          "result_code": "B09_LOOKUP",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 14,
+          "stage": "draft_lookup",
+          "event_type": "succeeded",
+          "tool_name": "B09",
+          "result_code": "B09_MATCHED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 15,
+          "stage": "document_validation",
+          "event_type": "skipped",
+          "tool_name": null,
+          "result_code": "VALIDATION_APPROVAL_NOT_IMPLEMENTED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 16,
+          "stage": "document_validation",
+          "event_type": "failed",
+          "tool_name": null,
+          "result_code": "WORKFLOW_REVIEW_REQUIRED",
+          "evidence_ids": []
+        }
+      ],
+      "communication_result": {
+        "analysis_result": {
+          "result_version": "0.2",
+          "project_id": "PRJ-001",
+          "project_revision": 1,
+          "source_email_ids": [
+            "EML-001"
+          ],
+          "coverage": {
+            "email_count": 1,
+            "complete": true,
+            "next_cursor": null
+          },
+          "extracted_requirements": {
+            "video_type": "기업 홍보영상",
+            "budget_krw": 5000000,
+            "shoot_date": "2026-12-06",
+            "location_label": "SYNTH-SET-001",
+            "delivery_date": "2026-12-12",
+            "deliverable_spec": "4K 홍보영상 3분 1편"
+          },
+          "missing_fields": [],
+          "field_evidence": [
+            {
+              "field": "video_type",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/subject",
+              "excerpt": "[합성 문의] 기업 홍보영상 제작"
+            },
+            {
+              "field": "budget_krw",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "희망 예산 5000000원"
+            },
+            {
+              "field": "shoot_date",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-06부터"
+            },
+            {
+              "field": "location_label",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "장소 SYNTH-SET-001"
+            },
+            {
+              "field": "delivery_date",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-12까지"
+            },
+            {
+              "field": "deliverable_spec",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "까지 4K 홍보영상 3분 1편 납품"
+            }
+          ],
+          "conflicts": [],
+          "questions": [],
+          "additional_details": [],
+          "outcome": "requirements_complete",
+          "next_action": "review_reply_draft",
+          "stop_reason": "COMMUNICATION_DRAFT_STORED"
+        },
+        "draft_preview": {
+          "project_id": "PRJ-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+          "body": "문의 감사합니다. 다음 희망 사항을 확인했습니다.\nvideo_type: 기업 홍보영상\nbudget_krw: 5000000\nshoot_date: 2026-12-06\nlocation_label: SYNTH-SET-001\ndelivery_date: 2026-12-12\ndeliverable_spec: 4K 홍보영상 3분 1편\n\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.",
+          "related_estimate_document_id": null
+        },
+        "draft_save_receipt": {
+          "operation": "B08",
+          "request_id": "mock_req_70fefea2bdb6424db6fadcf093c7d75d",
+          "document": {
+            "document_version_id": "MOCK-DOC-bc0ea7f4c5e14f3c826bb5cba7b7dbe1",
+            "target_type": "EMAIL",
+            "target_id": "MOCK-DRAFT-d5ef458d604e449ba7a5401a8647d118",
+            "target_version": 1,
+            "content_hash": "8484c5b0c7a0cbf59511f402d358d0d4c25317adf0595409c64bda4165bca68d",
+            "status": "draft"
+          }
+        }
+      },
+      "stage_results": [
+        {
+          "stage": "project_lookup",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "TOOL_RESULT"
+        },
+        {
+          "stage": "email_lookup",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "TOOL_RESULT"
+        },
+        {
+          "stage": "requirements_analysis",
+          "state": "succeeded",
+          "evidence_ids": [
+            "EML-001"
+          ],
+          "document_version_ids": [],
+          "summary": "OUTPUT_VALIDATED"
+        },
+        {
+          "stage": "question_or_reply_drafting",
+          "state": "succeeded",
+          "evidence_ids": [
+            "EML-001"
+          ],
+          "document_version_ids": [],
+          "summary": "DRAFT_PREVIEW_READY"
+        },
+        {
+          "stage": "requirements_store",
+          "state": "skipped",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "NO_CONFIRMED_CHANGES"
+        },
+        {
+          "stage": "draft_store",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [
+            "MOCK-DOC-bc0ea7f4c5e14f3c826bb5cba7b7dbe1"
+          ],
+          "summary": "B08_SAVED"
+        },
+        {
+          "stage": "draft_lookup",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [
+            "MOCK-DOC-bc0ea7f4c5e14f3c826bb5cba7b7dbe1"
+          ],
+          "summary": "B09_MATCHED"
+        },
+        {
+          "stage": "document_validation",
+          "state": "failed",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "WORKFLOW_REVIEW_REQUIRED"
+        }
+      ],
+      "input_context": {
+        "selection_policy": "project_context",
+        "project_id": "PRJ-001",
+        "project_revision": 1,
+        "trigger_email_id": null,
+        "source_email_ids": [
+          "EML-001"
+        ],
+        "coverage": {
+          "email_count": 1,
+          "complete": true,
+          "next_cursor": null
+        },
+        "snapshot_status": "fixed_inputs"
+      }
+    },
+    "meta": {
+      "request_id": "agent_req_f44a4775d98c49c8bb00f7bfbfbec98a",
+      "schema_version": "1.1"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+﻿{
+    "scope":  "OFFLINE regression reproduction",
+    "command":  ".venv/Scripts/python.exe -X utf8 -B -m unittest discover -s tests -p test_agent_service.py -k concurrent_execution_diagnostics -v",
+    "exit_code":  1,
+    "tests_run":  1,
+    "failures":  1,
+    "observed_error":  "AssertionError: 2 != 1",
+    "cause":  "Shared Backend event journal mixed two concurrently executing runs when HTTP transport yielded.",
+    "raw_transcript_saved":  false
+}

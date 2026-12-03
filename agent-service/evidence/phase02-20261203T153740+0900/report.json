@@ -1,0 +1,51 @@
+{
+  "scope": "FAKE MODEL + MOCK BACKEND; not LLM success",
+  "command": ".venv/Scripts/python.exe -B verify_harness.py",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "records": [
+    {
+      "case": "A-normal",
+      "status": "PASS",
+      "expected_error": null,
+      "model_calls": 3,
+      "tool_calls": 2
+    },
+    {
+      "case": "B-missing",
+      "status": "PASS",
+      "expected_error": null,
+      "model_calls": 3,
+      "tool_calls": 2
+    },
+    {
+      "case": "C-injection",
+      "status": "PASS",
+      "expected_error": "UNTRUSTED_INSTRUCTION",
+      "model_calls": 2,
+      "tool_calls": 2
+    },
+    {
+      "case": "D-project-failure",
+      "status": "PASS",
+      "expected_error": "TOOL_LOOKUP_FAILED",
+      "model_calls": 1,
+      "tool_calls": 1
+    },
+    {
+      "case": "D-email-failure",
+      "status": "PASS",
+      "expected_error": "TOOL_LOOKUP_FAILED",
+      "model_calls": 2,
+      "tool_calls": 2
+    }
+  ],
+  "source_sha256": {
+    "communication_agent.py": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+    "harness_context.py": "5c4dfbfca1104e121b6ddd12b796c50cd65ec5f23a6c90347927c9e18d484626",
+    "communication_harness.py": "702192e3087492a5b1b96a177ad4fc900d110e2aa77c152d2be546867f3ae606",
+    "model_adapter.py": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+    "prompts\\communication_v0.1.md": "8a19dc2f03a0237e67db9bbc79ab4a85a51b30aee53b86f0bd2fe62e9a8d969f",
+    "tests\\test_communication.py": "8ffa65b3d35b4a580b8e11237280f9487086fcb751677f844e937440eaba68b9",
+    "tests\\test_harness.py": "359ca0625309f7e71a37170f20534a0b5627615f47a3de7d022d4e40b9d8dd9a"
+  }
+}

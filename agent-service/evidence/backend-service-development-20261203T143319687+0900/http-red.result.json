@@ -1,0 +1,5 @@
+﻿{
+    "command":  ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_agent_http.py -k g01 -v",
+    "exit_code":  1,
+    "scope":  "OFFLINE RED"
+}

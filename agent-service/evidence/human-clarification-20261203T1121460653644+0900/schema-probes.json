@@ -1,0 +1,168 @@
+[
+  {
+    "definition": "Question",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "question_id": "AUDIT-Q-REHEARSAL-001",
+      "field": null,
+      "kind": "optional_followup",
+      "text": "리허설도 촬영하나요?"
+    },
+    "schema_valid": true,
+    "expected_valid": true,
+    "verification_status": "PASS",
+    "failure": null
+  },
+  {
+    "definition": "Question",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "question_id": "AUDIT-Q-REHEARSAL-001",
+      "field": null,
+      "kind": "optional_followup",
+      "text": "리허설도 촬영하나요?",
+      "reason": "리허설 촬영 범위를 확인하기 위해"
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "additionalProperties",
+      "instance_path": []
+    }
+  },
+  {
+    "definition": "Question",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "question_id": "AUDIT-Q-REHEARSAL-001",
+      "field": null,
+      "kind": "optional_followup",
+      "text": "리허설도 촬영하나요?",
+      "answer": "네."
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "additionalProperties",
+      "instance_path": []
+    }
+  },
+  {
+    "definition": "Question",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "question_id": "AUDIT-Q-REHEARSAL-001",
+      "field": "rehearsal.included",
+      "kind": "optional_followup",
+      "text": "리허설도 촬영하나요?"
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "anyOf",
+      "instance_path": [
+        "field"
+      ]
+    }
+  },
+  {
+    "definition": "RequirementsFields",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "video_type": null,
+      "budget_krw": null,
+      "shoot_date": null,
+      "location_label": null,
+      "delivery_date": null,
+      "deliverable_spec": null,
+      "rehearsal": {
+        "included": true,
+        "start_time": null,
+        "end_time": null
+      }
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "additionalProperties",
+      "instance_path": []
+    }
+  },
+  {
+    "definition": "AdditionalDetail",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "key": "rehearsal.included",
+      "value": true,
+      "excerpt": "네."
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "enum",
+      "instance_path": [
+        "key"
+      ]
+    }
+  },
+  {
+    "definition": "AdditionalDetail",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "key": "rehearsal.start_time",
+      "value": null,
+      "excerpt": "네."
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "enum",
+      "instance_path": [
+        "key"
+      ]
+    }
+  },
+  {
+    "definition": "AdditionalDetail",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "key": "rehearsal.end_time",
+      "value": null,
+      "excerpt": "네."
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "enum",
+      "instance_path": [
+        "key"
+      ]
+    }
+  },
+  {
+    "definition": "Evidence",
+    "candidate_origin": "AUDITOR_SCHEMA_PROBE_NOT_MODEL_OUTPUT",
+    "candidate": {
+      "field": "video_type",
+      "source_type": "operator",
+      "json_pointer": "/answer",
+      "excerpt": "네."
+    },
+    "schema_valid": false,
+    "expected_valid": false,
+    "verification_status": "PASS",
+    "failure": {
+      "validator": "enum",
+      "instance_path": [
+        "source_type"
+      ]
+    }
+  }
+]

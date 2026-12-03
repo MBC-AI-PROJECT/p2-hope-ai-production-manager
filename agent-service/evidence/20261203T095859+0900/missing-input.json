@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "INVALID_INPUT",
+    "message": "입력 JSON을 읽을 수 없습니다.",
+    "details": {}
+  },
+  "request_id": "mock_local_302e4c4bf806489794e7647d53634eea",
+  "execution": {
+    "kind": "fixture_playback",
+    "transport": "mock",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false
+  }
+}

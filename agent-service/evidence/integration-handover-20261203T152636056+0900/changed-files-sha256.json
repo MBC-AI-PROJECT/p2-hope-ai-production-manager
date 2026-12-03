@@ -1,0 +1,85 @@
+﻿{
+    "files":  [
+                  {
+                      "path":  "agent-service/agent_server.py",
+                      "sha256":  "e2e399b7c327848b7dd83a1e1338b628ea27cbf357001eb813aaa478d2748188",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/verify_agent_server.py",
+                      "sha256":  "ae137a5c22ab71ac27888d8be17d11ca4f8993a6af0a833655cc4134e518e261",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/examples/producer_module_probe.py",
+                      "sha256":  "5b452f2328fac64f68abc3ae3bd366dd1dfdf606e0fd937d3753d0d9884a3eb9",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/tests/test_agent_server.py",
+                      "sha256":  "088ad5fcbf62972ea675504eccfbaaaa0978252c5b63dd870eb7d3e19761b259",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/tests/test_producer_reuse.py",
+                      "sha256":  "e9d2edb4721ed522bcc578d78ac08be9f3759e36b974365a6c581a9510ffa6c1",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/requirements.txt",
+                      "sha256":  "253e5c0fd72fe05f4e48a57583a5d6332c3b1a71a00020cc73386897d923c2b5",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/requirements-lock.txt",
+                      "sha256":  "ba8c0f1efcef8477422ad11446209fbcbfb5c9600b1425e350cf2629087cd747",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/README.md",
+                      "sha256":  "8453a7beab9041007d3f4ea84106b0e48504abe42aad75eb79118110cb697536",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/BACKEND_SERVICE_INTEGRATION_2026-12-03.md",
+                      "sha256":  "2597cb8d6e23b8ac84bb94cebba75986064de55d84803a2e6c6c4a841e378971",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/BACKEND_SERVICE_PLAN_2026-12-03.md",
+                      "sha256":  "04b35ca930e5310999a70df7536fcf6bcafe89acaa3a587fd53cc93fff52885a",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/OPENAI_INTEGRATION_PHASE03.md",
+                      "sha256":  "1fcc1cb22c6eb6b0e48d99cf7ce8db37a117f3a2a59bdc639cf5d24df8027000",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/DEVELOPMENT_LOG_2026-12-03.md",
+                      "sha256":  "624b2c3ee4d6eabb6edb967f7676831739bb2bd2fa826f2ce253d2fc7733a8a2",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/INTEGRATION_HANDOVER_2026-12-03.md",
+                      "sha256":  "6a7fd92a79f424e0d51656d0e096bf22acaba7f6380e16662ae1dcbb3043b991",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/FRONTEND_INTEGRATION_GUIDE_2026-12-03.md",
+                      "sha256":  "8fe578bfa77c06f7b358e0b33e3cecd49e8bfcfdbfc3aa77a9fb27627f4ad98b",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/BACKEND_CONNECTION_GUIDE_2026-12-03.md",
+                      "sha256":  "b1e8df1d557a210b93c66b25e4a3b07a3b9964c776697643f6bfbda418d72080",
+                      "trailing_whitespace":  0
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_MODULE_HANDOVER_2026-12-03.md",
+                      "sha256":  "f844173bc6e6edbf9dfbc86078344e974046e1d109b22d84b6fcd40b5a1372b4",
+                      "trailing_whitespace":  0
+                  }
+              ],
+    "count":  16
+}

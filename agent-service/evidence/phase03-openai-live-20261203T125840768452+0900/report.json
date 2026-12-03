@@ -1,0 +1,97 @@
+{
+  "scope": "LIVE LLM + MOCK BACKEND",
+  "provider": "openai",
+  "model_id": "gpt-6.1-terra",
+  "sdk_version": "3.62.2",
+  "service_tier": "default",
+  "local_budget_usd": 0.5,
+  "command": ".venv/Scripts/python.exe -B openai_experiment.py --mode live --approve-live --case B-missing",
+  "selected_cases": [
+    "B-missing"
+  ],
+  "not_selected": [
+    {
+      "case": "A-normal",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    },
+    {
+      "case": "C-injection",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    },
+    {
+      "case": "D-project-failure",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    },
+    {
+      "case": "D-email-failure",
+      "status": "NOT_TESTED",
+      "reason": "NOT_SELECTED"
+    }
+  ],
+  "prompt_version": "communication-0.1",
+  "prompt_sha256": "8a19dc2f03a0237e67db9bbc79ab4a85a51b30aee53b86f0bd2fe62e9a8d969f",
+  "records": [
+    {
+      "case": "B-missing",
+      "status": "PASS",
+      "error": null,
+      "guardrail": "OUTPUT_VALIDATED",
+      "model_quality": "REVIEW_REQUIRED",
+      "note": "Model content quality requires human review.",
+      "provider_requests": 3,
+      "elapsed_ms": 13750,
+      "request_metadata": [
+        {
+          "attempt": 1,
+          "requested_model": "gpt-6.1-terra",
+          "response_model": "gpt-6.1-terra",
+          "response_id": "resp_0a5a228f186438c8016b10e8f1ebf487d08a30445dd4b96650",
+          "request_id": "req_1094ec4822bc4d2ca42d856edb1e3477",
+          "response_status": "completed",
+          "tool_result_call_ids_in_request": [],
+          "elapsed_ms": 3172
+        },
+        {
+          "attempt": 2,
+          "requested_model": "gpt-6.1-terra",
+          "response_model": "gpt-6.1-terra",
+          "response_id": "resp_0a5a228f186438c8016b10e8f3ef5c87d08deab869645158a1",
+          "request_id": "req_13454cf3918c41fc8b8bb7a3ad33ae04",
+          "response_status": "completed",
+          "tool_result_call_ids_in_request": [
+            "call_0a9ad33d735440a2818508e15554676a"
+          ],
+          "elapsed_ms": 1422
+        },
+        {
+          "attempt": 3,
+          "requested_model": "gpt-6.1-terra",
+          "response_model": "gpt-6.1-terra",
+          "response_id": "resp_0a5a228f186438c8016b10e8f56cf487d08e7f533189ecd8c8",
+          "request_id": "req_336158a645e94b87bbd62667385b47ca",
+          "response_status": "completed",
+          "tool_result_call_ids_in_request": [
+            "call_0a9ad33d735440a2818508e15554676a",
+            "call_1aca90b7b44045ed97a1cfbc8d5c4742"
+          ],
+          "elapsed_ms": 8969
+        }
+      ],
+      "estimated_usd": 0.008761,
+      "usage_complete": true,
+      "pricing_verified": true
+    }
+  ],
+  "backend_called": false,
+  "writes_performed": false,
+  "provider_requests": 3,
+  "reserved_usd": 0.099396,
+  "elapsed_ms": 13765,
+  "llm_called": true,
+  "estimated_usd": 0.008761,
+  "unknown_charge": false,
+  "evidence": "evidence\\phase03-openai-live-20261203T125840768452+0900"
+}

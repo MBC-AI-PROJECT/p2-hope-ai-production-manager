@@ -1,0 +1,19 @@
+﻿{
+    "scope":  "Stored evidence and documentation verification, no model execution",
+    "known_fields_and_null_match":  6,
+    "grounded_known_fields":  5,
+    "additional_conditions_match":  2,
+    "cost_recalculations_match":  3,
+    "structured_export_equal":  true,
+    "full_draft_present":  true,
+    "full_json_appendix_present":  true,
+    "preserved_files":  211,
+    "unexpected_changes":  0,
+    "original_model_quality":  "REVIEW_REQUIRED",
+    "question_reason_operator_answer_and_resume":  "REVIEW_REQUIRED",
+    "regression_tests_this_task":  "NOT_TESTED",
+    "provider_billing_ledger":  "NOT_TESTED",
+    "new_model_calls":  0,
+    "agent_code_changed":  false,
+    "prompt_changed":  false
+}

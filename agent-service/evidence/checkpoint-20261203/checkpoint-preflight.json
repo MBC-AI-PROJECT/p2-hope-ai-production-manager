@@ -1,0 +1,56 @@
+﻿{
+    "scope":  "Communication checkpoint only",
+    "branch":  "feature/ai-communication-mock",
+    "parent_sha":  "290525d572d3b1d772cf35f416984629aa52fec4",
+    "vs_code_display_branch":  "main",
+    "git_actual_branch":  "feature/ai-communication-mock",
+    "display_mismatch_reason":  "UNKNOWN; UI not refreshed/restarted to preserve unsaved editing",
+    "pr_template_unsaved":  true,
+    "pr_template_staged":  false,
+    "pr_template_disk_sha256":  "258508785e13b153a22622a52190b19afed0db28abcc505f9d3cadaff1057b05",
+    "source_python_files_verified_unchanged":  44,
+    "previous_unit_tests_pass":  211,
+    "tests_rerun":  false,
+    "tests_rerun_reason":  "No Agent Python/test implementation changes; hashes match final evidence",
+    "security_status":  "PASS",
+    "secret_values_printed":  false,
+    "env_body_access":  false,
+    "excluded":  [
+                     {
+                         "path":  "agent-service/.env",
+                         "reason":  "local actual credentials; ignored and untracked; body not read"
+                     },
+                     {
+                         "path":  "agent-service/.venv/",
+                         "reason":  "local environment; ignored"
+                     },
+                     {
+                         "path":  "**/__pycache__/",
+                         "reason":  "generated cache; ignored"
+                     },
+                     {
+                         "path":  "**/*.log and debug.log",
+                         "reason":  "temporary logs; ignored"
+                     },
+                     {
+                         "path":  ".github/PULL_REQUEST_TEMPLATE.md",
+                         "reason":  "preserve unsaved editor buffer; outside Agent scope"
+                     },
+                     {
+                         "path":  "frontend/, backend/, shared/, .github/, common configuration",
+                         "reason":  "other owner/shared scope not included"
+                     },
+                     {
+                         "path":  "../p2-backend-local-9d59533",
+                         "reason":  "other worktree and existing 9 CSV changes preserved"
+                     }
+                 ],
+    "push_status":  "READY_AFTER_EXPLICIT_ACCOUNT_SELECTION",
+    "pr_created":  false,
+    "merge_performed":  false,
+    "remote_main_sha":  "290525d572d3b1d772cf35f416984629aa52fec4",
+    "remote_feature_exists":  false,
+    "git_authentication":  "PASS with command-local official GitHub username; credentials never displayed",
+    "staged_security_scan":  "PASS; 430 blobs; no unresolved credential findings; values not printed",
+    "whitespace_review":  "Original CRLF preserved. With cr-at-eol, 2 historical whitespace/EOF warnings remain in DAY02 log and raw server test evidence; preserved without edits."
+}

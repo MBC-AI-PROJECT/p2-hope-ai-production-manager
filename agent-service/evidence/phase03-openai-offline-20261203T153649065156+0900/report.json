@@ -1,0 +1,124 @@
+{
+  "scope": "OFFLINE OPENAI SDK MOCK / FAKE HARNESS / FIXTURE REGRESSION; no live LLM requests",
+  "command": ".venv/Scripts/python.exe -B verify_openai.py",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "openai": "3.62.2",
+  "service_tier": "default",
+  "model_id": "gpt-6.1-terra",
+  "local_budget_usd": 0.5,
+  "records": [
+    {
+      "case": "regression",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "verify_mock.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\20261203T153649+0900"
+    },
+    {
+      "case": "fake-harness",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "verify_harness.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": "evidence\\phase02-20261203T153740+0900"
+    },
+    {
+      "case": "prepare",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "prepare"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": null
+    },
+    {
+      "case": "live-unapproved",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "live"
+      ],
+      "exit_code": 1,
+      "status": "PASS",
+      "nested_evidence": null
+    },
+    {
+      "case": "dependencies",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "nested_evidence": null
+    }
+  ],
+  "llm_called": false,
+  "backend_called": false,
+  "writes_performed": false,
+  "source_sha256": {
+    "agent_http.py": "b61e0115439c10bebb5c1f9ff665275ab3d052e6041209020b8cff9e2a63c015",
+    "agent_runtime.py": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+    "agent_server.py": "e2e399b7c327848b7dd83a1e1338b628ea27cbf357001eb813aaa478d2748188",
+    "agent_service.py": "14008b052e221c4e8ec7b340f21b4b86d38ca5aaf370cdb46345517cbf386462",
+    "agent_service_demo.py": "371e65cc054241cd243c2af0ea8f2e371b4bcd4f5c9959fb4242a1dd5f010fbd",
+    "backend_adapter.py": "31ca5ce843cdde061e2311876a2147fc566795f1c408bb07164738df415f5828",
+    "backend_registry.py": "493d47c7ae57757cc4ebd183f075775ec972a3f19d613fd1669396905d4b3834",
+    "communication_agent.py": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+    "communication_harness.py": "702192e3087492a5b1b96a177ad4fc900d110e2aa77c152d2be546867f3ae606",
+    "gemini_adapter.py": "0649976cfd67f43838352b158b25ccd6e43917230f089bfb41766971e4e262b6",
+    "gemini_experiment.py": "00fbb3c28ac4e2f3d80f07256fc20dca565c57c0e8374995dbec293bf3d7d3a9",
+    "harness_context.py": "5c4dfbfca1104e121b6ddd12b796c50cd65ec5f23a6c90347927c9e18d484626",
+    "mock_backend.py": "f11bacb3dd102d4c779333b7976934dcde3dc7a49b526975e35960500465c2e6",
+    "model_adapter.py": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+    "openai_adapter.py": "ed50163ba298c7831c25722b0fd276f2170cfb3aa214648978cc8789e8377fc8",
+    "openai_experiment.py": "4302e0aa7b3adc6ba6bf4b05001c7adb47c1dce1c54e3e83d9c0110acd459b6e",
+    "verify_agent_server.py": "ae137a5c22ab71ac27888d8be17d11ca4f8993a6af0a833655cc4134e518e261",
+    "verify_agent_service.py": "14b8a14f028b77a2330e0c7f2ed0b107eb64e6c4d45ded82f436b9cb2cccc485",
+    "verify_gemini.py": "7cba28f9295f2273b9d640936a06d59869a62cdfb12b06409df36f23f8124f30",
+    "verify_harness.py": "08ba7989bf278bbc35ba425c7d8d79435e224acf34c53e2a48a0de286667a354",
+    "verify_mock.py": "df1e5cab5abc835847f95883adc564ca7e771c0e26d2c4160596c4a2f461408c",
+    "verify_openai.py": "13c945230fc31507aad3c8e46244ba748758876e91aa8263e87bfd217735c33b",
+    "tests\\test_agent_http.py": "aff45f3cf3aa6fb53a217c60cd0cd2d76f70094de96dc5a32b1bf29ea63ed894",
+    "tests\\test_agent_runtime.py": "1dd52f6570a46accc057f0caa51b727588b8b25c73c6833d62cc5d71cc9e53ba",
+    "tests\\test_agent_server.py": "088ad5fcbf62972ea675504eccfbaaaa0978252c5b63dd870eb7d3e19761b259",
+    "tests\\test_agent_service.py": "0079ee04dd54afc06f0d9d2bd2923c89af265351f09672088e046e6ee5effcaa",
+    "tests\\test_backend_adapter.py": "c3777fc714cb55765e3ebf0dcd6fccd9d828ed8c498e051248f4a537f5b619c5",
+    "tests\\test_backend_registry.py": "02c285b29629d1f80e3686ebe7f7c12d1955951b9a991f7a5139a1a80db9cddd",
+    "tests\\test_communication.py": "8ffa65b3d35b4a580b8e11237280f9487086fcb751677f844e937440eaba68b9",
+    "tests\\test_gemini_adapter.py": "4755f0144ddf507457e987f640cc0fa94217481cf916f826a130bc6a2fbe9156",
+    "tests\\test_gemini_integration.py": "d80a3add7625c0654d02fbf7501689416a721ffdf8459234497b13e4e0c56f2c",
+    "tests\\test_harness.py": "359ca0625309f7e71a37170f20534a0b5627615f47a3de7d022d4e40b9d8dd9a",
+    "tests\\test_openai_adapter.py": "35baefd5d77c1f6c650e9791756276c583c12ed446821608be079fd5bd571c79",
+    "tests\\test_openai_diagnostics.py": "0702112886b515d5222719a5813a42cfad5bfefbf17653bd1a10a94e1a258437",
+    "tests\\test_openai_evidence.py": "6f91825b0929392b4fc69554a7f8a38d654e4a7a70a18eccc74233f2316ec486",
+    "tests\\test_openai_experiment.py": "9c77a97a41d1b8509e9b1da8ab7af6f734839aa02a64fa69694bbc3c51b6462e",
+    "tests\\test_openai_safety_selection.py": "7e626be114a94536e0c26725c63eec008d3227f287e3d5bbcc728b753d9fbe35",
+    "tests\\test_openai_selection.py": "2234ba758557efd3d55efac6596de538fad123b68bfb0a40a60a11b96c10abc5",
+    "tests\\test_openai_transport.py": "836e6a70ce260496188f5bfdd8e76cd9248ffb91c671d0f44969e744ce4d5579",
+    "tests\\test_producer_reuse.py": "e9d2edb4721ed522bcc578d78ac08be9f3759e36b974365a6c581a9510ffa6c1",
+    "requirements.txt": "253e5c0fd72fe05f4e48a57583a5d6332c3b1a71a00020cc73386897d923c2b5",
+    "requirements-lock.txt": "ba8c0f1efcef8477422ad11446209fbcbfb5c9600b1425e350cf2629087cd747",
+    "prompts\\communication_v0.1.md": "8a19dc2f03a0237e67db9bbc79ab4a85a51b30aee53b86f0bd2fe62e9a8d969f"
+  },
+  "handover_sha256": {
+    "P2_AI_Communication_Agent_FE_API_Contract_김형석_20261202_v0.2.md": "bd59ef6a72cb5a06b27c1e1b249f8886c18c42fa2e012542791cd5200b0ebaca",
+    "P2_AI_Communication_Agent_FE_Handover_김형석_20261202_v0.2.md": "df935e25e592f3eaf28f9aaafed2477c7743e4e085ee2f31922c814edfbfe040",
+    "P2_AI_Communication_Agent_FE_Mock_김형석_20261202_v0.2.json": "faa97d678fa7cc24d1e3bb0c27df75ad44a1f3d08e070dafae331cffb0df0b79"
+  }
+}

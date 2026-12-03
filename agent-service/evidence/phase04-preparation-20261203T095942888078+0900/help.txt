@@ -1,0 +1,14 @@
+usage: openai_experiment.py [-h] [--mode {prepare,live}]
+                            [--case {all,A-normal,B-missing,C-injection,D-project-failure,D-email-failure}]
+                            [--approve-live]
+
+Approved OpenAI LIVE LLM + MOCK BACKEND experiment; default is preparation
+only.
+
+options:
+  -h, --help            show this help message and exit
+  --mode {prepare,live}
+  --case {all,A-normal,B-missing,C-injection,D-project-failure,D-email-failure}
+                        Run only the selected synthetic case, or all five
+  --approve-live        Only after human approval of the $0.50 experiment
+                        scope

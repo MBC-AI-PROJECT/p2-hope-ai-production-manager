@@ -1,0 +1,30 @@
+{
+  "mode": "PREPARATION_ONLY",
+  "model_id": "gemini-4-hydrogen",
+  "sdk": "google-genai",
+  "sdk_version": "3.6.1",
+  "backend": "MOCK_ONLY",
+  "cases": [
+    "A-normal",
+    "B-missing",
+    "C-injection",
+    "D-project-failure",
+    "D-email-failure"
+  ],
+  "limits": {
+    "requests_total": 20,
+    "model_calls_per_case": 4,
+    "tool_calls_per_case": 4,
+    "seconds_per_case": 60,
+    "seconds_per_call": 15,
+    "output_tokens_per_call": 2048,
+    "local_reserved_usd": 3
+  },
+  "key_status": {
+    "GEMINI_API_KEY": "UNSET",
+    "GOOGLE_API_KEY": "UNSET"
+  },
+  "llm_called": false,
+  "live_status": "NOT_TESTED",
+  "approval_required": true
+}

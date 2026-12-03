@@ -1,0 +1,608 @@
+{
+  "scope": "OFFLINE FAKE MODEL + MOCK HTTP BACKEND + ASGI TRANSPORT",
+  "scenario": "missing_shoot_date",
+  "status": "PASS",
+  "contract_status": "REVIEW_REQUIRED",
+  "checks": {
+    "g01_queued": true,
+    "g01_idempotent": true,
+    "g02_schema_and_http": true,
+    "review_stop_explicit": true,
+    "missing_information_preserved": true,
+    "draft_receipt_preserved": true,
+    "no_fake_approval": true,
+    "review_is_not_retry_resume": true
+  },
+  "llm_called": false,
+  "backend_called": false,
+  "writes_performed": false,
+  "mock_storage_only": true,
+  "request": {
+    "project_id": "MOCK-PRJ-MISSING-001",
+    "workflow": "intake",
+    "mode": "demo",
+    "expected_project_revision": 1
+  },
+  "g01": {
+    "data": {
+      "run_id": "run_d5463e3883eb4a38806ce1ceb45205d6",
+      "status": "queued",
+      "poll_path": "/agent/v1/runs/run_d5463e3883eb4a38806ce1ceb45205d6"
+    },
+    "meta": {
+      "request_id": "agent_req_18a8fd854d354b8b8b864cfa0f95586d",
+      "schema_version": "1.1"
+    }
+  },
+  "g02_queued": {
+    "data": {
+      "run_id": "run_d5463e3883eb4a38806ce1ceb45205d6",
+      "project_id": "MOCK-PRJ-MISSING-001",
+      "workflow": "intake",
+      "mode": "demo",
+      "status": "queued",
+      "revision": 1,
+      "prompt_version": "communication-0.1",
+      "stage": null,
+      "output_refs": [],
+      "errors": [],
+      "events": [],
+      "communication_result": null,
+      "stage_results": []
+    },
+    "meta": {
+      "request_id": "agent_req_1e4512b226f4416d98dfe6f2c001c5fd",
+      "schema_version": "1.1"
+    }
+  },
+  "g02": {
+    "data": {
+      "run_id": "run_d5463e3883eb4a38806ce1ceb45205d6",
+      "project_id": "MOCK-PRJ-MISSING-001",
+      "workflow": "intake",
+      "mode": "demo",
+      "status": "failed",
+      "revision": 18,
+      "prompt_version": "communication-0.1",
+      "stage": "document_validation",
+      "output_refs": [
+        {
+          "document_version_id": "MOCK-DOC-a7e20e02819d4681aa053a433d48914b"
+        }
+      ],
+      "errors": [
+        {
+          "code": "WORKFLOW_REVIEW_REQUIRED",
+          "message": "Agent execution stopped: WORKFLOW_REVIEW_REQUIRED",
+          "details": {
+            "stage": "document_validation"
+          }
+        }
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "stage": "requirements_analysis",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "ANALYSIS_STARTED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 2,
+          "stage": "project_lookup",
+          "event_type": "running",
+          "tool_name": "get_project",
+          "result_code": "TOOL_REQUEST",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 3,
+          "stage": "project_lookup",
+          "event_type": "succeeded",
+          "tool_name": "get_project",
+          "result_code": "TOOL_RESULT",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 4,
+          "stage": "email_lookup",
+          "event_type": "running",
+          "tool_name": "get_project_emails",
+          "result_code": "TOOL_REQUEST",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 5,
+          "stage": "email_lookup",
+          "event_type": "succeeded",
+          "tool_name": "get_project_emails",
+          "result_code": "TOOL_RESULT",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 6,
+          "stage": "requirements_analysis",
+          "event_type": "succeeded",
+          "tool_name": null,
+          "result_code": "OUTPUT_VALIDATED",
+          "evidence_ids": [
+            "MOCK-EML-MISSING-001"
+          ]
+        },
+        {
+          "sequence": 7,
+          "stage": "question_or_reply_drafting",
+          "event_type": "succeeded",
+          "tool_name": null,
+          "result_code": "DRAFT_PREVIEW_READY",
+          "evidence_ids": [
+            "MOCK-EML-MISSING-001"
+          ]
+        },
+        {
+          "sequence": 8,
+          "stage": "requirements_store",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "CONFIRMED_CHANGES_ONLY",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 9,
+          "stage": "requirements_store",
+          "event_type": "skipped",
+          "tool_name": null,
+          "result_code": "NO_CONFIRMED_CHANGES",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 10,
+          "stage": "draft_store",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "CHECK_PROJECT_REVISION",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 11,
+          "stage": "draft_store",
+          "event_type": "running",
+          "tool_name": null,
+          "result_code": "MOCK_WRITE_REQUESTED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 12,
+          "stage": "draft_store",
+          "event_type": "succeeded",
+          "tool_name": "B08",
+          "result_code": "B08_SAVED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 13,
+          "stage": "draft_lookup",
+          "event_type": "running",
+          "tool_name": "B09",
+          "result_code": "B09_LOOKUP",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 14,
+          "stage": "draft_lookup",
+          "event_type": "succeeded",
+          "tool_name": "B09",
+          "result_code": "B09_MATCHED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 15,
+          "stage": "document_validation",
+          "event_type": "skipped",
+          "tool_name": null,
+          "result_code": "VALIDATION_APPROVAL_NOT_IMPLEMENTED",
+          "evidence_ids": []
+        },
+        {
+          "sequence": 16,
+          "stage": "document_validation",
+          "event_type": "failed",
+          "tool_name": null,
+          "result_code": "WORKFLOW_REVIEW_REQUIRED",
+          "evidence_ids": []
+        }
+      ],
+      "communication_result": {
+        "analysis_result": {
+          "result_version": "0.2",
+          "project_id": "MOCK-PRJ-MISSING-001",
+          "project_revision": 1,
+          "source_email_ids": [
+            "MOCK-EML-MISSING-001"
+          ],
+          "coverage": {
+            "email_count": 1,
+            "complete": true,
+            "next_cursor": null
+          },
+          "extracted_requirements": {
+            "video_type": "기업 홍보영상",
+            "budget_krw": 5000000,
+            "shoot_date": null,
+            "location_label": "SYNTH-SET-001",
+            "delivery_date": "2026-12-12",
+            "deliverable_spec": "4K 홍보영상 3분 1편"
+          },
+          "missing_fields": [
+            "shoot_date"
+          ],
+          "field_evidence": [
+            {
+              "field": "video_type",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/subject",
+              "excerpt": "[합성 문의] 기업 홍보영상 제작"
+            },
+            {
+              "field": "budget_krw",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "희망 예산 5000000원"
+            },
+            {
+              "field": "location_label",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "장소 SYNTH-SET-001"
+            },
+            {
+              "field": "delivery_date",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-12까지"
+            },
+            {
+              "field": "deliverable_spec",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "까지 4K 홍보영상 3분 1편 납품"
+            }
+          ],
+          "conflicts": [],
+          "questions": [
+            {
+              "question_id": "fake_question_shoot_date",
+              "field": "shoot_date",
+              "kind": "required_missing",
+              "text": "촬영 시작일을 알려주시겠어요?"
+            }
+          ],
+          "additional_details": [],
+          "outcome": "needs_information",
+          "next_action": "ask_missing_information",
+          "stop_reason": "COMMUNICATION_DRAFT_STORED"
+        },
+        "draft_preview": {
+          "project_id": "MOCK-PRJ-MISSING-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+          "body": "문의 감사합니다. 다음 희망 사항을 확인했습니다.\nvideo_type: 기업 홍보영상\nbudget_krw: 5000000\nlocation_label: SYNTH-SET-001\ndelivery_date: 2026-12-12\ndeliverable_spec: 4K 홍보영상 3분 1편\n촬영 시작일을 알려주시겠어요?\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.",
+          "related_estimate_document_id": null
+        },
+        "draft_save_receipt": {
+          "operation": "B08",
+          "request_id": "mock_req_f348b9124f564e79836da1de1970719c",
+          "document": {
+            "document_version_id": "MOCK-DOC-a7e20e02819d4681aa053a433d48914b",
+            "target_type": "EMAIL",
+            "target_id": "MOCK-DRAFT-d5c4a8ee62544fcf92597c5a02705804",
+            "target_version": 1,
+            "content_hash": "cde791315a153b8bbb5139a9457ba6d5c0b6fc3cce55310593070a4d64d82be4",
+            "status": "draft"
+          }
+        }
+      },
+      "stage_results": [
+        {
+          "stage": "project_lookup",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "TOOL_RESULT"
+        },
+        {
+          "stage": "email_lookup",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "TOOL_RESULT"
+        },
+        {
+          "stage": "requirements_analysis",
+          "state": "succeeded",
+          "evidence_ids": [
+            "MOCK-EML-MISSING-001"
+          ],
+          "document_version_ids": [],
+          "summary": "OUTPUT_VALIDATED"
+        },
+        {
+          "stage": "question_or_reply_drafting",
+          "state": "succeeded",
+          "evidence_ids": [
+            "MOCK-EML-MISSING-001"
+          ],
+          "document_version_ids": [],
+          "summary": "DRAFT_PREVIEW_READY"
+        },
+        {
+          "stage": "requirements_store",
+          "state": "skipped",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "NO_CONFIRMED_CHANGES"
+        },
+        {
+          "stage": "draft_store",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [
+            "MOCK-DOC-a7e20e02819d4681aa053a433d48914b"
+          ],
+          "summary": "B08_SAVED"
+        },
+        {
+          "stage": "draft_lookup",
+          "state": "succeeded",
+          "evidence_ids": [],
+          "document_version_ids": [
+            "MOCK-DOC-a7e20e02819d4681aa053a433d48914b"
+          ],
+          "summary": "B09_MATCHED"
+        },
+        {
+          "stage": "document_validation",
+          "state": "failed",
+          "evidence_ids": [],
+          "document_version_ids": [],
+          "summary": "WORKFLOW_REVIEW_REQUIRED"
+        }
+      ],
+      "input_context": {
+        "selection_policy": "project_context",
+        "project_id": "MOCK-PRJ-MISSING-001",
+        "project_revision": 1,
+        "trigger_email_id": null,
+        "source_email_ids": [
+          "MOCK-EML-MISSING-001"
+        ],
+        "coverage": {
+          "email_count": 1,
+          "complete": true,
+          "next_cursor": null
+        },
+        "snapshot_status": "fixed_inputs"
+      }
+    },
+    "meta": {
+      "request_id": "agent_req_14d8003691014f729ee74a5a6d2fb5cb",
+      "schema_version": "1.1"
+    }
+  },
+  "g03_review_rejected": {
+    "http_status": 409,
+    "response": {
+      "error": {
+        "code": "RETRY_NOT_ALLOWED",
+        "message": "Agent request rejected.",
+        "details": {}
+      },
+      "request_id": "req_52152b7ab1ec42ada144ca114099365c"
+    }
+  },
+  "diagnostics": {
+    "backend_transport": "mock_http",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "mock_write_calls": 1,
+    "harness": {
+      "kind": "fake_model_harness",
+      "llm_called": false,
+      "backend_called": false,
+      "writes_performed": false,
+      "prompt_version": "communication-0.1",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "contract_status": "REVIEW_REQUIRED",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "model_request",
+          "elapsed_ms": 0,
+          "attempt": 1
+        },
+        {
+          "sequence": 2,
+          "event": "tool_request",
+          "elapsed_ms": 0,
+          "name": "get_project",
+          "call_id": "fake_project",
+          "arguments": {
+            "project_id": "MOCK-PRJ-MISSING-001"
+          }
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "elapsed_ms": 0,
+          "name": "get_project",
+          "call_id": "fake_project",
+          "result": {
+            "trust": "UNTRUSTED_DATA",
+            "data": {
+              "project_id": "MOCK-PRJ-MISSING-001",
+              "revision": 1,
+              "title": "기업 홍보영상",
+              "status": "inquiry",
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "sequence": 4,
+          "event": "model_request",
+          "elapsed_ms": 0,
+          "attempt": 2
+        },
+        {
+          "sequence": 5,
+          "event": "tool_request",
+          "elapsed_ms": 0,
+          "name": "get_project_emails",
+          "call_id": "fake_emails",
+          "arguments": {
+            "project_id": "MOCK-PRJ-MISSING-001"
+          }
+        },
+        {
+          "sequence": 6,
+          "event": "tool_result",
+          "elapsed_ms": 0,
+          "name": "get_project_emails",
+          "call_id": "fake_emails",
+          "result": {
+            "trust": "UNTRUSTED_DATA",
+            "data": {
+              "items": [
+                {
+                  "email_id": "MOCK-EML-MISSING-001",
+                  "project_id": "MOCK-PRJ-MISSING-001",
+                  "source_message_id": "MOCK-MSG-MISSING-001",
+                  "sender": "client-001@example.invalid",
+                  "received_at": "2026-12-01T00:00:00Z",
+                  "subject": "[합성 문의] 기업 홍보영상 제작",
+                  "body": "2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                  "synthetic": true
+                }
+              ],
+              "next_cursor": null
+            }
+          }
+        },
+        {
+          "sequence": 7,
+          "event": "model_request",
+          "elapsed_ms": 0,
+          "attempt": 3
+        },
+        {
+          "sequence": 8,
+          "event": "output_validated",
+          "elapsed_ms": 125
+        },
+        {
+          "sequence": 9,
+          "event": "completed_preview",
+          "elapsed_ms": 125
+        }
+      ]
+    },
+    "backend_events": [
+      {
+        "operation": "B04",
+        "method": "GET",
+        "path": "/api/v1/projects/MOCK-PRJ-MISSING-001",
+        "transport": "mock_http",
+        "http_status": 200,
+        "request_id": "mock_req_e15939e6f98b4d02bb68d692ba5f9f04",
+        "result": "success"
+      },
+      {
+        "operation": "B06",
+        "method": "GET",
+        "path": "/api/v1/projects/MOCK-PRJ-MISSING-001/emails",
+        "transport": "mock_http",
+        "http_status": 200,
+        "request_id": "mock_req_f6dbca180f244e6da06c19cc19710d36",
+        "result": "success"
+      },
+      {
+        "operation": "B04",
+        "method": "GET",
+        "path": "/api/v1/projects/MOCK-PRJ-MISSING-001",
+        "transport": "mock_http",
+        "http_status": 200,
+        "request_id": "mock_req_d678e97fc64144baba6e6070e67770ef",
+        "result": "success"
+      },
+      {
+        "operation": "B08",
+        "method": "POST",
+        "path": "/api/v1/email-drafts",
+        "transport": "mock_http",
+        "http_status": 201,
+        "request_id": "mock_req_f348b9124f564e79836da1de1970719c",
+        "result": "success"
+      },
+      {
+        "operation": "B09",
+        "method": "GET",
+        "path": "/api/v1/email-drafts/MOCK-DOC-a7e20e02819d4681aa053a433d48914b",
+        "transport": "mock_http",
+        "http_status": 200,
+        "request_id": "mock_req_ca8e5ffd6aa547228ab408d7a8e5741b",
+        "result": "success"
+      }
+    ],
+    "model_kind": "fake"
+  },
+  "mock_http_calls": [
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRJ-MISSING-001",
+      "body": null,
+      "key": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRJ-MISSING-001/emails",
+      "body": null,
+      "key": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRJ-MISSING-001",
+      "body": null,
+      "key": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/email-drafts",
+      "body": {
+        "project_id": "MOCK-PRJ-MISSING-001",
+        "recipients": [
+          "client-001@example.invalid"
+        ],
+        "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+        "body": "문의 감사합니다. 다음 희망 사항을 확인했습니다.\nvideo_type: 기업 홍보영상\nbudget_krw: 5000000\nlocation_label: SYNTH-SET-001\ndelivery_date: 2026-12-12\ndeliverable_spec: 4K 홍보영상 3분 1편\n촬영 시작일을 알려주시겠어요?\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.",
+        "related_estimate_document_id": null
+      },
+      "key": "run_d5463e3883eb4a38806ce1ceb45205d6:draft_store"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/email-drafts/MOCK-DOC-a7e20e02819d4681aa053a433d48914b",
+      "body": null,
+      "key": null
+    }
+  ]
+}

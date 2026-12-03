@@ -1,0 +1,71 @@
+{
+  "scope": "OFFLINE CAPABILITY AUDIT; unchanged Fake Model + Mock Backend + current v0.2 proposal schemas",
+  "command": ".venv/Scripts/python.exe -B evidence\\human-clarification-20261203T1121460653644+0900\\check.py",
+  "audit_status": "PASS",
+  "contract_status": "REVIEW_REQUIRED",
+  "input": "서울 공연 촬영 견적 부탁드립니다.",
+  "project_id": "MOCK-PERFORMANCE-001",
+  "email_id": "MOCK-PERFORMANCE-EMAIL-001",
+  "run_status": "PASS",
+  "input_isolation": "PASS",
+  "llm_called": false,
+  "backend_called": false,
+  "writes_performed": false,
+  "fake_model_calls": 3,
+  "mock_tool_calls": 2,
+  "extracted_requirements": {
+    "video_type": null,
+    "budget_krw": null,
+    "shoot_date": null,
+    "location_label": null,
+    "delivery_date": null,
+    "deliverable_spec": null
+  },
+  "missing_fields": [
+    "video_type",
+    "budget_krw",
+    "shoot_date",
+    "location_label",
+    "delivery_date",
+    "deliverable_spec"
+  ],
+  "question_count": 6,
+  "field_evidence_count": 0,
+  "additional_details_count": 0,
+  "extraction_quality": "FAIL",
+  "quality_note": "Human-readable Seoul/performance filming are missed by fixed-syntax regex. Schema-valid output is not successful language understanding.",
+  "playback_raw_input_error": "FIXTURE_INVALID",
+  "new_scenario_key_error": "INVALID_INPUT",
+  "required_information_scope": [
+    "video_type",
+    "budget_krw",
+    "shoot_date",
+    "location_label",
+    "delivery_date",
+    "deliverable_spec"
+  ],
+  "rehearsal_question_display_schema": "PASS",
+  "rehearsal_question_generated_by_fake": false,
+  "question_reason_and_answer": "REVIEW_REQUIRED",
+  "structured_rehearsal_and_operator_evidence": "REVIEW_REQUIRED",
+  "schema_probes": {
+    "count": 9,
+    "passed": 9
+  },
+  "existing_missing_fields_preserved_in_readonly_probes": "PASS",
+  "answer_processing_or_resume": "NOT_TESTED",
+  "approval_state": "not_requested",
+  "fake_source_email_id_created": false,
+  "g03_retry_used": false,
+  "production_files_changed": false,
+  "regression_suite": "NOT_TESTED_THIS_TASK; prior 111 PASS evidence preserved, no runtime changes",
+  "actual_llm_quality": "NOT_TESTED",
+  "backend_save_resume": "NOT_TESTED",
+  "source_sha256": {
+    "communication_agent.py": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+    "communication_harness.py": "702192e3087492a5b1b96a177ad4fc900d110e2aa77c152d2be546867f3ae606",
+    "harness_context.py": "5c4dfbfca1104e121b6ddd12b796c50cd65ec5f23a6c90347927c9e18d484626",
+    "model_adapter.py": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+    "prompts/communication_v0.1.md": "8a19dc2f03a0237e67db9bbc79ab4a85a51b30aee53b86f0bd2fe62e9a8d969f"
+  }
+}

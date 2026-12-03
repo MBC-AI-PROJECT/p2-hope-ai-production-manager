@@ -1,0 +1,35 @@
+﻿{
+    "commands":  [
+                     {
+                         "command":  ".venv/Scripts/python.exe -m pip --isolated install --disable-pip-version-check --index-url https://pypi.org/simple \u0027uvicorn==0.55.0\u0027",
+                         "existing_packages_changed":  [
+
+                                                       ],
+                         "installed":  [
+                                           "uvicorn==0.55.0",
+                                           "click==8.5.1"
+                                       ],
+                         "exit_code":  0
+                     },
+                     {
+                         "output":  "No broken requirements found.",
+                         "command":  ".venv/Scripts/python.exe -m pip --isolated check",
+                         "exit_code":  0
+                     }
+                 ],
+    "versions":  {
+                     "python":  "3.12.10",
+                     "openai":  "3.62.2",
+                     "google-genai":  "3.6.1",
+                     "httpx2":  "2.17.0",
+                     "jsonschema":  "4.25.1",
+                     "pydantic":  "2.14.4",
+                     "uvicorn":  "0.55.0",
+                     "click":  "8.5.1"
+                 },
+    "api_keys_read":  false,
+    "env_files_read":  false,
+    "paid_model_calls":  0,
+    "backend_writes":  0,
+    "common_contract_changed":  false
+}

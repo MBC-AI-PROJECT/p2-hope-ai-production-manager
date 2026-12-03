@@ -1,0 +1,846 @@
+﻿[
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\regression.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\dependencies.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\b-missing-approval-20261203T1250517475347+0900\\preparation.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\help.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\preservation-before.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\check.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\regression.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\prompts\\communication_v0.1.md",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\schema-probes.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-live-20261203T121151393489+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\requirements.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\gemini_experiment.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\model_adapter.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-live-20261203T121151393489+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\communication_harness.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\live-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\dependencies.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\fake-result.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "docs\\communication-agent\\P2_AI_Communication_Agent_FE_Handover_김형석_20261202_v0.2.md",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\verify_harness.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\saved-data-envelope.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\dependencies.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\api_reachability.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\verify_gemini.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_openai_selection.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\preservation-after.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\firewall-profiles.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\regression.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\preservation-before.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\normal-prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\harness_context.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_gemini_adapter.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "docs\\communication-agent\\P2_AI_Communication_Agent_FE_Mock_김형석_20261202_v0.2.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_openai_evidence.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\tool-results.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-live-20261203T104950763301+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\DEVELOPMENT_LOG_2026-12-02.md",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\source-email.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\regression.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\model-contexts.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\communication_agent.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\normal-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\fake-harness.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\day03-live-verification-20261203T100803666130+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\connection_probe.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_harness.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\verify_openai.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\final-structured-output.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\fake-harness.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_gemini_integration.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\dependencies.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\preservation-after.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-live-20261203T125840768452+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_openai_diagnostics.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\fake-harness.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\comparison.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\verify_mock.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\fake-harness.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173205+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\regression.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\requirements-lock.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\api-reachability.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\regression.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_openai_transport.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\day03-live-verification-20261203T100803666130+0900\\help.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\not-found.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173155345850+0900\\live-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\preservation-after.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\openai_experiment.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\live-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\openai_adapter.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173155+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\clarification-expectation-PROPOSAL-ONLY.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\live-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\firewall-proxy.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-live-20261203T104950763301+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\human-clarification-20261203T1121460653644+0900\\preservation-before.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-offline-20261202T173520868900+0900\\live-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\A-normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "docs\\communication-agent\\P2_AI_Communication_Agent_FE_API_Contract_김형석_20261202_v0.2.md",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-live-20261203T125840768452+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\error-diagnosis-20261203T1103088154387+0900\\connection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\B-missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\dependencies.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase04-preparation-20261203T095942888078+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\fake-harness.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T110718696406+0900\\prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T180909+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T165448+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T173531+0900\\C-injection.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T110739+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\normal.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T095859183809+0900\\live-unapproved.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T095926+0900\\D-project-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T171108+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261203T100706+0900\\report.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_communication.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_openai_adapter.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T100646+0900\\future-rejected.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\gemini_adapter.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\missing.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\first-live-quality-review-20261203T1215059473445+0900\\verification.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\fake-harness.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T171107+0900\\D-email-failure.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\missing-input.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T095859+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\day03-live-verification-20261203T100803666130+0900\\normal-prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\tests\\test_openai_experiment.py",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261203T100646161097+0900\\prepare.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261202T173521+0900\\unittest.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\20261203T110718+0900\\invalid.json",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase03-openai-offline-20261202T180909347895+0900\\dependencies.txt",
+        "unchanged":  true
+    },
+    {
+        "path":  "agent-service\\evidence\\phase02-20261202T180924+0900\\report.json",
+        "unchanged":  true
+    }
+]

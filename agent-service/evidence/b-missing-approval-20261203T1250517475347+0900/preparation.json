@@ -1,0 +1,64 @@
+﻿{
+    "scope":  "USER APPROVAL AND COMMAND PREPARATION ONLY; not a LIVE execution report",
+    "date":  "2026-12-03",
+    "branch":  "feature/ai-communication-mock",
+    "selected_case":  "B-missing",
+    "project_id":  "MOCK-PRJ-MISSING-001",
+    "email_id":  "MOCK-EML-MISSING-001",
+    "execution_actor":  "USER in existing key-configured PowerShell",
+    "user_paid_approval":  true,
+    "codex_model_execution_authorized":  false,
+    "live_status":  "NOT_TESTED",
+    "model_id":  "gpt-6.1-terra",
+    "service_tier":  "default",
+    "limits":  {
+                   "model_requests":  4,
+                   "tool_calls":  4,
+                   "total_seconds":  60,
+                   "call_seconds":  15,
+                   "output_tokens":  2048,
+                   "sdk_retries":  0,
+                   "local_reserved_budget_usd":  0.5
+               },
+    "command":  ".venv/Scripts/python.exe -B openai_experiment.py --mode live --case B-missing --approve-live",
+    "estimate":  {
+                     "basis":  "Existing adapter pricing constants, illustrative token assumption, not measured B-missing cost",
+                     "assumed_input_tokens":  6000,
+                     "assumed_output_tokens_including_reasoning":  1000,
+                     "input_usd_per_million":  1,
+                     "output_usd_per_million":  5,
+                     "estimated_usd":  0.011
+                 },
+    "prior_charge_status":  {
+                                "first_failure":  {
+                                                      "evidence":  "phase03-openai-live-20261203T104950763301+0900",
+                                                      "usage_complete":  false,
+                                                      "unknown_charge":  true,
+                                                      "reserved_usd":  0.031798,
+                                                      "note":  "Recorded estimated_usd=0 does not establish zero charge"
+                                                  },
+                                "normal_success":  {
+                                                       "evidence":  "phase03-openai-live-20261203T121151393489+0900",
+                                                       "usage_complete":  true,
+                                                       "unknown_charge":  false,
+                                                       "estimated_usd":  0.008528
+                                                   },
+                                "provider_billing_ledger":  "NOT_TESTED"
+                            },
+    "preservation":  {
+                         "agent_code_changed":  false,
+                         "prompt_changed":  false,
+                         "tests_repeated":  false,
+                         "installation_performed":  false,
+                         "key_or_env_body_read":  false
+                     },
+    "output_review_status":  "NOT_TESTED; wait for user-created timestamp evidence",
+    "codex_llm_calls":  0,
+    "backend_calls":  0,
+    "db_writes":  0,
+    "notes":  [
+                  "Only B-missing is authorized; no automatic expansion or retry.",
+                  "The local budget is per CLI run and does not settle previous unknown charges.",
+                  "Optional question policy remains for joint review."
+              ]
+}

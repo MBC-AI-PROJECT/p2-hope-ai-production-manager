@@ -1,0 +1,102 @@
+.\.venv\Scripts\python.exe : test_exact_defaults_and_supported_options (test_agent_server.CLIArgumentTests.test_exact_d
+efaults_and_supported_options) ... ok
+위치 줄:2 문자:1
++ .\.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_a ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_exact_defa...options) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_invalid_ports_rejected (test_agent_server.CLIArgumentTests.test_invalid_ports_rejected) ... ok
+test_capacity_is_bounded_and_replay_survives_full_store (test_agent_server.ServerTests.test_capacity_is_bounded_and_rep
+lay_survives_full_store) ... Executing <Task pending name='Task-2' coro=<ServerTests.test_capacity_is_bounded_and_repla
+y_survives_full_store() running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope
+-ai-production-manager\agent-service\tests\test_agent_server.py:107> wait_for=<Future pending cb=[Task.task_wakeup()] c
+reated at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=[_run_until_complete_c
+b() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppDa
+ta\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.172 seconds
+Executing <Task pending name='Task-2' coro=<ServerTests.test_capacity_is_bounded_and_replay_survives_full_store() runni
+ng at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-
+service\tests\test_agent_server.py:120> wait_for=<Task cancelling name='offline-agent-worker' coro=<QueuedAgentService.
+_work() running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-m
+anager\agent-service\agent_server.py:57> wait_for=<Future cancelled created at C:\Users\EZ\AppData\Local\Programs\Pytho
+n\Python312\Lib\asyncio\base_events.py:448> cb=[Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Pytho
+n\Python312\Lib\asyncio\tasks.py:420> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python3
+12\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.p
+y:100> took 0.375 seconds
+ok
+test_concurrent_start_replays_execute_once_and_poll_preserves_receipt (test_agent_server.ServerTests.test_concurrent_st
+art_replays_execute_once_and_poll_preserves_receipt) ... Executing <Task finished name='Task-10' coro=<AsyncClient.post
+() done, defined at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-
+manager\agent-service\.venv\Lib\site-packages\httpx2\_client.py:2023> result=<Response [202 Accepted]> created at C:\Us
+ers\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:695> took 0.204 seconds
+Executing <Task finished name='Task-12' coro=<AsyncClient.post() done, defined at C:\WORKSPACE\MBC AI ������ ���θ��� PR
+OJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\.venv\Lib\site-packages\httpx2\_cli
+ent.py:2023> result=<Response [202 Accepted]> created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asynci
+o\tasks.py:695> took 0.125 seconds
+Executing <Task pending name='offline-agent-worker' coro=<QueuedAgentService._work() running at C:\WORKSPACE\MBC AI ���
+��� ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\agent_server.py:55> w
+ait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyn
+cio\base_events.py:448> created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:420> took 0
+.266 seconds
+Executing <Task finished name='Task-8' coro=<ServerTests.test_concurrent_start_replays_execute_once_and_poll_preserves_
+receipt() done, defined at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-prod
+uction-manager\agent-service\tests\test_agent_server.py:44> result=None created at C:\Users\EZ\AppData\Local\Programs\P
+ython\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_missing_scenario_is_isolated_and_preserves_unknown_date (test_agent_server.ServerTests.test_missing_scenario_is_is
+olated_and_preserves_unknown_date) ... Executing <Task pending name='Task-18' coro=<ServerTests.test_missing_scenario_i
+s_isolated_and_preserves_unknown_date() running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION
+_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_agent_server.py:65> wait_for=<Future pending cb=[Task.t
+ask_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=[_run_u
+ntil_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:
+\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.156 seconds
+Executing <Task pending name='offline-agent-worker' coro=<QueuedAgentService._work() running at C:\WORKSPACE\MBC AI ���
+��� ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\agent_server.py:55> w
+ait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyn
+cio\base_events.py:448> created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:420> took 0
+.219 seconds
+ok
+test_origin_configuration_rejects_wildcard (test_agent_server.ServerTests.test_origin_configuration_rejects_wildcard) .
+.. ok
+test_requests_require_active_lifespan_and_shutdown_is_final (test_agent_server.ServerTests.test_requests_require_active
+_lifespan_and_shutdown_is_final) ... ok
+test_shutdown_cancels_worker_and_closes_backend (test_agent_server.ServerTests.test_shutdown_cancels_worker_and_closes_
+backend) ... Executing <Task pending name='Task-35' coro=<ServerTests.test_shutdown_cancels_worker_and_closes_backend()
+ running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\
+agent-service\tests\test_agent_server.py:135> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\EZ\A
+ppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=[_run_until_complete_cb() at C:\Users\EZ\AppD
+ata\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Pytho
+n\Python312\Lib\asyncio\runners.py:100> took 0.141 seconds
+ok
+test_transient_retry_schedules_one_child_without_reposting_draft (test_agent_server.ServerTests.test_transient_retry_sc
+hedules_one_child_without_reposting_draft) ... Executing <Task pending name='Task-41' coro=<ServerTests.test_transient_
+retry_schedules_one_child_without_reposting_draft() running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_A
+I_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_agent_server.py:81> wait_for=<Future pendin
+g cb=[Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448
+> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] c
+reated at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.140 seconds
+Executing <Task pending name='offline-agent-worker' coro=<QueuedAgentService._work() running at C:\WORKSPACE\MBC AI ���
+��� ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager\agent-service\agent_server.py:55> w
+ait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyn
+cio\base_events.py:448> created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:420> took 0
+.235 seconds
+Executing <Task pending name='Task-41' coro=<ServerTests.test_transient_retry_schedules_one_child_without_reposting_dra
+ft() running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-mana
+ger\agent-service\tests\test_agent_server.py:90> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\E
+Z\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=[_run_until_complete_cb() at C:\Users\EZ\A
+ppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Py
+thon\Python312\Lib\asyncio\runners.py:100> took 0.265 seconds
+ok
+test_worker_failure_closes_admission_without_logging_exception (test_agent_server.ServerTests.test_worker_failure_close
+s_admission_without_logging_exception) ... Executing <Task pending name='Task-47' coro=<ServerTests.test_worker_failure
+_closes_admission_without_logging_exception() running at C:\WORKSPACE\MBC AI ������ ���θ��� PROJECTS\������Ʈ. 2_AI_PROD
+UCTION_MANAGER\p2-hope-ai-production-manager\agent-service\tests\test_agent_server.py:148> wait_for=<Future pending cb=
+[Task.task_wakeup()] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=
+[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] create
+d at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.141 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.968s
+
+OK

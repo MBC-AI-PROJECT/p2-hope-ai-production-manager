@@ -1,0 +1,208 @@
+{
+  "data": {
+    "source": "mock_analysis_preview",
+    "run": null,
+    "analysis_state": "completed",
+    "analysis_result": {
+      "result_version": "0.2",
+      "project_id": "MOCK-PERFORMANCE-001",
+      "project_revision": 1,
+      "source_email_ids": [
+        "MOCK-PERFORMANCE-EMAIL-001"
+      ],
+      "coverage": {
+        "email_count": 1,
+        "complete": true,
+        "next_cursor": null
+      },
+      "extracted_requirements": {
+        "video_type": null,
+        "budget_krw": null,
+        "shoot_date": null,
+        "location_label": null,
+        "delivery_date": null,
+        "deliverable_spec": null
+      },
+      "missing_fields": [
+        "video_type",
+        "budget_krw",
+        "shoot_date",
+        "location_label",
+        "delivery_date",
+        "deliverable_spec"
+      ],
+      "field_evidence": [],
+      "conflicts": [],
+      "questions": [
+        {
+          "question_id": "fake_question_video_type",
+          "field": "video_type",
+          "kind": "required_missing",
+          "text": "video_type 정보를 알려주세요."
+        },
+        {
+          "question_id": "fake_question_budget_krw",
+          "field": "budget_krw",
+          "kind": "required_missing",
+          "text": "budget_krw 정보를 알려주세요."
+        },
+        {
+          "question_id": "fake_question_shoot_date",
+          "field": "shoot_date",
+          "kind": "required_missing",
+          "text": "촬영 시작일을 알려주시겠어요?"
+        },
+        {
+          "question_id": "fake_question_location_label",
+          "field": "location_label",
+          "kind": "required_missing",
+          "text": "location_label 정보를 알려주세요."
+        },
+        {
+          "question_id": "fake_question_delivery_date",
+          "field": "delivery_date",
+          "kind": "required_missing",
+          "text": "delivery_date 정보를 알려주세요."
+        },
+        {
+          "question_id": "fake_question_deliverable_spec",
+          "field": "deliverable_spec",
+          "kind": "required_missing",
+          "text": "deliverable_spec 정보를 알려주세요."
+        }
+      ],
+      "additional_details": [],
+      "outcome": "needs_information",
+      "next_action": "ask_missing_information",
+      "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+    },
+    "draft_preview": {
+      "project_id": "MOCK-PERFORMANCE-001",
+      "recipients": [
+        "performance-test@example.invalid"
+      ],
+      "subject": "Re: [합성 문의]",
+      "body": "문의 감사합니다. 다음 희망 사항을 확인했습니다.\n\nvideo_type 정보를 알려주세요.\nbudget_krw 정보를 알려주세요.\n촬영 시작일을 알려주시겠어요?\nlocation_label 정보를 알려주세요.\ndelivery_date 정보를 알려주세요.\ndeliverable_spec 정보를 알려주세요.\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.",
+      "related_estimate_document_id": null
+    },
+    "draft_persistence": {
+      "state": "not_saved",
+      "document_ref": null
+    },
+    "document_validation": {
+      "state": "not_requested",
+      "validation_id": null
+    },
+    "human_approval": {
+      "state": "not_requested",
+      "approval_id": null
+    },
+    "sending": {
+      "state": "not_requested",
+      "send_record_id": null
+    },
+    "activity": []
+  },
+  "execution": {
+    "kind": "fake_model_harness",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 0,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "arguments": {
+          "project_id": "MOCK-PERFORMANCE-001"
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "tool_result",
+        "elapsed_ms": 16,
+        "name": "get_project",
+        "call_id": "fake_project",
+        "result": {
+          "trust": "UNTRUSTED_DATA",
+          "data": {
+            "project_id": "MOCK-PERFORMANCE-001",
+            "revision": 1,
+            "title": "독립 합성 문의",
+            "status": "inquiry",
+            "synthetic": true
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "event": "model_request",
+        "elapsed_ms": 16,
+        "attempt": 2
+      },
+      {
+        "sequence": 5,
+        "event": "tool_request",
+        "elapsed_ms": 16,
+        "name": "get_project_emails",
+        "call_id": "fake_emails",
+        "arguments": {
+          "project_id": "MOCK-PERFORMANCE-001"
+        }
+      },
+      {
+        "sequence": 6,
+        "event": "tool_result",
+        "elapsed_ms": 16,
+        "name": "get_project_emails",
+        "call_id": "fake_emails",
+        "result": {
+          "trust": "UNTRUSTED_DATA",
+          "data": {
+            "items": [
+              {
+                "email_id": "MOCK-PERFORMANCE-EMAIL-001",
+                "project_id": "MOCK-PERFORMANCE-001",
+                "source_message_id": "SYNTH-PERFORMANCE-MSG-001",
+                "sender": "performance-test@example.invalid",
+                "received_at": "2026-12-03T00:00:00Z",
+                "subject": "[합성 문의]",
+                "body": "서울 공연 촬영 견적 부탁드립니다.",
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          }
+        }
+      },
+      {
+        "sequence": 7,
+        "event": "model_request",
+        "elapsed_ms": 16,
+        "attempt": 3
+      },
+      {
+        "sequence": 8,
+        "event": "output_validated",
+        "elapsed_ms": 125
+      },
+      {
+        "sequence": 9,
+        "event": "completed_preview",
+        "elapsed_ms": 125
+      }
+    ]
+  }
+}

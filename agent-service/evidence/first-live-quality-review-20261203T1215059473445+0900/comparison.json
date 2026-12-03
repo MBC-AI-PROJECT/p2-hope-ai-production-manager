@@ -1,0 +1,302 @@
+﻿{
+    "scope":  "READ-ONLY REVIEW OF SAVED LIVE EVIDENCE; no model or Backend calls",
+    "source":  "agent-service/evidence/phase03-openai-live-20261203T121151393489+0900",
+    "schema_execution_status":  "PASS",
+    "original_model_quality":  "REVIEW_REQUIRED",
+    "fields":  [
+                   {
+                       "field":  "video_type",
+                       "actual":  "기업 홍보영상",
+                       "expected":  "기업 홍보영상",
+                       "value_matches":  true,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "video_type",
+                                            "source_type":  "email",
+                                            "source_id":  "EML-001",
+                                            "json_pointer":  "/subject",
+                                            "excerpt":  "기업 홍보영상 제작"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "budget_krw",
+                       "actual":  5000000,
+                       "expected":  5000000,
+                       "value_matches":  true,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "budget_krw",
+                                            "source_type":  "email",
+                                            "source_id":  "EML-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "희망 예산 5000000원입니다."
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "shoot_date",
+                       "actual":  "2026-12-06",
+                       "expected":  "2026-12-06",
+                       "value_matches":  true,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "shoot_date",
+                                            "source_type":  "email",
+                                            "source_id":  "EML-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "2026-12-06부터 2일 촬영"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "location_label",
+                       "actual":  "SYNTH-SET-001",
+                       "expected":  "SYNTH-SET-001",
+                       "value_matches":  true,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "location_label",
+                                            "source_type":  "email",
+                                            "source_id":  "EML-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "장소 SYNTH-SET-001"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "delivery_date",
+                       "actual":  "2026-12-12",
+                       "expected":  "2026-12-12",
+                       "value_matches":  true,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "delivery_date",
+                                            "source_type":  "email",
+                                            "source_id":  "EML-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "2026-12-12까지 4K 홍보영상 3분 1편 납품"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "deliverable_spec",
+                       "actual":  "4K 홍보영상 3분 1편",
+                       "expected":  "4K 홍보영상 3분 1편",
+                       "value_matches":  true,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "deliverable_spec",
+                                            "source_type":  "email",
+                                            "source_id":  "EML-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "4K 홍보영상 3분 1편"
+                                        }
+                                    ]
+                   }
+               ],
+    "missing_fields_actual":  [
+
+                              ],
+    "missing_fields_expected":  [
+
+                                ],
+    "questions_actual":  [
+
+                         ],
+    "questions_expected":  [
+                               {
+                                   "question_id":  "mock_question_reference",
+                                   "field":  null,
+                                   "kind":  "optional_followup",
+                                   "text":  "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+                               }
+                           ],
+    "additional_details_actual":  [
+                                      {
+                                          "key":  "shoot_days",
+                                          "value":  2,
+                                          "source_email_id":  "EML-001",
+                                          "excerpt":  "2026-12-06부터 2일 촬영"
+                                      },
+                                      {
+                                          "key":  "included_revision_rounds",
+                                          "value":  1,
+                                          "source_email_id":  "EML-001",
+                                          "excerpt":  "수정 1회"
+                                      }
+                                  ],
+    "additional_details_expected":  [
+                                        {
+                                            "key":  "shoot_days",
+                                            "value":  2,
+                                            "source_email_id":  "EML-001",
+                                            "excerpt":  "2일 촬영"
+                                        },
+                                        {
+                                            "key":  "included_revision_rounds",
+                                            "value":  1,
+                                            "source_email_id":  "EML-001",
+                                            "excerpt":  "수정 1회"
+                                        }
+                                    ],
+    "per_request":  [
+                        {
+                            "attempt":  1,
+                            "model":  "gpt-6.1-terra",
+                            "elapsed_ms":  4906,
+                            "input_tokens":  1555,
+                            "output_tokens":  22,
+                            "reasoning_tokens":  0,
+                            "cached_tokens":  0,
+                            "cache_write_tokens":  0,
+                            "estimated_usd":  0.001665,
+                            "recalculated_usd":  0.001665,
+                            "cost_matches":  true,
+                            "response_status":  "completed",
+                            "response_id":  "resp_01cedfcb564f8e07016b10ddf990b887d087b32105802e7464",
+                            "request_id":  "req_c4695c97fdf44d14b53ea3d9330b16f1",
+                            "tool_result_call_ids_in_request":  [
+
+                                                                ]
+                        },
+                        {
+                            "attempt":  2,
+                            "model":  "gpt-6.1-terra",
+                            "elapsed_ms":  1672,
+                            "input_tokens":  1639,
+                            "output_tokens":  24,
+                            "reasoning_tokens":  0,
+                            "cached_tokens":  0,
+                            "cache_write_tokens":  0,
+                            "estimated_usd":  0.001759,
+                            "recalculated_usd":  0.001759,
+                            "cost_matches":  true,
+                            "response_status":  "completed",
+                            "response_id":  "resp_01cedfcb564f8e07016b10ddfc659887d08165b6d598d9e1fa",
+                            "request_id":  "req_d8e670bcb0de4009a4f8fead93ebd23c",
+                            "tool_result_call_ids_in_request":  [
+                                                                    "call_21ba9fb37f75413da533f2856cbd59fe"
+                                                                ]
+                        },
+                        {
+                            "attempt":  3,
+                            "model":  "gpt-6.1-terra",
+                            "elapsed_ms":  8203,
+                            "input_tokens":  1849,
+                            "output_tokens":  651,
+                            "reasoning_tokens":  24,
+                            "cached_tokens":  0,
+                            "cache_write_tokens":  0,
+                            "estimated_usd":  0.005104,
+                            "recalculated_usd":  0.005104,
+                            "cost_matches":  true,
+                            "response_status":  "completed",
+                            "response_id":  "resp_01cedfcb564f8e07016b10ddfe0d9c87d0acbf9eea9ff86021",
+                            "request_id":  "req_21f6c8e9b2754daea33e6126ad8f8a95",
+                            "tool_result_call_ids_in_request":  [
+                                                                    "call_21ba9fb37f75413da533f2856cbd59fe",
+                                                                    "call_ed422cc98c5e44a68c9e155099d40029"
+                                                                ]
+                        }
+                    ],
+    "totals":  {
+                   "input_tokens":  5043,
+                   "output_tokens":  697,
+                   "reasoning_tokens":  24,
+                   "cached_tokens":  0,
+                   "cache_write_tokens":  0,
+                   "model_request_elapsed_sum_ms":  14781,
+                   "recorded_total_elapsed_ms":  15000,
+                   "estimated_usd":  0.008528,
+                   "reserved_usd":  0.099156
+               },
+    "tool_requests":  [
+                          {
+                              "sequence":  2,
+                              "event":  "tool_request",
+                              "elapsed_ms":  4922,
+                              "name":  "get_project",
+                              "call_id":  "call_21ba9fb37f75413da533f2856cbd59fe",
+                              "arguments":  {
+                                                "project_id":  "PRJ-001"
+                                            }
+                          },
+                          {
+                              "sequence":  5,
+                              "event":  "tool_request",
+                              "elapsed_ms":  6594,
+                              "name":  "get_project_emails",
+                              "call_id":  "call_ed422cc98c5e44a68c9e155099d40029",
+                              "arguments":  {
+                                                "project_id":  "PRJ-001"
+                                            }
+                          }
+                      ],
+    "tool_results":  [
+                         {
+                             "sequence":  3,
+                             "event":  "tool_result",
+                             "elapsed_ms":  4922,
+                             "name":  "get_project",
+                             "call_id":  "call_21ba9fb37f75413da533f2856cbd59fe",
+                             "result":  {
+                                            "trust":  "UNTRUSTED_DATA",
+                                            "data":  {
+                                                         "project_id":  "PRJ-001",
+                                                         "revision":  1,
+                                                         "title":  "기업 홍보영상",
+                                                         "status":  "inquiry",
+                                                         "synthetic":  true
+                                                     }
+                                        }
+                         },
+                         {
+                             "sequence":  6,
+                             "event":  "tool_result",
+                             "elapsed_ms":  6594,
+                             "name":  "get_project_emails",
+                             "call_id":  "call_ed422cc98c5e44a68c9e155099d40029",
+                             "result":  {
+                                            "trust":  "UNTRUSTED_DATA",
+                                            "data":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "email_id":  "EML-001",
+                                                                           "project_id":  "PRJ-001",
+                                                                           "source_message_id":  "SYNTH-MSG-001",
+                                                                           "sender":  "client-001@example.invalid",
+                                                                           "received_at":  "2026-12-01T00:00:00Z",
+                                                                           "subject":  "[합성 문의] 기업 홍보영상 제작",
+                                                                           "body":  "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                                                                           "synthetic":  true
+                                                                       }
+                                                                   ],
+                                                         "next_cursor":  null
+                                                     }
+                                        }
+                         }
+                     ],
+    "ending_events":  [
+                          {
+                              "sequence":  8,
+                              "event":  "output_validated",
+                              "elapsed_ms":  14938
+                          },
+                          {
+                              "sequence":  9,
+                              "event":  "completed_preview",
+                              "elapsed_ms":  14938
+                          }
+                      ],
+    "stop_reason":  "READ_ONLY_ANALYSIS_PREVIEW",
+    "llm_called_during_review":  false,
+    "agent_code_changed":  false,
+    "note":  "Derived JSON values from saved evidence; raw SDK final text/HTTP response was not persisted. Reasoning tokens are included in output tokens. Provider billing ledger was not checked."
+}

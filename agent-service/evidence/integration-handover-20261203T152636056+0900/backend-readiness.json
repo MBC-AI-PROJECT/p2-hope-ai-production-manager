@@ -1,0 +1,123 @@
+{
+  "recorded_at": "2026-12-03T15:29:30.2664269+09:00",
+  "scope": "Existing loopback listener and one unauthenticated B04 connectivity/authentication-boundary probe. Not authenticated Backend integration.",
+  "cwd": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager",
+  "safety": {
+    "authenticated": false,
+    "credentials_sent": false,
+    "environment_values_read": false,
+    "env_file_read": false,
+    "process_command_line_read": false,
+    "proxy_environment_used": false,
+    "follow_redirects": false,
+    "servers_started": false,
+    "database_access_performed_by_probe_script": false,
+    "writes_performed": false,
+    "llm_calls": 0,
+    "http_requests": 1
+  },
+  "listener": {
+    "command": "$backendListener = Get-NetTCPConnection -State Listen -LocalAddress 127.0.0.1 -LocalPort 8000 -ErrorAction Stop; $backendListener | Select-Object LocalAddress,LocalPort,OwningProcess; $backendListener.OwningProcess | Sort-Object -Unique | ForEach-Object { Get-Process -Id $_ -ErrorAction Stop | Select-Object Id,ProcessName }",
+    "process_name_command": "Get-Process -Id 35000 -ErrorAction Stop | Select-Object Id,ProcessName | ConvertTo-Json -Compress",
+    "local_address": "127.0.0.1",
+    "local_port": 8000,
+    "pid": 35000,
+    "process_name": "python",
+    "exit_code": 0,
+    "limitation": "Process name only. The running application, code revision, and environment were not inspected."
+  },
+  "preliminary_diagnostic": {
+    "interpreter": ".\\agent-service\\.venv\\Scripts\\python.exe",
+    "attempted_module": "httpx",
+    "result": "ModuleNotFoundError at import, before any HTTP request",
+    "http_requests": 0,
+    "exit_code": 1,
+    "interpretation": "Wrong diagnostic module selected for the existing httpx2 SDK environment. This does not establish environment damage or require installation.",
+    "action": "Used Python standard-library urllib without dependency changes."
+  },
+  "probe": {
+    "command": "@'\nimport json\nimport urllib.request\nimport urllib.error\n\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        return None\n\nsummary = {\"request_count\": 1, \"credentials_sent\": False, \"environment_proxy_used\": False, \"follow_redirects\": False}\ntry:\n    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())\n    request = urllib.request.Request(\"http://127.0.0.1:8000/api/v1/projects/PRJ-001\", method=\"GET\")\n    try:\n        response = opener.open(request, timeout=5)\n    except urllib.error.HTTPError as http_error:\n        response = http_error\n    with response:\n        summary[\"http_status\"] = response.code\n        body = response.read(65536)\n    try:\n        payload = json.loads(body)\n    except (ValueError, UnicodeDecodeError):\n        payload = None\n    if isinstance(payload, dict):\n        error = payload.get(\"error\")\n        meta = payload.get(\"meta\")\n        code = error.get(\"code\") if isinstance(error, dict) else payload.get(\"code\")\n        permitted_codes = {\"UNAUTHENTICATED\", \"FORBIDDEN\", \"NOT_FOUND\", \"VALIDATION_ERROR\", \"INTERNAL_ERROR\", \"REVISION_CONFLICT\"}\n        summary[\"safe_error_code\"] = code if isinstance(code, str) and code in permitted_codes else None\n        summary[\"schema_version_present\"] = \"schema_version\" in payload or isinstance(meta, dict) and \"schema_version\" in meta\n        summary[\"request_id_present\"] = \"request_id\" in payload or isinstance(meta, dict) and \"request_id\" in meta or isinstance(error, dict) and \"request_id\" in error\n    else:\n        summary[\"json_object\"] = False\nexcept Exception as exc:\n    summary[\"exception_type\"] = type(exc).__name__\nprint(json.dumps(summary, ensure_ascii=False))\n'@ | & '.\\agent-service\\.venv\\Scripts\\python.exe' -",
+    "timeout_seconds": 5,
+    "output": {
+      "request_count": 1,
+      "credentials_sent": false,
+      "environment_proxy_used": false,
+      "follow_redirects": false,
+      "http_status": 503,
+      "safe_error_code": null,
+      "schema_version_present": false,
+      "request_id_present": true
+    },
+    "exit_code": 0,
+    "safe_error_code_limitation": "null means the captured code was not exported by the diagnostic allowlist, not that the response had no error code. No response body or request ID value is stored.",
+    "result": "REVIEW_REQUIRED",
+    "authenticated_b04": "NOT_TESTED",
+    "authenticated_b06": "NOT_TESTED",
+    "actual_503_cause": "UNKNOWN; response reason and running-process configuration were not captured. No repeat HTTP request was made."
+  },
+  "static_source_review": {
+    "source_worktree": "..\\p2-backend-local-9d59533",
+    "source_commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "not_runtime_proof": true,
+    "error_mapping": {
+      "path": "backend/api/core.py",
+      "line": 31,
+      "status": 503,
+      "code": "SERVICE_UNAVAILABLE"
+    },
+    "possible_paths": [
+      {
+        "path": "backend/api/core.py",
+        "line": 70,
+        "reason": "token_not_configured",
+        "condition": "Configured read token absent. Checked before missing bearer -> 401."
+      },
+      {
+        "path": "backend/api/core.py",
+        "line": 85,
+        "reason": null,
+        "condition": "state.engine is None."
+      },
+      {
+        "path": "backend/api/core.py",
+        "line": 92,
+        "reason": null,
+        "condition": "verify_target raises RuntimeError."
+      },
+      {
+        "path": "backend/api/core.py",
+        "line": 95,
+        "reason": null,
+        "condition": "SQLAlchemyError during read transaction."
+      },
+      {
+        "path": "backend/api/core.py",
+        "line": 116,
+        "reason": null,
+        "condition": "SQLAlchemyError propagated through request connection dependency."
+      }
+    ],
+    "startup_path": {
+      "path": "backend/main.py",
+      "lines": "20-28",
+      "condition": "engine remains None if Config.valid is false or engine_for raises RuntimeError/SQLAlchemyError."
+    },
+    "auth_order": {
+      "path": "backend/main.py",
+      "lines": "41-51",
+      "condition": "Protected router authenticates via authorize; with valid configured token but no bearer, static source returns 401 before application queries."
+    },
+    "failure_shape": {
+      "path": "backend/api/core.py",
+      "lines": "123-135",
+      "condition": "Failure envelope has error and request_id; schema_version is not added by this function."
+    },
+    "conclusion": "Observed 503 is compatible with several static unavailable paths. Missing server read-token configuration is a candidate for this unauthenticated request, but was not verified. Database state and runtime version remain unverified."
+  },
+  "previous_evidence": {
+    "drive_url": "https://docs.google.com/document/d/1uRYGggUlxdIfhB_VQfaNDTL0AroCoaPg6EZ46-x9SV4/edit",
+    "modified_at": "2026-12-03T05:32:00.655Z",
+    "historical_state": "Backend worktree and venv prepared; DB and HTTP remained NOT_TESTED; port 8000 had no listener at that historical inspection.",
+    "current_difference": "A listener now exists and returned 503. This supersedes only the historical listener observation, not the unresolved authenticated API/DB readiness."
+  }
+}

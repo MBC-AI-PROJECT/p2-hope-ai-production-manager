@@ -1,0 +1,102 @@
+﻿{
+    "analysis_result":  {
+                            "result_version":  "0.2",
+                            "project_id":  "PRJ-001",
+                            "project_revision":  1,
+                            "source_email_ids":  [
+                                                     "EML-001"
+                                                 ],
+                            "coverage":  {
+                                             "email_count":  1,
+                                             "complete":  true,
+                                             "next_cursor":  null
+                                         },
+                            "extracted_requirements":  {
+                                                           "video_type":  "기업 홍보영상",
+                                                           "budget_krw":  5000000,
+                                                           "shoot_date":  "2026-12-06",
+                                                           "location_label":  "SYNTH-SET-001",
+                                                           "delivery_date":  "2026-12-12",
+                                                           "deliverable_spec":  "4K 홍보영상 3분 1편"
+                                                       },
+                            "missing_fields":  [
+
+                                               ],
+                            "field_evidence":  [
+                                                   {
+                                                       "field":  "video_type",
+                                                       "source_type":  "email",
+                                                       "source_id":  "EML-001",
+                                                       "json_pointer":  "/subject",
+                                                       "excerpt":  "기업 홍보영상 제작"
+                                                   },
+                                                   {
+                                                       "field":  "budget_krw",
+                                                       "source_type":  "email",
+                                                       "source_id":  "EML-001",
+                                                       "json_pointer":  "/body",
+                                                       "excerpt":  "희망 예산 5000000원입니다."
+                                                   },
+                                                   {
+                                                       "field":  "shoot_date",
+                                                       "source_type":  "email",
+                                                       "source_id":  "EML-001",
+                                                       "json_pointer":  "/body",
+                                                       "excerpt":  "2026-12-06부터 2일 촬영"
+                                                   },
+                                                   {
+                                                       "field":  "location_label",
+                                                       "source_type":  "email",
+                                                       "source_id":  "EML-001",
+                                                       "json_pointer":  "/body",
+                                                       "excerpt":  "장소 SYNTH-SET-001"
+                                                   },
+                                                   {
+                                                       "field":  "delivery_date",
+                                                       "source_type":  "email",
+                                                       "source_id":  "EML-001",
+                                                       "json_pointer":  "/body",
+                                                       "excerpt":  "2026-12-12까지 4K 홍보영상 3분 1편 납품"
+                                                   },
+                                                   {
+                                                       "field":  "deliverable_spec",
+                                                       "source_type":  "email",
+                                                       "source_id":  "EML-001",
+                                                       "json_pointer":  "/body",
+                                                       "excerpt":  "4K 홍보영상 3분 1편"
+                                                   }
+                                               ],
+                            "conflicts":  [
+
+                                          ],
+                            "questions":  [
+
+                                          ],
+                            "additional_details":  [
+                                                       {
+                                                           "key":  "shoot_days",
+                                                           "value":  2,
+                                                           "source_email_id":  "EML-001",
+                                                           "excerpt":  "2026-12-06부터 2일 촬영"
+                                                       },
+                                                       {
+                                                           "key":  "included_revision_rounds",
+                                                           "value":  1,
+                                                           "source_email_id":  "EML-001",
+                                                           "excerpt":  "수정 1회"
+                                                       }
+                                                   ],
+                            "outcome":  "requirements_complete",
+                            "next_action":  "review_reply_draft",
+                            "stop_reason":  "READ_ONLY_ANALYSIS_PREVIEW"
+                        },
+    "draft_preview":  {
+                          "project_id":  "PRJ-001",
+                          "recipients":  [
+                                             "client-001@example.invalid"
+                                         ],
+                          "subject":  "Re: [합성 문의] 기업 홍보영상 제작",
+                          "body":  "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n\n2026년 12월 6일부터 2일 촬영, 장소 SYNTH-SET-001, 12월 12일까지 4K 홍보영상 3분 1편 납품, 수정 1회 및 희망 예산 500만 원으로 요청해 주신 내용을 확인했습니다.\n\n요청하신 일정과 예산을 포함한 제작 가능 여부를 내부 검토한 후 안내드리겠습니다. 감사합니다.",
+                          "related_estimate_document_id":  null
+                      }
+}

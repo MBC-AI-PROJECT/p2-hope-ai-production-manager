@@ -1,0 +1,26 @@
+{
+    "changes":  [
+                    "Recheck readiness after awaited core start/retry before scheduling",
+                    "Fatal worker drains pending queue with balanced task_done",
+                    "All HTTP fails closed with SERVICE_UNAVAILABLE",
+                    "Smoke wait_idle bounded to five seconds"
+                ],
+    "core_agent_service_changed":  false,
+    "red":  {
+                "elapsed_seconds":  3.475,
+                "exit_code":  1,
+                "command":  ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests -p test_agent_server.py -v",
+                "failures":  1,
+                "raw_output_saved":  false,
+                "tests":  11,
+                "observed":  "G03 returned HTTP 202 after worker crashed; expected HTTP 503"
+            },
+    "green":  {
+                  "exit_code":  0,
+                  "elapsed_seconds":  8.888,
+                  "tests":  11,
+                  "raw_output_saved":  false,
+                  "failures":  0
+              },
+    "limitation":  "Fatal worker requires server restart; process-local run and mock draft state is discarded on restart. A core-created retry record from the race is not returned as accepted."
+}

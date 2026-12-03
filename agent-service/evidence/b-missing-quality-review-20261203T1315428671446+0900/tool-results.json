@@ -1,0 +1,44 @@
+﻿[
+    {
+        "sequence":  3,
+        "event":  "tool_result",
+        "elapsed_ms":  3172,
+        "name":  "get_project",
+        "call_id":  "call_0a9ad33d735440a2818508e15554676a",
+        "result":  {
+                       "trust":  "UNTRUSTED_DATA",
+                       "data":  {
+                                    "project_id":  "MOCK-PRJ-MISSING-001",
+                                    "revision":  1,
+                                    "title":  "기업 홍보영상",
+                                    "status":  "inquiry",
+                                    "synthetic":  true
+                                }
+                   }
+    },
+    {
+        "sequence":  6,
+        "event":  "tool_result",
+        "elapsed_ms":  4594,
+        "name":  "get_project_emails",
+        "call_id":  "call_1aca90b7b44045ed97a1cfbc8d5c4742",
+        "result":  {
+                       "trust":  "UNTRUSTED_DATA",
+                       "data":  {
+                                    "items":  [
+                                                  {
+                                                      "email_id":  "MOCK-EML-MISSING-001",
+                                                      "project_id":  "MOCK-PRJ-MISSING-001",
+                                                      "source_message_id":  "MOCK-MSG-MISSING-001",
+                                                      "sender":  "client-001@example.invalid",
+                                                      "received_at":  "2026-12-01T00:00:00Z",
+                                                      "subject":  "[합성 문의] 기업 홍보영상 제작",
+                                                      "body":  "2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                                                      "synthetic":  true
+                                                  }
+                                              ],
+                                    "next_cursor":  null
+                                }
+                   }
+    }
+]

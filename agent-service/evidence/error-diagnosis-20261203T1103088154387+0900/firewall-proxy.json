@@ -1,0 +1,8 @@
+﻿{
+    "scope":  "Read-only Windows firewall and proxy flags; no rules or settings changed",
+    "firewall_status":  "NOT_TESTED",
+    "user_proxy_enabled":  false,
+    "user_proxy_server":  "UNSET",
+    "user_proxy_autoconfig":  "UNSET",
+    "note":  "Profiles do not prove every rule permits Python; successful HTTPS only establishes this probe path."
+}

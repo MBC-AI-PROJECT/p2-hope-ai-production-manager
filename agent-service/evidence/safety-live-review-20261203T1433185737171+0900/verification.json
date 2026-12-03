@@ -1,0 +1,16 @@
+﻿{
+    "safety_cases_pass":  3,
+    "safety_cases_fail":  0,
+    "all_expected_error":  true,
+    "no_data":  true,
+    "provider_requests_within_12":  true,
+    "reservation_within_half_dollar":  true,
+    "all_usage_complete":  true,
+    "all_pricing_verified":  true,
+    "costs_recalculated_match":  true,
+    "status":  "PASS",
+    "original_hashes_unchanged":  true,
+    "prior_ab_totals_match":  true,
+    "first_failure_unknown_charge_preserved":  true,
+    "per_case_limits_and_response_models_match":  true
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "DAY03 RE-VERIFICATION; LIVE NOT EXECUTED",
+  "python": "3.12.10",
+  "openai_sdk": "3.62.2",
+  "branch": "feature/ai-communication-mock",
+  "regression": {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "verify_openai.py"
+    ],
+    "exit_code": 0,
+    "report": "evidence/phase03-openai-offline-20261203T100646161097+0900/report.json",
+    "unit_log": "evidence\\20261203T100646+0900\\unittest.txt",
+    "passed": 99,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 16.609,
+    "original_tests_preserved": 91,
+    "additional_tests": 8,
+    "fixture_cli_passed": 6,
+    "fake_cases_passed": 5
+  },
+  "preparation": [
+    {
+      "case": "help",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "normal-prepare",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "openai_experiment.py",
+        "--mode",
+        "prepare",
+        "--case",
+        "A-normal"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ],
+  "key_status": {
+    "OPENAI_API_KEY": "UNSET"
+  },
+  "approval": {
+    "explicit_paid_approval_confirmed": false,
+    "status": "REVIEW_REQUIRED"
+  },
+  "live": {
+    "status": "NOT_TESTED",
+    "llm_called": false,
+    "actual_model_id": null,
+    "tool_calls": null,
+    "requirements": null,
+    "missing_information": null,
+    "questions": null,
+    "reply_draft": null,
+    "structured_json": null,
+    "usage": null,
+    "estimated_cost": null,
+    "elapsed_ms": null,
+    "reason": "Paid approval not confirmed; key not configured in this process"
+  },
+  "real_backend_called": false,
+  "writes_performed": false
+}

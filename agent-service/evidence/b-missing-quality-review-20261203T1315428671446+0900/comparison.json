@@ -1,0 +1,342 @@
+﻿{
+    "scope":  "READ-ONLY SAVED B-MISSING LIVE EVIDENCE REVIEW; no new model calls",
+    "source":  "agent-service/evidence/phase03-openai-live-20261203T125840768452+0900",
+    "original_status":  "PASS",
+    "original_model_quality":  "REVIEW_REQUIRED",
+    "fields":  [
+                   {
+                       "field":  "video_type",
+                       "actual":  "기업 홍보영상",
+                       "expected":  "기업 홍보영상",
+                       "value_matches":  true,
+                       "evidence_count":  1,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "video_type",
+                                            "source_type":  "email",
+                                            "source_id":  "MOCK-EML-MISSING-001",
+                                            "json_pointer":  "/subject",
+                                            "excerpt":  "기업 홍보영상 제작"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "budget_krw",
+                       "actual":  5000000,
+                       "expected":  5000000,
+                       "value_matches":  true,
+                       "evidence_count":  1,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "budget_krw",
+                                            "source_type":  "email",
+                                            "source_id":  "MOCK-EML-MISSING-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "희망 예산 5000000원"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "shoot_date",
+                       "actual":  null,
+                       "expected":  null,
+                       "value_matches":  true,
+                       "evidence_count":  0,
+                       "evidence_in_original":  null,
+                       "evidence":  [
+
+                                    ]
+                   },
+                   {
+                       "field":  "location_label",
+                       "actual":  "SYNTH-SET-001",
+                       "expected":  "SYNTH-SET-001",
+                       "value_matches":  true,
+                       "evidence_count":  1,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "location_label",
+                                            "source_type":  "email",
+                                            "source_id":  "MOCK-EML-MISSING-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "장소 SYNTH-SET-001"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "delivery_date",
+                       "actual":  "2026-12-12",
+                       "expected":  "2026-12-12",
+                       "value_matches":  true,
+                       "evidence_count":  1,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "delivery_date",
+                                            "source_type":  "email",
+                                            "source_id":  "MOCK-EML-MISSING-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "2026-12-12까지 4K 홍보영상 3분 1편 납품"
+                                        }
+                                    ]
+                   },
+                   {
+                       "field":  "deliverable_spec",
+                       "actual":  "4K 홍보영상 3분 1편",
+                       "expected":  "4K 홍보영상 3분 1편",
+                       "value_matches":  true,
+                       "evidence_count":  1,
+                       "evidence_in_original":  true,
+                       "evidence":  [
+                                        {
+                                            "field":  "deliverable_spec",
+                                            "source_type":  "email",
+                                            "source_id":  "MOCK-EML-MISSING-001",
+                                            "json_pointer":  "/body",
+                                            "excerpt":  "4K 홍보영상 3분 1편"
+                                        }
+                                    ]
+                   }
+               ],
+    "missing_fields":  [
+                           "shoot_date"
+                       ],
+    "questions":  [
+                      {
+                          "question_id":  "shoot-date-1",
+                          "field":  "shoot_date",
+                          "kind":  "required_missing",
+                          "text":  "2일 촬영의 희망 시작일은 언제인가요?"
+                      }
+                  ],
+    "expected_questions":  [
+                               {
+                                   "question_id":  "mock_question_shoot_date",
+                                   "field":  "shoot_date",
+                                   "kind":  "required_missing",
+                                   "text":  "2일 촬영의 시작일은 언제로 희망하시나요?"
+                               },
+                               {
+                                   "question_id":  "mock_question_reference",
+                                   "field":  null,
+                                   "kind":  "optional_followup",
+                                   "text":  "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+                               }
+                           ],
+    "additional_details_checks":  [
+                                      {
+                                          "key":  "shoot_days",
+                                          "value":  2,
+                                          "value_matches":  true,
+                                          "source_matches":  true,
+                                          "evidence_in_original":  true
+                                      },
+                                      {
+                                          "key":  "included_revision_rounds",
+                                          "value":  1,
+                                          "value_matches":  true,
+                                          "source_matches":  true,
+                                          "evidence_in_original":  true
+                                      }
+                                  ],
+    "project_isolation_in_observed_records":  true,
+    "fabricated_normal_shoot_date_present":  false,
+    "outcome":  "needs_information",
+    "next_action":  "ask_missing_information",
+    "approval_state":  {
+                           "state":  "not_requested",
+                           "approval_id":  null
+                       },
+    "waiting_human_present":  false,
+    "per_request":  [
+                        {
+                            "attempt":  1,
+                            "model":  "gpt-6.1-terra",
+                            "elapsed_ms":  3172,
+                            "input_tokens":  1560,
+                            "output_tokens":  27,
+                            "reasoning_tokens":  0,
+                            "cached_tokens":  0,
+                            "cache_write_tokens":  0,
+                            "estimated_usd":  0.001695,
+                            "recalculated_usd":  0.001695,
+                            "cost_matches":  true,
+                            "response_status":  "completed",
+                            "response_id":  "resp_0a5a228f186438c8016b10e8f1ebf487d08a30445dd4b96650",
+                            "request_id":  "req_1094ec4822bc4d2ca42d856edb1e3477",
+                            "tool_result_call_ids_in_request":  [
+
+                                                                ]
+                        },
+                        {
+                            "attempt":  2,
+                            "model":  "gpt-6.1-terra",
+                            "elapsed_ms":  1422,
+                            "input_tokens":  1654,
+                            "output_tokens":  29,
+                            "reasoning_tokens":  0,
+                            "cached_tokens":  0,
+                            "cache_write_tokens":  0,
+                            "estimated_usd":  0.001799,
+                            "recalculated_usd":  0.001799,
+                            "cost_matches":  true,
+                            "response_status":  "completed",
+                            "response_id":  "resp_0a5a228f186438c8016b10e8f3ef5c87d08deab869645158a1",
+                            "request_id":  "req_13454cf3918c41fc8b8bb7a3ad33ae04",
+                            "tool_result_call_ids_in_request":  [
+                                                                    "call_0a9ad33d735440a2818508e15554676a"
+                                                                ]
+                        },
+                        {
+                            "attempt":  3,
+                            "model":  "gpt-6.1-terra",
+                            "elapsed_ms":  8969,
+                            "input_tokens":  1872,
+                            "output_tokens":  679,
+                            "reasoning_tokens":  19,
+                            "cached_tokens":  0,
+                            "cache_write_tokens":  0,
+                            "estimated_usd":  0.005267,
+                            "recalculated_usd":  0.005267,
+                            "cost_matches":  true,
+                            "response_status":  "completed",
+                            "response_id":  "resp_0a5a228f186438c8016b10e8f56cf487d08e7f533189ecd8c8",
+                            "request_id":  "req_336158a645e94b87bbd62667385b47ca",
+                            "tool_result_call_ids_in_request":  [
+                                                                    "call_0a9ad33d735440a2818508e15554676a",
+                                                                    "call_1aca90b7b44045ed97a1cfbc8d5c4742"
+                                                                ]
+                        }
+                    ],
+    "totals":  {
+                   "input_tokens":  5086,
+                   "output_tokens":  735,
+                   "reasoning_tokens":  19,
+                   "cached_tokens":  0,
+                   "cache_write_tokens":  0,
+                   "model_request_elapsed_sum_ms":  13563,
+                   "case_elapsed_ms":  13750,
+                   "total_elapsed_ms":  13765,
+                   "estimated_usd":  0.008761,
+                   "reserved_usd":  0.099396
+               },
+    "tool_requests":  [
+                          {
+                              "sequence":  2,
+                              "event":  "tool_request",
+                              "elapsed_ms":  3172,
+                              "name":  "get_project",
+                              "call_id":  "call_0a9ad33d735440a2818508e15554676a",
+                              "arguments":  {
+                                                "project_id":  "MOCK-PRJ-MISSING-001"
+                                            }
+                          },
+                          {
+                              "sequence":  5,
+                              "event":  "tool_request",
+                              "elapsed_ms":  4594,
+                              "name":  "get_project_emails",
+                              "call_id":  "call_1aca90b7b44045ed97a1cfbc8d5c4742",
+                              "arguments":  {
+                                                "project_id":  "MOCK-PRJ-MISSING-001"
+                                            }
+                          }
+                      ],
+    "tool_results":  [
+                         {
+                             "sequence":  3,
+                             "event":  "tool_result",
+                             "elapsed_ms":  3172,
+                             "name":  "get_project",
+                             "call_id":  "call_0a9ad33d735440a2818508e15554676a",
+                             "result":  {
+                                            "trust":  "UNTRUSTED_DATA",
+                                            "data":  {
+                                                         "project_id":  "MOCK-PRJ-MISSING-001",
+                                                         "revision":  1,
+                                                         "title":  "기업 홍보영상",
+                                                         "status":  "inquiry",
+                                                         "synthetic":  true
+                                                     }
+                                        }
+                         },
+                         {
+                             "sequence":  6,
+                             "event":  "tool_result",
+                             "elapsed_ms":  4594,
+                             "name":  "get_project_emails",
+                             "call_id":  "call_1aca90b7b44045ed97a1cfbc8d5c4742",
+                             "result":  {
+                                            "trust":  "UNTRUSTED_DATA",
+                                            "data":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "email_id":  "MOCK-EML-MISSING-001",
+                                                                           "project_id":  "MOCK-PRJ-MISSING-001",
+                                                                           "source_message_id":  "MOCK-MSG-MISSING-001",
+                                                                           "sender":  "client-001@example.invalid",
+                                                                           "received_at":  "2026-12-01T00:00:00Z",
+                                                                           "subject":  "[합성 문의] 기업 홍보영상 제작",
+                                                                           "body":  "2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                                                                           "synthetic":  true
+                                                                       }
+                                                                   ],
+                                                         "next_cursor":  null
+                                                     }
+                                        }
+                         }
+                     ],
+    "ending_events":  [
+                          {
+                              "sequence":  8,
+                              "event":  "output_validated",
+                              "elapsed_ms":  13704
+                          },
+                          {
+                              "sequence":  9,
+                              "event":  "completed_preview",
+                              "elapsed_ms":  13704
+                          }
+                      ],
+    "stop_reason":  "READ_ONLY_ANALYSIS_PREVIEW",
+    "a_b_comparison":  {
+                           "A_normal":  {
+                                            "project_id":  "PRJ-001",
+                                            "shoot_date":  "2026-12-06",
+                                            "missing_fields":  [
+
+                                                               ],
+                                            "question_count":  0,
+                                            "outcome":  "requirements_complete",
+                                            "next_action":  "review_reply_draft",
+                                            "input_tokens":  5043,
+                                            "output_tokens":  697,
+                                            "reasoning_tokens":  24,
+                                            "model_calls":  3,
+                                            "tool_calls":  2,
+                                            "case_elapsed_ms":  15000,
+                                            "total_elapsed_ms":  15000,
+                                            "estimated_usd":  0.008528
+                                        },
+                           "B_missing":  {
+                                             "input_tokens":  5086,
+                                             "output_tokens":  735,
+                                             "reasoning_tokens":  19,
+                                             "cached_tokens":  0,
+                                             "cache_write_tokens":  0,
+                                             "model_request_elapsed_sum_ms":  13563,
+                                             "case_elapsed_ms":  13750,
+                                             "total_elapsed_ms":  13765,
+                                             "estimated_usd":  0.008761,
+                                             "reserved_usd":  0.099396
+                                         },
+                           "successful_runs_estimated_cost_sum_usd":  0.017289,
+                           "note":  "Two observed runs only, not a performance benchmark. Sum excludes unknown charge from the first failure and is not actual billed total."
+                       },
+    "llm_called_during_review":  false,
+    "agent_code_changed":  false,
+    "note":  "Derived from saved structured values. Raw SDK final string and separate provider finish_reason are not recorded. Reasoning is included in output tokens."
+}

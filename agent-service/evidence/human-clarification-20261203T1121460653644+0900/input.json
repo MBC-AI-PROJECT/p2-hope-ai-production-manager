@@ -1,0 +1,65 @@
+{
+  "provenance": "Independent synthetic input for offline audit; all business fields unknown",
+  "request": {
+    "project_id": "MOCK-PERFORMANCE-001",
+    "workflow": "intake",
+    "mode": "demo",
+    "expected_project_revision": 1
+  },
+  "backend": {
+    "project_response": {
+      "data": {
+        "project_id": "MOCK-PERFORMANCE-001",
+        "client_id": "MOCK-PERFORMANCE-CLIENT-001",
+        "project_family_id": "MOCK-PERFORMANCE-FAMILY-001",
+        "title": "독립 합성 문의",
+        "status": "inquiry",
+        "revision": 1,
+        "synthetic": true,
+        "requirements": {
+          "video_type": null,
+          "budget_krw": null,
+          "shoot_date": null,
+          "location_label": null,
+          "delivery_date": null,
+          "deliverable_spec": null,
+          "missing_fields": [
+            "video_type",
+            "budget_krw",
+            "shoot_date",
+            "location_label",
+            "delivery_date",
+            "deliverable_spec"
+          ]
+        },
+        "contract_id": null,
+        "contract": null
+      },
+      "meta": {
+        "request_id": "mock_performance_project",
+        "schema_version": "1.1"
+      }
+    },
+    "emails_response": {
+      "data": {
+        "items": [
+          {
+            "email_id": "MOCK-PERFORMANCE-EMAIL-001",
+            "project_id": "MOCK-PERFORMANCE-001",
+            "source_message_id": "SYNTH-PERFORMANCE-MSG-001",
+            "sender": "performance-test@example.invalid",
+            "received_at": "2026-12-03T00:00:00Z",
+            "subject": "[합성 문의]",
+            "body": "서울 공연 촬영 견적 부탁드립니다.",
+            "synthetic": true
+          }
+        ],
+        "next_cursor": null
+      },
+      "meta": {
+        "request_id": "mock_performance_emails",
+        "schema_version": "1.1"
+      }
+    }
+  }
+}

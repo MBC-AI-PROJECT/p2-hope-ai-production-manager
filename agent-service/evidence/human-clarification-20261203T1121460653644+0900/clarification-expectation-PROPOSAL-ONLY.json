@@ -1,0 +1,25 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "origin": "USER_EXPECTATION_NOT_MODEL_OUTPUT_NOT_CONTRACT",
+  "question": "리허설도 촬영하나요?",
+  "operator_answer": "네.",
+  "expected_meaning": {
+    "rehearsal": {
+      "included": true,
+      "start_time": null,
+      "end_time": null
+    }
+  },
+  "existing_missing_fields_to_preserve": [
+    "video_type",
+    "budget_krw",
+    "shoot_date",
+    "location_label",
+    "delivery_date",
+    "deliverable_spec"
+  ],
+  "answer_applied": false,
+  "saved_to_backend": false,
+  "source_email_id_created": false,
+  "note": "Positive inclusion does not answer either time or any prior missing requirement."
+}

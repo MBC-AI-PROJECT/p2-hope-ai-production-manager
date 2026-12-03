@@ -1,0 +1,18 @@
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "선택한 Fixture에서 프로젝트를 찾지 못했습니다.",
+    "details": {}
+  },
+  "request_id": "mock_local_0c68be3a348241bdb3c85779ae331f70",
+  "execution": {
+    "kind": "fixture_playback",
+    "transport": "mock",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "contract_status": "REVIEW_REQUIRED",
+    "scenario": "normal_inquiry",
+    "fixture_sha256": "faa97d678fa7cc24d1e3bb0c27df75ad44a1f3d08e070dafae331cffb0df0b79"
+  }
+}

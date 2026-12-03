@@ -1,0 +1,181 @@
+{
+  "data": {
+    "source": "mock_analysis_preview",
+    "run": null,
+    "analysis_state": "completed",
+    "analysis_result": {
+      "result_version": "0.2",
+      "project_id": "MOCK-PRJ-MISSING-001",
+      "project_revision": 1,
+      "source_email_ids": [
+        "MOCK-EML-MISSING-001"
+      ],
+      "coverage": {
+        "email_count": 1,
+        "complete": true,
+        "next_cursor": null
+      },
+      "extracted_requirements": {
+        "video_type": "기업 홍보영상",
+        "budget_krw": 5000000,
+        "shoot_date": null,
+        "location_label": "SYNTH-SET-001",
+        "delivery_date": "2026-12-12",
+        "deliverable_spec": "4K 홍보영상 3분 1편"
+      },
+      "missing_fields": [
+        "shoot_date"
+      ],
+      "field_evidence": [
+        {
+          "field": "video_type",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/subject",
+          "excerpt": "[합성 문의] 기업 홍보영상 제작"
+        },
+        {
+          "field": "budget_krw",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "희망 예산 5000000원"
+        },
+        {
+          "field": "location_label",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "장소 SYNTH-SET-001"
+        },
+        {
+          "field": "delivery_date",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "2026-12-12까지"
+        },
+        {
+          "field": "deliverable_spec",
+          "source_type": "email",
+          "source_id": "MOCK-EML-MISSING-001",
+          "json_pointer": "/body",
+          "excerpt": "4K 홍보영상 3분 1편"
+        }
+      ],
+      "conflicts": [],
+      "questions": [
+        {
+          "question_id": "mock_question_shoot_date",
+          "field": "shoot_date",
+          "kind": "required_missing",
+          "text": "2일 촬영의 시작일은 언제로 희망하시나요?"
+        },
+        {
+          "question_id": "mock_question_reference",
+          "field": null,
+          "kind": "optional_followup",
+          "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+        }
+      ],
+      "additional_details": [
+        {
+          "key": "shoot_days",
+          "value": 2,
+          "source_email_id": "MOCK-EML-MISSING-001",
+          "excerpt": "2일 촬영"
+        },
+        {
+          "key": "included_revision_rounds",
+          "value": 1,
+          "source_email_id": "MOCK-EML-MISSING-001",
+          "excerpt": "수정 1회"
+        }
+      ],
+      "outcome": "needs_information",
+      "next_action": "ask_missing_information",
+      "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+    },
+    "draft_preview": {
+      "project_id": "MOCK-PRJ-MISSING-001",
+      "recipients": [
+        "client-001@example.invalid"
+      ],
+      "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+      "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2일 촬영을 요청하신 내용을 확인했습니다. 촬영 시작일을 알려주시겠어요?\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+      "related_estimate_document_id": null
+    },
+    "draft_persistence": {
+      "state": "not_saved",
+      "document_ref": null
+    },
+    "document_validation": {
+      "state": "not_requested",
+      "validation_id": null
+    },
+    "human_approval": {
+      "state": "not_requested",
+      "approval_id": null
+    },
+    "sending": {
+      "state": "not_requested",
+      "send_record_id": null
+    },
+    "activity": [
+      {
+        "sequence": 1,
+        "stage": "project_lookup",
+        "tool_name": "get_project",
+        "summary": "프로젝트 조회 결과 예시",
+        "source_ids": [
+          "MOCK-PRJ-MISSING-001"
+        ],
+        "evidence_kind": "EXPECTED_MOCK"
+      },
+      {
+        "sequence": 2,
+        "stage": "email_lookup",
+        "tool_name": "get_project_emails",
+        "summary": "프로젝트 이메일 1건 조회 결과 예시",
+        "source_ids": [
+          "MOCK-EML-MISSING-001"
+        ],
+        "evidence_kind": "EXPECTED_MOCK"
+      },
+      {
+        "sequence": 3,
+        "stage": "requirements_analysis",
+        "tool_name": null,
+        "summary": "촬영일 확인 질문이 필요한 분석 예시",
+        "source_ids": [
+          "MOCK-EML-MISSING-001"
+        ],
+        "evidence_kind": "EXPECTED_MOCK"
+      },
+      {
+        "sequence": 4,
+        "stage": "reply_preview",
+        "tool_name": null,
+        "summary": "미저장 답변 초안 예시. 승인·발송 없음.",
+        "source_ids": [
+          "MOCK-EML-MISSING-001"
+        ],
+        "evidence_kind": "EXPECTED_MOCK"
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "mock_local_aa195097b0f742d6b50bb71d127296d9",
+    "schema_version": "1.1"
+  },
+  "execution": {
+    "kind": "fixture_playback",
+    "transport": "mock",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "contract_status": "REVIEW_REQUIRED",
+    "scenario": "missing_shoot_date",
+    "fixture_sha256": "faa97d678fa7cc24d1e3bb0c27df75ad44a1f3d08e070dafae331cffb0df0b79"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "http_status": 204,
+  "headers": {
+    "x-contract-status": "REVIEW_REQUIRED",
+    "access-control-allow-origin": "http://localhost:5173",
+    "access-control-allow-methods": "POST",
+    "access-control-allow-headers": "Authorization, Content-Type, Idempotency-Key",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "response": null
+}

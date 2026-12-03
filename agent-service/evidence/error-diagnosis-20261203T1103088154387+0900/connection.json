@@ -1,0 +1,42 @@
+{
+  "scope": "UNAUTHENTICATED CONNECTIVITY ONLY; no LLM/API credential transmission",
+  "time_kst": "2026-12-03T11:04:23.148675+09:00",
+  "python": "3.12.10",
+  "versions": {
+    "openai": "3.62.2",
+    "httpx2": "2.17.0",
+    "httpcore2": "2.17.0",
+    "pydantic": "2.14.4",
+    "truststore": "0.10.5"
+  },
+  "process_environment_presence": {
+    "OPENAI_API_KEY": "UNSET",
+    "OPENAI_BASE_URL": "UNSET",
+    "HTTP_PROXY": "UNSET",
+    "HTTPS_PROXY": "UNSET",
+    "ALL_PROXY": "UNSET",
+    "NO_PROXY": "UNSET",
+    "SSL_CERT_FILE": "UNSET",
+    "SSL_CERT_DIR": "UNSET",
+    "REQUESTS_CA_BUNDLE": "UNSET",
+    "CURL_CA_BUNDLE": "UNSET"
+  },
+  "adapter_base_url": "https://api.openai.com/v1",
+  "probe_url": "https://api.openai.com/",
+  "trust_env": false,
+  "verify": true,
+  "follow_redirects": false,
+  "credentials_sent": false,
+  "model_requests": 0,
+  "timeout_seconds": 5,
+  "dns": {
+    "status": "PASS",
+    "answer_count": 2
+  },
+  "https": {
+    "status": "PASS",
+    "http_status": 421,
+    "meaning": "Verified TLS and HTTP response only; not model access or authentication",
+    "elapsed_ms": 235
+  }
+}

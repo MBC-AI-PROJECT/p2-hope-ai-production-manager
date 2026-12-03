@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "scope": "Producer offline interface reuse only",
+  "commands": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_producer_reuse.py -v",
+      "stage": "before_example_implementation",
+      "exit_code": 1,
+      "status": "FAIL",
+      "reason": "ModuleNotFoundError: examples.producer_module_probe (expected initial missing module)"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m examples.producer_module_probe",
+      "exit_code": 0,
+      "status": "PASS",
+      "evidence": "report.json"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_producer_reuse.py -v 2>&1 | Tee-Object -FilePath evidence/producer-reuse-20261203T152554501116+0900/unittest.txt",
+      "stage": "final",
+      "exit_code": 0,
+      "status": "PASS",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "elapsed_seconds": 0.128,
+      "note": "PowerShell formatted unittest stderr as NativeCommandError; Python result is OK and exit 0."
+    }
+  ],
+  "provider_requests": 0,
+  "real_backend_calls": 0,
+  "database_changes": 0,
+  "producer_business_execution": "NOT_TESTED",
+  "official_drive_upload": "NOT_TESTED"
+}

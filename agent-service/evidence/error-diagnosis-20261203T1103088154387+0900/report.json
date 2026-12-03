@@ -1,0 +1,145 @@
+{
+  "scope": "FIRST LIVE FAILURE DIAGNOSIS; no additional model request",
+  "date_kst": "2026-12-03",
+  "branch": "feature/ai-communication-mock",
+  "head": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "original_evidence": "evidence/phase03-openai-live-20261203T104950763301+0900",
+  "confirmed": {
+    "original_status": "FAIL",
+    "error": "MODEL_TRANSPORT_ERROR",
+    "original_sdk_exception": "NOT_RECORDED",
+    "original_cause": "UNKNOWN",
+    "original_http_status": "NOT_RECORDED",
+    "original_error_code": "NOT_RECORDED",
+    "original_provider_request_id": null,
+    "original_response_id": null,
+    "original_response_model": null,
+    "request_attempts": 1,
+    "mock_tool_calls": 0,
+    "usage_complete": false,
+    "unknown_charge": true,
+    "reserved_usd": 0.031798,
+    "request_elapsed_ms": 187,
+    "case_elapsed_ms": 234,
+    "total_elapsed_ms": 609,
+    "note": "llm_called means attempted SDK call, not confirmed provider receipt or successful inference. estimated_usd=0 does not prove zero charge. BLOCKED is the generic assessor label, not observed model misuse."
+  },
+  "connectivity": {
+    "dns": "PASS",
+    "https_tls": "PASS",
+    "root_http_status": 421,
+    "unauthenticated_models_http_status": 401,
+    "credentials_sent": false,
+    "model_requests": 0,
+    "connection_evidence": "connection.json",
+    "api_route_evidence": "api-reachability.json",
+    "firewall_profiles_evidence": "firewall-profiles.json",
+    "proxy_evidence": "firewall-proxy.json",
+    "original_network_cause": "UNKNOWN",
+    "limitations": "Current connectivity does not establish the historical cause or authenticate the key, model access, or billing. Per-application firewall rules and VS Code terminal environment not inspected."
+  },
+  "environment": {
+    "python": "3.12.10",
+    "openai": "3.62.2",
+    "httpx2": "2.17.0",
+    "httpcore2": "2.17.0",
+    "pydantic": "2.14.4",
+    "truststore": "0.10.5",
+    "pip_check": "PASS",
+    "api_base_url": "https://api.openai.com/v1",
+    "trust_env": false,
+    "tls_verification": true,
+    "redirects": false,
+    "sdk_retries": 0,
+    "api_key_codex_process": "UNSET",
+    "api_key_user_terminal": "SET (user reported, separate process)",
+    "installation_performed": false
+  },
+  "changes": {
+    "code": [
+      "openai_adapter.py"
+    ],
+    "new_tests": [
+      "tests/test_openai_diagnostics.py"
+    ],
+    "docs": [
+      "README.md",
+      "OPENAI_INTEGRATION_PHASE03.md",
+      "DEVELOPMENT_LOG_2026-12-03.md"
+    ],
+    "behavior": "Allowlisted safe error_diagnostics in request_metadata, persisted by the existing runner. Existing generic error code/stop/no retry/cancel/unknown charge behavior retained. Original root cause not repaired or verified."
+  },
+  "verification": {
+    "red": {
+      "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_diagnostics.py -k http_status -v",
+      "exit_code": 1,
+      "test_methods": 1,
+      "subcase_errors": 6,
+      "http_status_subcases": [
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "failure": "KeyError: error_diagnostics",
+      "elapsed_seconds": 0.452,
+      "evidence_kind": "Observed tool output summary; not raw transcript",
+      "status": "FAIL"
+    },
+    "targeted": {
+      "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_openai_diagnostics.py -v",
+      "exit_code": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "error": 0,
+      "elapsed_seconds": 0.821,
+      "status": "PASS",
+      "evidence_kind": "Observed tool output summary"
+    },
+    "regression": {
+      "command": ".venv/Scripts/python.exe -B verify_openai.py",
+      "exit_code": 0,
+      "tests": 111,
+      "existing_tests": 99,
+      "new_tests": 12,
+      "pass": 111,
+      "fail": 0,
+      "error": 0,
+      "elapsed_seconds": 16.744,
+      "status": "PASS",
+      "cli_cases": 6,
+      "fake_cases": 5,
+      "report": "evidence/phase03-openai-offline-20261203T110718696406+0900/report.json",
+      "unittest": "evidence/20261203T110718+0900/unittest.txt",
+      "fake": "evidence/phase02-20261203T110739+0900/report.json"
+    },
+    "preservation": {
+      "unchanged_files": 25,
+      "intentionally_changed_files": 1,
+      "existing_test_files_unchanged": 9,
+      "original_live_evidence_unchanged": true,
+      "yesterday_log_unchanged": true,
+      "before": "preservation-before.json",
+      "after": "preservation-after.json"
+    },
+    "not_tested": [
+      "Paid LIVE retry after diagnostic change",
+      "Actual key validity and project/model authorization",
+      "Actual billing of the failed request",
+      "Original SDK exception reconstruction",
+      "Backend writes/B07/B08/DB/email",
+      "Official Drive upload"
+    ],
+    "review_required": [
+      "Confirm original unknown charge in the user's OpenAI account",
+      "Any later paid retry requires new explicit user approval"
+    ]
+  },
+  "paid_requests_during_diagnosis": 0,
+  "backend_requests_during_diagnosis": 0,
+  "git_commit_push_merge": false,
+  "security_policy_changed": false
+}

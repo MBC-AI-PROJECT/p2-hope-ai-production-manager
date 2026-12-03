@@ -1,0 +1,59 @@
+{
+  "error": {
+    "code": "TOOL_LOOKUP_FAILED",
+    "message": "Harness stopped: TOOL_LOOKUP_FAILED",
+    "details": {}
+  },
+  "request_id": "mock_local_83aefd13843942a4ac38cf743e5e3538",
+  "execution": {
+    "kind": "fake_model_harness",
+    "llm_called": false,
+    "backend_called": false,
+    "writes_performed": false,
+    "prompt_version": "communication-0.1",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "contract_status": "REVIEW_REQUIRED",
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 1
+      },
+      {
+        "sequence": 2,
+        "event": "tool_request",
+        "elapsed_ms": 0,
+        "name": "get_project",
+        "call_id": "fake_project"
+      },
+      {
+        "sequence": 3,
+        "event": "tool_result",
+        "elapsed_ms": 0,
+        "name": "get_project",
+        "call_id": "fake_project"
+      },
+      {
+        "sequence": 4,
+        "event": "model_request",
+        "elapsed_ms": 0,
+        "attempt": 2
+      },
+      {
+        "sequence": 5,
+        "event": "tool_request",
+        "elapsed_ms": 0,
+        "name": "get_project_emails",
+        "call_id": "fake_emails"
+      },
+      {
+        "sequence": 6,
+        "event": "stopped",
+        "elapsed_ms": 0,
+        "code": "TOOL_LOOKUP_FAILED"
+      }
+    ]
+  }
+}
