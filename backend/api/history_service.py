@@ -1,7 +1,7 @@
 """Read rules for document versions and historical financial snapshots."""
 from datetime import UTC
 
-from backend.api import history_repository as repo, history_schemas as s
+from backend.api import history_repository as repo, history_schemas as s, plan_service
 from backend.api.core import ApiError
 from backend.finance.estimate_integrity import EstimateIntegrityError, verify_stored_estimate
 from backend.api.service import contract_dto, decode_cursor, dto, paginated, require_project
@@ -48,6 +48,7 @@ def estimate_detail(connection, key):
     references = repo.estimate_evidence_snapshot(connection, key)
     try:
         refs = verify_stored_estimate(row, items, references)
+        plan_service.verify_estimate_link(connection, row)
     except EstimateIntegrityError as error:
         raise ApiError(409, str(error)) from None
     return dto(s.EstimateDetail, dict(row, items=items, evidence_refs=refs))

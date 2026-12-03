@@ -6,7 +6,7 @@ from hmac import compare_digest
 from pydantic import ValidationError
 from sqlalchemy import select, tuple_
 
-from backend.api import estimate_write, history_repository as repo
+from backend.api import estimate_write, history_repository as repo, plan_service
 from backend.api.write_schemas import CreateDraft
 from backend.db import models as m
 from backend.db.hashing import content_hash
@@ -51,6 +51,7 @@ def estimate_issue(db, document):
     items = repo.estimate_items(db, key)
     try:
         verify_stored_estimate(row, items, repo.estimate_evidence_snapshot(db, key))
+        plan_service.verify_estimate_link(db, row)
     except EstimateIntegrityError as exc:
         return str(exc)
     today = estimate_write.pricing_date()

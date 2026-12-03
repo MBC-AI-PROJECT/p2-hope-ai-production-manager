@@ -46,6 +46,12 @@ def test_full_openapi_inventory():
         ("post", "/projects/{id}/transitions"): "B29", ("post", "/rag/search"): "B12",
         ("post", "/projects/{id}/estimates"): "B14", ("post", "/estimates/{id}/versions"): "B15",
     }
+    existing.update({
+        ("post", "/projects/{id}/production-plans"): "candidateProductionPlanSave",
+        ("get", "/projects/{id}/production-plans"): "candidateProductionPlanList",
+        ("get", "/production-plans/{id}"): "candidateProductionPlanDetail",
+        ("post", "/production-plans/{id}/reviews"): "candidateProductionPlanReview",
+    })
     expected = existing | {("get", key): value for key, value in NEW.items()}
     assert {(verb, path.removeprefix(BASE)): operation["operationId"]
             for path, verbs in paths.items() for verb, operation in verbs.items()} == expected

@@ -21,7 +21,7 @@ PRINCIPALS = {
     "DEMO-AGENT": {"kind": "agent", "role": "agent", "active": True},
     "DEMO-APPROVER": {"kind": "human", "role": "approver", "active": True},
 }
-TABLES = tuple(sorted(m.metadata.tables))
+TABLES = tuple(sorted(name for name in m.metadata.tables if not name.startswith("production_plan")))
 TARGET_TABLES = ("chunk", "principal")
 
 

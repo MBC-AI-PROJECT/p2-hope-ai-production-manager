@@ -94,11 +94,12 @@ def test_expired_demo_policy_is_blocked_before_db(monkeypatch):
 
 
 @pytest.fixture
-def estimate_db(database, monkeypatch):
+def estimate_db(database, monkeypatch, credentials, request):
     engine, client = database
     monkeypatch.setattr(service, "pricing_date", lambda: date(2026, 12, 2))
+    from test_production_plan import attach_review, enter_estimating, setup_plan_project, save_plan, plan_body
+    setup_plan_project(engine, credentials, monkeypatch)
     with engine.begin() as db:
-        db.execute(m.project.update().where(m.project.c.id == "PRJ-003").values(status="estimating"))
         assert ingest(db) == {"inserted": 5, "unchanged": 0}
         assert ingest(db) == {"inserted": 0, "unchanged": 5}
         for name, owner, status in (("CROSS", "PRJ-002", "synthetic_local"), ("UNREVIEWED", None, "pending")):
@@ -109,6 +110,18 @@ def estimate_db(database, monkeypatch):
         for updates in ({"id": "EXPIRED", "valid_until": date(2026, 12, 1)},
                         {"id": "NON-SYNTH", "synthetic": False}):
             add(db, m.rate, **dict(rate, **updates))
+        plan = plan_body()
+        if getattr(request, "param", None) == "short-rate":
+            add(db, m.rate, id="RATE-TODAY", version=1, kind="crew", name="Synthetic",
+                unit="day", unit_price_krw=100000, valid_from=date(2026, 12, 1),
+                valid_until=date(2026, 12, 2), currency="KRW", synthetic=True)
+            plan["producer_result"]["options"][0]["items"] = [
+                {"rate_id": "RATE-TODAY", "rate_version": 1, "quantity": 1, "days": 1}]
+            plan["source_refs"] = [ref for ref in plan["source_refs"] if ref["claim_path"] != "/options/0/items/1"]
+            plan["producer_result"]["source_refs"] = [ref["ref_id"] for ref in plan["source_refs"]]
+    saved = save_plan(client, credentials, plan)
+    review = attach_review(client, credentials, saved)
+    enter_estimating(client, credentials, saved, review)
     return engine, client
 
 
@@ -168,7 +181,7 @@ def test_postgres_create_revise_roundtrip_and_race(estimate_db, credentials):
         assert fields(db, m.document_version, m.document_version.c.id == key) == old_doc
         assert fields(db, m.approval, m.approval.c.id == "EST-APP") == old_approval
         assert db.scalar(select(func.count()).select_from(m.approval)) == 1
-        assert db.scalar(select(m.project.c.revision).where(m.project.c.id == "PRJ-003")) == 1
+        assert db.scalar(select(m.project.c.revision).where(m.project.c.id == "PRJ-003")) == 2
 
 
 def test_postgres_domain_failures_and_partial_write_rollback(estimate_db, credentials, monkeypatch):
@@ -187,6 +200,9 @@ def test_postgres_domain_failures_and_partial_write_rollback(estimate_db, creden
     expect(client.post(B14.replace("PRJ-003", "PRJ-001"), json=BODY, headers=headers(credentials)),
            409, "INVALID_TRANSITION")
 
+    with engine.connect() as db:
+        baseline = {table: db.scalar(select(func.count()).select_from(table))
+                    for table in (m.audit_log, m.idempotency_record)}
     def fail_audit(*args, **kwargs):
         raise RuntimeError("Synthetic failure before transaction commit")
 
@@ -195,7 +211,7 @@ def test_postgres_domain_failures_and_partial_write_rollback(estimate_db, creden
         expect(client.post(B14, json=BODY, headers=headers(credentials, key="retry")), 500, "INTERNAL_ERROR")
     with engine.connect() as db:
         for table in (m.document_version, m.estimate, m.estimate_item, m.evidence_link, m.audit_log, m.idempotency_record):
-            assert db.scalar(select(func.count()).select_from(table)) == 0
+            assert db.scalar(select(func.count()).select_from(table)) == baseline.get(table, 0)
     expect(client.post(B14, json=BODY, headers=headers(credentials, key="retry")), 201)
     with engine.begin() as db:
         contract(db, "CONTRACT-ALREADY")
