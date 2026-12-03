@@ -12,10 +12,13 @@ from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import NotRequired, TypedDict
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from fixture_spec import EQUIPMENT, LAYOUTS, PERSONNEL, POLICIES, PROJECTS, VERSION, fields, policy_path
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+
+from scripts.fixture_spec import EQUIPMENT, LAYOUTS, PERSONNEL, POLICIES, PROJECTS, VERSION, fields, policy_path
 
 GENERATOR = ROOT / "scripts" / "generate_synthetic_data.py"
 NESTED = {"lines": "estimates", "events": "contracts", "allocations": "invoices"}
@@ -109,6 +112,8 @@ def count_and_schema(tables):
                 require(typed(row[field], code), f"{context}.{field}: expected {code}")
                 if code == "n":
                     number = row[field]
+                    if type(number) is not int:
+                        raise ValueError(f"{context}.{field}: expected {code}")
                     lower, upper = 0, 10**12
                     if field in ("quantity", "days", "shoot_days"):
                         lower, upper = 1, 10**6
@@ -342,19 +347,33 @@ def regenerate(root):
             require(original == first == second, f"{relative}: byte-for-byte regeneration mismatch")
 
 
-def verify(root):
-    results = []
+class CheckResult(TypedDict):
+    check: str
+    status: str
+    detail: NotRequired[str]
+
+
+class ValidationReport(TypedDict):
+    dataset_version: str
+    python_version: str
+    counts: dict[str, int]
+    results: list[CheckResult]
+    summary: dict[str, int]
+
+
+def verify(root) -> ValidationReport:
+    results: list[CheckResult] = []
 
     def check(name, operation, ready=True):
         if not ready:
-            results.append(dict(check=name, status="NOT_TESTED", detail="선행 데이터 검증 실패"))
+            results.append({"check": name, "status": "NOT_TESTED", "detail": "선행 데이터 검증 실패"})
             return False, None
         try:
             value = operation()
         except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError) as exc:
-            results.append(dict(check=name, status="FAIL", detail=str(exc)))
+            results.append({"check": name, "status": "FAIL", "detail": str(exc)})
             return False, None
-        results.append(dict(check=name, status="PASS"))
+        results.append({"check": name, "status": "PASS"})
         return True, value
 
     def read_tables():
@@ -372,13 +391,17 @@ def verify(root):
     check("정적 비밀 값 및 개인정보 패턴", lambda: privacy_scan(root, tables), valid)
     check("독립 프로세스 2회 데이터 바이트 일치", lambda: regenerate(root))
     results.extend((
-        dict(check="Backend 업무 기능 및 제품 QA 30건", status="NOT_TESTED", detail="Backend 미구현. observed_result는 null"),
-        dict(check="사람 검토", status="REVIEW_REQUIRED", detail="문맥상 실제 개인정보 또는 비밀 여부, 교육용 대표성, 팀 규약 및 다른 PC 재현 확인"),
+        {"check": "Backend 업무 기능 및 제품 QA 30건", "status": "NOT_TESTED", "detail": "Backend 미구현. observed_result는 null"},
+        {"check": "사람 검토", "status": "REVIEW_REQUIRED", "detail": "문맥상 실제 개인정보 또는 비밀 여부, 교육용 대표성, 팀 규약 및 다른 PC 재현 확인"},
     ))
     counts_by_status = Counter(row["status"] for row in results)
-    return dict(dataset_version=VERSION, python_version=sys.version.split()[0],
-                counts={**{key: len(rows) for key, rows in tables.items()}, "policies": sum((root / policy_path(key)).is_file() for key in POLICIES)} if loaded else {},
-                results=results, summary={status: counts_by_status[status] for status in ("PASS", "FAIL", "NOT_TESTED", "REVIEW_REQUIRED")})
+    return {
+        "dataset_version": VERSION, "python_version": sys.version.split()[0],
+        "counts": {**{key: len(rows) for key, rows in tables.items()},
+                   "policies": sum((root / policy_path(key)).is_file() for key in POLICIES)} if tables is not None else {},
+        "results": results,
+        "summary": {status: counts_by_status[status] for status in ("PASS", "FAIL", "NOT_TESTED", "REVIEW_REQUIRED")},
+    }
 
 
 def main():

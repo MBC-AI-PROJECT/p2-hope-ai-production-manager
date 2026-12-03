@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from alembic import command
 from alembic.config import Config
+from psycopg import Error as PsycopgError
 import pytest
 from sqlalchemy import func, inspect, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
@@ -69,7 +70,9 @@ def reject(c, code, operation):
     with pytest.raises(IntegrityError) as failure:
         with c.begin_nested():
             operation()
-    assert failure.value.orig.sqlstate == code
+    original = failure.value.orig
+    assert isinstance(original, PsycopgError)
+    assert original.sqlstate == code
 
 
 def test_seed_twice_and_conflict_rollback(db):
@@ -253,7 +256,9 @@ def test_concurrent_confirmation(engine):
                     with pytest.raises(DBAPIError) as blocked:
                         with other.begin_nested():
                             payment(other, "RACE-B", key, 1200000)
-                    assert blocked.value.orig.sqlstate == "55P03"
+                    original = blocked.value.orig
+                    assert isinstance(original, PsycopgError)
+                    assert original.sqlstate == "55P03"
                 timed_out.set()
                 assert committed.wait(5)
                 with other.begin():

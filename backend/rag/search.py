@@ -42,9 +42,12 @@ class SearchEngine:
 
                 if self._model is None:
                     self._model = self._load()
+                model = self._model
+                if model is None:
+                    raise SearchUnavailable("Local embedding model unavailable")
 
                 def vectors(texts):
-                    matrix = np.ascontiguousarray(self._model.encode(
+                    matrix = np.ascontiguousarray(model.encode(
                         texts, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False),
                         dtype=np.float32)
                     if (matrix.shape != (len(texts), DIMENSION) or not np.isfinite(matrix).all()
@@ -52,11 +55,12 @@ class SearchEngine:
                         raise SearchUnavailable("Invalid embedding vectors")
                     return matrix
 
-                if fingerprint != self._fingerprint:
+                index = self._index
+                if index is None or fingerprint != self._fingerprint:
                     index = faiss.IndexFlatIP(DIMENSION)
                     index.add(vectors([doc.text for doc in ordered]))
                     self._index, self._fingerprint = index, fingerprint
-                scores, indexes = self._index.search(vectors([query]), len(ordered))
+                scores, indexes = index.search(vectors([query]), len(ordered))
             except Exception:
                 raise SearchUnavailable("Local embedding or search unavailable") from None
 

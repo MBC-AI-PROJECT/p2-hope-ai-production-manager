@@ -72,7 +72,7 @@ def test_required_checks_actual_values():
     ("inquiry", "needs_info", True), ("inquiry", "planning", False), ("needs_info", "planning", False),
 ])
 def test_allowed_transition_uses_audit_and_single_update(monkeypatch, start, target, missing):
-    stored = dict(COMPLETE, missing_fields=["budget_krw"] if not missing else [])
+    stored: dict[str, object] = {**COMPLETE, "missing_fields": ["budget_krw"] if not missing else []}
     if missing:
         stored["budget_krw"] = None
     project = dict(project_id="PRJ-001", client_id="CLI-001", project_family_id="FAM",

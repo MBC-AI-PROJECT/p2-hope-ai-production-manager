@@ -37,7 +37,7 @@ def test_days_and_snapshot():
     assert result.total_krw == 1200000
     assert result.items[0].rate_version == 3
     with pytest.raises(FrozenInstanceError):
-        result.items[0].unit_price_krw = 1
+        setattr(result.items[0], "unit_price_krw", 1)
 
 
 @pytest.mark.parametrize("amount,bps", [(300005,1000),(4,1000),(5,1000),(6,1000),
@@ -74,13 +74,13 @@ def test_empty_and_untrusted_shape():
         with pytest.raises(EstimateError):
             calc(lines)
     with pytest.raises(EstimateError):
-        calculate_estimate([line(1)], fee_bps=0, tax_bps=0, policy=None)
+        calculate_estimate([line(1)], fee_bps=0, tax_bps=0, policy=None)  # pyright: ignore[reportArgumentType]  # Exercise runtime rejection.
 
 
 def test_policy_requires_explicit_valid_allowlist():
     for options in (frozenset(), frozenset({True}), frozenset({10001}), {1000}):
         with pytest.raises(EstimateError):
-            RatePolicy(options, frozenset({1000}))
+            RatePolicy(options, frozenset({1000}))  # pyright: ignore[reportArgumentType]  # Invalid allowlist type.
 
 
 def test_snapshot_validation():

@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from validate_synthetic_data import LAYOUTS, load, payment_and_workflow, verify
-from generate_synthetic_data import generate, round_bps
+from tests.validate_synthetic_data import LAYOUTS, load, payment_and_workflow, verify
+from scripts.generate_synthetic_data import generate, round_bps
 
 
 class ValidatorTests(unittest.TestCase):
@@ -26,6 +26,7 @@ class ValidatorTests(unittest.TestCase):
         results = verify(self.root)["results"]
         result = next(row for row in results if label in row["check"])
         self.assertEqual(result["status"], "FAIL")
+        assert "detail" in result
         self.assertIn(detail, result["detail"])
 
     def test_duplicate_json_key_is_rejected(self):

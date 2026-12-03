@@ -156,9 +156,10 @@ def postgres(configured):
 
 
 def test_postgres_seeded_reads(postgres, configured):
-    with TestClient(create_app()) as health_client:
+    health_app = create_app()
+    with TestClient(health_app) as health_client:
         assert health_client.get(BASE + "/health").json()["data"]["status"] == "ok"
-        with read_transaction(health_client.app.state) as active:
+        with read_transaction(health_app.state) as active:
             assert active.exec_driver_sql("SHOW transaction_read_only").scalar_one() == "on"
             assert active.exec_driver_sql("SHOW transaction_isolation").scalar_one() == "repeatable read"
     with postgres.connect() as db, db.begin() as transaction:

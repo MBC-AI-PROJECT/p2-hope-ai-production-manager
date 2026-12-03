@@ -6,7 +6,7 @@ from uuid import uuid4
 from sqlalchemy import func, select
 
 from backend.api import document_checks as checks
-from backend.api.approval_schemas import ApprovalRequested, ValidationResult
+from backend.api.approval_schemas import ApprovalRequested, ValidationIssue, ValidationResult
 from backend.api.core import ApiError
 from backend.api.history_schemas import Approval
 from backend.api.write_service import audit, require_project
@@ -70,7 +70,8 @@ def validate(db, actor, trace, payload, key):
                created_at=func.greatest(func.clock_timestamp(), previous + timedelta(microseconds=1))))
     audit(db, actor, trace, "document.validate", validation_id, document["project_id"],
           {"document_version_id": key, "result": result, "rule_version": checks.RULE_VERSION})
-    return ValidationResult(validation_id=validation_id, result=result, errors=errors)
+    return ValidationResult(validation_id=validation_id, result=result,
+                            errors=[ValidationIssue(**issue) for issue in errors])
 
 
 def request_approval(db, actor, trace, payload, key):
