@@ -33,6 +33,7 @@ ERRORS = {
 
 
 WRITE_ERRORS = {
+    "CUSTOMER_ACCEPTANCE_REQUIRED": "An explicit customer acceptance without unresolved conditions is required.",
     "APPROVAL_REQUIRED": "An approved decision for this email version is required.",
     "IDEMPOTENCY_CONFLICT": "This key was used with a different request.",
     "DUPLICATE_RESOURCE": "The resource already exists.",

@@ -329,15 +329,106 @@ def email_workflow_examples():
     return {"evidence": "EXPECTED", "contract_status": "candidate", "examples": examples, "errors": errors}
 
 
+def customer_workflow_examples():
+    from backend.api.core import WRITE_ERRORS
+    from backend.api.customer_schemas import (ClientAcceptanceConfirmed, ConfirmClientAcceptance,
+        CustomerResponseRecorded, PaymentTerms, RecordCustomerResponse)
+
+    estimate = "DOC-EST-EXAMPLE"
+    response = CustomerResponseRecorded(response_id="RESP-EXAMPLE", response_type="explicit_acceptance")
+    record = RecordCustomerResponse(estimate_document_id=estimate, email_id="EML-EXAMPLE",
+        response_type=response.response_type, evidence_id="SRC-CORRESPONDENCE-EXAMPLE", unresolved_conditions=[])
+    terms = PaymentTerms(currency="KRW", deposit_due_krw=500000, deposit_required_before_start=True,
+                         final_trigger="delivery_accepted")
+    confirm = ConfirmClientAcceptance(customer_response_id=response.response_id, estimate_document_id=estimate,
+        internal_approval_id="APR-EST-EXAMPLE", content_hash=content_hash({"fixture": "estimate"}),
+        expected_project_revision=6, payment_terms=terms)
+    contract = ClientAcceptanceConfirmed(contract_id="CONTRACT-EXAMPLE", project_status="confirmed",
+        currency="KRW", total_krw=1936000, deposit_due_krw=terms.deposit_due_krw, confirmed_deposit_krw=0,
+        confirmed_paid_krw=0, remaining_balance_krw=1936000)
+    meta = read.Meta(request_id="req_example")
+    examples = {code: {"method": "POST", "path": "/api/v1/projects/PRJ-003/" + path, "status": 201,
+                "request": body.model_dump(mode="json"),
+                "response": read.Success(data=data, meta=meta).model_dump(mode="json")}
+                for code, path, body, data in (
+                    ("B22", "customer-responses", record, response),
+                    ("B23", "client-acceptances", confirm, contract))}
+    errors = {}
+    for status, code, reason in (
+        (401, "UNAUTHENTICATED", None), (403, "FORBIDDEN", None), (404, "NOT_FOUND", None),
+        (409, "CUSTOMER_ACCEPTANCE_REQUIRED", None), (409, "STALE_VERSION", None),
+        (409, "APPROVAL_REQUIRED", None), (409, "REVIEW_REQUIRED", "unverified_correspondence"),
+        (409, "INVALID_TRANSITION", "project_not_ready_for_acceptance"),
+        (409, "DUPLICATE_RESOURCE", "project_contract_exists"), (409, "IDEMPOTENCY_CONFLICT", None),
+        (422, "INVALID_INPUT", None), (422, "VALIDATION_FAILED", "invalid_customer_evidence"),
+    ):
+        error = read.ErrorDetail(code=code, message=WRITE_ERRORS.get(code, ERRORS[status][1]),
+                                 details={"reason": reason} if reason else {})
+        errors[code] = {"status": status, "response": read.Failure(error=error,
+            request_id=meta.request_id).model_dump(mode="json")}
+    return {"evidence": "EXPECTED", "contract_status": "candidate", "examples": examples, "errors": errors}
+
+
+CANDIDATE_OFFER_TRANSITIONS = [
+    {"from": "estimating", "to": "awaiting_internal_approval",
+     "requires": "unique latest estimate with current passed validation"},
+    {"from": "awaiting_internal_approval", "to": "awaiting_client",
+     "requires": "bound latest estimate approval and approved simulated delivery to the synthetic customer"},
+]
+
+
+def customer_workflow_v2_examples():
+    from backend.api.customer_schemas import CustomerReplyEvidenceRegistered, RegisterCustomerReplyEvidence
+
+    fixture = customer_workflow_examples()
+    initial = fixture["examples"]["B22"]["request"]
+    send_id = "SEND-" + "1" * 32
+    request = RegisterCustomerReplyEvidence(email_id=initial["email_id"], send_record_id=send_id)
+    result = CustomerReplyEvidenceRegistered(evidence_id=initial["evidence_id"], email_id=request.email_id,
+        send_record_id=send_id, estimate_document_id=initial["estimate_document_id"],
+        observed_at=datetime(2026, 12, 3, 3, 2, tzinfo=UTC))
+    meta = read.Meta(request_id="req_example")
+    fixture["examples"]["candidateCustomerReplyEvidence"] = {
+        "method": "POST", "path": "/api/v1/projects/PRJ-003/customer-reply-evidence", "status": 201,
+        "request": request.model_dump(mode="json"),
+        "response": read.Success(data=result, meta=meta).model_dump(mode="json"),
+    }
+    fixture["reply_intake"] = {"method": "POST", "path": "/api/v1/emails", "request": {
+        "project_id": "PRJ-003", "sender": "client-003@example.invalid",
+        "subject": "Synthetic reply", "body": "I explicitly accept the sent synthetic estimate.",
+        "source_message_id": f"SYNTH-REPLY:{send_id}:demo-reply-1",
+    }}
+    fixture["offer_transitions"] = [
+        {**edge, "method": "POST", "path": "/api/v1/projects/PRJ-003/transitions", "status": 200,
+         "request": dict(expected_revision=revision, to_status=edge["to"], reason="Synthetic workflow")}
+        for revision, edge in enumerate(CANDIDATE_OFFER_TRANSITIONS, start=4)
+    ]
+    for name, status, reason in (
+        ("wrong_reply_thread", 422, "synthetic_reply_reference_mismatch"),
+        ("wrong_delivery", 422, "reply_delivery_mismatch"),
+        ("missing_simulated_delivery", 409, "approved_simulated_delivery_required"),
+        ("missing_current_validation", 409, "passed_estimate_validation_required"),
+    ):
+        code, message = ERRORS[status]
+        if status == 422:
+            from backend.api.core import WRITE_ERRORS
+            code, message = "VALIDATION_FAILED", WRITE_ERRORS["VALIDATION_FAILED"]
+        error = read.ErrorDetail(code=code, message=message, details={"reason": reason})
+        fixture["errors"][name] = {"status": status, "response": read.Failure(
+            error=error, request_id=meta.request_id).model_dump(mode="json")}
+    return fixture
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.9-candidate"})
+    candidate = dict(openapi, **{"x-handoff-version": "0.11-candidate",
+                                 "x-candidate-b29-offer-transitions": CANDIDATE_OFFER_TRANSITIONS})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.9-candidate.json", candidate),
+                              ("openapi-v0.11-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
@@ -345,7 +436,9 @@ def main():
                               ("be03-transition-expected.json", transition_examples()),
                               ("be03-approval-expected.json", approval_examples()),
                               ("production-plan-expected.json", production_plan_examples()),
-                              ("email-workflow-expected.json", email_workflow_examples())):
+                              ("email-workflow-expected.json", email_workflow_examples()),
+                              ("customer-workflow-expected.json", customer_workflow_examples()),
+                              ("customer-workflow-v0.2-expected.json", customer_workflow_v2_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

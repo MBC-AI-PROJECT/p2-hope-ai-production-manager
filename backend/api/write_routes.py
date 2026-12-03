@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from backend.api import approval_schemas as approvals, approval_service
+from backend.api import customer_progress, customer_schemas as customer, customer_service
 from backend.api import email_schemas as email, email_service
 from backend.api.history_schemas import Approval
 from backend.api import estimate_schemas as estimates, estimate_write
@@ -134,6 +135,32 @@ def operator_only(actor: Actor):
     if actor[1:] != ("human", "operator"):
         raise ApiError(403)
     return actor
+
+
+@router.post("/projects/{id}/customer-responses", operation_id="B22", status_code=201,
+             response_model=read.Success[customer.CustomerResponseRecorded],
+             openapi_extra={"x-contract-status": "candidate"})
+def record_customer_response(request: Request, id: ProjectId, actor: Actor, digest: BodyHash,
+                             key: Key, body: customer.RecordCustomerResponse):
+    return service.run_write(request, actor, key, digest, 201, customer_service.record_response, body, id)
+
+
+@router.post("/projects/{id}/client-acceptances", operation_id="B23", status_code=201,
+             response_model=read.Success[customer.ClientAcceptanceConfirmed],
+             openapi_extra={"x-contract-status": "candidate"})
+def confirm_client_acceptance(request: Request, id: ProjectId,
+                              actor: Annotated[Identity, Depends(operator_only)], digest: BodyHash,
+                              key: Key, body: customer.ConfirmClientAcceptance):
+    return service.run_write(request, actor, key, digest, 201, customer_service.confirm_acceptance, body, id)
+
+
+@router.post("/projects/{id}/customer-reply-evidence", operation_id="candidateCustomerReplyEvidence",
+             status_code=201, response_model=read.Success[customer.CustomerReplyEvidenceRegistered],
+             openapi_extra={"x-contract-status": "candidate"})
+def register_customer_reply_evidence(request: Request, id: ProjectId,
+                                     actor: Annotated[Identity, Depends(operator_only)], digest: BodyHash,
+                                     key: Key, body: customer.RegisterCustomerReplyEvidence):
+    return service.run_write(request, actor, key, digest, 201, customer_progress.register_reply_evidence, body, id)
 
 
 @router.post("/email-drafts/{id}/versions", operation_id="B10", status_code=201,

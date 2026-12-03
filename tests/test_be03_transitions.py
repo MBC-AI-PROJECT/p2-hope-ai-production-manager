@@ -100,7 +100,7 @@ def test_allowed_transition_uses_audit_and_single_update(monkeypatch, start, tar
     ("inquiry", "inquiry", 1, None, "INVALID_TRANSITION"),
     ("inquiry", "estimating", 1, None, "INVALID_TRANSITION"),
     ("planning", "estimating", 1, "production_plan_evidence_unavailable", None),
-    ("estimating", "awaiting_internal_approval", 1, None, "INVALID_TRANSITION"),
+    ("estimating", "awaiting_internal_approval", 1, "project_estimate_required", "INVALID_TRANSITION"),
     ("awaiting_client", "confirmed", 1, None, "INVALID_TRANSITION"),
     ("confirmed", "in_production", 1, None, "INVALID_TRANSITION"),
     ("in_production", "delivered", 1, None, "INVALID_TRANSITION"),
@@ -112,11 +112,18 @@ def test_allowed_transition_uses_audit_and_single_update(monkeypatch, start, tar
 def test_blocked_gates(monkeypatch, start, target, revision, reason, code):
     def locked(db, key, *, update):
         assert update
-        return {"status": start, "revision": revision, "requirements_json": COMPLETE}
+        return {"project_id": key, "status": start, "revision": revision, "requirements_json": COMPLETE}
+
+    class NoEstimate:
+        def scalars(self, statement):
+            return self
+
+        def all(self):
+            return []
 
     monkeypatch.setattr(service, "require_project", locked)
     with pytest.raises(ApiError) as failure:
-        service.transition_project(None, "OPERATOR", "TRACE",
+        service.transition_project(NoEstimate(), "OPERATOR", "TRACE",
             ProjectTransition.model_validate(body(target, revision, evidence_id="GENERIC")), "PRJ-001")
     assert failure.value.status == 409
     assert (failure.value.reason, failure.value.code) == (reason, code)
