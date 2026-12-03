@@ -1,0 +1,603 @@
+{
+  "started_at": "2026-12-03T17:05:21.420551+09:00",
+  "command": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\p2-hope-ai-production-manager\\agent-service\\.venv\\Scripts\\python.exe",
+    "-B",
+    "verify_producer_plan.py"
+  ],
+  "mode": "OFFLINE_ONLY",
+  "root": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT",
+  "branch": "feature/ai-producer-agent",
+  "head": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "common_commit": "1b6b6a7a78b708c55d0826d1711cca659c908c93",
+  "backend_commit": "1eb00177a11a8fde22b75410d0d1b9bd20926a42",
+  "group_a": [
+    {
+      "case_id": "P00-BASE",
+      "producer_decision": "REVIEW",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    },
+    {
+      "case_id": "P01-NORMAL",
+      "producer_decision": "GO",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    },
+    {
+      "case_id": "P02-MISSING",
+      "producer_decision": "REVIEW",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    },
+    {
+      "case_id": "P03-NO-EVIDENCE",
+      "producer_decision": "REVIEW",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    },
+    {
+      "case_id": "P04-SCHEDULE",
+      "producer_decision": "REVIEW",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    },
+    {
+      "case_id": "P05-BUDGET",
+      "producer_decision": "REVIEW",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    },
+    {
+      "case_id": "P06-RISK",
+      "producer_decision": "NO-GO",
+      "schema": "PASS",
+      "expected_request_match": true,
+      "status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "forbidden_calls": {
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      }
+    }
+  ],
+  "group_b": {
+    "status": "PASS",
+    "candidate": {
+      "expected_revision": 1,
+      "to_status": "estimating",
+      "reason": "Synthetic review verified",
+      "plan_version_id": "PLANV-EXAMPLE",
+      "plan_review_id": "PLANREV-EXAMPLE"
+    },
+    "expected_request_match": true,
+    "saved": {
+      "data": {
+        "plan_id": "PLAN-EXAMPLE",
+        "plan_version_id": "PLANV-EXAMPLE",
+        "version": 1,
+        "content_hash": "f7f41786218326c8f3fb1f9a6da5b454ac6ec15681c83bce59a9c4401790abfb"
+      },
+      "meta": {
+        "request_id": "req_example",
+        "schema_version": "1.1"
+      }
+    },
+    "external_review": {
+      "data": {
+        "review_id": "PLANREV-EXAMPLE",
+        "plan_version_id": "PLANV-EXAMPLE",
+        "selected_option_id": "A",
+        "decision": "accepted"
+      },
+      "meta": {
+        "request_id": "req_example",
+        "schema_version": "1.1"
+      }
+    },
+    "detail": {
+      "data": {
+        "plan_id": "PLAN-EXAMPLE",
+        "plan_version_id": "PLANV-EXAMPLE",
+        "version": 1,
+        "content_hash": "f7f41786218326c8f3fb1f9a6da5b454ac6ec15681c83bce59a9c4401790abfb",
+        "project_id": "PRJ-003",
+        "synthetic": true,
+        "input_project_revision": 1,
+        "snapshot_id": "SYNTH-SNAPSHOT",
+        "producer_result": {
+          "schema_version": "p0-synthetic-candidate",
+          "decision": "GO",
+          "can_submit_estimate": false,
+          "blockers": [],
+          "source_refs": [
+            "REF-0-0",
+            "REF-0-1",
+            "REF-1-0",
+            "REF-1-1"
+          ],
+          "options": [
+            {
+              "option_id": "A",
+              "items": [
+                {
+                  "rate_id": "RATE-P-03",
+                  "rate_version": 1,
+                  "quantity": 2,
+                  "days": 1
+                },
+                {
+                  "rate_id": "RATE-E-01",
+                  "rate_version": 1,
+                  "quantity": 2,
+                  "days": 1
+                }
+              ],
+              "producer_fee": "not_required",
+              "contingency": "not_required"
+            },
+            {
+              "option_id": "B",
+              "items": [
+                {
+                  "rate_id": "RATE-P-03",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 1
+                },
+                {
+                  "rate_id": "RATE-E-01",
+                  "rate_version": 1,
+                  "quantity": 2,
+                  "days": 1
+                }
+              ],
+              "producer_fee": "not_required",
+              "contingency": "not_required"
+            }
+          ]
+        },
+        "source_refs": [
+          {
+            "ref_id": "REF-0-0",
+            "claim_path": "/options/0/items/0",
+            "kind": "project",
+            "target_id": "PRJ-003",
+            "source_id": null,
+            "source_hash": "9adc1ce3e209cf01dffc6cec3d507f111acc832599a99a1c0e2b6638546334f6",
+            "chunk_text_hash": null
+          },
+          {
+            "ref_id": "REF-0-1",
+            "claim_path": "/options/0/items/1",
+            "kind": "project",
+            "target_id": "PRJ-003",
+            "source_id": null,
+            "source_hash": "9adc1ce3e209cf01dffc6cec3d507f111acc832599a99a1c0e2b6638546334f6",
+            "chunk_text_hash": null
+          },
+          {
+            "ref_id": "REF-1-0",
+            "claim_path": "/options/1/items/0",
+            "kind": "project",
+            "target_id": "PRJ-003",
+            "source_id": null,
+            "source_hash": "9adc1ce3e209cf01dffc6cec3d507f111acc832599a99a1c0e2b6638546334f6",
+            "chunk_text_hash": null
+          },
+          {
+            "ref_id": "REF-1-1",
+            "claim_path": "/options/1/items/1",
+            "kind": "project",
+            "target_id": "PRJ-003",
+            "source_id": null,
+            "source_hash": "9adc1ce3e209cf01dffc6cec3d507f111acc832599a99a1c0e2b6638546334f6",
+            "chunk_text_hash": null
+          }
+        ],
+        "review": {
+          "review_id": "PLANREV-EXAMPLE",
+          "plan_version_id": "PLANV-EXAMPLE",
+          "selected_option_id": "A",
+          "decision": "accepted",
+          "reason": "Synthetic review",
+          "reviewed_by": "SYNTH-APPROVER",
+          "reviewed_at": "2026-12-03T00:00:00Z"
+        },
+        "input_current": true,
+        "producer_diagnostics": null,
+        "source_registry": null
+      },
+      "meta": {
+        "request_id": "req_example",
+        "schema_version": "1.1"
+      }
+    },
+    "selected_option": "A",
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/PRJ-003/production-plans",
+        "body": {
+          "expected_project_revision": 1,
+          "expected_plan_version": 0,
+          "producer_result": {
+            "schema_version": "p0-synthetic-candidate",
+            "decision": "GO",
+            "can_submit_estimate": false,
+            "blockers": [],
+            "source_refs": [
+              "REF-0-0",
+              "REF-0-1",
+              "REF-1-0",
+              "REF-1-1"
+            ],
+            "options": [
+              {
+                "option_id": "A",
+                "items": [
+                  {
+                    "rate_id": "RATE-P-03",
+                    "rate_version": 1,
+                    "quantity": 2,
+                    "days": 1
+                  },
+                  {
+                    "rate_id": "RATE-E-01",
+                    "rate_version": 1,
+                    "quantity": 2,
+                    "days": 1
+                  }
+                ],
+                "producer_fee": "not_required",
+                "contingency": "not_required"
+              },
+              {
+                "option_id": "B",
+                "items": [
+                  {
+                    "rate_id": "RATE-P-03",
+                    "rate_version": 1,
+                    "quantity": 1,
+                    "days": 1
+                  },
+                  {
+                    "rate_id": "RATE-E-01",
+                    "rate_version": 1,
+                    "quantity": 2,
+                    "days": 1
+                  }
+                ],
+                "producer_fee": "not_required",
+                "contingency": "not_required"
+              }
+            ]
+          },
+          "source_refs": [
+            {
+              "ref_id": "REF-0-0",
+              "claim_path": "/options/0/items/0",
+              "kind": "project",
+              "target_id": "PRJ-003"
+            },
+            {
+              "ref_id": "REF-0-1",
+              "claim_path": "/options/0/items/1",
+              "kind": "project",
+              "target_id": "PRJ-003"
+            },
+            {
+              "ref_id": "REF-1-0",
+              "claim_path": "/options/1/items/0",
+              "kind": "project",
+              "target_id": "PRJ-003"
+            },
+            {
+              "ref_id": "REF-1-1",
+              "claim_path": "/options/1/items/1",
+              "kind": "project",
+              "target_id": "PRJ-003"
+            }
+          ],
+          "source_registry": [],
+          "source_email_ids": [],
+          "snapshot_id": "SYNTH-SNAPSHOT"
+        },
+        "transport": "mock_http"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/production-plans/PLANV-EXAMPLE",
+        "body": null,
+        "transport": "mock_http"
+      }
+    ],
+    "forbidden_calls": {
+      "B29": 0,
+      "B14": 0,
+      "human_review": 0
+    },
+    "latest_state_origin": "explicit synthetic host observation; live latest-plan lookup NOT_TESTED"
+  },
+  "references": {
+    "preview-expected.json": {
+      "sha256": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+      "pinned_sha256": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+      "structural_match": true,
+      "byte_match": true,
+      "pinned_path": "tests/producer-v0.1-preview-expected.json"
+    },
+    "plan-expected.json": {
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "pinned_sha256": "dad0850dca47c5ba7b5784de3324de8d30b4ff622efe481a615cab84cb9c7bcb",
+      "structural_match": true,
+      "byte_match": false,
+      "pinned_path": "docs/production-plan-expected.json"
+    },
+    "openapi-v0.8-candidate.json": {
+      "sha256": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380",
+      "pinned_sha256": "52b146ac9651303a974dfa418fabad966390d32547a48a121cdd0da03ec403ff",
+      "structural_match": true,
+      "byte_match": false,
+      "pinned_path": "docs/openapi-v0.8-candidate.json"
+    },
+    "producer-original.json": {
+      "sha256": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+      "upstream_match": true
+    }
+  },
+  "status": "PASS",
+  "exit_code": 0,
+  "drive_status": "NOT_SAVED",
+  "live_backend": "NOT_TESTED",
+  "live_llm": "NOT_TESTED",
+  "db": "NOT_TESTED",
+  "rag_b12": "NOT_TESTED",
+  "live_producer_generation": "NOT_TESTED",
+  "human_review_integration": "NOT_TESTED",
+  "live_b29_b14": "NOT_TESTED",
+  "reused_modules": {
+    "communication_agent.py": {
+      "sha256": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+      "byte_match": true
+    },
+    "agent_runtime.py": {
+      "sha256": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+      "byte_match": true
+    },
+    "model_adapter.py": {
+      "sha256": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+      "byte_match": true
+    }
+  },
+  "openapi_info_version": "0.3",
+  "tests": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "records": [
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_can_submit_estimate_tampering_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_external_schema_reference_never_resolves",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_future_existing_plan_version_is_not_assumed_zero",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P00",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P01",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P02",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P03",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P04",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P05",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P06",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_b_accepted_external_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_invalid_output_and_unknown_request_field",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_mapper_identity_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_missing_latest_state_blocks_candidate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_mock_promoted_to_backend_evidence_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_native_go_never_becomes_synthetic_candidate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_native_request_requires_original_source_ids",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_go_without_stored_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_hash_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_input_stale",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_latest_version_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_detail_hash",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_review_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_no_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_option_absent",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_other_project",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_plan_version_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_receipt_plan_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_revision_changed",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_snapshot_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_tampered_saved_result",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_unknown_review_project",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_unresolved_policy",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_wrong_review_link",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_offline_boundary_denies_review_transition_estimate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_real_transport_rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_registry_substitution_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_response_ids_are_extracted_not_hardcoded",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_selected_option_missing_in_consistent_plan",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_strict_revision_and_plan_version",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_unresolved_cost_policy_in_consistent_plan",
+        "status": "PASS"
+      }
+    ]
+  },
+  "socket_connect_attempts": 0,
+  "elapsed_seconds": 4.934742,
+  "finished_at": "2026-12-03T17:05:26.354781+09:00",
+  "source_hashes": {
+    "producer_plan_mapper.py": "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8",
+    "producer_plan_offline.py": "724d101b16690146db36a1f77dfe46476aede5f4f95864f59ded17abb20474ef",
+    "verify_producer_plan.py": "72cedc4ed574eaec08e46f14e71f9eb62d3a0817777f7e8d71f2b7211d765a05",
+    "tests\\test_producer_plan_mapping.py": "4172ce4e08da31d5d49ac4c79855ab2b67413dd31d4c70e08a12901078b99bcd"
+  }
+}

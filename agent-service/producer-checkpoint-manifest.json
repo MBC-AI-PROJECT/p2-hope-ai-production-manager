@@ -1,0 +1,535 @@
+{
+  "scope": "PRODUCER_LOCAL_CHECKPOINT_ONLY",
+  "approval": "Explicit user authorization for local stage and commit only",
+  "branch": "feature/ai-producer-agent",
+  "parent_head": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "message": "feat(producer): implement SavePlan mapper and offline validation",
+  "initial_untracked_count": 46,
+  "prior_security_scan_count": 43,
+  "added_since_prior_scan": [
+    "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+    "agent-service/evidence/final-review-20261203/completed/final-state.json",
+    "agent-service/evidence/final-review-20261203/completed/report.json"
+  ],
+  "inventory": [
+    {
+      "path": "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+      "bytes": 14669,
+      "sha256": "34781f6e68e6af923e3f0cfbb4fc9994d743b5d57b636b9df58d81c8854dfeb0",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Plan_Mapping_김형석_20261203_v0.1.md",
+      "bytes": 14509,
+      "sha256": "c997012c7217ab8d0a8067ef3be62d6ff4ddc0ee5a727261f7f52e9c01832ebf",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261203.md",
+      "bytes": 1984,
+      "sha256": "dd66a2ae379501b5a3969de9c5dbd7ea7f8f8f83abee8546b87a83960905dac4",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/PRODUCER_LOCAL_CHECKPOINT_20261203.md",
+      "bytes": 6114,
+      "sha256": "022abb9edfd468b0f521a1cf2076cc395d2b4e8b0bbd0677d1e9299095d8cbb3",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/PRODUCER_PHASE_B_PLAN_20261203.md",
+      "bytes": 2575,
+      "sha256": "77b8003bdb262cb760ee39f9c1a94c0f8dfb70147612ec0e1a2b70e1e124df17",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/PRODUCER_REPRODUCTION_20261203.md",
+      "bytes": 5490,
+      "sha256": "57af44d79dccb552b15e6b005cf82fa1a8ffa9de000a0e65e5e573b9368e8082",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/agent_runtime.py",
+      "bytes": 3391,
+      "sha256": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+      "category": "unchanged_common_code",
+      "include": true
+    },
+    {
+      "path": "agent-service/communication_agent.py",
+      "bytes": 10411,
+      "sha256": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+      "category": "unchanged_common_code",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/communication-source-manifest.json",
+      "bytes": 5674,
+      "sha256": "98240aea73ac8a3e194877a093dfe058901001263ddd3379ce6211acda65cdf0",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/communication-tests.json",
+      "bytes": 25033,
+      "sha256": "16f630fa112bc3fd99243df6a7ca07e1310f86d3d28567f0dda3e134b70ffd94",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/communication-unittest.txt",
+      "bytes": 61866,
+      "sha256": "064f7ce327c6d63ca09805c8996d4e3e6b42a018db55183a8c430d7090b08adb",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "bytes": 7272,
+      "sha256": "b15faafa5dcf3f352ae059bcd9260f7c2897968cf6fbef3be3888e898800c11a",
+      "category": "execution_evidence",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/report.json",
+      "bytes": 249220,
+      "sha256": "0d41e4f3125dadba1315d91a98a317920937bd03021d6c39cf9b7e52fc611ed3",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/finish_review.py",
+      "bytes": 6082,
+      "sha256": "26aa6ffe78155cf95608eeccbd5c33fd88dd35829f8ab96036ab62ae95d3a399",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/offline-guard.jsonl",
+      "bytes": 9734,
+      "sha256": "41afb626294c57be2212e41a0d1e4c97db93dac7071a43253fe2f9afc6347f62",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/producer-rerun.txt",
+      "bytes": 316,
+      "sha256": "4214773d06198cd25569f642ef14ae40019d2e1502599c11a33197a75b899c11",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "bytes": 1108,
+      "sha256": "b46b980d08287ccf35b60271dcba81d6f726618f359819c87e996ccc39f5438f",
+      "category": "execution_evidence",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/report.json",
+      "bytes": 226431,
+      "sha256": "db7a2dda77e0417cfcf093b27e9694e1df54bd64b9f283e3237d1affd84dc840",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/review.py",
+      "bytes": 14451,
+      "sha256": "d674efc2b6b385480b6a15079f6f940f180e629810aff713f617011221e96f87",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "bytes": 1139,
+      "sha256": "a684331602dfa38c20b7206876bb56cab004184c6e0df4571e03715b35cd8e85",
+      "category": "execution_evidence",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P00-BASE.json",
+      "bytes": 18317,
+      "sha256": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P01-NORMAL.json",
+      "bytes": 172095,
+      "sha256": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P02-MISSING.json",
+      "bytes": 15013,
+      "sha256": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P03-NO-EVIDENCE.json",
+      "bytes": 13897,
+      "sha256": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P04-SCHEDULE.json",
+      "bytes": 19300,
+      "sha256": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P05-BUDGET.json",
+      "bytes": 173785,
+      "sha256": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P06-RISK.json",
+      "bytes": 18456,
+      "sha256": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/report.json",
+      "bytes": 19650,
+      "sha256": "4b3e61d71c5495a962decc3cf579c52d6beab308580bd9e850844cb7c7fcb126",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/unittest.txt",
+      "bytes": 5284,
+      "sha256": "bc078855db4e6eae7c422a36fa2632042476af9a7ab663a19315029f7f029abe",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P00-BASE.json",
+      "bytes": 18317,
+      "sha256": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P01-NORMAL.json",
+      "bytes": 172095,
+      "sha256": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P02-MISSING.json",
+      "bytes": 15013,
+      "sha256": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P03-NO-EVIDENCE.json",
+      "bytes": 13897,
+      "sha256": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P04-SCHEDULE.json",
+      "bytes": 19300,
+      "sha256": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P05-BUDGET.json",
+      "bytes": 173785,
+      "sha256": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P06-RISK.json",
+      "bytes": 18456,
+      "sha256": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/report.json",
+      "bytes": 19650,
+      "sha256": "c2da6db51b64359c2e1b549125d2eabd1fb91e2283833c7bd0543c60d98e45b8",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/unittest.txt",
+      "bytes": 5284,
+      "sha256": "0b8c5fb024ac9da1a4c0d2afc9209c28258ca39a34459f93f37367f37fb52de6",
+      "category": "execution_evidence",
+      "include": true
+    },
+    {
+      "path": "agent-service/model_adapter.py",
+      "bytes": 5037,
+      "sha256": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+      "category": "unchanged_common_code",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_plan_mapper.py",
+      "bytes": 9494,
+      "sha256": "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8",
+      "category": "producer_code_or_tests",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_plan_offline.py",
+      "bytes": 5939,
+      "sha256": "724d101b16690146db36a1f77dfe46476aede5f4f95864f59ded17abb20474ef",
+      "category": "producer_code_or_tests",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_references/README.md",
+      "bytes": 1966,
+      "sha256": "5196536be5fa9807dfa3a7dd2e826b86feee0b6b36e854580fc1a03782a5a590",
+      "category": "documentation",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_references/openapi-v0.8-candidate.json",
+      "bytes": 210141,
+      "sha256": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380",
+      "category": "official_contract_or_fixture",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_references/plan-expected.json",
+      "bytes": 7819,
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "category": "official_contract_or_fixture",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_references/preview-expected.json",
+      "bytes": 144933,
+      "sha256": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+      "category": "official_contract_or_fixture",
+      "include": true
+    },
+    {
+      "path": "agent-service/producer_references/producer-original.json",
+      "bytes": 508561,
+      "sha256": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+      "category": "official_contract_or_fixture",
+      "include": true
+    },
+    {
+      "path": "agent-service/requirements-producer.txt",
+      "bytes": 291,
+      "sha256": "febb55178d1a757d94c95a82a538367eb18d84e67a8f24f3c1c2052a296a7442",
+      "category": "dependency_specification",
+      "include": true
+    },
+    {
+      "path": "agent-service/tests/test_producer_plan_mapping.py",
+      "bytes": 12129,
+      "sha256": "4172ce4e08da31d5d49ac4c79855ab2b67413dd31d4c70e08a12901078b99bcd",
+      "category": "producer_code_or_tests",
+      "include": true
+    },
+    {
+      "path": "agent-service/verify_producer_plan.py",
+      "bytes": 8987,
+      "sha256": "72cedc4ed574eaec08e46f14e71f9eb62d3a0817777f7e8d71f2b7211d765a05",
+      "category": "producer_code_or_tests",
+      "include": true
+    }
+  ],
+  "selected_count": 47,
+  "selected_paths": [
+    "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+    "agent-service/P2_AI_Producer_Plan_Mapping_김형석_20261203_v0.1.md",
+    "agent-service/PRODUCER_DEVELOPMENT_LOG_20261203.md",
+    "agent-service/PRODUCER_LOCAL_CHECKPOINT_20261203.md",
+    "agent-service/PRODUCER_PHASE_B_PLAN_20261203.md",
+    "agent-service/PRODUCER_REPRODUCTION_20261203.md",
+    "agent-service/agent_runtime.py",
+    "agent-service/communication_agent.py",
+    "agent-service/evidence/final-review-20261203/communication-source-manifest.json",
+    "agent-service/evidence/final-review-20261203/communication-tests.json",
+    "agent-service/evidence/final-review-20261203/communication-unittest.txt",
+    "agent-service/evidence/final-review-20261203/completed/report.json",
+    "agent-service/evidence/final-review-20261203/finish_review.py",
+    "agent-service/evidence/final-review-20261203/offline-guard.jsonl",
+    "agent-service/evidence/final-review-20261203/producer-rerun.txt",
+    "agent-service/evidence/final-review-20261203/report.json",
+    "agent-service/evidence/final-review-20261203/review.py",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P00-BASE.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P01-NORMAL.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P02-MISSING.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P03-NO-EVIDENCE.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P04-SCHEDULE.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P05-BUDGET.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/P06-RISK.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/report.json",
+    "agent-service/evidence/producer-plan-20261203T170521420551+0900/unittest.txt",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P00-BASE.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P01-NORMAL.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P02-MISSING.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P03-NO-EVIDENCE.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P04-SCHEDULE.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P05-BUDGET.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/P06-RISK.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/report.json",
+    "agent-service/evidence/producer-plan-20261203T171732793716+0900/unittest.txt",
+    "agent-service/model_adapter.py",
+    "agent-service/producer-checkpoint-manifest.json",
+    "agent-service/producer_plan_mapper.py",
+    "agent-service/producer_plan_offline.py",
+    "agent-service/producer_references/README.md",
+    "agent-service/producer_references/openapi-v0.8-candidate.json",
+    "agent-service/producer_references/plan-expected.json",
+    "agent-service/producer_references/preview-expected.json",
+    "agent-service/producer_references/producer-original.json",
+    "agent-service/requirements-producer.txt",
+    "agent-service/tests/test_producer_plan_mapping.py",
+    "agent-service/verify_producer_plan.py"
+  ],
+  "excluded": [
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "preserved_at": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "reason": "regenerable copy of constant embedded in review.py"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "preserved_at": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "reason": "regenerable copy of constant embedded in review.py"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "preserved_at": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "reason": "redundant historical status snapshot"
+    }
+  ],
+  "duplicate_evidence_pairs": [
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P00-BASE.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P00-BASE.json"
+    ],
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P01-NORMAL.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P01-NORMAL.json"
+    ],
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P02-MISSING.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P02-MISSING.json"
+    ],
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P03-NO-EVIDENCE.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P03-NO-EVIDENCE.json"
+    ],
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P04-SCHEDULE.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P04-SCHEDULE.json"
+    ],
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P05-BUDGET.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P05-BUDGET.json"
+    ],
+    [
+      "agent-service/evidence/producer-plan-20261203T170521420551+0900/P06-RISK.json",
+      "agent-service/evidence/producer-plan-20261203T171732793716+0900/P06-RISK.json"
+    ]
+  ],
+  "duplicate_retention_reason": "Independent run packages are compared by finish_review.py; no repeated tests counted as new tests",
+  "source_checks": {
+    "producer_plan_mapper.py": true,
+    "producer_plan_offline.py": true,
+    "verify_producer_plan.py": true,
+    "tests\\test_producer_plan_mapping.py": true
+  },
+  "reference_checks": {
+    "preview-expected.json": true,
+    "plan-expected.json": true,
+    "openapi-v0.8-candidate.json": true,
+    "producer-original.json": true
+  },
+  "reused_common": {
+    "commit": "1b6b6a7a78b708c55d0826d1711cca659c908c93",
+    "files": {
+      "communication_agent.py": {
+        "sha256": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+        "byte_match": true
+      },
+      "agent_runtime.py": {
+        "sha256": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+        "byte_match": true
+      },
+      "model_adapter.py": {
+        "sha256": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+        "byte_match": true
+      }
+    }
+  },
+  "security_review": {
+    "files_read": 49,
+    "findings": [],
+    "rules": [
+      "private_key",
+      "provider_key",
+      "aws_key",
+      "credential_url",
+      "jwt"
+    ],
+    "scope": "Initial46 and new3 text files; generated manifest contains reviewed metadata only; staged scan required",
+    "limitations": "Pattern scan is not a universal proof of no secrets"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "direct_packages": {
+      "jsonschema": "4.25.1",
+      "referencing": "0.37.0",
+      "httpx2": "2.17.0"
+    },
+    "shared_venv_used": true,
+    "packages_installed_or_changed": false,
+    "clean_environment_reproduction": "NOT_TESTED",
+    "transitive_lockfile": false,
+    "format_checker_optional_rfc_packages_present": false
+  },
+  "tests": {
+    "repeated": false,
+    "reason": "Execution code, fixtures and installed package versions unchanged; dependency file records observed versions only",
+    "producer_previous": 42,
+    "producer_previous_rerun": 42,
+    "communication_pinned_regression": 211
+  },
+  "stage_policy": "Explicit selected_paths; command-local core.autocrlf=false; staged raw byte/hash/security review before commit",
+  "manifest_self_hash": "Not included to avoid recursion; Git blob records manifest bytes",
+  "staged_review": {
+    "scope": "47 explicit paths; no paths outside agent-service",
+    "byte_match_count": 47,
+    "security_findings": [],
+    "default_diff_check": "CRLF bytes reported as trailing whitespace",
+    "crlf_aware_diff_check": {
+      "exit_code": 0,
+      "configuration": "blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol"
+    },
+    "persistent_git_config_changed": false,
+    "source_and_fixture_bytes_unchanged": true,
+    "documentation_only_update": "This manifest and checkpoint note restaged after audit; final blob verification is required before commit"
+  }
+}
