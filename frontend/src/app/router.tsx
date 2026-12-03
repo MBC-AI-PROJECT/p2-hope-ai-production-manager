@@ -1,6 +1,20 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import AppShell from '../shared/ui/AppShell'
 import DashboardPage from '../features/dashboard/DashboardPage'
+import InboxPage from '../features/inbox/InboxPage'
+import ProjectsPage from '../features/projects/ProjectsPage'
+import ProjectDetailPage from '../features/projects/ProjectDetailPage'
+import EstimatesPage from '../features/estimates/EstimatesPage'
+import EstimateDetailPage from '../features/estimates/EstimateDetailPage'
+import ApprovalsPage, {
+  ApprovalReviewPage,
+} from '../features/approvals/ApprovalsPage'
+import InvoicesPage, {
+  InvoiceDraftPage,
+} from '../features/invoices/InvoicesPage'
+import AgentLogPage, {
+  AgentRunDetailPage,
+} from '../features/agentLog/AgentLogPage'
 import RoutePlaceholderPage from '../shared/ui/RoutePlaceholderPage'
 
 export const appRouter = createBrowserRouter([
@@ -18,27 +32,47 @@ export const appRouter = createBrowserRouter([
       },
       {
         path: 'inbox',
-        element: <RoutePlaceholderPage title="AI Inbox" />,
+        element: <InboxPage />,
       },
       {
         path: 'projects',
-        element: <RoutePlaceholderPage title="Projects" />,
+        element: <ProjectsPage />,
+      },
+      {
+        path: 'projects/:projectKey',
+        element: <ProjectDetailPage />,
       },
       {
         path: 'estimates',
-        element: <RoutePlaceholderPage title="Estimates" />,
+        element: <EstimatesPage />,
+      },
+      {
+        path: 'estimates/:estimateKey',
+        element: <EstimateDetailPage />,
       },
       {
         path: 'approvals',
-        element: <RoutePlaceholderPage title="Approvals" />,
+        element: <ApprovalsPage />,
+      },
+      {
+        path: 'approvals/review',
+        element: <ApprovalReviewPage />,
       },
       {
         path: 'invoices',
-        element: <RoutePlaceholderPage title="Invoices" />,
+        element: <InvoicesPage />,
+      },
+      {
+        path: 'invoices/draft',
+        element: <InvoiceDraftPage />,
       },
       {
         path: 'agent-log',
-        element: <RoutePlaceholderPage title="Agent Logs" />,
+        element: <AgentLogPage />,
+      },
+      {
+        path: 'agent-log/details',
+        element: <AgentRunDetailPage />,
       },
       {
         path: '*',

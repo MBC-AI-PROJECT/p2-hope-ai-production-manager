@@ -11,6 +11,16 @@ const pageTitles: Record<string, string> = {
   '/approvals': 'Approvals',
   '/invoices': 'Invoices',
   '/agent-log': 'Agent Logs',
+  '/approvals/review': 'Approval Review',
+  '/invoices/draft': 'Invoice Draft',
+  '/agent-log/details': 'Agent Run Detail',
+}
+
+function getPageTitle(pathname: string) {
+  if (pageTitles[pathname]) return pageTitles[pathname]
+  if (pathname.startsWith('/projects/')) return 'Project Detail'
+  if (pathname.startsWith('/estimates/')) return 'Estimate Detail'
+  return 'Page not found'
 }
 
 type HeaderProps = {
@@ -27,7 +37,7 @@ function Header({
   actions,
 }: HeaderProps) {
   const { pathname } = useLocation()
-  const title = pageTitles[pathname] ?? 'Page not found'
+  const title = getPageTitle(pathname)
 
   return (
     <header className="sticky top-0 z-30 flex h-header items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-6">

@@ -73,7 +73,7 @@ function ConfirmDialog({
       <div className="flex justify-end gap-3 border-t border-slate-200 bg-background p-4">
         <Button
           ref={cancelButtonRef}
-          className="bg-slate-200 text-text hover:bg-slate-300"
+          className="!bg-slate-200 !text-text hover:!bg-slate-300"
           onClick={onCancel}
         >
           {cancelLabel}
