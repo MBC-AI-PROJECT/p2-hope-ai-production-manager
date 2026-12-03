@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-12-03T07:03:27.658899+00:00",
+  "server": "http://127.0.0.1:8000",
+  "project_id": "PRJ-001",
+  "status": "PASS",
+  "stage": "complete",
+  "revision": 1,
+  "email_ids": [
+    "EML-001"
+  ],
+  "requests": [
+    {
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001",
+      "transport": "http",
+      "http_status": 200,
+      "request_id": "req_1f768e31dec04a66b65b5a9b8cf5a7e5",
+      "result": "success"
+    },
+    {
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001/emails",
+      "transport": "http",
+      "http_status": 200,
+      "request_id": "req_03241187504b49b09069b4320e486743",
+      "result": "success"
+    }
+  ]
+}
