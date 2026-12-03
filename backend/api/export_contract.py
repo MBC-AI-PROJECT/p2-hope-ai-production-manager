@@ -3,6 +3,7 @@ import argparse
 import json
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Literal, TypedDict
 
 from backend.api import history_schemas as h
 from backend.api.core import ERRORS
@@ -11,23 +12,44 @@ from backend.db.hashing import content_hash
 from backend.main import create_app
 
 
+class DraftIdentity(TypedDict):
+    target_type: Literal["EMAIL"]
+    target_id: str
+    target_version: Literal[1]
+
+
+class DocumentCommon(TypedDict):
+    project_id: str
+    target_version: int
+    content_hash: str
+    status: h.DocumentStatus
+    materialization_status: Literal["ready"]
+    created_at: datetime
+
+
+class DocumentBinding(TypedDict):
+    expected_target_version: int
+    content_hash: str
+
+
 def examples():
-    project = write.CreateProject(title="Synthetic example", client_id="CLI-001", requirements={})
+    project = write.CreateProject(title="Synthetic example", client_id="CLI-001", requirements=write.RequirementsInput())
     email = write.CreateEmail(source_message_id="SYNTH-EXAMPLE", subject="Synthetic inquiry",
                               body="Synthetic question", client_id="CLI-001", sender="example@example.invalid")
-    requirements = write.UpdateRequirements(expected_revision=1, requirements={"budget_krw": None},
+    requirements = write.UpdateRequirements(expected_revision=1, requirements=write.RequirementsInput(budget_krw=None),
                                            source_email_id="EML-001")
     draft = write.CreateDraft(project_id="PRJ-001", recipients=["example@example.invalid"],
                               subject="Synthetic draft", body="Draft for review")
-    draft_identity = dict(target_type="EMAIL", target_id="DRAFT-EXAMPLE", target_version=1)
+    draft_identity = DraftIdentity(target_type="EMAIL", target_id="DRAFT-EXAMPLE", target_version=1)
     rows = (
         ("B02", 201, project, write.ProjectCreated(project_id="PRJ-EXAMPLE", status="inquiry", revision=1)),
         ("B05", 201, email, write.EmailCreated(email_id="EML-EXAMPLE", project_id="PRJ-EXAMPLE")),
         ("B07", 200, requirements, read.Project(
             project_id="PRJ-001", client_id="CLI-001", project_family_id="DEV-FAM-001",
             title="Synthetic project", status="inquiry", revision=2, synthetic=True,
-            requirements=read.Requirements(**dict.fromkeys(
-                key for key in read.Requirements.model_fields if key != "missing_fields"),
+            requirements=read.Requirements(
+                video_type=None, budget_krw=None, shoot_date=None, location_label=None,
+                delivery_date=None, deliverable_spec=None,
                 missing_fields=[key for key in read.Requirements.model_fields if key != "missing_fields"]))),
         ("B08", 201, draft, write.DraftCreated(document_version_id="DOC-EXAMPLE", **draft_identity,
             content_hash=content_hash(dict(draft_identity, project_id=draft.project_id,
@@ -43,7 +65,7 @@ def history_examples():
     timestamp = datetime(2026, 12, 2, tzinfo=UTC)
     digest = content_hash({"example": True})
     meta = read.Meta(request_id="req_example")
-    common = dict(project_id="PRJ-EXAMPLE", target_version=1, content_hash=digest,
+    common = DocumentCommon(project_id="PRJ-EXAMPLE", target_version=1, content_hash=digest,
                   status="draft", materialization_status="ready", created_at=timestamp)
     draft = h.EmailDraft(**common, document_version_id="DOC-EMAIL-EXAMPLE",
         target_id="EMAIL-EXAMPLE", target_type="EMAIL", recipients=["example@example.invalid"],
@@ -71,10 +93,10 @@ def history_examples():
                             total_krw=1936000, confirmed_paid_krw=900000, outstanding_krw=1036000)
     rows = (
         ("B09", "/email-drafts/DOC-EMAIL-EXAMPLE", draft),
-        ("B16", "/projects/PRJ-EXAMPLE/estimates", read.Page(items=[estimate], next_cursor=None)),
+        ("B16", "/projects/PRJ-EXAMPLE/estimates", read.Page[h.Estimate](items=[estimate], next_cursor=None)),
         ("B17", "/estimates/DOC-EST-EXAMPLE", details),
-        ("B21", "/approvals?target_type=ESTIMATE", read.Page(items=[approval], next_cursor=None)),
-        ("B31", "/invoices?contract_id=CONTRACT-EXAMPLE", read.Page(items=[invoice], next_cursor=None)),
+        ("B21", "/approvals?target_type=ESTIMATE", read.Page[h.Approval](items=[approval], next_cursor=None)),
+        ("B31", "/invoices?contract_id=CONTRACT-EXAMPLE", read.Page[h.Invoice](items=[invoice], next_cursor=None)),
         ("B32", "/invoices/DOC-INV-EXAMPLE", h.InvoiceDetail(**invoice.model_dump(), current_contract=balance)),
     )
     examples = {operation: {"method": "GET", "path": "/api/v1" + path, "status": 200,
@@ -95,7 +117,7 @@ def estimate_examples():
     from backend.rag.policy_documents import load_policies
     from backend.finance.estimate import EstimateLine, RateSnapshot, calculate_estimate
 
-    rows = [dict(rate_id=key, rate_version=1, quantity=2, days=1)
+    rows = [schema.EstimateItemInput(rate_id=key, rate_version=1, quantity=2, days=1)
             for key in ("RATE-P-03", "RATE-E-01")]
     request = schema.CreateEstimate(items=rows, fee_bps=1000, tax_bps=1000,
                                     evidence_ids=[load_policies()["POL-01"].chunk_id])
@@ -105,8 +127,6 @@ def estimate_examples():
                                  for key, price in (("RATE-P-03", 600000), ("RATE-E-01", 200000))],
                                 fee_bps=1000, tax_bps=1000, policy=DEMO_POLICY)
     meta = read.Meta(request_id="req_example")
-    totals = {key: getattr(result, key) for key in (
-        "currency", "fee_bps", "tax_bps", "subtotal_krw", "fee_krw", "taxable_krw", "tax_krw", "total_krw")}
     results = {}
     for operation, path, version, body in (
         ("B14", "/projects/PRJ-003/estimates", 1, request),
@@ -115,7 +135,10 @@ def estimate_examples():
         data = schema.EstimateCreated(document_version_id=f"DOC-EST-EXAMPLE-{version}",
                     project_id="PRJ-003", target_id="EST-EXAMPLE", target_version=version,
                     target_type="ESTIMATE", status="draft", materialization_status="ready",
-                    pricing_date=date(2026, 12, 2), content_hash=content_hash({"example_version": version}), **totals)
+                    pricing_date=date(2026, 12, 2), content_hash=content_hash({"example_version": version}),
+                    currency="KRW", fee_bps=result.fee_bps, tax_bps=result.tax_bps,
+                    subtotal_krw=result.subtotal_krw, fee_krw=result.fee_krw,
+                    taxable_krw=result.taxable_krw, tax_krw=result.tax_krw, total_krw=result.total_krw)
         results[operation] = {"method": "POST", "path": "/api/v1" + path, "status": 201,
             "request": body.model_dump(mode="json"),
             "response": read.Success(data=data, meta=meta).model_dump(mode="json")}
@@ -192,7 +215,7 @@ def approval_examples():
     digest = content_hash({"synthetic_example": "DOC-EXAMPLE"})
     meta = read.Meta(request_id="req_example")
     timestamp = datetime(2026, 12, 2, tzinfo=UTC)
-    binding = {"expected_target_version": 1, "content_hash": digest}
+    binding = DocumentBinding(expected_target_version=1, content_hash=digest)
     rows = (
         ("B18", "/documents/DOC-EXAMPLE/validations", 200, schema.ValidateDocument(**binding),
          schema.ValidationResult(validation_id="VAL-EXAMPLE", result="passed", errors=[])),
@@ -213,7 +236,7 @@ def approval_examples():
                              "request": request.model_dump(mode="json"),
                              "response": read.Success(data=response, meta=meta).model_dump(mode="json")}
     failed = schema.ValidationResult(validation_id="VAL-FAILED-EXAMPLE", result="failed",
-                                    errors=[{"code": "estimate_snapshot_missing"}])
+                                    errors=[schema.ValidationIssue(code="estimate_snapshot_missing")])
     result["B18_FAILED"] = dict(result["B18"], response=read.Success(data=failed, meta=meta).model_dump(mode="json"))
     errors = {}
     for code, status in (("UNAUTHENTICATED", 401), ("FORBIDDEN", 403), ("NOT_FOUND", 404),

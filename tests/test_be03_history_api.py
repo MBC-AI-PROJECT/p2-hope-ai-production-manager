@@ -4,6 +4,7 @@ from decimal import Decimal
 import secrets
 
 from fastapi.testclient import TestClient
+from psycopg import Error as PsycopgError
 from sqlalchemy import select
 
 from backend.api import history_repository as repo, history_schemas as h
@@ -225,8 +226,10 @@ def test_postgres_draft_related_estimate_guard(database, credentials, monkeypatc
             with db.begin_nested():
                 db.execute(m.email_draft.update().where(m.email_draft.c.document_version_id == "GUARD-CROSS")
                            .values(related_estimate_document_id="GUARD-READY"))
-        assert rejected.value.orig.sqlstate == "23514"
-        assert "cross-project email attachment" in str(rejected.value.orig)
+        original = rejected.value.orig
+        assert isinstance(original, PsycopgError)
+        assert original.sqlstate == "23514"
+        assert "cross-project email attachment" in str(original)
         assert db.scalar(select(m.email_draft.c.related_estimate_document_id).where(
             m.email_draft.c.document_version_id == "GUARD-CROSS")) is None
         ready(db, "GUARD-CROSS")

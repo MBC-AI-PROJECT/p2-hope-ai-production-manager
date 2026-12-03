@@ -4,12 +4,16 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-from evaluation_spec import evaluation_cases
-from fixture_spec import (
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.evaluation_spec import evaluation_cases
+from scripts.fixture_spec import (
     AS_OF, EQUIPMENT, LAYOUTS, PERSONNEL, POLICIES, PROJECTS, TYPE_NAMES,
     VALID_FROM, VALID_UNTIL, VERSION, fields, policy_path,
 )
