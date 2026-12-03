@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $python = Join-Path $repo '.venv/Scripts/python.exe'
-$names = @('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','P2_RUN_RAG_MODEL_TESTS','P2_RUN_DB_TESTS','P2_DB_PASSWORD')
+$names = @('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','P2_RUN_RAG_MODEL_TESTS','P2_RUN_DB_TESTS')
 $prior = @{}
 foreach ($name in $names) {
     $prior[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
@@ -17,8 +17,6 @@ try {
     $env:TRANSFORMERS_OFFLINE = '1'
     $env:P2_RUN_RAG_MODEL_TESTS = '1'
     if ($IncludePostgreSQL) {
-        $securePassword = Read-Host 'p2_backend password for TEST' -AsSecureString
-        $env:P2_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $securePassword).Password
         $env:P2_RUN_DB_TESTS = '1'
     } else {
         $env:P2_RUN_DB_TESTS = '0'
@@ -33,8 +31,12 @@ try {
     Write-Output "RAG output directory: $OutputDirectory"
 } finally {
     foreach ($name in $names) {
-        [Environment]::SetEnvironmentVariable($name, $prior[$name], 'Process')
+        if ($null -ne $prior[$name]) {
+            [Environment]::SetEnvironmentVariable($name, $prior[$name], 'Process')
+        } elseif (Test-Path -LiteralPath "Env:$name") {
+            Remove-Item -LiteralPath "Env:$name"
+        }
     }
-    Remove-Variable securePassword, prior -ErrorAction SilentlyContinue
+    Remove-Variable prior -ErrorAction SilentlyContinue
     Pop-Location
 }

@@ -1,7 +1,6 @@
 """Integration tests for the dedicated P2 test database."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
-import os
 from pathlib import Path
 from threading import Event
 from uuid import uuid4
@@ -14,9 +13,10 @@ from sqlalchemy import func, inspect, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from backend.db import models as m
-from backend.db.connection import TEST, engine_for, verify_target
+from backend.db.connection import TEST, verify_target
 from backend.db.hashing import content_hash
 from backend.db.seed import EXPECTED, intake, seed
+from postgres_cluster import new_engine
 
 ROOT = Path(__file__).resolve().parents[1]
 AT = datetime(2026, 12, 1, tzinfo=timezone.utc)
@@ -34,10 +34,8 @@ def test_seed_input():
 
 
 @pytest.fixture(scope="module")
-def engine():
-    if os.environ.get("P2_RUN_DB_TESTS") != "1":
-        pytest.skip("NOT_TESTED: dedicated DB opt-in required")
-    engine = engine_for(TEST, prompt=False)
+def engine(postgres_url):
+    engine = new_engine(postgres_url)
     try:
         with engine.begin() as c:
             verify_target(c, TEST)

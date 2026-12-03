@@ -33,6 +33,7 @@ ERRORS = {
 
 
 WRITE_ERRORS = {
+    "APPROVAL_REQUIRED": "An approved decision for this email version is required.",
     "IDEMPOTENCY_CONFLICT": "This key was used with a different request.",
     "DUPLICATE_RESOURCE": "The resource already exists.",
     "STALE_VERSION": "The current revision differs from the expected revision.",

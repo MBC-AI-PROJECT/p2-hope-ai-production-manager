@@ -292,22 +292,60 @@ def production_plan_examples():
                            ("REVIEW_REQUIRED", ERRORS[409][1], "plan_not_reviewed"))}}
 
 
+def email_workflow_examples():
+    from backend.api.core import WRITE_ERRORS
+    from backend.api.email_schemas import (EmailSendSimulated, EmailVersionCreated, ReviseEmailDraft,
+                                           SimulateEmailSend)
+
+    revise = ReviseEmailDraft(expected_target_version=1, recipients=["client@example.invalid"],
+                             subject="Synthetic revision", body="Updated synthetic draft.")
+    identity = dict(project_id="PRJ-001", target_type="EMAIL", target_id="DRAFT-EXAMPLE", target_version=2)
+    payload = revise.model_dump(mode="json", exclude={"expected_target_version"})
+    digest = content_hash(dict(identity, payload=dict(payload, project_id=identity["project_id"])))
+    version = EmailVersionCreated(document_version_id="DOC-EMAIL-EXAMPLE-2", target_type="EMAIL",
+                                  target_id=identity["target_id"], target_version=2,
+                                  content_hash=digest, status="draft")
+    simulate = SimulateEmailSend(approval_id="APR-EMAIL-EXAMPLE-2", expected_target_version=2,
+                                 content_hash=digest)
+    receipt = EmailSendSimulated(send_record_id="SEND-EXAMPLE", mode="demo", status="simulated_sent")
+    meta = read.Meta(request_id="req_example")
+    examples = {op: {"method": "POST", "path": "/api/v1/email-drafts/" + path, "status": 201,
+                     "request": request.model_dump(mode="json"),
+                     "response": read.Success(data=data, meta=meta).model_dump(mode="json")}
+                for op, path, request, data in (
+                    ("B10", "DOC-EMAIL-EXAMPLE-1/versions", revise, version),
+                    ("B11", "DOC-EMAIL-EXAMPLE-2/simulate-send", simulate, receipt))}
+    errors = {}
+    for status, code, reason in (
+        (401, "UNAUTHENTICATED", None), (403, "FORBIDDEN", None), (404, "NOT_FOUND", None),
+        (409, "STALE_VERSION", None), (409, "APPROVAL_REQUIRED", None),
+        (409, "IDEMPOTENCY_CONFLICT", None), (422, "INVALID_INPUT", None),
+        (422, "VALIDATION_FAILED", "related_estimate_unavailable"),
+    ):
+        error = read.ErrorDetail(code=code, message=WRITE_ERRORS.get(code, ERRORS[status][1]),
+                                 details={"reason": reason} if reason else {})
+        errors[code] = {"status": status, "response": read.Failure(
+            error=error, request_id=meta.request_id).model_dump(mode="json")}
+    return {"evidence": "EXPECTED", "contract_status": "candidate", "examples": examples, "errors": errors}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.8-candidate"})
+    candidate = dict(openapi, **{"x-handoff-version": "0.9-candidate"})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.8-candidate.json", candidate),
+                              ("openapi-v0.9-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
                               ("be04-rag-expected.json", rag_examples()),
                               ("be03-transition-expected.json", transition_examples()),
                               ("be03-approval-expected.json", approval_examples()),
-                              ("production-plan-expected.json", production_plan_examples())):
+                              ("production-plan-expected.json", production_plan_examples()),
+                              ("email-workflow-expected.json", email_workflow_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

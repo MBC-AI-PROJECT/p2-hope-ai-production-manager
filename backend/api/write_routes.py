@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from backend.api import approval_schemas as approvals, approval_service
+from backend.api import email_schemas as email, email_service
 from backend.api.history_schemas import Approval
 from backend.api import estimate_schemas as estimates, estimate_write
 from backend.api import plan_schemas as plans, plan_service, rag_search, transition_service
@@ -133,6 +134,20 @@ def operator_only(actor: Actor):
     if actor[1:] != ("human", "operator"):
         raise ApiError(403)
     return actor
+
+
+@router.post("/email-drafts/{id}/versions", operation_id="B10", status_code=201,
+             response_model=read.Success[email.EmailVersionCreated], openapi_extra={"x-contract-status": "candidate"})
+def revise_email_draft(request: Request, id: ProjectId, actor: Actor, digest: BodyHash,
+                       key: Key, body: email.ReviseEmailDraft):
+    return service.run_write(request, actor, key, digest, 201, email_service.revise, body, id)
+
+
+@router.post("/email-drafts/{id}/simulate-send", operation_id="B11", status_code=201,
+             response_model=read.Success[email.EmailSendSimulated], openapi_extra={"x-contract-status": "candidate"})
+def simulate_email_send(request: Request, id: ProjectId, actor: Actor,
+                        digest: BodyHash, key: Key, body: email.SimulateEmailSend):
+    return service.run_write(request, actor, key, digest, 201, email_service.simulate_send, body, id)
 
 
 @router.post("/projects/{id}/transitions", operation_id="B29", response_model=read.Success[read.Project])

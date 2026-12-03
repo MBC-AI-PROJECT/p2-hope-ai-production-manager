@@ -1,17 +1,9 @@
 """CLI guards and an opt-in preparation test on a fresh PostgreSQL cluster."""
-import os
-from pathlib import Path
-from secrets import token_urlsafe
-from socket import socket
-from subprocess import DEVNULL, run
-
-from alembic import command
-from alembic.config import Config
 import pytest
-from sqlalchemy import URL, create_engine, inspect
+from sqlalchemy import inspect
 
 from backend.db import prepare_test as tool
-from backend.db.connection import TEST
+from postgres_cluster import migrate, new_engine, temporary_postgres
 
 
 @pytest.mark.parametrize("arguments", [
@@ -29,56 +21,16 @@ def test_cli_rejects_non_test_or_unconfirmed_apply(arguments, monkeypatch):
 
 
 @pytest.fixture
-def isolated_test_engine(tmp_path):
-    pg_bin = os.getenv("P2_TEST_PG_BIN")
-    if not pg_bin:
-        pytest.skip("Set P2_TEST_PG_BIN to run preparation on a fresh PostgreSQL cluster")
-
-    def pg(program, *args):
-        executable = Path(pg_bin) / (program + (".exe" if os.name == "nt" else ""))
-        run([str(executable), *map(str, args)], check=True, timeout=45,
-            stdout=DEVNULL, stderr=DEVNULL)
-
-    data = tmp_path / "pgdata"
-    password_file = tmp_path / "init-password"
-    password = token_urlsafe(32)
-    password_file.write_text(password + "\n", encoding="ascii")
-    try:
-        pg("initdb", "-D", data, "-U", "p2_backend", "--encoding=UTF8",
-           "--no-locale", "--auth=scram-sha-256", "--pwfile", password_file)
-    finally:
-        password_file.unlink()
-
-    with socket() as listener:
-        listener.bind(("127.0.0.1", 0))
-        port = listener.getsockname()[1]
-    # PostgreSQL on Unix must not open a socket shared with another cluster.
-    options = f"-h 127.0.0.1 -p {port}" + (" -k ''" if os.name != "nt" else "")
-    try:
-        pg("pg_ctl", "-D", data, "-l", tmp_path / "postgres.log",
-           "-o", options, "-t", "20", "-w", "start")
-        url = URL.create("postgresql+psycopg", username="p2_backend", password=password,
-                         host="127.0.0.1", port=port, database="postgres")
-        settings = {"options": "-c timezone=UTC -c search_path=public", "connect_timeout": 5}
-        admin = create_engine(url, isolation_level="AUTOCOMMIT", connect_args=settings)
+def isolated_test_engine(tmp_path, postgres_enabled):
+    # The regression cluster stays at its own baseline while this tool migrates a fresh public.
+    with temporary_postgres(tmp_path) as url:
+        engine = new_engine(url)
         try:
-            with admin.connect() as db:
-                db.exec_driver_sql(f'CREATE DATABASE "{TEST}"')
-        finally:
-            admin.dispose()
-
-        engine = create_engine(url.set(database=TEST), connect_args=settings, hide_parameters=True)
-        try:
-            config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
             with engine.begin() as db:
-                config.attributes["connection"] = db
-                command.upgrade(config, "0002_project_title")
+                migrate(db, "0002_project_title")
             yield engine
         finally:
             engine.dispose()
-    finally:
-        if (data / "postmaster.pid").exists():
-            pg("pg_ctl", "-D", data, "-m", "fast", "-t", "20", "-w", "stop")
 
 
 def test_postgres_prepare_preserves_rows_repeats_and_rolls_back(isolated_test_engine, monkeypatch):

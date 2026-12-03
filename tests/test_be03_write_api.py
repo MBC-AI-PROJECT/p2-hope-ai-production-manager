@@ -1,7 +1,6 @@
 """Local contract checks and isolated PostgreSQL write integration scenarios."""
 from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module
-import os
 from pathlib import Path
 import secrets
 from threading import Barrier
@@ -17,7 +16,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 
 from backend.api import write_service
 from backend.db import models as m
-from backend.db.connection import TEST, engine_for, verify_target
+from backend.db.connection import TEST, verify_target
 from backend.db.hashing import content_hash
 from backend.db.seed import seed
 from backend.main import create_app
@@ -140,10 +139,8 @@ def test_database_errors_hide_secrets(credentials, monkeypatch):
 
 
 @pytest.fixture
-def database(credentials, monkeypatch):
-    if os.getenv("P2_RUN_DB_TESTS") != "1" or not os.getenv("P2_DB_PASSWORD"):
-        pytest.skip("Dedicated PostgreSQL tests require P2_RUN_DB_TESTS=1 and local credentials")
-    engine = engine_for(TEST, prompt=False)
+def database(credentials, monkeypatch, postgres_engine):
+    engine = postgres_engine
     schema = "be03_write_" + uuid4().hex
     with engine.begin() as connection:
         verify_target(connection, TEST)
