@@ -284,14 +284,11 @@ def test_postgres_concurrent_approvers(database, credentials, approver):
                          .where(m.audit_log.c.action=="approval.decide")) == 1
 
 
+@pytest.mark.parametrize("estimate_db", ["short-rate"], indirect=True)
 def test_postgres_expired_rate_and_direct_recheck(estimate_db, credentials, approver, monkeypatch):
     engine, client = estimate_db
     register_approver(engine)
     auth = headers(credentials)
-    with engine.begin() as db:
-        add(db, m.rate, id="RATE-TODAY", version=1, kind="crew", name="Synthetic",
-            unit="day", unit_price_krw=100000, valid_from=date(2026,12,1),
-            valid_until=date(2026,12,2), currency="KRW", synthetic=True)
     data = dict(BODY, items=[{"rate_id":"RATE-TODAY","rate_version":1,"quantity":1,"days":1}])
     doc = check(client.post(B14,json=data,headers=headers(credentials)), 201)["data"]
     pending = check(request(client, auth, doc, validate(client, auth, doc)), 201)["data"]

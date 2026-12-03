@@ -5,6 +5,7 @@ from pydantic import ValidationError
 from sqlalchemy import select
 
 from backend.api.core import ApiError
+from backend.api import plan_service
 from backend.api.service import project_dto
 from backend.api.write_schemas import RequirementsInput
 from backend.api.write_service import REQUIREMENT_KEYS, audit, require_project, requirements
@@ -54,18 +55,27 @@ def transition_project(db, actor, trace, payload, project_id):
         raise ApiError(409, code="STALE_VERSION")
 
     edge = (project["status"], payload.to_status)
-    if edge == ("planning", "estimating"):
+    plan_edge = edge == ("planning", "estimating")
+    if plan_edge and not (payload.plan_version_id and payload.plan_review_id):
         raise ApiError(409, "production_plan_evidence_unavailable")
-    if edge not in INITIAL_TRANSITIONS:
+    if not plan_edge and edge not in INITIAL_TRANSITIONS:
         raise ApiError(409, code="INVALID_TRANSITION")
     if revision >= MAX_DB_INT:
         raise ApiError(409, "project_revision_limit", code="INVALID_TRANSITION")
 
     missing = missing_requirements(project["requirements_json"])
-    if bool(missing) != INITIAL_TRANSITIONS[edge]:
+    if bool(missing) != INITIAL_TRANSITIONS.get(edge, False):
         reason = "requirements_complete" if not missing else "requirements_incomplete"
         raise ApiError(409, reason, code="INVALID_TRANSITION")
     verify_optional_evidence(db, project_id, payload.evidence_id)
+    plan = {}
+    if plan_edge:
+        from backend.api.estimate_write import pricing_date
+        _, binding = plan_service.accepted(db, project, revision, payload.plan_version_id,
+                                           payload.plan_review_id, pricing_date())
+        plan["plan"] = binding
+    elif payload.plan_version_id is not None or payload.plan_review_id is not None:
+        raise ApiError(422, "unexpected_plan_transition_reference", code="VALIDATION_FAILED")
 
     result = project_dto(dict(project, status=payload.to_status, revision=revision + 1))
     db.execute(m.project.update().where(m.project.c.id == project_id)
@@ -73,6 +83,6 @@ def transition_project(db, actor, trace, payload, project_id):
     audit(db, actor, trace, "project.transition", project_id, project_id, {
         "from_status": edge[0], "to_status": edge[1], "previous_revision": revision,
         "revision": result.revision, "evidence_id": payload.evidence_id, "reason": payload.reason,
-        "missing_fields": missing,
+        "missing_fields": missing, **plan,
     })
     return result

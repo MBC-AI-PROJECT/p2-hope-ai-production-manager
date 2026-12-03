@@ -88,3 +88,5 @@ class ProjectTransition(Input):
     to_status: ProjectStatus
     evidence_id: Identifier | None = None
     reason: Title
+    plan_version_id: Identifier | None = None
+    plan_review_id: Identifier | None = None

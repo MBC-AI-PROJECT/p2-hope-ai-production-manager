@@ -175,6 +175,7 @@ def database(credentials, monkeypatch):
                     (key, key, Jsonb({"video_type": value})))
             with Operations.context(MigrationContext.configure(db)):
                 migration.upgrade()
+                import_module("backend.migrations.versions.0003_production_plan").upgrade()
             assert dict(db.execute(select(m.project.c.id, m.project.c.title)).all()) == {
                 "LEGACY-TITLE": "Legacy", "LEGACY-FALLBACK": "LEGACY-FALLBACK",
                 "LEGACY-NONSTRING": "LEGACY-NONSTRING"}

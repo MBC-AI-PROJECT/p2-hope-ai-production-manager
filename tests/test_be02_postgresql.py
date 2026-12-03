@@ -46,7 +46,7 @@ def engine():
             command.upgrade(cfg, "head")
             command.upgrade(cfg, "head")
             assert set(inspect(c).get_table_names()) == set(m.metadata.tables) | {"alembic_version"}
-            assert c.exec_driver_sql("select version_num from alembic_version").scalar_one() == "0002_project_title"
+            assert c.exec_driver_sql("select version_num from alembic_version").scalar_one() == "0003_production_plan"
         yield engine
     finally:
         engine.dispose()

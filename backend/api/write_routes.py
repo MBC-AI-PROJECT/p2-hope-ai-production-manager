@@ -10,7 +10,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from backend.api import approval_schemas as approvals, approval_service
 from backend.api.history_schemas import Approval
 from backend.api import estimate_schemas as estimates, estimate_write
-from backend.api import rag_search, transition_service
+from backend.api import plan_schemas as plans, plan_service, rag_search, transition_service
 from backend.api import schemas as read, write_schemas as s, write_service as service
 from backend.api.core import ApiError, DEMO_WRITE_BINDINGS
 from backend.db.hashing import content_hash
@@ -159,3 +159,16 @@ def request_approval(request: Request, actor: Actor, digest: BodyHash, key: Key,
 def decide_approval(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(approver_only)],
                     digest: BodyHash, key: Key, body: approvals.DecideApproval):
     return service.run_write(request, actor, key, digest, 200, approval_service.decide, body, id)
+
+
+@router.post("/projects/{id}/production-plans", operation_id="candidateProductionPlanSave",
+             status_code=201, response_model=read.Success[plans.PlanReceipt])
+def save_plan(request: Request, id: ProjectId, actor: Actor, digest: BodyHash, key: Key, body: plans.SavePlan):
+    return service.run_write(request, actor, key, digest, 201, plan_service.save, body, id)
+
+
+@router.post("/production-plans/{id}/reviews", operation_id="candidateProductionPlanReview",
+             status_code=201, response_model=read.Success[plans.ReviewReceipt])
+def review_plan(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(approver_only)],
+                digest: BodyHash, key: Key, body: plans.ReviewPlan):
+    return service.run_write(request, actor, key, digest, 201, plan_service.review_plan, body, id)

@@ -247,21 +247,67 @@ def approval_examples():
     return {"evidence": "EXPECTED", "examples": result, "errors": errors}
 
 
+def production_plan_examples():
+    from backend.api import plan_schemas as plans
+    from backend.api.core import WRITE_ERRORS
+
+    items = [dict(rate_id="RATE-P-03", rate_version=1, quantity=2, days=1),
+             dict(rate_id="RATE-E-01", rate_version=1, quantity=2, days=1)]
+    refs = [dict(ref_id=f"REF-{i}-{j}", claim_path=f"/options/{i}/items/{j}", kind="project",
+                 target_id="PRJ-003") for i in range(2) for j in range(2)]
+    draft = plans.SavePlan.model_validate(dict(
+        expected_project_revision=1, expected_plan_version=0, snapshot_id="SYNTH-SNAPSHOT",
+        source_refs=refs, source_email_ids=[],
+        producer_result=dict(schema_version="p0-synthetic-candidate", decision="GO",
+            can_submit_estimate=False, blockers=[], source_refs=[ref["ref_id"] for ref in refs],
+            options=[dict(option_id=option, items=lines, producer_fee="not_required", contingency="not_required")
+                     for option, lines in (("A", items), ("B", [dict(items[0], quantity=1), items[1]]))])))
+    meta = read.Meta(request_id="req_example")
+    saved = plans.PlanReceipt(plan_id="PLAN-EXAMPLE", plan_version_id="PLANV-EXAMPLE", version=1,
+                              content_hash=content_hash({"fixture": "production-plan"}))
+    review = plans.ReviewPlan(expected_project_revision=1, content_hash=saved.content_hash,
+                              selected_option_id="A", decision="accepted", reason="Synthetic review",
+                              cost_exclusions=plans.CostExclusions(contingency="Fixed synthetic scope",
+                                  producer_fee="No separate synthetic Producer service"))
+    decided = plans.ReviewReceipt(review_id="PLANREV-EXAMPLE", plan_version_id=saved.plan_version_id,
+                                  selected_option_id="A", decision="accepted")
+    detail = plans.PlanDetail(**saved.model_dump(), project_id="PRJ-003", synthetic=True,
+        input_project_revision=1, snapshot_id=draft.snapshot_id, producer_result=draft.producer_result,
+        source_refs=[plans.PlanEvidence(**ref.model_dump(), source_id=None,
+            source_hash=content_hash({"fixture": ref.target_id}), chunk_text_hash=None) for ref in draft.source_refs],
+        review=plans.PlanReviewDetail(**decided.model_dump(), reason=review.reason, reviewed_by="SYNTH-APPROVER",
+                                      reviewed_at=datetime(2026, 12, 3, tzinfo=UTC)), input_current=True)
+    return {"evidence": "EXPECTED", "synthetic": True,
+            "save": {"request": draft.model_dump(mode="json"),
+                     "response": read.Success(data=saved, meta=meta).model_dump(mode="json")},
+            "review": {"request": review.model_dump(mode="json"),
+                       "response": read.Success(data=decided, meta=meta).model_dump(mode="json")},
+            "detail": read.Success(data=detail, meta=meta).model_dump(mode="json"),
+            "transition_request": write.ProjectTransition(expected_revision=1, to_status="estimating",
+                reason="Synthetic review verified", plan_version_id=saved.plan_version_id,
+                plan_review_id=decided.review_id).model_dump(mode="json", exclude_none=True),
+            "errors": {code: read.Failure(error=read.ErrorDetail(code=code, message=message,
+                        details={"reason": reason}), request_id=meta.request_id).model_dump(mode="json")
+                       for code, message, reason in (("STALE_VERSION", WRITE_ERRORS["STALE_VERSION"], "stale_plan"),
+                           ("REVIEW_REQUIRED", ERRORS[409][1], "plan_not_reviewed"))}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.7-candidate"})
+    candidate = dict(openapi, **{"x-handoff-version": "0.8-candidate"})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.7-candidate.json", candidate),
+                              ("openapi-v0.8-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
                               ("be04-rag-expected.json", rag_examples()),
                               ("be03-transition-expected.json", transition_examples()),
-                              ("be03-approval-expected.json", approval_examples())):
+                              ("be03-approval-expected.json", approval_examples()),
+                              ("production-plan-expected.json", production_plan_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

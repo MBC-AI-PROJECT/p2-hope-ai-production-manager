@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend.api import history_schemas as hs, history_service as history
-from backend.api import repository as repo, schemas as s, service
+from backend.api import plan_schemas, plan_service, repository as repo, schemas as s, service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
 from backend.api.write_routes import router as writes
 from backend.db.connection import engine_for
@@ -139,6 +139,18 @@ def invoices(request: Request, db: DB, project_id: s.Identifier | None = None,
                responses=error_models(404))
 def invoice(request: Request, id: ProjectId, db: DB):
     return success(request, history.invoice_detail(db, id))
+
+
+@protected.get("/projects/{id}/production-plans", operation_id="candidateProductionPlanList",
+               responses=error_models(404), response_model=s.Success[s.Page[plan_schemas.PlanReceipt]])
+def production_plans(request: Request, id: ProjectId, db: DB, limit: Limit = 20, cursor: Cursor = None):
+    return success(request, plan_service.list_versions(db, id, limit, cursor))
+
+
+@protected.get("/production-plans/{id}", operation_id="candidateProductionPlanDetail",
+               responses=error_models(404), response_model=s.Success[plan_schemas.PlanDetail])
+def production_plan(request: Request, id: ProjectId, db: DB):
+    return success(request, plan_service.detail(db, id))
 
 
 router.include_router(protected)
