@@ -1,11 +1,28 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Outlet } from 'react-router-dom'
+import { BookOpenText } from 'lucide-react'
+import EvidencePanel from '../../features/evidence/EvidencePanel'
+import Button from './Button'
 import Header from './Header'
 import Sidebar from './Sidebar'
 
 function AppShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [evidenceOpen, setEvidenceOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const evidenceButtonRef = useRef<HTMLButtonElement>(null)
+  const evidenceHeadingRef = useRef<HTMLHeadingElement>(null)
+  const evidenceCloseButtonRef = useRef<HTMLButtonElement>(null)
+  const wasEvidenceOpenRef = useRef(false)
+
+  useEffect(() => {
+    if (evidenceOpen) {
+      evidenceHeadingRef.current?.focus()
+    } else if (wasEvidenceOpenRef.current) {
+      evidenceButtonRef.current?.focus()
+    }
+    wasEvidenceOpenRef.current = evidenceOpen
+  }, [evidenceOpen])
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -19,21 +36,31 @@ function AppShell() {
             menuOpen={mobileMenuOpen}
             onMenuClick={() => setMobileMenuOpen(true)}
             menuButtonRef={menuButtonRef}
+            actions={
+              <Button
+                ref={evidenceButtonRef}
+                type="button"
+                aria-controls="evidence-panel"
+                aria-expanded={evidenceOpen}
+                onClick={() => setEvidenceOpen((open) => !open)}
+                className="hidden !bg-slate-100 !text-navigation hover:!bg-slate-200 xl:inline-flex"
+              >
+                <BookOpenText aria-hidden="true" className="size-4" />
+                Evidence
+              </Button>
+            }
           />
           <main id="main-content" className="min-w-0">
             <Outlet />
           </main>
         </div>
-        <aside
-          aria-label="Evidence panel extension area"
-          className="hidden shrink-0 border-l border-slate-200 bg-surface p-6 xl:block xl:w-evidence"
-        >
-          <h2 className="font-semibold text-navigation">Evidence Panel</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-text">
-            공통 Evidence 패널 확장 영역입니다. 실제 근거 데이터는 아직
-            연결되지 않았습니다.
-          </p>
-        </aside>
+        {evidenceOpen && (
+          <EvidencePanel
+            headingRef={evidenceHeadingRef}
+            closeButtonRef={evidenceCloseButtonRef}
+            onClose={() => setEvidenceOpen(false)}
+          />
+        )}
       </div>
     </div>
   )

@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react'
-import { CircleAlert, LoaderCircle } from 'lucide-react'
+import {
+  CircleAlert,
+  LoaderCircle,
+  ShieldAlert,
+  UserRound,
+} from 'lucide-react'
 
 type StatePanelProps =
   | {
@@ -13,6 +18,16 @@ type StatePanelProps =
     }
   | {
       state: 'error'
+      title: string
+      message: string
+    }
+  | {
+      state: 'blocked'
+      title: string
+      message: string
+    }
+  | {
+      state: 'waiting_human'
       title: string
       message: string
     }
@@ -46,6 +61,36 @@ function StatePanel(props: StatePanelProps) {
         className="flex min-h-20 items-start gap-3 rounded-card border border-red-200 bg-red-50 p-4 text-red-900"
       >
         <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+        <div>
+          <h3 className="font-semibold">{props.title}</h3>
+          <p className="mt-1 text-sm">{props.message}</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (props.state === 'blocked') {
+    return (
+      <div
+        role="status"
+        className="flex min-h-20 items-start gap-3 rounded-card border border-red-200 bg-red-50 p-4 text-red-900"
+      >
+        <ShieldAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+        <div>
+          <h3 className="font-semibold">{props.title}</h3>
+          <p className="mt-1 text-sm">{props.message}</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (props.state === 'waiting_human') {
+    return (
+      <div
+        role="status"
+        className="flex min-h-20 items-start gap-3 rounded-card border border-amber-200 bg-amber-50 p-4 text-amber-950"
+      >
+        <UserRound aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         <div>
           <h3 className="font-semibold">{props.title}</h3>
           <p className="mt-1 text-sm">{props.message}</p>
