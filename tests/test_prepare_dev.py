@@ -1,7 +1,6 @@
 """CLI guards and isolated TEST PostgreSQL preparation checks."""
 import hashlib
 from importlib import import_module
-import os
 from uuid import uuid4
 
 from alembic.migration import MigrationContext
@@ -10,7 +9,7 @@ import pytest
 from sqlalchemy import event
 
 from backend.db import models as m, prepare_dev as tool
-from backend.db.connection import DEV, TEST, engine_for, verify_target
+from backend.db.connection import DEV, TEST, verify_target
 from backend.db.seed import seed
 from backend.rag.policy_documents import PolicyError, load_policies
 
@@ -48,10 +47,8 @@ def test_target_mismatch_before_reads(monkeypatch):
 
 
 @pytest.fixture
-def isolated():
-    if os.getenv("P2_RUN_DB_TESTS") != "1" or not os.getenv("P2_DB_PASSWORD"):
-        pytest.skip("Dedicated TEST credentials and opt-in required")
-    engine = engine_for(TEST, prompt=False)
+def isolated(postgres_engine):
+    engine = postgres_engine
     schema = "prepare_dev_" + uuid4().hex
     with engine.begin() as db:
         verify_target(db, TEST)

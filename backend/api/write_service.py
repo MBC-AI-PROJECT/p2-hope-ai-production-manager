@@ -155,6 +155,15 @@ def update_requirements(db, actor, trace, payload, project_id):
 def create_draft(db, actor, trace, payload, project_id):
     project_id = payload.project_id
     require_project(db, project_id)
+    fields = store_email_version(db, payload, "DRAFT-" + uuid4().hex, 1)
+    doc_id = fields["document_version_id"]
+    audit(db, actor, trace, "email_draft.create", doc_id, project_id,
+          {"content_hash": fields["content_hash"]})
+    return DraftCreated(**fields)
+
+
+def store_email_version(db, payload, target_id, version):
+    project_id = payload.project_id
     related = payload.related_estimate_document_id
     if related is not None:
         estimate, document = m.estimate, m.document_version
@@ -168,9 +177,9 @@ def create_draft(db, actor, trace, payload, project_id):
             raise ApiError(422, code="VALIDATION_FAILED")
         if reference["materialization_status"] != "ready":
             raise ApiError(422, "estimate_not_ready", code="VALIDATION_FAILED")
-    doc_id, target_id = "DOC-" + uuid4().hex, "DRAFT-" + uuid4().hex
+    doc_id = "DOC-" + uuid4().hex
     canonical = payload.model_dump(mode="json")
-    fields = dict(project_id=project_id, target_type="EMAIL", target_id=target_id, target_version=1)
+    fields = dict(project_id=project_id, target_type="EMAIL", target_id=target_id, target_version=version)
     digest = content_hash(dict(fields, payload=canonical))
     db.execute(m.document_version.insert().values(id=doc_id, content_hash=digest,
                materialization_status="assembling", status="draft", **fields))
@@ -179,6 +188,5 @@ def create_draft(db, actor, trace, payload, project_id):
                related_estimate_document_id=related))
     db.execute(m.document_version.update().where(m.document_version.c.id == doc_id)
                .values(materialization_status="ready"))
-    audit(db, actor, trace, "email_draft.create", doc_id, project_id, {"content_hash": digest})
-    return DraftCreated(document_version_id=doc_id, target_type="EMAIL", target_id=target_id,
-                        target_version=1, content_hash=digest, status="draft")
+    return dict(document_version_id=doc_id, target_type="EMAIL", target_id=target_id,
+                target_version=version, content_hash=digest, status="draft")

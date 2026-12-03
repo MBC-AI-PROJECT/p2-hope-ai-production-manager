@@ -10,6 +10,7 @@ Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, ma
 Body = Annotated[str, StringConstraints(min_length=1, max_length=50000, pattern=r"^[^\x00]+$")]
 SyntheticAddress = Annotated[str, StringConstraints(
     max_length=254, pattern=r"^[A-Za-z0-9][A-Za-z0-9._+-]*@example\.invalid$")]
+DraftRecipients = Annotated[list[SyntheticAddress], Field(min_length=1, max_length=50)]
 TextField = Annotated[str, StringConstraints(min_length=1, max_length=2000, pattern=r"^[^\x00]+$")]
 Revision = Annotated[int, Field(strict=True, gt=0, le=2147483647)]
 
@@ -57,7 +58,7 @@ class UpdateRequirements(Input):
 
 class CreateDraft(Input):
     project_id: Identifier
-    recipients: Annotated[list[SyntheticAddress], Field(min_length=1, max_length=50)]
+    recipients: DraftRecipients
     subject: Title
     body: Body
     related_estimate_document_id: Identifier | None = None

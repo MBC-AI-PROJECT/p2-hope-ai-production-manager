@@ -1,6 +1,5 @@
 """HTTP contract tests and opt-in PostgreSQL checks for the seven read APIs."""
 from datetime import UTC, datetime
-import os
 import secrets
 
 from fastapi.testclient import TestClient
@@ -12,7 +11,7 @@ from backend.api import repository as repo, service
 from backend.api.core import connection, read_transaction
 from backend.api.schemas import Failure, Page, Email, ProjectDetail, Success
 from backend.db import models as m
-from backend.db.connection import TEST, engine_for, verify_target
+from backend.db.connection import TEST, verify_target
 from backend.db.seed import seed
 from backend.main import create_app
 
@@ -143,16 +142,11 @@ def test_communication_models(configured, monkeypatch):
 
 
 @pytest.fixture
-def postgres(configured):
-    if os.environ.get("P2_RUN_DB_TESTS") != "1" or not os.environ.get("P2_DB_PASSWORD"):
-        pytest.skip("Dedicated PostgreSQL tests require P2_RUN_DB_TESTS=1 and local credentials")
-    engine = engine_for(TEST, prompt=False)
-    try:
-        with engine.connect() as db:
-            verify_target(db, TEST)
-        yield engine
-    finally:
-        engine.dispose()
+def postgres(postgres_engine, monkeypatch):
+    with postgres_engine.connect() as db:
+        verify_target(db, TEST)
+    monkeypatch.setattr("backend.main.engine_for", lambda *args, **kwargs: postgres_engine)
+    return postgres_engine
 
 
 def test_postgres_seeded_reads(postgres, configured):
