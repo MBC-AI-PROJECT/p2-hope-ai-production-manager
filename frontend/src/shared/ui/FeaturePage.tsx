@@ -7,6 +7,7 @@ type FeaturePageProps = {
   description: string
   breadcrumb?: string[]
   actions?: ReactNode
+  showDemoNotice?: boolean
   children: ReactNode
 }
 
@@ -15,6 +16,7 @@ function FeaturePage({
   description,
   breadcrumb = [],
   actions,
+  showDemoNotice = true,
   children,
 }: FeaturePageProps) {
   return (
@@ -41,7 +43,7 @@ function FeaturePage({
         </div>
         {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
       </header>
-      <DemoNotice />
+      {showDemoNotice && <DemoNotice />}
       {children}
     </div>
   )
