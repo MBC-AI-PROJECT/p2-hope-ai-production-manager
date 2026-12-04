@@ -190,10 +190,10 @@ def record_delivery(db, actor, trace, payload, key):
         if len(started) != 1 or delivered_at < started[0]:
             raise invalid_transition("delivery_before_production_start")
         digest = reviewed_evidence(db, row["project_id"], payload.evidence_id, DELIVERY_PROVIDER)
-    if payload.status == "accepted" and (
-            previous["delivered_at"] != delivered_at or previous["evidence_id"] != payload.evidence_id):
-        raise approval_service.invalid("delivery_evidence_changed")
     if payload.status == "accepted":
+        if (previous is None or delivered_at is None or previous["delivered_at"] != delivered_at
+                or previous["evidence_id"] != payload.evidence_id):
+            raise approval_service.invalid("delivery_evidence_changed")
         event = delivery_event(db, row["project_id"], previous["id"], "delivered")
         if (event.get("source_hash") != digest or event.get("evidence_id") != payload.evidence_id
                 or event.get("contract_id") != key or event.get("delivered_at") != delivered_at.isoformat()):

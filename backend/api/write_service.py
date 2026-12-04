@@ -1,5 +1,6 @@
 """Atomic write operations and bound SQLAlchemy statements for synthetic DEMO data."""
 from datetime import UTC, datetime
+from typing import Literal, TypedDict
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -16,6 +17,15 @@ from backend.db.hashing import content_hash
 
 EDITABLE_STATES = {"inquiry", "needs_info", "planning"}
 REQUIREMENT_KEYS = tuple(key for key in RequirementsInput.model_fields if key != "missing_fields")
+
+
+class EmailVersionFields(TypedDict):
+    document_version_id: str
+    target_type: Literal["EMAIL"]
+    target_id: str
+    target_version: int
+    content_hash: str
+    status: Literal["draft"]
 
 
 def run_write(request, actor, key, body_hash, status, operation, payload, project_id=None, *, check_replay=None):
@@ -180,10 +190,10 @@ def create_draft(db, actor, trace, payload, project_id):
     doc_id = fields["document_version_id"]
     audit(db, actor, trace, "email_draft.create", doc_id, project_id,
           {"content_hash": fields["content_hash"]})
-    return DraftCreated(**fields)
+    return DraftCreated.model_validate(fields)
 
 
-def store_email_version(db, payload, target_id, version, *, project=None):
+def store_email_version(db, payload, target_id: str, version: int, *, project=None) -> EmailVersionFields:
     project_id = payload.project_id
     related = payload.related_estimate_document_id
     if related is not None:
@@ -211,5 +221,5 @@ def store_email_version(db, payload, target_id, version, *, project=None):
                related_estimate_document_id=related))
     db.execute(m.document_version.update().where(m.document_version.c.id == doc_id)
                .values(materialization_status="ready"))
-    return dict(document_version_id=doc_id, target_type="EMAIL", target_id=target_id,
-                target_version=version, content_hash=digest, status="draft")
+    return {"document_version_id": doc_id, "target_type": "EMAIL", "target_id": target_id,
+            "target_version": version, "content_hash": digest, "status": "draft"}
