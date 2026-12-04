@@ -1,0 +1,324 @@
+{
+  "status": "PASS",
+  "output": {
+    "result_version": "0.1",
+    "project_id": "MOCK-PRD-P06-RISK",
+    "project_revision": 1,
+    "snapshot_id": "MOCK-SNAPSHOT-P06-RISK",
+    "production_purpose": {
+      "value": "신규 기업 서비스 소개",
+      "state": "confirmed",
+      "source_refs": [
+        "REF-EMAIL"
+      ],
+      "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+    },
+    "production_summary": "Offline validation stopped: critical_risk",
+    "options": [],
+    "missing_information": [],
+    "clarification_questions": [],
+    "conflicts": [],
+    "global_risks": [
+      {
+        "risk_id": "SAFETY-REVIEW",
+        "category": "safety",
+        "severity": "critical",
+        "description": "확인되지 않은 안전 조건: EXPLICIT_FATAL_CONSTRAINT",
+        "mitigation": "사람의 현장 안전 검토 필요",
+        "state": "open",
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      }
+    ],
+    "contingency": {
+      "intent": "include",
+      "suggested_bps": 1000,
+      "approved_bps": null,
+      "basis": null,
+      "amount_krw": null,
+      "policy_status": "pending_review"
+    },
+    "producer_fee": {
+      "intent": "separate_item",
+      "amount_krw": null,
+      "pricing_basis": null,
+      "policy_status": "pending_review",
+      "duplicate_check": "pending_review"
+    },
+    "decision": "NO-GO",
+    "decision_reason": "critical_risk",
+    "handoff": {
+      "status": "blocked",
+      "option_ids": [],
+      "can_submit_estimate": false,
+      "blockers": [
+        "critical_risk",
+        "mock_evidence_not_live",
+        "policy_pending"
+      ],
+      "required_next_action": "사람 검토 및 입력 보완"
+    },
+    "proposed_next_step": "human_review",
+    "stop_reason": "critical_risk",
+    "source_refs": [
+      "REF-PROJECT",
+      "REF-EMAIL"
+    ],
+    "evidence_ids": [],
+    "rate_refs": []
+  },
+  "save_request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "MOCK-PRD-P06-RISK",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P06-RISK",
+      "production_purpose": {
+        "value": "신규 기업 서비스 소개",
+        "state": "confirmed",
+        "source_refs": [
+          "REF-EMAIL"
+        ],
+        "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+      },
+      "production_summary": "Offline validation stopped: critical_risk",
+      "options": [],
+      "missing_information": [],
+      "clarification_questions": [],
+      "conflicts": [],
+      "global_risks": [
+        {
+          "risk_id": "SAFETY-REVIEW",
+          "category": "safety",
+          "severity": "critical",
+          "description": "확인되지 않은 안전 조건: EXPLICIT_FATAL_CONSTRAINT",
+          "mitigation": "사람의 현장 안전 검토 필요",
+          "state": "open",
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        }
+      ],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "NO-GO",
+      "decision_reason": "critical_risk",
+      "handoff": {
+        "status": "blocked",
+        "option_ids": [],
+        "can_submit_estimate": false,
+        "blockers": [
+          "critical_risk",
+          "mock_evidence_not_live",
+          "policy_pending"
+        ],
+        "required_next_action": "사람 검토 및 입력 보완"
+      },
+      "proposed_next_step": "human_review",
+      "stop_reason": "critical_risk",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL"
+      ],
+      "evidence_ids": [],
+      "rate_refs": []
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "MOCK-PRD-P06-RISK",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P06-RISK",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "MOCK-EML-P06-RISK",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P06-RISK",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정. 필수 장면은 가동 중인 산업 설비 내부이며 안전 격리 및 출입 허가는 불가하다고 고객이 명시했습니다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-KB",
+        "kind": "rag",
+        "source_id": "MOCK-SOURCE-P06-RISK",
+        "chunk_id": "MOCK-CHUNK-P06-RISK",
+        "project_id": null,
+        "scope": "shared",
+        "origin": "mock_kb",
+        "excerpt": "합성 검토용 제작 지식: 단일 장소 인터뷰와 시설 B-roll은 1~2 카메라, 촬영감독·보조·음향·조명, 각 촬영일 데이터 이중 백업, 편집·색보정·음향 정리·기본 자막·검토·납품을 계획할 수 있다. 실제 장비 호환·가용성·안전은 사람 확인. 가동 설비 내부는 안전 격리 및 허가 없이는 촬영을 제안하지 않는다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P06-RISK"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "DETERMINISTIC_STOP",
+  "live_generation": "NOT_TESTED",
+  "events": [
+    {
+      "stage": "Brief & Scope Analysis",
+      "skills": [
+        "PS-01",
+        "PS-02"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Risk preflight",
+      "classification": "EXPLICIT_FATAL_CONSTRAINT",
+      "safety_approval": false
+    },
+    {
+      "stage": "Risk & Validation",
+      "skills": [
+        "PS-08"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Estimator Handoff",
+      "skills": [
+        "PS-09"
+      ],
+      "status": "ENTER"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P06-RISK",
+      "transport": "memory_mock",
+      "response_digest": "a3e7323212ee3f715f7524a2f0b8bb1cf67f774b46fefc85fae06a823d50c31f",
+      "backend_request_id": "MOCK-B04-P06-RISK",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P06-RISK/emails",
+      "transport": "memory_mock",
+      "response_digest": "a0fa1c711976279108a6484474cfa0aac404df3c3f626a9d0a332dc5098f6285",
+      "backend_request_id": "MOCK-B06-P06-RISK",
+      "elapsed_seconds": 0.09399999980814755
+    }
+  ],
+  "model_calls": 0,
+  "tool_audit": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P06-RISK",
+      "transport": "memory_mock",
+      "response_digest": "a3e7323212ee3f715f7524a2f0b8bb1cf67f774b46fefc85fae06a823d50c31f",
+      "backend_request_id": "MOCK-B04-P06-RISK",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P06-RISK/emails",
+      "transport": "memory_mock",
+      "response_digest": "a0fa1c711976279108a6484474cfa0aac404df3c3f626a9d0a332dc5098f6285",
+      "backend_request_id": "MOCK-B06-P06-RISK",
+      "elapsed_seconds": 0.09399999980814755
+    }
+  ],
+  "tool_counts": {
+    "requested": 2,
+    "allowed": 2,
+    "dispatched": 2,
+    "blocked": 0
+  },
+  "forbidden_calls": {
+    "save": 0,
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "elapsed_seconds": 0.7660000000614673
+}

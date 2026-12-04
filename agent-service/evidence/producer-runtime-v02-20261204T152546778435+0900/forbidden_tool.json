@@ -1,0 +1,127 @@
+{
+  "status": "FAIL",
+  "error": "TOOL_NOT_ALLOWED",
+  "disposition": "REVIEW_REQUIRED",
+  "events": [
+    {
+      "stage": "Brief & Scope Analysis",
+      "skills": [
+        "PS-01",
+        "PS-02"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Production Planning",
+      "skills": [
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
+      "status": "ENTER"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL",
+      "transport": "memory_mock",
+      "response_digest": "750ef965e49c00097da326eafcdeed823150dc9cdd73fc7b5f026318293969c8",
+      "backend_request_id": "MOCK-B04-P01-NORMAL",
+      "elapsed_seconds": 0.125
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL/emails",
+      "transport": "memory_mock",
+      "response_digest": "efa722055996fc1c5566af4a857536b8c27dec17ed7acd76fdaa79cc5a2801aa",
+      "backend_request_id": "MOCK-B06-P01-NORMAL",
+      "elapsed_seconds": 0.125
+    }
+  ],
+  "tool_audit": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL",
+      "transport": "memory_mock",
+      "response_digest": "750ef965e49c00097da326eafcdeed823150dc9cdd73fc7b5f026318293969c8",
+      "backend_request_id": "MOCK-B04-P01-NORMAL",
+      "elapsed_seconds": 0.125
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL/emails",
+      "transport": "memory_mock",
+      "response_digest": "efa722055996fc1c5566af4a857536b8c27dec17ed7acd76fdaa79cc5a2801aa",
+      "backend_request_id": "MOCK-B06-P01-NORMAL",
+      "elapsed_seconds": 0.125
+    },
+    {
+      "name": "create_review",
+      "call_id": "denied-review",
+      "tool_call_id": "denied-review",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": false,
+      "dispatched": false,
+      "reason": "TOOL_NOT_ALLOWED",
+      "status": "BLOCKED",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "tool_counts": {
+    "requested": 3,
+    "allowed": 2,
+    "dispatched": 2,
+    "blocked": 1
+  },
+  "model_calls": 1,
+  "elapsed_seconds": 0.375
+}

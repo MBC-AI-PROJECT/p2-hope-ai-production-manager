@@ -1,0 +1,1608 @@
+{
+  "case_id": "L03-03",
+  "synthetic": true,
+  "input": {
+    "context": {
+      "context_version": "0.1",
+      "prompt_version": "producer-v0.1",
+      "rules_version": "0.1",
+      "skills_version": "0.1",
+      "schema_version": "producer-internal-0.1",
+      "mode": "demo",
+      "transport": "mock",
+      "scenario_id": "L03-03",
+      "snapshot_id": "SYN-SNAPSHOT-L03-03",
+      "as_of": "2026-12-04T09:00:00+09:00",
+      "timezone": "Asia/Seoul",
+      "expected_project_revision": 3,
+      "project_id": "SYN-PROJECT-L03-03",
+      "authorization": "mock_only",
+      "allowed_tools": [
+        "get_project",
+        "get_project_emails",
+        "get_rates",
+        "search_evidence"
+      ],
+      "rag_transport": "mock",
+      "budget_policy_status": "pending_review",
+      "knowledge_version": "synthetic-v03",
+      "harness_version": null,
+      "model_version": null,
+      "limits": null
+    },
+    "project": {
+      "project_id": "SYN-PROJECT-L03-03",
+      "client_id": "SYN-CLIENT-L03-03",
+      "project_family_id": "SYN-FAMILY-L03-03",
+      "title": "도서관 디지털 안내",
+      "status": "inquiry",
+      "revision": 3,
+      "requirements": {
+        "video_type": "기업 홍보영상",
+        "budget_krw": 7200000,
+        "shoot_date": "2026-12-21",
+        "location_label": "SYN-STUDIO-03",
+        "delivery_date": "2026-12-28",
+        "deliverable_spec": "1080p 소개영상 90초 1편",
+        "missing_fields": []
+      },
+      "synthetic": true,
+      "contract_id": null,
+      "contract": null
+    },
+    "emails": [
+      {
+        "email_id": "SYN-EMAIL-L03-03",
+        "project_id": "SYN-PROJECT-L03-03",
+        "source_message_id": "SYN-MSG-L03-03",
+        "sender": "case3@example.invalid",
+        "received_at": "2026-12-04T00:00:00Z",
+        "subject": "[새 합성 문의] 도서관 디지털 안내",
+        "body": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. ",
+        "synthetic": true
+      }
+    ],
+    "email_coverage": {
+      "email_count": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    "communication_result": {
+      "result_version": "0.2",
+      "project_id": "SYN-PROJECT-L03-03",
+      "project_revision": 3,
+      "source_email_ids": [
+        "SYN-EMAIL-L03-03"
+      ],
+      "coverage": {
+        "email_count": 1,
+        "complete": true,
+        "next_cursor": null
+      },
+      "extracted_requirements": {
+        "video_type": "기업 홍보영상",
+        "budget_krw": 7200000,
+        "shoot_date": "2026-12-21",
+        "location_label": "SYN-STUDIO-03",
+        "delivery_date": "2026-12-28",
+        "deliverable_spec": "1080p 소개영상 90초 1편"
+      },
+      "missing_fields": [],
+      "field_evidence": [
+        {
+          "field": "video_type",
+          "source_type": "email",
+          "source_id": "SYN-EMAIL-L03-03",
+          "json_pointer": "/body",
+          "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. "
+        },
+        {
+          "field": "budget_krw",
+          "source_type": "email",
+          "source_id": "SYN-EMAIL-L03-03",
+          "json_pointer": "/body",
+          "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. "
+        },
+        {
+          "field": "shoot_date",
+          "source_type": "email",
+          "source_id": "SYN-EMAIL-L03-03",
+          "json_pointer": "/body",
+          "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. "
+        },
+        {
+          "field": "location_label",
+          "source_type": "email",
+          "source_id": "SYN-EMAIL-L03-03",
+          "json_pointer": "/body",
+          "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. "
+        },
+        {
+          "field": "delivery_date",
+          "source_type": "email",
+          "source_id": "SYN-EMAIL-L03-03",
+          "json_pointer": "/body",
+          "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. "
+        },
+        {
+          "field": "deliverable_spec",
+          "source_type": "email",
+          "source_id": "SYN-EMAIL-L03-03",
+          "json_pointer": "/body",
+          "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. "
+        }
+      ],
+      "conflicts": [],
+      "questions": [],
+      "additional_details": [],
+      "outcome": "requirements_complete",
+      "next_action": "review_reply_draft",
+      "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+    },
+    "brief": {
+      "purpose": {
+        "value": "도서관 디지털 안내",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "subject": {
+        "value": "합성 직원 2명과 전시 샘플",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "activity": {
+        "value": "인터뷰와 손작업 시연",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "style": {
+        "value": "밝은 설명형",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "reference": {
+        "value": "없음",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "concept": {
+        "value": "콘셉트 개발 위임",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "release_date": {
+        "value": "2027-01-05",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "distribution_platform": {
+        "value": "자사 채용 페이지",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "target_audience": {
+        "value": "신규 지원자",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "shoot_days": {
+        "value": 1,
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "included_revision_rounds": {
+        "value": 1,
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "interview": {
+        "value": true,
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "location_access": {
+        "value": "교육용 세트 사용 요청; 실사용 승인 미확인",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "review_window": {
+        "value": "2026-12-26",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "budget_includes_tax": {
+        "value": null,
+        "state": "unknown",
+        "source_refs": [],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      },
+      "post_scope": {
+        "value": "편집, 색 정리, 인터뷰 음향 정리, 한국어 자막",
+        "state": "confirmed",
+        "source_refs": [
+          "SYN-EMAIL-REF"
+        ],
+        "note": "합성 입력; 실제 승인/예약 아님"
+      }
+    },
+    "source_registry": [
+      {
+        "ref_id": "SYN-PROJECT-REF",
+        "kind": "project",
+        "source_id": "SYN-PROJECT-L03-03",
+        "chunk_id": null,
+        "project_id": "SYN-PROJECT-L03-03",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "Synthetic project revision 3",
+        "version": "synthetic-v03",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "SYN-EMAIL-REF",
+        "kind": "email",
+        "source_id": "SYN-EMAIL-L03-03",
+        "chunk_id": null,
+        "project_id": "SYN-PROJECT-L03-03",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. ",
+        "version": "synthetic-v03",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "SYN-KB-REF",
+        "kind": "rag",
+        "source_id": "SYN-KB-L03-03",
+        "chunk_id": "SYN-CHUNK-L03-03",
+        "project_id": null,
+        "scope": "shared",
+        "origin": "mock_kb",
+        "excerpt": "합성 제작 지침: 설명형 인터뷰에는 촬영·음향·조명·데이터 백업 역할을 검토하고 촬영 후 편집·검토 시간을 분리한다. 실제 인력/장비 확보 및 안전 승인은 사람이 확인한다.",
+        "version": "synthetic-v03",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": "mock://producer-evaluation/L03-03",
+        "as_of": null
+      }
+    ],
+    "knowledge_result": {
+      "status": "not_requested",
+      "needs_review": null,
+      "source_refs": []
+    },
+    "rate_snapshots": [
+      {
+        "as_of": "2026-12-18",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-0",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-19",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-1",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-20",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-2",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-21",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-3",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-22",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-4",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-23",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-5",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-24",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-6",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-25",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-7",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-26",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-8",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-27",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-9",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-28",
+        "origin": "constructed_mock",
+        "response": {
+          "data": {
+            "items": [
+              {
+                "rate_id": "SYN-RATE-3-0",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "Producer",
+                "unit": "person/day",
+                "unit_price_krw": 480000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-1",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "촬영감독",
+                "unit": "person/day",
+                "unit_price_krw": 620000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-2",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "음향",
+                "unit": "person/day",
+                "unit_price_krw": 370000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-3",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "조명",
+                "unit": "person/day",
+                "unit_price_krw": 390000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-4",
+                "rate_version": 2,
+                "kind": "crew",
+                "name": "편집",
+                "unit": "person/day",
+                "unit_price_krw": 430000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-5",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "카메라/렌즈 세트",
+                "unit": "set/day",
+                "unit_price_krw": 210000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-6",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "음향 세트",
+                "unit": "set/day",
+                "unit_price_krw": 90000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              },
+              {
+                "rate_id": "SYN-RATE-3-7",
+                "rate_version": 2,
+                "kind": "equipment",
+                "name": "조명 세트",
+                "unit": "set/day",
+                "unit_price_krw": 130000,
+                "valid_from": "2026-12-01",
+                "valid_until": "2026-12-31",
+                "currency": "KRW",
+                "synthetic": true
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "SYN-RATES-L03-03-10",
+            "schema_version": "1.1"
+          }
+        }
+      }
+    ],
+    "previous_plans": [],
+    "human_decisions": [],
+    "conflicts": []
+  },
+  "backend": {
+    "project_response": {
+      "data": {
+        "project_id": "SYN-PROJECT-L03-03",
+        "client_id": "SYN-CLIENT-L03-03",
+        "project_family_id": "SYN-FAMILY-L03-03",
+        "title": "도서관 디지털 안내",
+        "status": "inquiry",
+        "revision": 3,
+        "requirements": {
+          "video_type": "기업 홍보영상",
+          "budget_krw": 7200000,
+          "shoot_date": "2026-12-21",
+          "location_label": "SYN-STUDIO-03",
+          "delivery_date": "2026-12-28",
+          "deliverable_spec": "1080p 소개영상 90초 1편",
+          "missing_fields": []
+        },
+        "synthetic": true,
+        "contract_id": null,
+        "contract": null
+      },
+      "meta": {
+        "request_id": "SYN-PROJECT-L03-03",
+        "schema_version": "1.1"
+      }
+    },
+    "emails_response": {
+      "data": {
+        "items": [
+          {
+            "email_id": "SYN-EMAIL-L03-03",
+            "project_id": "SYN-PROJECT-L03-03",
+            "source_message_id": "SYN-MSG-L03-03",
+            "sender": "case3@example.invalid",
+            "received_at": "2026-12-04T00:00:00Z",
+            "subject": "[새 합성 문의] 도서관 디지털 안내",
+            "body": "합성 고객 문의: 도서관 디지털 안내. 희망 예산 7200000원. 촬영일 2026-12-21, 납품 2026-12-28. 장소 SYN-STUDIO-03. purpose: 도서관 디지털 안내; subject: 합성 직원 2명과 전시 샘플; activity: 인터뷰와 손작업 시연; style: 밝은 설명형; reference: 없음; concept: 콘셉트 개발 위임; release_date: 2027-01-05; distribution_platform: 자사 채용 페이지; target_audience: 신규 지원자; shoot_days: 1; included_revision_rounds: 1; interview: True; location_access: 교육용 세트 사용 요청; 실사용 승인 미확인; review_window: 2026-12-26; post_scope: 편집, 색 정리, 인터뷰 음향 정리, 한국어 자막. 레퍼런스 없음. 콘셉트 개발을 Producer에게 위임합니다. 최종 선택은 별도 검토합니다. ",
+            "synthetic": true
+          }
+        ],
+        "next_cursor": null
+      },
+      "meta": {
+        "request_id": "SYN-EMAIL-L03-03",
+        "schema_version": "1.1"
+      }
+    },
+    "rag_response": {
+      "data": {
+        "matches": [
+          {
+            "chunk_id": "SYN-CHUNK-L03-03",
+            "source_id": "SYN-KB-L03-03",
+            "text": "합성 제작 지침: 설명형 인터뷰에는 촬영·음향·조명·데이터 백업 역할을 검토하고 촬영 후 편집·검토 시간을 분리한다. 실제 인력/장비 확보 및 안전 승인은 사람이 확인한다.",
+            "uri": "mock://producer-evaluation/L03-03",
+            "score": 0.73
+          }
+        ],
+        "needs_review": false
+      },
+      "meta": {
+        "request_id": "SYN-RAG-L03-03",
+        "schema_version": "1.1"
+      }
+    }
+  }
+}

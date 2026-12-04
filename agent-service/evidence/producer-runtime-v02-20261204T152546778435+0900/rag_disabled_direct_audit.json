@@ -1,0 +1,23 @@
+{
+  "tool_counts": {
+    "requested": 1,
+    "allowed": 0,
+    "dispatched": 0,
+    "blocked": 1
+  },
+  "tool_audit": [
+    {
+      "name": "search_evidence",
+      "call_id": "forced-search",
+      "tool_call_id": "forced-search",
+      "stage": "Production Planning",
+      "actor": "negative_test",
+      "allowed": false,
+      "dispatched": false,
+      "reason": "RAG_DISABLED",
+      "status": "BLOCKED",
+      "request_digest": "da99982664ecf6471695ae1ae2ee2221f18fffe93bd9055a7dabc10f4dab07b1",
+      "elapsed_seconds": 0.0
+    }
+  ]
+}

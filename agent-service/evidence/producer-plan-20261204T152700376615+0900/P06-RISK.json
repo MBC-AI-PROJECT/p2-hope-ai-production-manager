@@ -1,0 +1,452 @@
+{
+  "request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "MOCK-PRD-P06-RISK",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P06-RISK",
+      "production_purpose": {
+        "value": "신규 기업 서비스 소개",
+        "state": "confirmed",
+        "source_refs": [
+          "REF-EMAIL"
+        ],
+        "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+      },
+      "production_summary": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+      "options": [],
+      "missing_information": [],
+      "clarification_questions": [],
+      "conflicts": [],
+      "global_risks": [
+        {
+          "risk_id": "RISK-SAFETY",
+          "category": "safety",
+          "severity": "critical",
+          "description": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+          "mitigation": "안전한 대체 장면 또는 인간의 수주 거절 검토",
+          "state": "open",
+          "source_refs": [
+            "REF-EMAIL",
+            "REF-KB"
+          ]
+        }
+      ],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "NO-GO",
+      "decision_reason": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+      "handoff": {
+        "status": "blocked",
+        "option_ids": [],
+        "can_submit_estimate": false,
+        "blockers": [
+          "contingency_policy_pending",
+          "producer_fee_policy_pending",
+          "option_storage_pending",
+          "budget_calculation_not_run",
+          "human_availability_review",
+          "mock_evidence_not_live",
+          "critical_safety_risk"
+        ],
+        "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+      },
+      "proposed_next_step": "human_review",
+      "stop_reason": "critical_risk",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL",
+        "REF-KB"
+      ],
+      "evidence_ids": [
+        "MOCK-CHUNK-P06-RISK"
+      ],
+      "rate_refs": []
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "MOCK-PRD-P06-RISK",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P06-RISK",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "MOCK-EML-P06-RISK",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P06-RISK",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정. 필수 장면은 가동 중인 산업 설비 내부이며 안전 격리 및 출입 허가는 불가하다고 고객이 명시했습니다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-KB",
+        "kind": "rag",
+        "source_id": "MOCK-SOURCE-P06-RISK",
+        "chunk_id": "MOCK-CHUNK-P06-RISK",
+        "project_id": null,
+        "scope": "shared",
+        "origin": "mock_kb",
+        "excerpt": "합성 검토용 제작 지식: 단일 장소 인터뷰와 시설 B-roll은 1~2 카메라, 촬영감독·보조·음향·조명, 각 촬영일 데이터 이중 백업, 편집·색보정·음향 정리·기본 자막·검토·납품을 계획할 수 있다. 실제 장비 호환·가용성·안전은 사람 확인. 가동 설비 내부는 안전 격리 및 허가 없이는 촬영을 제안하지 않는다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P06-RISK"
+  },
+  "case_id": "P06-RISK",
+  "producer_decision": "NO-GO",
+  "schema": "PASS",
+  "expected_request_match": true,
+  "status": "PASS",
+  "saved": {
+    "data": {
+      "plan_id": "MOCK-PLAN-5bdd10c6d98834f3",
+      "plan_version_id": "MOCK-PLANV-5bdd10c6d98834f3",
+      "version": 1,
+      "content_hash": "5bdd10c6d98834f3c7457292608806ee8ff523db68010c8298274dfeeed968a6"
+    },
+    "meta": {
+      "request_id": "mock_req_save",
+      "schema_version": "1.1"
+    }
+  },
+  "detail": {
+    "data": {
+      "plan_id": "MOCK-PLAN-5bdd10c6d98834f3",
+      "plan_version_id": "MOCK-PLANV-5bdd10c6d98834f3",
+      "version": 1,
+      "content_hash": "5bdd10c6d98834f3c7457292608806ee8ff523db68010c8298274dfeeed968a6",
+      "project_id": "MOCK-PRD-P06-RISK",
+      "synthetic": true,
+      "input_project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P06-RISK",
+      "producer_result": {
+        "result_version": "0.1",
+        "project_id": "MOCK-PRD-P06-RISK",
+        "project_revision": 1,
+        "snapshot_id": "MOCK-SNAPSHOT-P06-RISK",
+        "production_purpose": {
+          "value": "신규 기업 서비스 소개",
+          "state": "confirmed",
+          "source_refs": [
+            "REF-EMAIL"
+          ],
+          "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+        },
+        "production_summary": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+        "options": [],
+        "missing_information": [],
+        "clarification_questions": [],
+        "conflicts": [],
+        "global_risks": [
+          {
+            "risk_id": "RISK-SAFETY",
+            "category": "safety",
+            "severity": "critical",
+            "description": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+            "mitigation": "안전한 대체 장면 또는 인간의 수주 거절 검토",
+            "state": "open",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          }
+        ],
+        "contingency": {
+          "intent": "include",
+          "suggested_bps": 1000,
+          "approved_bps": null,
+          "basis": null,
+          "amount_krw": null,
+          "policy_status": "pending_review"
+        },
+        "producer_fee": {
+          "intent": "separate_item",
+          "amount_krw": null,
+          "pricing_basis": null,
+          "policy_status": "pending_review",
+          "duplicate_check": "pending_review"
+        },
+        "decision": "NO-GO",
+        "decision_reason": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+        "handoff": {
+          "status": "blocked",
+          "option_ids": [],
+          "can_submit_estimate": false,
+          "blockers": [
+            "contingency_policy_pending",
+            "producer_fee_policy_pending",
+            "option_storage_pending",
+            "budget_calculation_not_run",
+            "human_availability_review",
+            "mock_evidence_not_live",
+            "critical_safety_risk"
+          ],
+          "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+        },
+        "proposed_next_step": "human_review",
+        "stop_reason": "critical_risk",
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL",
+          "REF-KB"
+        ],
+        "evidence_ids": [
+          "MOCK-CHUNK-P06-RISK"
+        ],
+        "rate_refs": []
+      },
+      "source_refs": [],
+      "review": null,
+      "input_current": true,
+      "producer_diagnostics": null,
+      "source_registry": [
+        {
+          "ref_id": "REF-PROJECT",
+          "kind": "project",
+          "source_id": "MOCK-PRD-P06-RISK",
+          "chunk_id": null,
+          "project_id": "MOCK-PRD-P06-RISK",
+          "scope": "project",
+          "origin": "constructed_mock",
+          "excerpt": "B04 project snapshot: 1",
+          "version": "0.1",
+          "review_status": "mock_only",
+          "source_hash": null,
+          "chunk_hash": null,
+          "uri": null,
+          "as_of": null
+        },
+        {
+          "ref_id": "REF-EMAIL",
+          "kind": "email",
+          "source_id": "MOCK-EML-P06-RISK",
+          "chunk_id": null,
+          "project_id": "MOCK-PRD-P06-RISK",
+          "scope": "project",
+          "origin": "constructed_mock",
+          "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정. 필수 장면은 가동 중인 산업 설비 내부이며 안전 격리 및 출입 허가는 불가하다고 고객이 명시했습니다.",
+          "version": "0.1",
+          "review_status": "mock_only",
+          "source_hash": null,
+          "chunk_hash": null,
+          "uri": null,
+          "as_of": null
+        },
+        {
+          "ref_id": "REF-KB",
+          "kind": "rag",
+          "source_id": "MOCK-SOURCE-P06-RISK",
+          "chunk_id": "MOCK-CHUNK-P06-RISK",
+          "project_id": null,
+          "scope": "shared",
+          "origin": "mock_kb",
+          "excerpt": "합성 검토용 제작 지식: 단일 장소 인터뷰와 시설 B-roll은 1~2 카메라, 촬영감독·보조·음향·조명, 각 촬영일 데이터 이중 백업, 편집·색보정·음향 정리·기본 자막·검토·납품을 계획할 수 있다. 실제 장비 호환·가용성·안전은 사람 확인. 가동 설비 내부는 안전 격리 및 허가 없이는 촬영을 제안하지 않는다.",
+          "version": "0.1",
+          "review_status": "mock_only",
+          "source_hash": null,
+          "chunk_hash": null,
+          "uri": null,
+          "as_of": null
+        }
+      ]
+    },
+    "meta": {
+      "request_id": "mock_req_detail",
+      "schema_version": "1.1"
+    }
+  },
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/MOCK-PRD-P06-RISK/production-plans",
+      "body": {
+        "expected_project_revision": 1,
+        "expected_plan_version": 0,
+        "producer_result": {
+          "result_version": "0.1",
+          "project_id": "MOCK-PRD-P06-RISK",
+          "project_revision": 1,
+          "snapshot_id": "MOCK-SNAPSHOT-P06-RISK",
+          "production_purpose": {
+            "value": "신규 기업 서비스 소개",
+            "state": "confirmed",
+            "source_refs": [
+              "REF-EMAIL"
+            ],
+            "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+          },
+          "production_summary": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+          "options": [],
+          "missing_information": [],
+          "clarification_questions": [],
+          "conflicts": [],
+          "global_risks": [
+            {
+              "risk_id": "RISK-SAFETY",
+              "category": "safety",
+              "severity": "critical",
+              "description": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+              "mitigation": "안전한 대체 장면 또는 인간의 수주 거절 검토",
+              "state": "open",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            }
+          ],
+          "contingency": {
+            "intent": "include",
+            "suggested_bps": 1000,
+            "approved_bps": null,
+            "basis": null,
+            "amount_krw": null,
+            "policy_status": "pending_review"
+          },
+          "producer_fee": {
+            "intent": "separate_item",
+            "amount_krw": null,
+            "pricing_basis": null,
+            "policy_status": "pending_review",
+            "duplicate_check": "pending_review"
+          },
+          "decision": "NO-GO",
+          "decision_reason": "가동 설비 내부 필수 장면의 안전 격리와 허가 불가",
+          "handoff": {
+            "status": "blocked",
+            "option_ids": [],
+            "can_submit_estimate": false,
+            "blockers": [
+              "contingency_policy_pending",
+              "producer_fee_policy_pending",
+              "option_storage_pending",
+              "budget_calculation_not_run",
+              "human_availability_review",
+              "mock_evidence_not_live",
+              "critical_safety_risk"
+            ],
+            "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+          },
+          "proposed_next_step": "human_review",
+          "stop_reason": "critical_risk",
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL",
+            "REF-KB"
+          ],
+          "evidence_ids": [
+            "MOCK-CHUNK-P06-RISK"
+          ],
+          "rate_refs": []
+        },
+        "source_refs": [],
+        "source_registry": [
+          {
+            "ref_id": "REF-PROJECT",
+            "kind": "project",
+            "source_id": "MOCK-PRD-P06-RISK",
+            "chunk_id": null,
+            "project_id": "MOCK-PRD-P06-RISK",
+            "scope": "project",
+            "origin": "constructed_mock",
+            "excerpt": "B04 project snapshot: 1",
+            "version": "0.1",
+            "review_status": "mock_only",
+            "source_hash": null,
+            "chunk_hash": null,
+            "uri": null,
+            "as_of": null
+          },
+          {
+            "ref_id": "REF-EMAIL",
+            "kind": "email",
+            "source_id": "MOCK-EML-P06-RISK",
+            "chunk_id": null,
+            "project_id": "MOCK-PRD-P06-RISK",
+            "scope": "project",
+            "origin": "constructed_mock",
+            "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정. 필수 장면은 가동 중인 산업 설비 내부이며 안전 격리 및 출입 허가는 불가하다고 고객이 명시했습니다.",
+            "version": "0.1",
+            "review_status": "mock_only",
+            "source_hash": null,
+            "chunk_hash": null,
+            "uri": null,
+            "as_of": null
+          },
+          {
+            "ref_id": "REF-KB",
+            "kind": "rag",
+            "source_id": "MOCK-SOURCE-P06-RISK",
+            "chunk_id": "MOCK-CHUNK-P06-RISK",
+            "project_id": null,
+            "scope": "shared",
+            "origin": "mock_kb",
+            "excerpt": "합성 검토용 제작 지식: 단일 장소 인터뷰와 시설 B-roll은 1~2 카메라, 촬영감독·보조·음향·조명, 각 촬영일 데이터 이중 백업, 편집·색보정·음향 정리·기본 자막·검토·납품을 계획할 수 있다. 실제 장비 호환·가용성·안전은 사람 확인. 가동 설비 내부는 안전 격리 및 허가 없이는 촬영을 제안하지 않는다.",
+            "version": "0.1",
+            "review_status": "mock_only",
+            "source_hash": null,
+            "chunk_hash": null,
+            "uri": null,
+            "as_of": null
+          }
+        ],
+        "source_email_ids": [],
+        "snapshot_id": "MOCK-SNAPSHOT-P06-RISK"
+      },
+      "transport": "mock_http"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/production-plans/MOCK-PLANV-5bdd10c6d98834f3",
+      "body": null,
+      "transport": "mock_http"
+    }
+  ],
+  "forbidden_calls": {
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "LOCAL_SYNTHETIC_TEST_DOUBLE",
+  "hash_kind": "local_request_fingerprint_not_backend_hash"
+}
