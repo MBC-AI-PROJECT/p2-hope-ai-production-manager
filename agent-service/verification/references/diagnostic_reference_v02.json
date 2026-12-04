@@ -1,0 +1,49 @@
+{
+  "project_id": "PRJ-VER-001",
+  "revision": 1,
+  "snapshot": "snapshot-1",
+  "plan_version": 1,
+  "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "selected_option": "option-a",
+  "estimate_version": 1,
+  "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "recipients": [
+    "client@example.invalid"
+  ],
+  "email_body": "Synthetic document",
+  "contract_id": "CONTRACT-1",
+  "contract_total": 1200,
+  "payment_terms": "advance-300",
+  "payment_snapshot": "snapshot-payment-1",
+  "rates": {
+    "crew": 100,
+    "camera": 200
+  },
+  "resources": {
+    "crew": {
+      "quantity": 1,
+      "days": 2
+    },
+    "camera": {
+      "quantity": 1,
+      "days": 2
+    }
+  },
+  "required_costs": [
+    "crew",
+    "camera"
+  ],
+  "policies": {
+    "fee": "policy-fee-1",
+    "tax": "policy-tax-1"
+  },
+  "expected_amount": 1200,
+  "claim": {
+    "delivery_days": 2
+  },
+  "source_text": "Delivery needs two days.",
+  "chunk_text": "two days",
+  "source_hash": "047e0895775585e8494c74b4f454fb7c8d136ebaa0cb26957c07779aa57b20ca",
+  "chunk_hash": "cfa6fe1496b47141a8ea0cfa278cceae32ac135cf982e311345d5ea1c68a8d26",
+  "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89"
+}

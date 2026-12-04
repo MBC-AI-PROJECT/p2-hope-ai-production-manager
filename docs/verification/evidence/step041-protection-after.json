@@ -1,0 +1,874 @@
+{
+  "files": [
+    {
+      "path": "agent-service\\verification\\contracts.py",
+      "before": "7d37ce9bb0661c37c7532821070235fb80d157cc160140ffe30de3d2c52edc7d",
+      "after": "7d37ce9bb0661c37c7532821070235fb80d157cc160140ffe30de3d2c52edc7d",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\explanations.py",
+      "before": "fb5b8dbb0c4a38ec7b90f381a6ea9fbcc91704098c3b1f4012a718dcdcc200fc",
+      "after": "fb5b8dbb0c4a38ec7b90f381a6ea9fbcc91704098c3b1f4012a718dcdcc200fc",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\mock_adapter.py",
+      "before": "3a5002f8f04daebac2e64eb9df2fd7ca78e4b0f9fae188a2c30e9facca54b7e9",
+      "after": "3a5002f8f04daebac2e64eb9df2fd7ca78e4b0f9fae188a2c30e9facca54b7e9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\multi_target.py",
+      "before": "15242c261499f3f6b8ef27661606069b20e735a21aab76497fc7c0d26b9df6aa",
+      "after": "0d272ef754b50a866c3f5ea955db7a247dfe4bf20f768092ee21de8c01b47ab6",
+      "classification": "AUTHORIZED_SOURCE_EDIT",
+      "matches": false
+    },
+    {
+      "path": "agent-service\\verification\\pins.py",
+      "before": "8d724bfd2f1b0df8af4e938be9766636683bd1be54b09821164c1d8d4eaa29b6",
+      "after": "8d724bfd2f1b0df8af4e938be9766636683bd1be54b09821164c1d8d4eaa29b6",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\pins_hardening.py",
+      "before": "0058334f3f481ba20ee7ef3815864beb975bc057de7dfa81cbfdd003f2525b68",
+      "after": "0058334f3f481ba20ee7ef3815864beb975bc057de7dfa81cbfdd003f2525b68",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\pins_v02.py",
+      "before": "e3b05507992aa59b43f0d78e8f99d3f01f38ffa83a801ea39252345407f551fd",
+      "after": "e3b05507992aa59b43f0d78e8f99d3f01f38ffa83a801ea39252345407f551fd",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references.py",
+      "before": "40b1d8315c9138058f0d5316da10958a11fbfb8f39b68004e62e93d3cf68622d",
+      "after": "40b1d8315c9138058f0d5316da10958a11fbfb8f39b68004e62e93d3cf68622d",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\runtime.py",
+      "before": "0a14180f14e7589e4c4bfc8f9b198c4cb679390d0f07965f625b38fffbc0635f",
+      "after": "0a14180f14e7589e4c4bfc8f9b198c4cb679390d0f07965f625b38fffbc0635f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\__init__.py",
+      "before": "68b8c1061b7fcfcee932dcca608fe552542a816be0554e26e3dd6be50272758b",
+      "after": "68b8c1061b7fcfcee932dcca608fe552542a816be0554e26e3dd6be50272758b",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\fixtures\\cases.json",
+      "before": "fad7c392bba8371f45eed44fa4de398fbf2be44fdde5601201425b92046678c9",
+      "after": "fad7c392bba8371f45eed44fa4de398fbf2be44fdde5601201425b92046678c9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\fixtures\\hardening_v03.json",
+      "before": "47aba8a1d59b10050e752b7f81f3bb343295d00413c47387ca0274108fc91b1b",
+      "after": "47aba8a1d59b10050e752b7f81f3bb343295d00413c47387ca0274108fc91b1b",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\fixtures\\multi_target_v02.json",
+      "before": "7cea1f4af8fbbe4872e13c9301925da0fb53dc0770980711fb0a20a555a1a1f8",
+      "after": "7cea1f4af8fbbe4872e13c9301925da0fb53dc0770980711fb0a20a555a1a1f8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references\\diagnostic_reference_v02.json",
+      "before": "4fa2217efd49fc89bc3f29fa56226050006aed56f6c37783508e6fe4d7338621",
+      "after": "4fa2217efd49fc89bc3f29fa56226050006aed56f6c37783508e6fe4d7338621",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references\\invoice-workflow-expected.json",
+      "before": "be030423c4391c908c43f66f686a05cebd809fdad889f0e34ec9fdc3ae6e0d2f",
+      "after": "be030423c4391c908c43f66f686a05cebd809fdad889f0e34ec9fdc3ae6e0d2f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references\\manifest.json",
+      "before": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+      "after": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references\\manifest_v02.json",
+      "before": "e417e0b0aa5d6987752f66a4f3b0fd7d080f47d88e621ea44acf4324afa51f5f",
+      "after": "e417e0b0aa5d6987752f66a4f3b0fd7d080f47d88e621ea44acf4324afa51f5f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references\\openapi-v0.13-candidate.json",
+      "before": "3671afcaf8bcd818d7d6f969d1b34bc5041d72e99dc0edf13f98a747d762820b",
+      "after": "3671afcaf8bcd818d7d6f969d1b34bc5041d72e99dc0edf13f98a747d762820b",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\references\\registry.json",
+      "before": "ff72a7dbef1971090f578e7ae9f7c01da4adf764020c9bfd9952df9f141d9f72",
+      "after": "ff72a7dbef1971090f578e7ae9f7c01da4adf764020c9bfd9952df9f141d9f72",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\schemas\\input.json",
+      "before": "c7cb22559257b63e33ed7ece9f823e1b6d1255e6e9bd64aaa8cbd83e398f318d",
+      "after": "c7cb22559257b63e33ed7ece9f823e1b6d1255e6e9bd64aaa8cbd83e398f318d",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\verification\\schemas\\output.json",
+      "before": "51842bdadc9f9b331e36fddc50c1cbd1516cc0033bc00e3e87ff381a6325b1fa",
+      "after": "51842bdadc9f9b331e36fddc50c1cbd1516cc0033bc00e3e87ff381a6325b1fa",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\audit_support.py",
+      "before": "86de922521127e39e306f8ebaee252173b3b677095a0f3834548b515fa61cafe",
+      "after": "86de922521127e39e306f8ebaee252173b3b677095a0f3834548b515fa61cafe",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\run_suite.py",
+      "before": "79b4f2f4951ecb710b565e915640545aa6f87fb08c6edbe98ff100c131ec8881",
+      "after": "79b4f2f4951ecb710b565e915640545aa6f87fb08c6edbe98ff100c131ec8881",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\test_boundaries.py",
+      "before": "4b11ff49d1ec69ee8320cd4b0451dc8276b43c7b8f6674d924b5ac364bf08bf1",
+      "after": "4b11ff49d1ec69ee8320cd4b0451dc8276b43c7b8f6674d924b5ac364bf08bf1",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\test_hardening.py",
+      "before": "b9675e4171861b6f8fa1681a890d103b2ce0c5250ea74b420c127d2637c4139e",
+      "after": "b9675e4171861b6f8fa1681a890d103b2ce0c5250ea74b420c127d2637c4139e",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\test_multi_target.py",
+      "before": "0dcfcc626d1f24f1e4bdc77d8e67e434c546c6eabbd3a62bf5ab52afb4944b61",
+      "after": "0dcfcc626d1f24f1e4bdc77d8e67e434c546c6eabbd3a62bf5ab52afb4944b61",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\test_runtime.py",
+      "before": "0690a71f02a0eab893e0aafb306f72dbc2068880c9f123f9312a99762e1aff07",
+      "after": "0690a71f02a0eab893e0aafb306f72dbc2068880c9f123f9312a99762e1aff07",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "agent-service\\tests\\verification\\test_trace_cli.py",
+      "before": "aa50d86a0a3b12669a60de3db230f628abdd87ce55449e7419d9199e7ba5ed9e",
+      "after": "aa50d86a0a3b12669a60de3db230f628abdd87ce55449e7419d9199e7ba5ed9e",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T070613005439Z-report.json",
+      "before": "d8f81c20f0ed8540cf51790fd30755f20b89d3aab5cfdf3001f37543303a0c49",
+      "after": "d8f81c20f0ed8540cf51790fd30755f20b89d3aab5cfdf3001f37543303a0c49",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T070613005439Z-tests.txt",
+      "before": "aa23564a2f510522b229e57836229f47530e5626df62e4504b37c8dce3d3ed3d",
+      "after": "aa23564a2f510522b229e57836229f47530e5626df62e4504b37c8dce3d3ed3d",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T070748723301Z-report.json",
+      "before": "406d5ddf3a3ca9b0f33ef057390266f700f3075d107d9d2180e0e6fd36415d09",
+      "after": "406d5ddf3a3ca9b0f33ef057390266f700f3075d107d9d2180e0e6fd36415d09",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T070748723301Z-tests.txt",
+      "before": "41b1ef585307213b1d600d8d195179a274ec680d4d144a131a84dcd05d828dc1",
+      "after": "41b1ef585307213b1d600d8d195179a274ec680d4d144a131a84dcd05d828dc1",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T071542982640Z-report.json",
+      "before": "c565c38656f53a9161235b986666b2512c07493629e737270ad327323e4fce7e",
+      "after": "c565c38656f53a9161235b986666b2512c07493629e737270ad327323e4fce7e",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T071542982640Z-tests.txt",
+      "before": "a4b87b8b1fe9794991ca648631e19ea24f53a8c80f9bb95f81fa64e38dbb4ae9",
+      "after": "a4b87b8b1fe9794991ca648631e19ea24f53a8c80f9bb95f81fa64e38dbb4ae9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072131278902Z-report.json",
+      "before": "d056176cff818f24ffa32a0829d7d8f0cce2e9a221c0f9beecd1c3cedb81ac4c",
+      "after": "d056176cff818f24ffa32a0829d7d8f0cce2e9a221c0f9beecd1c3cedb81ac4c",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072131278902Z-tests.txt",
+      "before": "9aa70e7a7ab93b885856137bfc7dd376e77e4770a00b5453074014491ed8571a",
+      "after": "9aa70e7a7ab93b885856137bfc7dd376e77e4770a00b5453074014491ed8571a",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072254514886Z-report.json",
+      "before": "7b7807983f0ae9a3a7f3df4365ad34bbce3aa80f719dcf76b5f49a5e82fa4e72",
+      "after": "7b7807983f0ae9a3a7f3df4365ad34bbce3aa80f719dcf76b5f49a5e82fa4e72",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072254514886Z-tests.txt",
+      "before": "f1d3395c1d75b6ee85b729ea3a4df26d5618ef9597519a745551b04501fb6448",
+      "after": "f1d3395c1d75b6ee85b729ea3a4df26d5618ef9597519a745551b04501fb6448",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072602044255Z-report.json",
+      "before": "468768e054630f9a4edbc5ac512c38bd14acdbe8e12261e9ee4f08b1d8c03328",
+      "after": "468768e054630f9a4edbc5ac512c38bd14acdbe8e12261e9ee4f08b1d8c03328",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072602044255Z-tests.txt",
+      "before": "426ebb887f25b35ae83e2a0b7afbf14a013a6e902f09ae87d5d552ba7a066371",
+      "after": "426ebb887f25b35ae83e2a0b7afbf14a013a6e902f09ae87d5d552ba7a066371",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072802733327Z-report.json",
+      "before": "94a4585fc1c948068c89e1270c1b42a57e7c0fe6081845ee652d8a5478fb3a11",
+      "after": "94a4585fc1c948068c89e1270c1b42a57e7c0fe6081845ee652d8a5478fb3a11",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072802733327Z-tests.txt",
+      "before": "f5deca49072467111ff52a9fa4420520350500e91d9895949275b2c7247ab2b9",
+      "after": "f5deca49072467111ff52a9fa4420520350500e91d9895949275b2c7247ab2b9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072813787596Z-handoffs.json",
+      "before": "e7609640012e05c1756341f807e50ab972f84cfdaeff0dec2ed657835b87f167",
+      "after": "e7609640012e05c1756341f807e50ab972f84cfdaeff0dec2ed657835b87f167",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072813787596Z-report.json",
+      "before": "e11b45229af69b1efaa62a9dc6ed710fb99ef04bae3b816848c6890a5c012944",
+      "after": "e11b45229af69b1efaa62a9dc6ed710fb99ef04bae3b816848c6890a5c012944",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072813787596Z-tests.txt",
+      "before": "de91b29e9567019e23bba5d8255ef10c6ff6cf6168d3401afa4a81634149257c",
+      "after": "de91b29e9567019e23bba5d8255ef10c6ff6cf6168d3401afa4a81634149257c",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072939904727Z-handoffs.json",
+      "before": "c6d180359c0f3bb7a7b068d1dc0ba764fd1485f3b0cd257e3e739777f304d15b",
+      "after": "c6d180359c0f3bb7a7b068d1dc0ba764fd1485f3b0cd257e3e739777f304d15b",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072939904727Z-report.json",
+      "before": "dcc301bcf3246de96ee658456719acbd8fd636922d223e3ccbf654abb3e9cdf9",
+      "after": "dcc301bcf3246de96ee658456719acbd8fd636922d223e3ccbf654abb3e9cdf9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T072939904727Z-tests.txt",
+      "before": "ab207997939fa82c194e09adeb6e7654a46b2fdac0163f2b61d15424ce293ac0",
+      "after": "ab207997939fa82c194e09adeb6e7654a46b2fdac0163f2b61d15424ce293ac0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073011445078Z-handoffs.json",
+      "before": "23e0b2a4a1fc209070900cc65ccc660deaa294cbb009a47ca0d4c48144d33d87",
+      "after": "23e0b2a4a1fc209070900cc65ccc660deaa294cbb009a47ca0d4c48144d33d87",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073011445078Z-report.json",
+      "before": "f5d5198b609406c1e051a92c98351f96b6d845487730272f090b3ffe0520da35",
+      "after": "f5d5198b609406c1e051a92c98351f96b6d845487730272f090b3ffe0520da35",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073011445078Z-tests.txt",
+      "before": "465f7fc06404b7f7077a1f73ffb66655e1f5165dd3e0954e7aab99b90ec55822",
+      "after": "465f7fc06404b7f7077a1f73ffb66655e1f5165dd3e0954e7aab99b90ec55822",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073102690801Z-handoffs.json",
+      "before": "23e0b2a4a1fc209070900cc65ccc660deaa294cbb009a47ca0d4c48144d33d87",
+      "after": "23e0b2a4a1fc209070900cc65ccc660deaa294cbb009a47ca0d4c48144d33d87",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073102690801Z-report.json",
+      "before": "75f607d0b15a36b586868c8f1501ce5fd849f224ec9cb0f1520d847606a2eb7d",
+      "after": "75f607d0b15a36b586868c8f1501ce5fd849f224ec9cb0f1520d847606a2eb7d",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073102690801Z-tests.txt",
+      "before": "db20633c5eef29dd593ff74eed0d49e9fddb8891a396032ed69c505959967043",
+      "after": "db20633c5eef29dd593ff74eed0d49e9fddb8891a396032ed69c505959967043",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073159285501Z-handoffs.json",
+      "before": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "after": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073159285501Z-report.json",
+      "before": "f92c9c719631020634a07cc1d5361fdac403c500887df3fa38818ceed81c2dc1",
+      "after": "f92c9c719631020634a07cc1d5361fdac403c500887df3fa38818ceed81c2dc1",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073159285501Z-target-handoffs.json",
+      "before": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "after": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T073159285501Z-tests.txt",
+      "before": "a136b870ba4c1f1c7fffb3fc84bb83e6549ad7577efcba8f19bf06e0eee12218",
+      "after": "a136b870ba4c1f1c7fffb3fc84bb83e6549ad7577efcba8f19bf06e0eee12218",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074234570363Z-handoffs.json",
+      "before": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "after": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074234570363Z-report.json",
+      "before": "1b13d9717142d56af5c59d4ed080748763263149d7b40ef6b290e0f3978043c6",
+      "after": "1b13d9717142d56af5c59d4ed080748763263149d7b40ef6b290e0f3978043c6",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074234570363Z-target-handoffs.json",
+      "before": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "after": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074234570363Z-tests.txt",
+      "before": "2591c3b91cee7b8543c0ac32e5274be76d51d1ec92b9e1468f1020c56a9a38b0",
+      "after": "2591c3b91cee7b8543c0ac32e5274be76d51d1ec92b9e1468f1020c56a9a38b0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074532832285Z-handoffs.json",
+      "before": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "after": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074532832285Z-report.json",
+      "before": "fe4481e6ffbfb5f669ce177cdfd37495f1fa87c4fa85d8c002524fccdd485eb8",
+      "after": "fe4481e6ffbfb5f669ce177cdfd37495f1fa87c4fa85d8c002524fccdd485eb8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074532832285Z-target-handoffs.json",
+      "before": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "after": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074532832285Z-tests.txt",
+      "before": "9cab8c0961db639ee71733e4bea6c9f275ac8b4b536b6529242838d9bbc7ab65",
+      "after": "9cab8c0961db639ee71733e4bea6c9f275ac8b4b536b6529242838d9bbc7ab65",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074602628982Z-handoffs.json",
+      "before": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "after": "84abdff23671a6a02d98b9db373c8f850782f1e18309443a4f1e618a78111e3f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074602628982Z-report.json",
+      "before": "4660770d32f86248ca4f5a9e6db901d3a9dc3b291bdec57459eab1a9408b81a0",
+      "after": "4660770d32f86248ca4f5a9e6db901d3a9dc3b291bdec57459eab1a9408b81a0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074602628982Z-target-handoffs.json",
+      "before": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "after": "3b77830356b1e7ac84e869f34685e61e0c003d9fecb6f4d36c192224c709ee0a",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074602628982Z-tests.txt",
+      "before": "cfe0e89a69c6e0090ba5b774d8b33809eeb6177ff50c73fa20c98e3f4e5645f9",
+      "after": "cfe0e89a69c6e0090ba5b774d8b33809eeb6177ff50c73fa20c98e3f4e5645f9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074707254002Z-handoffs.json",
+      "before": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "after": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074707254002Z-report.json",
+      "before": "748fe75363c813e258dc6d4e35c45b454767f0354381f5b97a4bfef81fb83107",
+      "after": "748fe75363c813e258dc6d4e35c45b454767f0354381f5b97a4bfef81fb83107",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074707254002Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074707254002Z-tests.txt",
+      "before": "cfab951db3ac70ff5ae5d0cfc0fb433f1ade92bc944e7cca3b0342e43d3973d3",
+      "after": "cfab951db3ac70ff5ae5d0cfc0fb433f1ade92bc944e7cca3b0342e43d3973d3",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074801249342Z-handoffs.json",
+      "before": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "after": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074801249342Z-report.json",
+      "before": "6dea496f9e30d32b256101ff2a8621ccb04ff4dfed7256ea03949827ac50e882",
+      "after": "6dea496f9e30d32b256101ff2a8621ccb04ff4dfed7256ea03949827ac50e882",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074801249342Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074801249342Z-tests.txt",
+      "before": "ac2f7e28e6a8b96dad36854b650248744369c73c64310df471bbfaedbd8837cd",
+      "after": "ac2f7e28e6a8b96dad36854b650248744369c73c64310df471bbfaedbd8837cd",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074910975425Z-handoffs.json",
+      "before": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "after": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074910975425Z-observations.json",
+      "before": "426227c32be26f36f6b004eb288ac43933a641c713e51fdf17e85f61fb475e78",
+      "after": "426227c32be26f36f6b004eb288ac43933a641c713e51fdf17e85f61fb475e78",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074910975425Z-report.json",
+      "before": "f5c86726b1f57013b817a26a4cae89a53b30f7be1e82b08714abbc68f3d37988",
+      "after": "f5c86726b1f57013b817a26a4cae89a53b30f7be1e82b08714abbc68f3d37988",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074910975425Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T074910975425Z-tests.txt",
+      "before": "eeb4c701c5f808194c8beb6e71f1adf482eefbdbb83676a9ba91e7052091aaad",
+      "after": "eeb4c701c5f808194c8beb6e71f1adf482eefbdbb83676a9ba91e7052091aaad",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075145167522Z-handoffs.json",
+      "before": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "after": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075145167522Z-observations.json",
+      "before": "92a2e3e3dca67944eb5b6f04b6882b10134f44e2ad8834c8d55929e19da6d4cf",
+      "after": "92a2e3e3dca67944eb5b6f04b6882b10134f44e2ad8834c8d55929e19da6d4cf",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075145167522Z-report.json",
+      "before": "9591529603b65efc17f29352a9d4c0372c693097c14e2567e262fd92fb2fc57b",
+      "after": "9591529603b65efc17f29352a9d4c0372c693097c14e2567e262fd92fb2fc57b",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075145167522Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075145167522Z-tests.txt",
+      "before": "cddaefd93619745950f36401794ca2b489c70b0f9a368a20e110c221d3a2f9b7",
+      "after": "cddaefd93619745950f36401794ca2b489c70b0f9a368a20e110c221d3a2f9b7",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075158113262Z-handoffs.json",
+      "before": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "after": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075158113262Z-observations.json",
+      "before": "c75d391b9da5eb3990f9413fee5383d5f47825b7de7aed02f32cc37d6c2f58c9",
+      "after": "c75d391b9da5eb3990f9413fee5383d5f47825b7de7aed02f32cc37d6c2f58c9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075158113262Z-report.json",
+      "before": "66434d5bfe82349182ce887573314e1323d03e84fb5dbaf0f74e9fc174f65a4c",
+      "after": "66434d5bfe82349182ce887573314e1323d03e84fb5dbaf0f74e9fc174f65a4c",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075158113262Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075158113262Z-tests.txt",
+      "before": "50a781f8906b484585d38acee0ecedf9910612b96043ab931de43dec2d033585",
+      "after": "50a781f8906b484585d38acee0ecedf9910612b96043ab931de43dec2d033585",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075725832069Z-handoffs.json",
+      "before": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "after": "353bc2122a46c89c41e8052849790ae37713fea25f4f7a1e556ab71e668c32f0",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075725832069Z-observations.json",
+      "before": "86741721c742a153daf584347fe432c8b7501cbfb5e55364169ab4c81fbe0736",
+      "after": "86741721c742a153daf584347fe432c8b7501cbfb5e55364169ab4c81fbe0736",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075725832069Z-report.json",
+      "before": "3b4d96cae473feb53c4132b45b5c9f9541b500ec93ff95370a324daf388875ff",
+      "after": "3b4d96cae473feb53c4132b45b5c9f9541b500ec93ff95370a324daf388875ff",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075725832069Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075725832069Z-tests.txt",
+      "before": "7eae3152e3db34b38c18b0c3ef89ba69e9032b0ec070911b0f0ee9232f781d92",
+      "after": "7eae3152e3db34b38c18b0c3ef89ba69e9032b0ec070911b0f0ee9232f781d92",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075739385884Z-handoffs.json",
+      "before": "420ed162cf6f9af09d0add441e04681c39aa2ada42b235e446dbc98887a36d79",
+      "after": "420ed162cf6f9af09d0add441e04681c39aa2ada42b235e446dbc98887a36d79",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075739385884Z-observations.json",
+      "before": "86741721c742a153daf584347fe432c8b7501cbfb5e55364169ab4c81fbe0736",
+      "after": "86741721c742a153daf584347fe432c8b7501cbfb5e55364169ab4c81fbe0736",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075739385884Z-report.json",
+      "before": "9d76d161b2abb9e506419759ced99669b8ed7a386491ca495b320af062aabeca",
+      "after": "9d76d161b2abb9e506419759ced99669b8ed7a386491ca495b320af062aabeca",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075739385884Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T075739385884Z-tests.txt",
+      "before": "361524a3b3f3927464330b99046edc94d26cb0da5860e885dae7317079cc7c03",
+      "after": "361524a3b3f3927464330b99046edc94d26cb0da5860e885dae7317079cc7c03",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T080517612366Z-handoffs.json",
+      "before": "420ed162cf6f9af09d0add441e04681c39aa2ada42b235e446dbc98887a36d79",
+      "after": "420ed162cf6f9af09d0add441e04681c39aa2ada42b235e446dbc98887a36d79",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T080517612366Z-observations.json",
+      "before": "86741721c742a153daf584347fe432c8b7501cbfb5e55364169ab4c81fbe0736",
+      "after": "86741721c742a153daf584347fe432c8b7501cbfb5e55364169ab4c81fbe0736",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T080517612366Z-report.json",
+      "before": "9b9046b365716b44753a871a33ef8ef2c6dd501fe83e0f68be21d44df804eeb5",
+      "after": "9b9046b365716b44753a871a33ef8ef2c6dd501fe83e0f68be21d44df804eeb5",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T080517612366Z-target-handoffs.json",
+      "before": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "after": "63a9a7530594d1330c7f467f568f622f0091140ccdafec4caddd8f7d929ca2d8",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\20261204T080517612366Z-tests.txt",
+      "before": "003573669b303a87b9af4008c9b77e513bc1efcedcc548897ebbf2eda843a7f3",
+      "after": "003573669b303a87b9af4008c9b77e513bc1efcedcc548897ebbf2eda843a7f3",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\boundaries-red.txt",
+      "before": "ebcd4c164b96ef0a254224ac6b54267da0667f369c41af1777732f20fca0738d",
+      "after": "ebcd4c164b96ef0a254224ac6b54267da0667f369c41af1777732f20fca0738d",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\green-first.txt",
+      "before": "1f9e4b950bdfdc35df8d901e9de1047cfa360dc1bf0f9ff1633d1359c9774aea",
+      "after": "1f9e4b950bdfdc35df8d901e9de1047cfa360dc1bf0f9ff1633d1359c9774aea",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\green-second.txt",
+      "before": "989178579c0af99f639108f90fdba5a5597d4736fb9d14a2395522c8561dcc99",
+      "after": "989178579c0af99f639108f90fdba5a5597d4736fb9d14a2395522c8561dcc99",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\green-third.txt",
+      "before": "e751d88caad3b3f4c949565098568fc218e9f04edb6e402a9d6403aecbb20097",
+      "after": "e751d88caad3b3f4c949565098568fc218e9f04edb6e402a9d6403aecbb20097",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\red.txt",
+      "before": "88347895e11e755d50c73e4a3f1d307441306c32dd1f8330e8cd52b192e9f16a",
+      "after": "88347895e11e755d50c73e4a3f1d307441306c32dd1f8330e8cd52b192e9f16a",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step02-QA_MATRIX-preserved.json",
+      "before": "f0aa637e42a9097218a9851beec34687ec4c2bfa1001b9d64e36d4872b0d0ed9",
+      "after": "f0aa637e42a9097218a9851beec34687ec4c2bfa1001b9d64e36d4872b0d0ed9",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step02-QA_MATRIX-preserved.md",
+      "before": "dbb51511f0003e3dae96f87cb3d6ba678df73a9bd4f1eb265647bf6de6ae007e",
+      "after": "dbb51511f0003e3dae96f87cb3d6ba678df73a9bd4f1eb265647bf6de6ae007e",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step02-test_trace_cli-preserved.txt",
+      "before": "3505d6050386625da8739c3ef95833eb792cc0644f0975ac9e5a72e52221b0a1",
+      "after": "3505d6050386625da8739c3ef95833eb792cc0644f0975ac9e5a72e52221b0a1",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step03-20261204T073545Z-source-manifest.json",
+      "before": "c328d81acd9bcfcbe7ecb2b7fc6c08986d6e8e34308daea0349924b305c8b36f",
+      "after": "c328d81acd9bcfcbe7ecb2b7fc6c08986d6e8e34308daea0349924b305c8b36f",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step03-QA_MATRIX-before-step04.json",
+      "before": "396a3e1cd87ebffce7ad220cd724f468477822221e66cd5fa6a0bcce0e27e5cf",
+      "after": "396a3e1cd87ebffce7ad220cd724f468477822221e66cd5fa6a0bcce0e27e5cf",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step04-handoff-review.json",
+      "before": "cdb25c9a66dcd0b2a204434298760cc816fa723074f9d8823c127551c595b2ff",
+      "after": "cdb25c9a66dcd0b2a204434298760cc816fa723074f9d8823c127551c595b2ff",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step04-protection-after.json",
+      "before": "1fd802a8ae817196c220aa838c05c7d53d1ff738667a647893c19a72b3026e97",
+      "after": "1fd802a8ae817196c220aa838c05c7d53d1ff738667a647893c19a72b3026e97",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step04-protection-before.json",
+      "before": "8aa17da06ff6dd1c9a4a35ea59e1fc1b13fa1f1e4e1e0beb324be3a91ac1d664",
+      "after": "8aa17da06ff6dd1c9a4a35ea59e1fc1b13fa1f1e4e1e0beb324be3a91ac1d664",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\step04-security-review.json",
+      "before": "d823d03afb983818805ec302b09b992872ee6163c78115df41efda761e49867e",
+      "after": "d823d03afb983818805ec302b09b992872ee6163c78115df41efda761e49867e",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "docs\\verification\\evidence\\trace-red.txt",
+      "before": "6e01a8b26b15c7c1f091a4ae17100602d2cd743855b3216c80d608fee8009180",
+      "after": "6e01a8b26b15c7c1f091a4ae17100602d2cd743855b3216c80d608fee8009180",
+      "classification": "PROTECTED",
+      "matches": true
+    },
+    {
+      "path": "../06_PRODUCER_AGENT/agent-service/producer_references/producer-original.json",
+      "before": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+      "after": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+      "classification": "PROTECTED",
+      "matches": true
+    }
+  ],
+  "unexpected_changes": [],
+  "step04_55_mismatches": []
+}

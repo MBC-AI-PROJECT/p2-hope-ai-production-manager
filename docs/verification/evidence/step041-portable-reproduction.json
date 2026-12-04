@@ -1,0 +1,26 @@
+{
+  "kind": "LOCAL_PROJECTION_NOT_REMOTE_CLONE",
+  "tests": 78,
+  "passed_methods": 77,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 1,
+  "skip_reasons": {
+    "test_multi_target.IntegrityV02Tests.test_X08_original_producer_package_remains_review_required": {
+      "status": "NOT_TESTED",
+      "reason": "Producer source unavailable; X08 NOT_TESTED"
+    }
+  },
+  "demo_checks": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true
+  },
+  "target_handoffs": true,
+  "actual_external_calls": 0,
+  "source_immutable": true,
+  "required_external_audit": "X08 Producer original is intentionally not packaged; full 78-PASS reproduction requires that read-only audit input."
+}

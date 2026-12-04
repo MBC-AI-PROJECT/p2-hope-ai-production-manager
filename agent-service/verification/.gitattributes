@@ -1,0 +1,2 @@
+# Preserve pinned bytes; CRLF is intentional, ordinary whitespace checks remain enabled.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

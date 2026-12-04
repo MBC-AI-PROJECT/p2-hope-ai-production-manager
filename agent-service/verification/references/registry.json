@@ -1,0 +1,13 @@
+{
+  "SRC-VER-001": {
+    "project_id": "PRJ-VER-001",
+    "chunk_id": "CHUNK-VER-001",
+    "chunk_source_id": "SRC-VER-001",
+    "text": "Synthetic reference for offline verification only.",
+    "source_text": "Synthetic reference for offline verification only.",
+    "chunk_hash": "9d9cab0d84fbc7548f6860b8ff54c552ad6b509fc948aa7dc0a6a69b1b6d89a6",
+    "source_hash": "9d9cab0d84fbc7548f6860b8ff54c552ad6b509fc948aa7dc0a6a69b1b6d89a6",
+    "review_scope": "mock_only",
+    "origin": "constructed_mock"
+  }
+}

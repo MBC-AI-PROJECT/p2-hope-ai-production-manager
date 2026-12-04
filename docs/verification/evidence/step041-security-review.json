@@ -1,0 +1,14 @@
+{
+  "scope": "Proposed commit candidates; raw excluded logs retain local historical paths",
+  "candidate_files_scanned": 55,
+  "credential_pattern_findings": [],
+  "personal_home_absolute_path_findings": [],
+  "external_package_imports": [],
+  "dangerous_production_imports": [],
+  "limitations": [
+    "Selected patterns only, not a proof that every secret is absent.",
+    "Python audit hook is not an OS sandbox."
+  ],
+  "runtime_dependency": "stdlib and included Verification files only",
+  "optional_external_audit": "X08 reads Producer original; not packaged; skipped in local isolated projection"
+}
