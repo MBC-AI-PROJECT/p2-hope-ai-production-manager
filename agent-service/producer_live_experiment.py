@@ -8,6 +8,7 @@ import asyncio
 from dataclasses import asdict
 import json
 import uuid
+import hashlib
 from pathlib import Path
 from agent_runtime import canonical_hash
 from communication_agent import unique_object
@@ -30,6 +31,12 @@ async def main_async(args):
     seconds=getattr(args,'batch_seconds',240)
     need(len(cases)<=2 and len({c['case_id'] for c in cases})==len(cases) and 0<seconds<=240,'SAFETY_CONFIG_INVALID')
     scope=experiment_scope(args.provider,MODELS[args.provider],limits,budget,cases,seconds,PRICE_DATE)
+    optimized=getattr(args,'runtime_version','0.3')=='0.4'
+    if optimized:
+        need(args.provider=='openai','V04_PROVIDER_NOT_SUPPORTED')
+        scope['runtime_version']='0.4'
+        for name in ('producer_optimization_v04.py','producer_prompt_v04.txt'):
+            scope['source_hashes'][name]=hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
     if args.mode=='prepare':
         return dict(status='PREPARED_NOT_EXECUTED',provider=args.provider,model=MODELS[args.provider],limits=asdict(limits),
                     budget=dict(max_requests=budget.max_requests,max_usd=str(budget.max_usd)),
@@ -45,18 +52,40 @@ async def main_async(args):
     records=[];models=[]
     for c in cases:
         approval=Approval(**approvals['cases'].get(c['case_id'],{}));approval.check(args.provider,c['input'],limits,budget)
-        models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
+        if optimized:
+            from producer_optimization_v04 import OptimizedAdapter
+            models.append(OptimizedAdapter(case_id=c['case_id'],provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
+        else:models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
     try:
         async with asyncio.timeout(gate.remaining()):
             for c,model in zip(cases,models):
                 gate.check()
-                result=await ProducerPreparedRuntime(model,ProducerMockTools(c['input'],c['backend'])).run(c['input'],HostContext.from_input(c['input']))
+                runtime=ProducerPreparedRuntime
+                if optimized:
+                    from producer_optimization_v04 import OptimizedRuntime
+                    runtime=OptimizedRuntime
+                result=await runtime(model,ProducerMockTools(c['input'],c['backend'])).run(c['input'],HostContext.from_input(c['input']))
                 records.append(dict(case_id=c['case_id'],result=result))
                 if result['status']!='PASS' or budget.halted:break
                 gate.check()
-    except TimeoutError:
+    except Exception as exc:
+        # V0.4 preserves batch boundary diagnostics even when gate.check raises
+        # after a completed case rather than through asyncio cancellation.
+        if not isinstance(exc,TimeoutError) and (not optimized or getattr(exc,'code',None)!='BATCH_TIMEOUT'):raise
         budget.halted=True
+        if optimized:
+            for c,m in zip(cases,models):
+                if c['case_id'] not in {r['case_id'] for r in records}:
+                    m.trace.emit('case_skipped' if m.request_count==0 else 'case_end',error_code='BATCH_TIMEOUT')
+            records.extend(dict(case_id=c['case_id'],result=dict(status='NOT_EXECUTED' if m.request_count==0 else 'FAIL',error='BATCH_TIMEOUT',
+                diagnostics=m.trace.rows,provider_requests=m.request_count,usage=m.usage,reserved_usd=str(m.reserved)))
+                for c,m in zip(cases,models) if c['case_id'] not in {r['case_id'] for r in records})
         return dict(status='FAIL',error='BATCH_TIMEOUT',records=records,provider_requests=budget.requests,reserved_usd=str(budget.reserved),human_scores=None)
+    if optimized:
+        for c,m in zip(cases,models):
+            if c['case_id'] not in {r['case_id'] for r in records}:
+                m.trace.emit('case_skipped',error_code='PREVIOUS_CASE_FAILED')
+                records.append(dict(case_id=c['case_id'],result=dict(status='NOT_EXECUTED',error='PREVIOUS_CASE_FAILED',diagnostics=m.trace.rows)))
     return dict(status='REVIEW_REQUIRED',records=records,provider_requests=budget.requests,reserved_usd=str(budget.reserved),estimated_usd=str(budget.actual),human_scores=None)
 
 
@@ -64,6 +93,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['prepare','live'],default='prepare')
     parser.add_argument('--provider',choices=list(MODELS),default='openai');parser.add_argument('--cases',nargs='+',type=int,default=[1,3]);parser.add_argument('--approval-file')
     parser.add_argument('--batch-seconds',type=float,default=240)
+    parser.add_argument('--runtime-version',choices=['0.3','0.4'],default='0.3')
     args=parser.parse_args()
     try:
         result=asyncio.run(main_async(args))

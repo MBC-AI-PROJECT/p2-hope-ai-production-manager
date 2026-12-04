@@ -300,11 +300,13 @@ class ProducerRuntime:
     async def _run(self,inp,host):
         self.check_input(inp,host);self.stage(0)
         self.tools.bind(host.principal,host.project_id)
-        self.tools.deadline=self.started+self.limits.active_seconds
+        self.tools.deadline=self.tool_deadline()
         allowed=inp['context']['allowed_tools']
         def call(c,actor):
-            return self.tools.execute(c,actor=actor,allowed=allowed,call_ids=self.call_ids,max_calls=self.limits.max_tool_calls,
+            result=self.tools.execute(c,actor=actor,allowed=allowed,call_ids=self.call_ids,max_calls=self.limits.max_tool_calls,
                                       stage='Brief & Scope Analysis' if actor=='host_preflight' else 'Production Planning')
+            self.after_tool()
+            return result
         project=call(ToolCall('host-project','get_project',{}),'host_preflight')
         emails=call(ToolCall('host-emails','get_project_emails',dict(limit=100,cursor=None)),'host_preflight')
         out=self.early_stop(inp)
@@ -328,7 +330,7 @@ class ProducerRuntime:
                 guard(self.model_calls<self.limits.max_model_calls,'MODEL_LIMIT')
                 guard(len(json.dumps(context,ensure_ascii=False).encode())<=self.limits.max_context_bytes,'CONTEXT_LIMIT')
                 self.model_calls+=1
-                turn=await asyncio.wait_for(self.model.complete(deepcopy(context),self.tools.definitions(allowed),max_output_tokens=self.limits.max_output_tokens),self.limits.model_timeout)
+                turn=await self.model_turn(context,allowed)
                 guard(type(turn) is ModelTurn and bool(turn.calls)!=(turn.final is not None),'MODEL_TURN_INVALID')
                 if turn.final is not None:
                     guard(isinstance(turn.final,str) and len(turn.final.encode())<=self.limits.max_output_bytes,'OUTPUT_LIMIT')
@@ -356,3 +358,13 @@ class ProducerRuntime:
                 {'save':('save','SavePlan','B28'),'B29':('B29',),'B14':('B14',),
                  'human_review':('human_review','CreatePlanReview')}.items()},
             elapsed_seconds=time.monotonic()-self.started)
+
+    async def model_turn(self,context,allowed):
+        return await asyncio.wait_for(self.model.complete(deepcopy(context),self.tools.definitions(allowed),
+            max_output_tokens=self.limits.max_output_tokens),self.limits.model_timeout)
+
+    def tool_deadline(self):
+        return self.started+self.limits.active_seconds
+
+    def after_tool(self):
+        pass

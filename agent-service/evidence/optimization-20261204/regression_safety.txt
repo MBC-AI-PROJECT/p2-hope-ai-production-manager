@@ -1,0 +1,50 @@
+test_adapter_usage_persisted (test_producer_live_safety.SafetyTests.test_adapter_usage_persisted) ... ok
+test_approved_legacy_live_needs_persistence (test_producer_live_safety.SafetyTests.test_approved_legacy_live_needs_persistence) ... ok
+test_batch_budget_exceeded (test_producer_live_safety.SafetyTests.test_batch_budget_exceeded) ... ok
+test_batch_expired_before_first_request (test_producer_live_safety.SafetyTests.test_batch_expired_before_first_request) ... ok
+test_batch_expired_no_next_request (test_producer_live_safety.SafetyTests.test_batch_expired_no_next_request) ... ok
+test_cancelled_request_keeps_reservation (test_producer_live_safety.SafetyTests.test_cancelled_request_keeps_reservation) ... ok
+test_case_budget_exceeded (test_producer_live_safety.SafetyTests.test_case_budget_exceeded) ... ok
+test_changed_approval_after_admission (test_producer_live_safety.SafetyTests.test_changed_approval_after_admission) ... ok
+test_changed_backend_changes_scope (test_producer_live_safety.SafetyTests.test_changed_backend_changes_scope) ... ok
+test_changed_input_or_limits_blocks (test_producer_live_safety.SafetyTests.test_changed_input_or_limits_blocks) ... ok
+test_changed_scope (test_producer_live_safety.SafetyTests.test_changed_scope) ... ok
+test_cli_batch_timeout_stops_second_case (test_producer_live_safety.SafetyTests.test_cli_batch_timeout_stops_second_case) ... ok
+test_concurrent_reservations_no_overspend (test_producer_live_safety.SafetyTests.test_concurrent_reservations_no_overspend) ... ok
+test_corrupt_approval_file_rejected (test_producer_live_safety.SafetyTests.test_corrupt_approval_file_rejected) ... ok
+test_corruption_before_http_gate (test_producer_live_safety.SafetyTests.test_corruption_before_http_gate) ... ok
+test_crash_preserves_consumption_and_budget (test_producer_live_safety.SafetyTests.test_crash_preserves_consumption_and_budget) ... ok
+test_duplicate_dispatch (test_producer_live_safety.SafetyTests.test_duplicate_dispatch) ... ok
+test_expired_approval (test_producer_live_safety.SafetyTests.test_expired_approval) ... ok
+test_expiry_between_reserve_and_dispatch (test_producer_live_safety.SafetyTests.test_expiry_between_reserve_and_dispatch) ... ok
+test_fake_store_cannot_enable_http (test_producer_live_safety.SafetyTests.test_fake_store_cannot_enable_http) ... ok
+test_fsync_failure_before_network (test_producer_live_safety.SafetyTests.test_fsync_failure_before_network) ... ok
+test_invalid_config_no_budget_expansion (test_producer_live_safety.SafetyTests.test_invalid_config_no_budget_expansion) ... ok
+test_ledger_corruption (test_producer_live_safety.SafetyTests.test_ledger_corruption) ... ok
+test_marker_corruption (test_producer_live_safety.SafetyTests.test_marker_corruption) ... ok
+test_missing_ledger_after_consumption (test_producer_live_safety.SafetyTests.test_missing_ledger_after_consumption) ... ok
+test_mock_only_runtime (test_producer_live_safety.SafetyTests.test_mock_only_runtime) ... ok
+test_mutated_ledger_valid_checksum_still_invalid (test_producer_live_safety.SafetyTests.test_mutated_ledger_valid_checksum_still_invalid) ... ok
+test_new_process_reuse (test_producer_live_safety.SafetyTests.test_new_process_reuse) ... ok
+test_owner_fork_or_pid_change_denied (test_producer_live_safety.SafetyTests.test_owner_fork_or_pid_change_denied) ... ok
+test_partial_consumption_never_recovers (test_producer_live_safety.SafetyTests.test_partial_consumption_never_recovers) ... ok
+test_private_acl_failure (test_producer_live_safety.SafetyTests.test_private_acl_failure) ... ok
+test_private_approval_location_required (test_producer_live_safety.SafetyTests.test_private_approval_location_required) ... ok
+test_private_live_root_required (test_producer_live_safety.SafetyTests.test_private_live_root_required) ... ok
+test_remaining_time_caps_stub_request (test_producer_live_safety.SafetyTests.test_remaining_time_caps_stub_request) ... ok
+test_request_count_limit (test_producer_live_safety.SafetyTests.test_request_count_limit) ... ok
+test_request_timeout_retains_unknown_cost (test_producer_live_safety.SafetyTests.test_request_timeout_retains_unknown_cost) ... ok
+test_reserved_not_dispatched_rejected (test_producer_live_safety.SafetyTests.test_reserved_not_dispatched_rejected) ... ok
+test_restart_reads_budget (test_producer_live_safety.SafetyTests.test_restart_reads_budget) ... ok
+test_same_approval_reuse (test_producer_live_safety.SafetyTests.test_same_approval_reuse) ... ok
+test_two_cases_share_persistent_budget (test_producer_live_safety.SafetyTests.test_two_cases_share_persistent_budget) ... ok
+test_two_processes_one_approval (test_producer_live_safety.SafetyTests.test_two_processes_one_approval) ... ok
+test_unapproved_live_still_blocked (test_producer_live_safety.SafetyTests.test_unapproved_live_still_blocked) ... ok
+test_usage_separate_no_refund (test_producer_live_safety.SafetyTests.test_usage_separate_no_refund) ... ok
+test_usage_write_failure_stops_next_request (test_producer_live_safety.SafetyTests.test_usage_write_failure_stops_next_request) ... ok
+test_write_failure_before_dispatch (test_producer_live_safety.SafetyTests.test_write_failure_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 4.818s
+
+OK

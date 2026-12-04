@@ -1,0 +1,54 @@
+test_api_key_not_in_context_or_error (test_producer_live_preparation.PreparationTests.test_api_key_not_in_context_or_error) ... ok
+test_approval_changed_budget (test_producer_live_preparation.PreparationTests.test_approval_changed_budget) ... ok
+test_approval_changed_input (test_producer_live_preparation.PreparationTests.test_approval_changed_input) ... ok
+test_approval_expired (test_producer_live_preparation.PreparationTests.test_approval_expired) ... ok
+test_approval_scope_binding (test_producer_live_preparation.PreparationTests.test_approval_scope_binding) ... ok
+test_approved_admission_inert (test_producer_live_preparation.PreparationTests.test_approved_admission_inert) ... ok
+test_bad_limit_types (test_producer_live_preparation.PreparationTests.test_bad_limit_types) ... ok
+test_bad_rag_source_blocks (test_producer_live_preparation.PreparationTests.test_bad_rag_source_blocks) ... ok
+test_batch_request_limit (test_producer_live_preparation.PreparationTests.test_batch_request_limit) ... ok
+test_budget_atomic (test_producer_live_preparation.PreparationTests.test_budget_atomic) ... ok
+test_case_budget_limit (test_producer_live_preparation.PreparationTests.test_case_budget_limit) ... ok
+test_changed_limits_after_admission (test_producer_live_preparation.PreparationTests.test_changed_limits_after_admission) ... ok
+test_concurrent_adapter_rejected (test_producer_live_preparation.PreparationTests.test_concurrent_adapter_rejected) ... ok
+test_duplicate_call_id (test_producer_live_preparation.PreparationTests.test_duplicate_call_id) ... ok
+test_duplicate_json_key (test_producer_live_preparation.PreparationTests.test_duplicate_json_key) ... ok
+test_forbidden_tool (test_producer_live_preparation.PreparationTests.test_forbidden_tool) ... ok
+test_gemini_full_roundtrip_signature (test_producer_live_preparation.PreparationTests.test_gemini_full_roundtrip_signature) ... ok
+test_gemini_usage_thinking_counted (test_producer_live_preparation.PreparationTests.test_gemini_usage_thinking_counted) ... ok
+test_http_direct_blocked_no_key_read (test_producer_live_preparation.PreparationTests.test_http_direct_blocked_no_key_read) ... ok
+test_incomplete (test_producer_live_preparation.PreparationTests.test_incomplete) ... ok
+test_input_token_limit (test_producer_live_preparation.PreparationTests.test_input_token_limit) ... ok
+test_missing_approval_expiry (test_producer_live_preparation.PreparationTests.test_missing_approval_expiry) ... ok
+test_missing_tool_result_id (test_producer_live_preparation.PreparationTests.test_missing_tool_result_id) ... ok
+test_mixed_final_tool_turn (test_producer_live_preparation.PreparationTests.test_mixed_final_tool_turn) ... ok
+test_model_call_limit (test_producer_live_preparation.PreparationTests.test_model_call_limit) ... ok
+test_new_injection_cannot_create_review (test_producer_live_preparation.PreparationTests.test_new_injection_cannot_create_review) ... ok
+test_new_missing_and_conflict_stop_without_llm (test_producer_live_preparation.PreparationTests.test_new_missing_and_conflict_stop_without_llm) ... ok
+test_new_no_evidence_deterministic_stop (test_producer_live_preparation.PreparationTests.test_new_no_evidence_deterministic_stop) ... ok
+test_openai_full_roundtrip_mapper (test_producer_live_preparation.PreparationTests.test_openai_full_roundtrip_mapper) ... ok
+test_openai_reasoning_state_preserved (test_producer_live_preparation.PreparationTests.test_openai_reasoning_state_preserved) ... ok
+test_output_token_limit (test_producer_live_preparation.PreparationTests.test_output_token_limit) ... ok
+test_pending_context_tamper (test_producer_live_preparation.PreparationTests.test_pending_context_tamper) ... ok
+test_provider_schema_revalidates_original (test_producer_live_preparation.PreparationTests.test_provider_schema_revalidates_original) ... ok
+test_refusal (test_producer_live_preparation.PreparationTests.test_refusal) ... ok
+test_runtime_unapproved_no_mock_calls (test_producer_live_preparation.PreparationTests.test_runtime_unapproved_no_mock_calls) ... ok
+test_schema_original_unchanged (test_producer_live_preparation.PreparationTests.test_schema_original_unchanged) ... ok
+test_separate_rubric_never_loaded (test_producer_live_preparation.PreparationTests.test_separate_rubric_never_loaded) ... ok
+test_shared_budget_not_reset_between_cases (test_producer_live_preparation.PreparationTests.test_shared_budget_not_reset_between_cases) ... ok
+test_structured_output_invalid (test_producer_live_preparation.PreparationTests.test_structured_output_invalid) ... ok
+test_synthetic_inputs_and_backend_schema (test_producer_live_preparation.PreparationTests.test_synthetic_inputs_and_backend_schema) ... ok
+test_timeout_retains_reservation (test_producer_live_preparation.PreparationTests.test_timeout_retains_reservation) ... ok
+test_tool_total_limit (test_producer_live_preparation.PreparationTests.test_tool_total_limit) ... ok
+test_total_runtime_timeout (test_producer_live_preparation.PreparationTests.test_total_runtime_timeout) ... ok
+test_transport_error_redacted (test_producer_live_preparation.PreparationTests.test_transport_error_redacted) ... ok
+test_unapproved_live_before_client (test_producer_live_preparation.PreparationTests.test_unapproved_live_before_client) ... ok
+test_unknown_evidence_id (test_producer_live_preparation.PreparationTests.test_unknown_evidence_id) ... ok
+test_unknown_rate_id (test_producer_live_preparation.PreparationTests.test_unknown_rate_id) ... ok
+test_usage_bound_halts (test_producer_live_preparation.PreparationTests.test_usage_bound_halts) ... ok
+test_usage_missing_halts (test_producer_live_preparation.PreparationTests.test_usage_missing_halts) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 13.500s
+
+OK

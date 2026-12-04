@@ -1,0 +1,265 @@
+{
+  "scenario": "P01 existing synthetic fixture; deterministic policy responds to exposed tools and parallel flag; not real LLM",
+  "rows": [
+    {
+      "version": "0.3-default",
+      "status": "FAIL",
+      "error": "MODEL_LIMIT",
+      "model_requests": 5,
+      "mock_calls": 7,
+      "duplicates": 2,
+      "first_payload_bytes": 35810,
+      "total_payload_bytes": 190724,
+      "final_output": false,
+      "schema_and_business_validation": "NOT_REACHED",
+      "elapsed_seconds": 0.625,
+      "rate_coverage": [
+        [
+          "2026-12-06",
+          "crew"
+        ],
+        [
+          "2026-12-06",
+          "equipment"
+        ]
+      ],
+      "evidence_matches": 1,
+      "timeout_diagnostics": []
+    },
+    {
+      "version": "0.4",
+      "status": "PASS",
+      "error": null,
+      "model_requests": 2,
+      "mock_calls": 15,
+      "duplicates": 0,
+      "first_payload_bytes": 36524,
+      "total_payload_bytes": 101447,
+      "final_output": true,
+      "schema_and_business_validation": "PASS",
+      "elapsed_seconds": 1.5160000000614673,
+      "rate_coverage": [
+        [
+          "2026-12-06",
+          "crew"
+        ],
+        [
+          "2026-12-06",
+          "equipment"
+        ],
+        [
+          "2026-12-07",
+          "crew"
+        ],
+        [
+          "2026-12-07",
+          "equipment"
+        ],
+        [
+          "2026-12-08",
+          "crew"
+        ],
+        [
+          "2026-12-08",
+          "equipment"
+        ],
+        [
+          "2026-12-09",
+          "crew"
+        ],
+        [
+          "2026-12-09",
+          "equipment"
+        ],
+        [
+          "2026-12-10",
+          "crew"
+        ],
+        [
+          "2026-12-10",
+          "equipment"
+        ],
+        [
+          "2026-12-11",
+          "crew"
+        ],
+        [
+          "2026-12-11",
+          "equipment"
+        ]
+      ],
+      "evidence_matches": 1,
+      "timeout_diagnostics": [
+        {
+          "event": "request_prepare_start",
+          "case_id": "unknown",
+          "model_request_index": 1,
+          "elapsed_seconds": 0.25,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "request_prepare_end",
+          "case_id": "unknown",
+          "model_request_index": 1,
+          "elapsed_seconds": 0.25,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "reservation_start",
+          "case_id": "unknown",
+          "model_request_index": 1,
+          "elapsed_seconds": 0.25,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "reservation_end",
+          "case_id": "unknown",
+          "model_request_index": 1,
+          "elapsed_seconds": 0.25,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "response_validation_end",
+          "case_id": "unknown",
+          "model_request_index": 1,
+          "elapsed_seconds": 0.25,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "tool",
+          "usage_available": true,
+          "tool_count": 13
+        },
+        {
+          "event": "request_end",
+          "case_id": "unknown",
+          "model_request_index": 1,
+          "elapsed_seconds": 0.25,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "tool",
+          "usage_available": true,
+          "tool_count": 13
+        },
+        {
+          "event": "request_prepare_start",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.188,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "request_prepare_end",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.188,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "reservation_start",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.188,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "reservation_end",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.188,
+          "remaining_deadline": 30.0,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": false,
+          "tool_count": 0
+        },
+        {
+          "event": "response_validation_end",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.282,
+          "remaining_deadline": 29.905999999959022,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "final",
+          "usage_available": true,
+          "tool_count": 0
+        },
+        {
+          "event": "request_end",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.282,
+          "remaining_deadline": 29.905999999959022,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "final",
+          "usage_available": true,
+          "tool_count": 0
+        },
+        {
+          "event": "case_end",
+          "case_id": "unknown",
+          "model_request_index": 2,
+          "elapsed_seconds": 1.532,
+          "remaining_deadline": 29.655999999959022,
+          "timeout_layer": "unknown",
+          "error_code": null,
+          "http_status": null,
+          "response_kind": "unknown",
+          "usage_available": true,
+          "tool_count": 0
+        }
+      ]
+    }
+  ]
+}

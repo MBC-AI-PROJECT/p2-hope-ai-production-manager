@@ -1,0 +1,116 @@
+{
+  "new_analysis_tests": 7,
+  "passed": 7,
+  "existing_regression_tests_run": 0,
+  "network": "BLOCKED",
+  "private_store_access": false,
+  "live_cause": "NOT_DETERMINED",
+  "rows": [
+    {
+      "name": "runtime_outer",
+      "error": "TIME_LIMIT",
+      "requests": 1,
+      "usage": 0,
+      "tools": {
+        "requested": 2,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 0
+      },
+      "elapsed": 0.2970000000204891,
+      "halted": true
+    },
+    {
+      "name": "adapter_inner",
+      "error": "MODEL_TIMEOUT",
+      "requests": 1,
+      "usage": 0,
+      "tools": {
+        "requested": 2,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 0
+      },
+      "elapsed": 0.2970000000204891,
+      "halted": true
+    },
+    {
+      "name": "http_client_exception_injected",
+      "error": "MODEL_RESPONSE_OR_TRANSPORT_ERROR",
+      "requests": 1,
+      "usage": 0,
+      "tools": {
+        "requested": 2,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 0
+      },
+      "elapsed": 0.2660000000614673,
+      "halted": true
+    },
+    {
+      "name": "case_deadline",
+      "error": "TIME_LIMIT",
+      "requests": 1,
+      "usage": 0,
+      "tools": {
+        "requested": 2,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 0
+      },
+      "elapsed": 0.5,
+      "halted": true
+    },
+    {
+      "name": "four_tools_then_fifth_timeout",
+      "error": "TIME_LIMIT",
+      "requests": 5,
+      "usage": 4,
+      "tools": {
+        "requested": 6,
+        "allowed": 6,
+        "dispatched": 6,
+        "blocked": 0
+      },
+      "elapsed": 0.6869999999180436,
+      "halted": true
+    },
+    {
+      "name": "safety_remaining",
+      "error": "BATCH_TIMEOUT"
+    },
+    {
+      "name": "batch_outer_primitive",
+      "error": "TimeoutError -> CLI BATCH_TIMEOUT mapping by source inspection"
+    }
+  ],
+  "schema": {
+    "original_root_required": [
+      "result_version",
+      "project_id",
+      "project_revision",
+      "snapshot_id",
+      "production_purpose",
+      "production_summary",
+      "options",
+      "missing_information",
+      "clarification_questions",
+      "conflicts",
+      "global_risks",
+      "contingency",
+      "producer_fee",
+      "decision",
+      "decision_reason",
+      "handoff",
+      "proposed_next_step",
+      "stop_reason",
+      "source_refs",
+      "evidence_ids",
+      "rate_refs"
+    ],
+    "provider_json_bytes": 9050,
+    "provider_defs": 11,
+    "provider_schema_hash": "a10e7b904c6c3eb3a0d28f665389fd3fa1f0fb403540d65b21d13d77b6b3cac0"
+  }
+}
