@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 41.2178252,
+  "script_error": null,
+  "started_at": "2026-12-04T17:40:25.2794420+09:00",
+  "ended_at": "2026-12-04T17:41:06.4972672+09:00",
+  "live_started": true,
+  "status": "REVIEW_REQUIRED"
+}

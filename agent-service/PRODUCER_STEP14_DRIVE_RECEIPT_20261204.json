@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-04",
+  "status": "SAVED_AND_VERIFIED",
+  "checks": [
+    "name",
+    "parent",
+    "content SHA256"
+  ],
+  "files": [
+    {
+      "name": "P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+      "folder": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "hash": "6d40dd51b0661aaf498d9e5023f3b9e5656346f9bdbec1ad19f875e0e51c372b",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1jsTgOZAFxBJ0TQey5ERGIzOYP0eNuyJS",
+        "title": "P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+        "file_name": "P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1jsTgOZAFxBJ0TQey5ERGIzOYP0eNuyJS/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "parent_id": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1jsTgOZAFxBJ0TQey5ERGIzOYP0eNuyJS",
+          "title": "P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+          "file_name": "P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+          "mime_type": "text/markdown",
+          "url": "https://docs.google.com/document/d/1jsTgOZAFxBJ0TQey5ERGIzOYP0eNuyJS/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+          "parent_id": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        }
+      },
+      "remote": {
+        "id": "1jsTgOZAFxBJ0TQey5ERGIzOYP0eNuyJS",
+        "title": "P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+        "mime_type": null,
+        "size": "6669",
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "6d40dd51b0661aaf498d9e5023f3b9e5656346f9bdbec1ad19f875e0e51c372b"
+      },
+      "verified": true
+    },
+    {
+      "name": "PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "hash": "b278308ae241df34a5a3b3b8446e7d7502e17c34be2bf852f5d9f15170e0e01f",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1_qDeJzFqRHXaPLweoAZ5Spd7R669JhdZ",
+        "title": "PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+        "file_name": "PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1_qDeJzFqRHXaPLweoAZ5Spd7R669JhdZ/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1_qDeJzFqRHXaPLweoAZ5Spd7R669JhdZ",
+          "title": "PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+          "file_name": "PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+          "mime_type": "text/markdown",
+          "url": "https://docs.google.com/document/d/1_qDeJzFqRHXaPLweoAZ5Spd7R669JhdZ/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+          "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        }
+      },
+      "remote": {
+        "id": "1_qDeJzFqRHXaPLweoAZ5Spd7R669JhdZ",
+        "title": "PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+        "mime_type": null,
+        "size": "1639",
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "b278308ae241df34a5a3b3b8446e7d7502e17c34be2bf852f5d9f15170e0e01f"
+      },
+      "verified": true
+    },
+    {
+      "name": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+      "folder": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+      "hash": "bc146c1edd92a3a2612dd4b4aaebe24d82f32c79c77105757f58428a3160038f",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1ecH4hJXnZOZJ4jf3AF77cCmoX7OManL8",
+        "title": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+        "file_name": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1ecH4hJXnZOZJ4jf3AF77cCmoX7OManL8/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "parent_id": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1ecH4hJXnZOZJ4jf3AF77cCmoX7OManL8",
+          "title": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+          "file_name": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+          "mime_type": "text/markdown",
+          "url": "https://docs.google.com/document/d/1ecH4hJXnZOZJ4jf3AF77cCmoX7OManL8/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+          "parent_id": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+        }
+      },
+      "remote": {
+        "id": "1ecH4hJXnZOZJ4jf3AF77cCmoX7OManL8",
+        "title": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+        "mime_type": null,
+        "size": "1592",
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "bc146c1edd92a3a2612dd4b4aaebe24d82f32c79c77105757f58428a3160038f"
+      },
+      "verified": true
+    },
+    {
+      "name": "PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "hash": "fc333b9674bd31dbc562886b85750b092a9ecc3969cfb555bd7d125a62a49781",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1zeAO-8xovJHhLA_6SPErQ71UA7wpU935",
+        "title": "PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+        "file_name": "PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1zeAO-8xovJHhLA_6SPErQ71UA7wpU935/view?usp=drivesdk",
+        "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1zeAO-8xovJHhLA_6SPErQ71UA7wpU935",
+          "title": "PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+          "file_name": "PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+          "mime_type": "application/zip",
+          "url": "https://drive.google.com/file/d/1zeAO-8xovJHhLA_6SPErQ71UA7wpU935/view?usp=drivesdk",
+          "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        }
+      },
+      "remote": {
+        "id": "1zeAO-8xovJHhLA_6SPErQ71UA7wpU935",
+        "title": "PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+        "mime_type": null,
+        "size": "2640",
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "fc333b9674bd31dbc562886b85750b092a9ecc3969cfb555bd7d125a62a49781"
+      },
+      "verified": true
+    }
+  ]
+}

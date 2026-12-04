@@ -1,0 +1,35 @@
+feat(producer): optimize live runtime and add execution observability
+
+CHANGES:
+- Added opt-in Producer Runtime V0.4.
+- Added layered timeout diagnostics and metadata-only execution traces.
+- Reused verified host project and email snapshots.
+- Prevented redundant B04 and B06 model tool requests.
+- Enabled multiple independent read-only tool requests per model turn.
+- Preserved sequential tool validation and mock-only execution.
+- Preserved B12 evidence and date-specific B13 rate validation.
+- Added final output opportunity and dependency checks.
+- Added V0.4 prompt overlay and approval scope binding.
+- Preserved V0.3 default behavior, original schemas and fixtures.
+- Preserved first LIVE failure evidence and root cause analysis.
+- Added technical documentation and offline comparison evidence.
+
+TEST RESULTS:
+- New V0.4 tests: 41 PASS
+- Existing regression tests: 210 PASS
+- Final full offline verification: 251 PASS
+- STEP15 analytical reproduction: 7 PASS, recorded separately
+- Stub comparison model requests: 5 -> 2
+- Stub comparison duplicate calls: 2 -> 0
+- V0.4 final schema and business validation: PASS
+- STEP17 reused verified test evidence without rerunning tests.
+
+LIMITATIONS:
+- Exact first LIVE failure cause: NOT_DETERMINED
+- V0.4 live provider acceptance: NOT_TESTED
+- Actual model quality and cost improvement: NOT_TESTED
+- Conservative rate coverage may cause unnecessary queries or early stopping.
+- V0.4 requires explicit runtime version selection.
+- Actual Backend/RAG integration: NOT_TESTED
+- Human evaluation: NOT_TESTED
+- Shared team integration: REVIEW_REQUIRED

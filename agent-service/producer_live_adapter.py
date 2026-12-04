@@ -128,7 +128,7 @@ class StubTransport:
 
 class HTTPTransport:
     """Fixed official endpoints. Construction is inert; key lookup only after gate."""
-    def __init__(self):self._gate=None
+    def __init__(self):self._gate=None;self.trace=None
     async def send(self,provider,payload,timeout):
         require(self._gate is not None,'LIVE_NOT_APPROVED');self._gate()
         key=os.environ.get('OPENAI_API_KEY' if provider=='openai' else 'GEMINI_API_KEY')
@@ -138,10 +138,13 @@ class HTTPTransport:
         else:url='https://generativelanguage.googleapis.com/v1beta/models/'+MODELS[provider]+':generateContent';headers={'x-goog-api-key':key}
         # No SDK auto tools, redirects, ambient proxy or implicit retry.
         async with httpx2.AsyncClient(trust_env=False,follow_redirects=False,timeout=timeout) as client:
+            if self.trace:self.trace.emit('http_dispatch_start')
             async with client.stream('POST',url,headers=headers,json=payload) as response:
+                if self.trace:self.trace.emit('headers_received',http_status=response.status_code)
                 require(response.status_code==200,'MODEL_HTTP_ERROR');body=bytearray()
                 async for chunk in response.aiter_bytes():
                     body.extend(chunk);require(len(body)<=2097152,'MODEL_RESPONSE_TOO_LARGE')
+        if self.trace:self.trace.emit('body_read_end')
         return json.loads(body,object_pairs_hook=unique_object,parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
 
 
@@ -156,6 +159,10 @@ class ProducerModelAdapter:
         self.seen=set();self.consumed=0;self.context_prefix=None;self.finished=False;self.busy=False;self.input=None
         self.initial_messages=None;self.message_prefix=[]
         self.safety_gate=safety_gate;self.safety_request=None
+        self.trace=None;self.request_deadline=None
+
+    def emit(self,event,**fields):
+        if self.trace:self.trace.emit(event,**fields)
 
     def admit(self,inp):
         require(self.input is None,'ADAPTER_ALREADY_ADMITTED')
@@ -220,13 +227,19 @@ class ProducerModelAdapter:
             if isinstance(exc,(asyncio.CancelledError,KeyboardInterrupt,SystemExit)):raise
             from producer_live_safety import SafetyError
             if isinstance(exc,(LiveError,SafetyError)):raise
+            if self.trace:
+                import httpx2
+                for kind,code in ((httpx2.ConnectTimeout,'HTTP_CONNECT_TIMEOUT'),(httpx2.ReadTimeout,'HTTP_READ_TIMEOUT'),
+                                  (httpx2.WriteTimeout,'HTTP_WRITE_TIMEOUT'),(httpx2.PoolTimeout,'HTTP_POOL_TIMEOUT')):
+                    if isinstance(exc,kind):raise LiveError(code) from None
             if isinstance(exc,asyncio.TimeoutError):
                 if self.safety_gate is not None:self.safety_gate.remaining()
-                raise LiveError('MODEL_TIMEOUT') from None
+                raise LiveError('ADAPTER_REQUEST_TIMEOUT' if self.trace else 'MODEL_TIMEOUT') from None
             raise LiveError('MODEL_RESPONSE_OR_TRANSPORT_ERROR') from None
         finally:self.busy=False
 
     async def _complete(self,context,tools,tokens):
+        self.emit('request_prepare_start')
         require(not self.finished and not self.budget.halted,'ADAPTER_FINISHED')
         if self.kind=='live':self.approval.check(self.provider,self.input,self.limits,self.budget)
         if self.kind=='live':
@@ -239,17 +252,24 @@ class ProducerModelAdapter:
         require(type(tokens) is int and 0<tokens<=self.limits.max_output_tokens,'OUTPUT_TOKEN_LIMIT')
         names=[t['name'] for t in tools];require(len(names)==len(set(names)) and set(names)<=ALLOWED,'TOOL_NOT_ALLOWED')
         self._conversation(context,tools);payload=self._payload(context,tools,tokens)
+        self.emit('request_prepare_end')
         # Pessimistic text-only bound includes schema/history and provider framing margin.
         bound=2*len(encode(payload).encode('utf-8'))+4096
         require(bound<=self.limits.max_input_tokens,'INPUT_TOKEN_LIMIT')
         price_in,price_out=PRICES[self.provider];reservation=Decimal(bound)*price_in+Decimal(tokens)*price_out
         require(self.reserved+reservation<=Decimal(self.limits.case_usd),'CASE_BUDGET_LIMIT')
+        self.emit('reservation_start')
         self.budget.reserve(reservation);self.reserved+=reservation
         timeout=self.limits.request_timeout
         if self.safety_gate is not None:
             self.safety_request=self.safety_gate.reserve(case_key,reservation)
             self.safety_gate.dispatch(self.safety_request)
             timeout=min(timeout,self.safety_gate.remaining())
+        if self.request_deadline is not None:
+            import time
+            timeout=min(timeout,self.request_deadline-time.monotonic())
+            require(timeout>0,'ADAPTER_REQUEST_TIMEOUT')
+        self.emit('reservation_end')
         self.request_count+=1
         raw=await asyncio.wait_for(self.transport.send(self.provider,payload,timeout),timeout)
         require(isinstance(raw,dict) and len(encode(raw).encode())<=2097152,'MODEL_RESPONSE_INVALID')
@@ -268,6 +288,7 @@ class ProducerModelAdapter:
         cost=Decimal(inp)*price_in+Decimal(out)*price_out
         self.usage.append(dict(input_tokens=inp,output_tokens=out,reasoning_tokens=reason,estimated_usd=str(cost),reserved_usd=str(reservation)))
         self.budget.actual+=cost
+        if self.trace:self.trace.usage_available=True
         if self.safety_gate is not None:self.safety_gate.record_usage(self.safety_request,self.usage[-1])
         require(inp<=bound and out<=tokens and cost<=reservation,'USAGE_BOUND_EXCEEDED')
         calls=[];texts=[]

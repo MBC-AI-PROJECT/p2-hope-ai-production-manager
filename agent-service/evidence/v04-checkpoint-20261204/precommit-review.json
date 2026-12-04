@@ -1,0 +1,552 @@
+{
+  "head": "31d6b3bf123f89476e3b32bdc371d3db937701ae",
+  "branch": "feature/ai-producer-agent",
+  "tests": 251,
+  "tests_rerun": false,
+  "authoritative_report": "agent-service/evidence/optimization-20261204/report.json",
+  "intermediate_report": "final-report.json is NOT the final 251-test result",
+  "unicode_raw_history": [
+    {
+      "path": "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+      "current_raw_sha256": "34781f6e68e6af923e3f0cfbb4fc9994d743b5d57b636b9df58d81c8854dfeb0",
+      "git_blob": "2c0c17132e7946e0a0e9820fe0e56b377e4a45a2",
+      "check": "tracked content equals HEAD; original STEP16 raw hash was not captured"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+      "current_raw_sha256": "ddc1e0b47e7d1cabab2df0f2be081f1181f4fed7e1bc968e51ba57d41696ecf8",
+      "git_blob": "8fe9ddd09f72e85cafafd32b244936b9f116ea96",
+      "check": "tracked content equals HEAD; original STEP16 raw hash was not captured"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+      "current_raw_sha256": "b38f857cb0330f079f1547a266ebdb21e45343f073925bbcec73b8858be38d14",
+      "git_blob": "e6fcbdcad64944ba78341b7e0a42ed10898b5ce5",
+      "check": "tracked content equals HEAD; original STEP16 raw hash was not captured"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Plan_Mapping_김형석_20261203_v0.1.md",
+      "current_raw_sha256": "c997012c7217ab8d0a8067ef3be62d6ff4ddc0ee5a727261f7f52e9c01832ebf",
+      "git_blob": "23d72e73bee761a0df114450efc90998b3fc7252",
+      "check": "tracked content equals HEAD; original STEP16 raw hash was not captured"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Runtime_김형석_20261204_v0.1.md",
+      "current_raw_sha256": "5f506e228e3329d4e46abc1399c56b368e6d6ff43acb625be0648e45fad6e31a",
+      "git_blob": "53f7c44e476d21e8847b56cd104bf1f97fdf7e26",
+      "check": "tracked content equals HEAD; original STEP16 raw hash was not captured"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Runtime_김형석_20261204_v0.2.md",
+      "current_raw_sha256": "6f4c979bdc7cf7bde74bf6ad16b12438da1c8b9cde9259f62ccb0552d188b6af",
+      "git_blob": "0f2d8214959b5d4a291a77ec9b5e4908701b1b61",
+      "check": "tracked content equals HEAD; original STEP16 raw hash was not captured"
+    }
+  ],
+  "storage": "PRIVATE_STORAGE_PASS",
+  "scope_hash": "285a1da92df6b0a7f8b933c89bbc4902ff1185c6c3158420ea2d61141aa28ed0",
+  "security": {
+    "patterns": 6,
+    "hits": 0
+  },
+  "selected": [
+    {
+      "path": "agent-service/analysis/compare_producer_v04.py",
+      "sha256": "a3efce684133ba3e7e6b4b51c482a730f1bdef7fc04c4f6e49b4fc42d062da69"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/before.json",
+      "sha256": "e8b4fbdee65a7b13b629bc24faa0557986061d93877262adc1a8349f135745d2"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/comparison.json",
+      "sha256": "b07c0370a179160335f645b060e18684445080084c8a56c2c30e4fc67ff47765"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/new_v04.txt",
+      "sha256": "7014ac2fcd19a963285bfdaef2f6d763d44e65cefca15a022c35fc29349b39a4"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/prepare-disabled.json",
+      "sha256": "27f669f5ad25697b94a4384e55ad14ab47db3b5238063ba4dbe847a3b7fd8b10"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/regression_hardening.txt",
+      "sha256": "f8bd3d22dc6aec4dfa9b9fe639dddad3455b76a664360304ac4072a7ec14da19"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/regression_mapper.txt",
+      "sha256": "82e29de1407b55371dc5861d21b9ffeaba64c7898e130350e5dbfd5ebce56eca"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/regression_preparation.txt",
+      "sha256": "f8696b4557d8c159b358463b19e04ef521e4dff78f95af5c4b535989c1cd34a7"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/regression_runtime.txt",
+      "sha256": "d95d9975d5a8e31f94a188e23af93021df588a52564c0176c0d50acf038d7d6c"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/regression_safety.txt",
+      "sha256": "de0204b1790eac12428d49473031cab29ff38836bd762b12867d5d10e2ed6b5c"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/report.json",
+      "sha256": "43084bb7d8ccfc3c68bad549324ece14b375975933de7aed2240d06228b7ee0f"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Runtime_Optimization_김형석_20261204_v0.4.md",
+      "sha256": "9e77cf70a0ebe24018379428d4c9324d9d9d09dfa516ca107dbb174a32ebcbd6"
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_STEP16.md",
+      "sha256": "c1e9a1ab0a1afc82d514710594c782167aa1ad13ba36987a145460826541fbfc"
+    },
+    {
+      "path": "agent-service/producer_live_adapter.py",
+      "sha256": "1d7d60e7b236d57546a5f9559e689b0a7afb60246cf24020c2df9674151b1e32"
+    },
+    {
+      "path": "agent-service/producer_live_experiment.py",
+      "sha256": "67f739da6f8c6bbecfe9aa78b17a5c746c93ed7695b192bce27770d599b16fa9"
+    },
+    {
+      "path": "agent-service/producer_optimization_v04.py",
+      "sha256": "56d6876e835a2ef91c3eb7b5aa82dc381eaa5304d35c0eb8550b9f3e82fa3e06"
+    },
+    {
+      "path": "agent-service/producer_prompt_v04.txt",
+      "sha256": "30eb08285f2ecc018436e778da602dc4cebca5120a03de5948946388f2ce4419"
+    },
+    {
+      "path": "agent-service/producer_runtime.py",
+      "sha256": "c36e003763b2c888492873d53c1b5f680223f200289e0f81b21a0d6703c1c145"
+    },
+    {
+      "path": "agent-service/PRODUCER_V04_PLAN_20261204.md",
+      "sha256": "c6c9d6b179166051e6b1e40d240ef0e0663edf9f426e90a99350906e02c0cf27"
+    },
+    {
+      "path": "agent-service/tests/test_producer_optimization_v04.py",
+      "sha256": "b10b59499fbd43fb34b6fe8195a7fa1c3e7276ae45f1a6340116535533d78580"
+    },
+    {
+      "path": "agent-service/verify_producer_optimization.py",
+      "sha256": "9269674dc86c03efdf681da7b59f134914c1f099e014d7a0e6c49cf637099bec"
+    },
+    {
+      "path": "agent-service/PRODUCER_V04_MANIFEST_20261204.json",
+      "sha256": "dddae867c799a352483bbc4abdffa509c5de5132a9f6019d70026a013dbf2dbf"
+    },
+    {
+      "path": "agent-service/PRODUCER_V04_DRIVE_RECEIPT_20261204.json",
+      "sha256": "53910b4dab175c449473dab3457fac212eff41d24207e0c28e04011694678702"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP13_CT_REVIEW_20261204.md",
+      "sha256": "98abd62652189d7f17bddb601d399c6b86975e24b7aeb56a5a583ed8dff40a35"
+    },
+    {
+      "path": "agent-service/STEP13_OPERATOR_EXECUTION_REVIEWED.ps1",
+      "sha256": "519286fca258c2910ba9c6e8a746fc2d082f6c216692404a3777b5eb4d3c6e6a"
+    },
+    {
+      "path": "agent-service/PRODUCER_FIRST_LIVE_HUMAN_REVIEW_20261204.md",
+      "sha256": "b278308ae241df34a5a3b3b8446e7d7502e17c34be2bf852f5d9f15170e0e01f"
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_STEP14.md",
+      "sha256": "bc146c1edd92a3a2612dd4b4aaebe24d82f32c79c77105757f58428a3160038f"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP14_DRIVE_RECEIPT_20261204.json",
+      "sha256": "9b7e64b652fb261f4c6cdf015d96d4aecadbb0893fe835a54d5f866870a8c5d5"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP15_DRIVE_RECEIPT_20261204.json",
+      "sha256": "dbab95e4871d7bb0a15d3ccf1596a17edc61e65bb8d9a422508556479570987f"
+    },
+    {
+      "path": "agent-service/analysis/step15_timeout_reproduction.py",
+      "sha256": "a9a8ea8e858918037eef3b26e0153a6232c57fded7700dea666e97730984ac89"
+    },
+    {
+      "path": "agent-service/evidence/step15-root-cause/report.json",
+      "sha256": "2acc7d483d4bd367a358c180cbfeb2aee4c6087f34cc6ace45f1d8f981dc6ee9"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.1.md",
+      "sha256": "ae97d856dc09c8ab13e10682c36f28cf5fc47adbb78f4be9619c742804358c61"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_First_Live_Experiment_김형석_20261204_v0.2.md",
+      "sha256": "6d40dd51b0661aaf498d9e5023f3b9e5656346f9bdbec1ad19f875e0e51c372b"
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+      "sha256": "356446ba673bc5a66bc7906fa300e25c6fb29eb5322f0364d033941c30632cc7"
+    },
+    {
+      "path": "agent-service/evidence/first-live-20261204/analysis.json",
+      "sha256": "ed56600ef78f99eb2a28e50ed8868273d2a639ce9f8de2ae71be197b014109a7"
+    },
+    {
+      "path": "agent-service/evidence/first-live-20261204/execution.reviewed.json",
+      "sha256": "16e516974aa819f518e6248a22f5849e48aea60076407f81f7645bfd32d0895c"
+    },
+    {
+      "path": "agent-service/evidence/first-live-20261204/stderr.reviewed.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent-service/evidence/first-live-20261204/stdout.reviewed.json",
+      "sha256": "a990d808dcd6d8c5e0b0a3763f069568e99a71632c58123857e574c19f07bf0d"
+    },
+    {
+      "path": "agent-service/evidence/v04-checkpoint-20261204/prepare-disabled.json",
+      "sha256": "2d77803d9f125039deed18bce14f7f96c9d811c5190806c4c3f5801cdbe84067"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.2.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_FIRST_LIVE_EVIDENCE_20261204.zip",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_SAFETY_EVIDENCE_20261204.zip",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_CHECKPOINT_MANIFEST_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_DRIVE_RECEIPT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_GITHUB_CHECKPOINT_20261204_v0.1.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_IMPLEMENTATION_HANDOVER_20261204_v0.2.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PUSH_COMPLETION_20261204_v0.1.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PUSH_COMPLETION_RECEIPT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP07_DRIVE_RECEIPT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP07_HANDOVER_20261204.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP09_DRIVE_RECEIPT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP09_HANDOVER_20261204.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP10_CHECK_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP10_DRIVE_RECEIPT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP10_FINAL_SETUP_20261204.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP11_PROVISIONING_20261204.md",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP11_STORAGE_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP13_DRIVE_RECEIPT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP13_PREFLIGHT_20261204.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/PRODUCER_V04_EVIDENCE_20261204.zip",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/analysis/archive_producer_v04.py",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/analysis/package_producer_v04.py",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/analysis/verify_v04_final_boundary.py",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/checkpoint-result.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/prepare.stdout.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/push.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/push.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/remote-ref.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/selected-final.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/selected-initial.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/staged-audit.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/staged-numstat.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/expanded-first.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/expanded-second.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-2.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-2.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-3.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-3.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/first.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/red.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/regression.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/regression.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/upload-assets.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary-2.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary-2.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/first.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/first.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/upload-assets.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/final-new_v04.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/final-regression_preparation.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/final-regression_safety.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/final-report.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/initial-full-report.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/optimization-20261204/new-tests.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152000261831+0900/new-tests.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152000261831+0900/report.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152103973305+0900/new-tests.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152103973305+0900/report.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/approval-bindings-disabled.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/baseline-source/producer_live_adapter.py.v03.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/baseline-source/producer_live_experiment.py.v03.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/baseline-source/producer_live_runtime.py.v03.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/implementation.diff",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/new_safety.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/regression_preparation.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161719955418+0900/new_safety.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161719955418+0900/report.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/mapper-run.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/mapper-run.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/ABD.stderr.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/ABD.stdout.txt",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    },
+    {
+      "path": "agent-service/evidence/safety-checkpoint-20261204/staged-audit.json",
+      "reason": "Preserved locally: older/unrelated untracked, intermediate/duplicate evidence, archive or packaging helper; not deleted"
+    }
+  ]
+}

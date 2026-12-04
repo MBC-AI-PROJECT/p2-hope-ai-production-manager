@@ -1,0 +1,118 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "limits": {
+    "max_model_calls": 5,
+    "max_tool_calls": 20,
+    "request_timeout": 30,
+    "active_seconds": 120,
+    "max_input_tokens": 200000,
+    "max_output_tokens": 8192,
+    "case_usd": "1.30",
+    "sdk_retries": 0,
+    "max_context_bytes": 524288,
+    "max_output_bytes": 131072
+  },
+  "budget": {
+    "max_requests": 10,
+    "max_usd": "3.00"
+  },
+  "bindings": {
+    "L03-01": {
+      "approved": false,
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "input_hash": "7c46a2c69a807d29d4d655da70b4cba89adb57439c481320bde9fbc19975b3dd",
+      "limits_hash": "8d7034c3026573fa175c586336732001fbdd729774bb9ec3fba57a5f99460996",
+      "experiment_budget_hash": "b7d2a88d7c281bb89bc39a6561813854fc79bb76b801dc77f3645331e938a9b3",
+      "price_date": "2026-12-04",
+      "expires_at": "",
+      "operator_reference": ""
+    },
+    "L03-03": {
+      "approved": false,
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "input_hash": "47f5ec4b60fa8f24e63e858ebcfcc177f0d8819e632297aeaae7f74e32a0dc48",
+      "limits_hash": "8d7034c3026573fa175c586336732001fbdd729774bb9ec3fba57a5f99460996",
+      "experiment_budget_hash": "b7d2a88d7c281bb89bc39a6561813854fc79bb76b801dc77f3645331e938a9b3",
+      "price_date": "2026-12-04",
+      "expires_at": "",
+      "operator_reference": ""
+    }
+  },
+  "experiment_binding": {
+    "approved": false,
+    "scope_hash": "285a1da92df6b0a7f8b933c89bbc4902ff1185c6c3158420ea2d61141aa28ed0",
+    "expires_at": "",
+    "operator_reference": ""
+  },
+  "experiment_scope": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "limits": {
+      "max_model_calls": 5,
+      "max_tool_calls": 20,
+      "request_timeout": 30,
+      "active_seconds": 120,
+      "max_input_tokens": 200000,
+      "max_output_tokens": 8192,
+      "case_usd": "1.30",
+      "sdk_retries": 0,
+      "max_context_bytes": 524288,
+      "max_output_bytes": 131072
+    },
+    "budget": {
+      "max_requests": 10,
+      "max_usd": "3.00"
+    },
+    "batch_seconds": 240.0,
+    "price_date": "2026-12-04",
+    "cases": [
+      {
+        "case_id": "L03-01",
+        "input_hash": "7c46a2c69a807d29d4d655da70b4cba89adb57439c481320bde9fbc19975b3dd",
+        "backend_hash": "3533d52e67d72d9e7301a8a1723d3adad4664a515dd58c048bb4faab92062b35"
+      },
+      {
+        "case_id": "L03-03",
+        "input_hash": "47f5ec4b60fa8f24e63e858ebcfcc177f0d8819e632297aeaae7f74e32a0dc48",
+        "backend_hash": "7dffefc6e6e530cebafeba685cc593fedcf7f77cb8cacefbe7bc3ea77d054045"
+      }
+    ],
+    "source_hashes": {
+      "producer_live_adapter.py": "1d7d60e7b236d57546a5f9559e689b0a7afb60246cf24020c2df9674151b1e32",
+      "producer_live_runtime.py": "5f9adececdbf767d893b1c055c75bcc81779d216c4b4c09bb06f32b626442d31",
+      "producer_live_experiment.py": "67f739da6f8c6bbecfe9aa78b17a5c746c93ed7695b192bce27770d599b16fa9",
+      "producer_live_safety.py": "d7aee7e5aacda2c79463206b8bc7a4c200121e51bb04dc821e292f9a7387e119",
+      "producer_runtime.py": "c36e003763b2c888492873d53c1b5f680223f200289e0f81b21a0d6703c1c145",
+      "producer_runtime_tools.py": "a8f610a87770e23a191464d4defaf8dfaaf6c0b71134835ad244cf7e4a3ca111",
+      "producer_plan_mapper.py": "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8",
+      "producer_runtime_policy.json": "506bb7b3fa510f465402dc553bd4a3d5401f65b7ac2fc2a99dece69319ee36b4",
+      "producer_provider_common.py": "a24b5e2a12172729a44ad858835fab40d0cbae0f04ffeac782e31f3a1886d4f9",
+      "producer_optimization_v04.py": "56d6876e835a2ef91c3eb7b5aa82dc381eaa5304d35c0eb8550b9f3e82fa3e06",
+      "producer_prompt_v04.txt": "30eb08285f2ecc018436e778da602dc4cebca5120a03de5948946388f2ce4419"
+    },
+    "runtime_version": "0.4"
+  },
+  "batch_seconds": 240.0,
+  "live_generation": "NOT_TESTED",
+  "account_availability": "NOT_VERIFIED",
+  "command": [
+    "-B",
+    "producer_live_experiment.py",
+    "--mode",
+    "prepare",
+    "--provider",
+    "openai",
+    "--cases",
+    "1",
+    "3",
+    "--batch-seconds",
+    "240",
+    "--runtime-version",
+    "0.4"
+  ],
+  "exit_code": 0
+}

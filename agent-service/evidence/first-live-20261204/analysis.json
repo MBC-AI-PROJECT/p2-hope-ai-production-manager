@@ -1,0 +1,39 @@
+{
+  "source_files": [
+    {
+      "name": "stdout.json",
+      "bytes": 8566,
+      "sha256": "23a9cf8eb445f5891487a2ed0b22afa18b1497a2ae9433e8ae649afb834b4cbb"
+    },
+    {
+      "name": "stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "execution.json",
+      "bytes": 328,
+      "sha256": "13a9782c6b317c3cf5e185613e4b432474a2f178789929dcb2b3fa9990cb245f"
+    }
+  ],
+  "originals_modified": false,
+  "private_other_files_read": false,
+  "status": "REVIEW_REQUIRED",
+  "case_status": {
+    "L03-01": "FAIL: TIME_LIMIT",
+    "L03-03": "NOT_EXECUTED"
+  },
+  "model_requests": 5,
+  "usage_records": 4,
+  "known_input_tokens": 33458,
+  "known_output_tokens": 109,
+  "known_reasoning_tokens": 13,
+  "reserved_usd": "0.620898",
+  "known_usage_estimated_usd": "0.034003",
+  "usage_missing_request_count": 1,
+  "reservation_without_usage_usd": "0.130746",
+  "provider_billing": "NOT_RECORDED",
+  "producer_output": "NOT_RECORDED",
+  "save_plan_preview": "NOT_RECORDED",
+  "source_secret_pattern_hits": 0
+}

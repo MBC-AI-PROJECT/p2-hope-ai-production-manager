@@ -1,0 +1,238 @@
+{
+  "head": "31d6b3bf123f89476e3b32bdc371d3db937701ae",
+  "branch": "feature/ai-producer-agent",
+  "tracked_count": 287,
+  "changed": [
+    "agent-service/producer_live_adapter.py",
+    "agent-service/producer_live_experiment.py",
+    "agent-service/producer_runtime.py"
+  ],
+  "baseline_raw_hash_count": 281,
+  "baseline_raw_unchanged": 278,
+  "baseline_missing_unicode_document_paths": [
+    "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+    "agent-service/P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+    "agent-service/P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+    "agent-service/P2_AI_Producer_Plan_Mapping_김형석_20261203_v0.1.md",
+    "agent-service/P2_AI_Producer_Runtime_김형석_20261204_v0.1.md",
+    "agent-service/P2_AI_Producer_Runtime_김형석_20261204_v0.2.md"
+  ],
+  "missing_paths_check": "git diff tracked content unchanged; initial PowerShell quoted-path snapshot skipped these documents",
+  "schema_fixture_policy": "No tracked original Schema/Fixture/old policy changes; baseline raw hashes checked where captured",
+  "scope_hash": "285a1da92df6b0a7f8b933c89bbc4902ff1185c6c3158420ea2d61141aa28ed0",
+  "files": [
+    {
+      "path": "producer_runtime.py",
+      "sha256": "c36e003763b2c888492873d53c1b5f680223f200289e0f81b21a0d6703c1c145"
+    },
+    {
+      "path": "producer_live_adapter.py",
+      "sha256": "1d7d60e7b236d57546a5f9559e689b0a7afb60246cf24020c2df9674151b1e32"
+    },
+    {
+      "path": "producer_live_experiment.py",
+      "sha256": "67f739da6f8c6bbecfe9aa78b17a5c746c93ed7695b192bce27770d599b16fa9"
+    },
+    {
+      "path": "producer_optimization_v04.py",
+      "sha256": "56d6876e835a2ef91c3eb7b5aa82dc381eaa5304d35c0eb8550b9f3e82fa3e06"
+    },
+    {
+      "path": "producer_prompt_v04.txt",
+      "sha256": "30eb08285f2ecc018436e778da602dc4cebca5120a03de5948946388f2ce4419"
+    },
+    {
+      "path": "tests/test_producer_optimization_v04.py",
+      "sha256": "b10b59499fbd43fb34b6fe8195a7fa1c3e7276ae45f1a6340116535533d78580"
+    },
+    {
+      "path": "verify_producer_optimization.py",
+      "sha256": "9269674dc86c03efdf681da7b59f134914c1f099e014d7a0e6c49cf637099bec"
+    },
+    {
+      "path": "analysis/compare_producer_v04.py",
+      "sha256": "a3efce684133ba3e7e6b4b51c482a730f1bdef7fc04c4f6e49b4fc42d062da69"
+    },
+    {
+      "path": "analysis/verify_v04_final_boundary.py",
+      "sha256": "d3cfd34d3b9bc8ad97f393903cc628da9e060c8146c90de57021be02666f8b21"
+    },
+    {
+      "path": "analysis/package_producer_v04.py",
+      "sha256": "4da28a16eca9dbbb99992a6039bcfe89b1210c85abd8f094ae5320e915bb8c21"
+    },
+    {
+      "path": "PRODUCER_V04_PLAN_20261204.md",
+      "sha256": "c6c9d6b179166051e6b1e40d240ef0e0663edf9f426e90a99350906e02c0cf27"
+    }
+  ],
+  "security": {
+    "patterns": 6,
+    "hits": []
+  },
+  "restrictions": {
+    "real_llm_requests": 0,
+    "private_store_access": false,
+    "api_key_lookup": false,
+    "git_mutations": []
+  },
+  "final_test_total": 251,
+  "final_tests": "41 new + 210 rerun; 0 carried only",
+  "artifact_files": [
+    {
+      "path": "analysis\\archive_producer_v04.py",
+      "sha256": "67ba64f26cb2953b17c1086a36e9cd04226d267cada7d3685b6392a1a88c72ab",
+      "bytes": 2450
+    },
+    {
+      "path": "analysis\\compare_producer_v04.py",
+      "sha256": "a3efce684133ba3e7e6b4b51c482a730f1bdef7fc04c4f6e49b4fc42d062da69",
+      "bytes": 3279
+    },
+    {
+      "path": "analysis\\package_producer_v04.py",
+      "sha256": "4da28a16eca9dbbb99992a6039bcfe89b1210c85abd8f094ae5320e915bb8c21",
+      "bytes": 3189
+    },
+    {
+      "path": "analysis\\verify_v04_final_boundary.py",
+      "sha256": "d3cfd34d3b9bc8ad97f393903cc628da9e060c8146c90de57021be02666f8b21",
+      "bytes": 1914
+    },
+    {
+      "path": "evidence\\optimization-20261204\\before.json",
+      "sha256": "e8b4fbdee65a7b13b629bc24faa0557986061d93877262adc1a8349f135745d2",
+      "bytes": 54627
+    },
+    {
+      "path": "evidence\\optimization-20261204\\comparison.json",
+      "sha256": "b07c0370a179160335f645b060e18684445080084c8a56c2c30e4fc67ff47765",
+      "bytes": 7466
+    },
+    {
+      "path": "evidence\\optimization-20261204\\final-new_v04.txt",
+      "sha256": "7d43eefd83793342383d13d374d7ad231655c243d3a534935fb39833006da7e8",
+      "bytes": 4679
+    },
+    {
+      "path": "evidence\\optimization-20261204\\final-regression_preparation.txt",
+      "sha256": "d45912d380bf36ec1c6e4f8b8aa32bd8bb216d51641ae23e4cd0c17a9b47f335",
+      "bytes": 5835
+    },
+    {
+      "path": "evidence\\optimization-20261204\\final-regression_safety.txt",
+      "sha256": "5a71027b92f0d55bd188542f29a9b3ace52b3fe5908c032d9afac81e60846616",
+      "bytes": 5312
+    },
+    {
+      "path": "evidence\\optimization-20261204\\final-report.json",
+      "sha256": "df8a5d8ccee2dc699beaa74615dada54a222070679d2da93aa4a0a64685776d9",
+      "bytes": 21180
+    },
+    {
+      "path": "evidence\\optimization-20261204\\initial-full-report.json",
+      "sha256": "c744f4b2ab340f773175e3fd1c8eafda854479e401dd871246f246e9e15ec0ac",
+      "bytes": 37653
+    },
+    {
+      "path": "evidence\\optimization-20261204\\new-tests.txt",
+      "sha256": "fa131e589ac07363aa5955b6975f73f29ca82c8082c0994cd4432fe2dce83a6e",
+      "bytes": 46738
+    },
+    {
+      "path": "evidence\\optimization-20261204\\new_v04.txt",
+      "sha256": "7014ac2fcd19a963285bfdaef2f6d763d44e65cefca15a022c35fc29349b39a4",
+      "bytes": 4812
+    },
+    {
+      "path": "evidence\\optimization-20261204\\prepare-disabled.json",
+      "sha256": "27f669f5ad25697b94a4384e55ad14ab47db3b5238063ba4dbe847a3b7fd8b10",
+      "bytes": 4019
+    },
+    {
+      "path": "evidence\\optimization-20261204\\regression_hardening.txt",
+      "sha256": "f8bd3d22dc6aec4dfa9b9fe639dddad3455b76a664360304ac4072a7ec14da19",
+      "bytes": 3784
+    },
+    {
+      "path": "evidence\\optimization-20261204\\regression_mapper.txt",
+      "sha256": "82e29de1407b55371dc5861d21b9ffeaba64c7898e130350e5dbfd5ebce56eca",
+      "bytes": 5284
+    },
+    {
+      "path": "evidence\\optimization-20261204\\regression_preparation.txt",
+      "sha256": "f8696b4557d8c159b358463b19e04ef521e4dff78f95af5c4b535989c1cd34a7",
+      "bytes": 5835
+    },
+    {
+      "path": "evidence\\optimization-20261204\\regression_runtime.txt",
+      "sha256": "d95d9975d5a8e31f94a188e23af93021df588a52564c0176c0d50acf038d7d6c",
+      "bytes": 3918
+    },
+    {
+      "path": "evidence\\optimization-20261204\\regression_safety.txt",
+      "sha256": "de0204b1790eac12428d49473031cab29ff38836bd762b12867d5d10e2ed6b5c",
+      "bytes": 5312
+    },
+    {
+      "path": "evidence\\optimization-20261204\\report.json",
+      "sha256": "43084bb7d8ccfc3c68bad549324ece14b375975933de7aed2240d06228b7ee0f",
+      "bytes": 38285
+    },
+    {
+      "path": "P2_AI_Producer_Runtime_Optimization_김형석_20261204_v0.4.md",
+      "sha256": "9e77cf70a0ebe24018379428d4c9324d9d9d09dfa516ca107dbb174a32ebcbd6",
+      "bytes": 12293
+    },
+    {
+      "path": "PRODUCER_DEVELOPMENT_LOG_20261204_STEP16.md",
+      "sha256": "c1e9a1ab0a1afc82d514710594c782167aa1ad13ba36987a145460826541fbfc",
+      "bytes": 1232
+    },
+    {
+      "path": "producer_live_adapter.py",
+      "sha256": "1d7d60e7b236d57546a5f9559e689b0a7afb60246cf24020c2df9674151b1e32",
+      "bytes": 21096
+    },
+    {
+      "path": "producer_live_experiment.py",
+      "sha256": "67f739da6f8c6bbecfe9aa78b17a5c746c93ed7695b192bce27770d599b16fa9",
+      "bytes": 6816
+    },
+    {
+      "path": "producer_optimization_v04.py",
+      "sha256": "56d6876e835a2ef91c3eb7b5aa82dc381eaa5304d35c0eb8550b9f3e82fa3e06",
+      "bytes": 10411
+    },
+    {
+      "path": "producer_prompt_v04.txt",
+      "sha256": "30eb08285f2ecc018436e778da602dc4cebca5120a03de5948946388f2ce4419",
+      "bytes": 1066
+    },
+    {
+      "path": "producer_runtime.py",
+      "sha256": "c36e003763b2c888492873d53c1b5f680223f200289e0f81b21a0d6703c1c145",
+      "bytes": 24985
+    },
+    {
+      "path": "PRODUCER_V04_PLAN_20261204.md",
+      "sha256": "c6c9d6b179166051e6b1e40d240ef0e0663edf9f426e90a99350906e02c0cf27",
+      "bytes": 763
+    },
+    {
+      "path": "tests\\test_producer_optimization_v04.py",
+      "sha256": "b10b59499fbd43fb34b6fe8195a7fa1c3e7276ae45f1a6340116535533d78580",
+      "bytes": 16880
+    },
+    {
+      "path": "verify_producer_optimization.py",
+      "sha256": "9269674dc86c03efdf681da7b59f134914c1f099e014d7a0e6c49cf637099bec",
+      "bytes": 1978
+    }
+  ],
+  "artifact_secret_scan": {
+    "files": 30,
+    "patterns": 6,
+    "hits": 0
+  }
+}

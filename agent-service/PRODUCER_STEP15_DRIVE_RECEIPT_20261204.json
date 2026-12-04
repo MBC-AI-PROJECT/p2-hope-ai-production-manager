@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-04",
+  "files": [
+    {
+      "name": "P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+      "folder": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "hash": "356446ba673bc5a66bc7906fa300e25c6fb29eb5322f0364d033941c30632cc7",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1-4iSTSCPZJNqcSIwY7ECGoYarKszdbPl",
+        "title": "P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+        "file_name": "P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1-4iSTSCPZJNqcSIwY7ECGoYarKszdbPl/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "parent_id": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1-4iSTSCPZJNqcSIwY7ECGoYarKszdbPl",
+          "title": "P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+          "file_name": "P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+          "mime_type": "text/markdown",
+          "url": "https://docs.google.com/document/d/1-4iSTSCPZJNqcSIwY7ECGoYarKszdbPl/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+          "parent_id": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        }
+      },
+      "metadata": {
+        "id": "1-4iSTSCPZJNqcSIwY7ECGoYarKszdbPl",
+        "title": "P2_AI_Producer_First_Live_Root_Cause_김형석_20261204_v0.1.md",
+        "mime_type": null,
+        "size": null,
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "356446ba673bc5a66bc7906fa300e25c6fb29eb5322f0364d033941c30632cc7"
+      },
+      "verified": true
+    },
+    {
+      "name": "step15_timeout_reproduction.py",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "hash": "a9a8ea8e858918037eef3b26e0153a6232c57fded7700dea666e97730984ac89",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1HJsMMrWzFMVmN25YhihJdLolie_fvwHp",
+        "title": "step15_timeout_reproduction.py",
+        "file_name": "step15_timeout_reproduction.py",
+        "mime_type": "text/x-python",
+        "url": "https://drive.google.com/file/d/1HJsMMrWzFMVmN25YhihJdLolie_fvwHp/view?usp=drivesdk",
+        "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1HJsMMrWzFMVmN25YhihJdLolie_fvwHp",
+          "title": "step15_timeout_reproduction.py",
+          "file_name": "step15_timeout_reproduction.py",
+          "mime_type": "text/x-python",
+          "url": "https://drive.google.com/file/d/1HJsMMrWzFMVmN25YhihJdLolie_fvwHp/view?usp=drivesdk",
+          "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        }
+      },
+      "metadata": {
+        "id": "1HJsMMrWzFMVmN25YhihJdLolie_fvwHp",
+        "title": "step15_timeout_reproduction.py",
+        "mime_type": null,
+        "size": null,
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "a9a8ea8e858918037eef3b26e0153a6232c57fded7700dea666e97730984ac89"
+      },
+      "verified": true
+    },
+    {
+      "name": "PRODUCER_STEP15_OFFLINE_REPORT_20261204.json",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "hash": "2acc7d483d4bd367a358c180cbfeb2aee4c6087f34cc6ace45f1d8f981dc6ee9",
+      "upload": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "15JYYy4hrEObr1W7uhD67DvgoEhzWXNO_",
+        "title": "PRODUCER_STEP15_OFFLINE_REPORT_20261204.json",
+        "file_name": "PRODUCER_STEP15_OFFLINE_REPORT_20261204.json",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/15JYYy4hrEObr1W7uhD67DvgoEhzWXNO_/view?usp=drivesdk",
+        "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "15JYYy4hrEObr1W7uhD67DvgoEhzWXNO_",
+          "title": "PRODUCER_STEP15_OFFLINE_REPORT_20261204.json",
+          "file_name": "PRODUCER_STEP15_OFFLINE_REPORT_20261204.json",
+          "mime_type": "application/json",
+          "url": "https://drive.google.com/file/d/15JYYy4hrEObr1W7uhD67DvgoEhzWXNO_/view?usp=drivesdk",
+          "parent_id": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        }
+      },
+      "metadata": {
+        "id": "15JYYy4hrEObr1W7uhD67DvgoEhzWXNO_",
+        "title": "PRODUCER_STEP15_OFFLINE_REPORT_20261204.json",
+        "mime_type": null,
+        "size": null,
+        "url": null,
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "2acc7d483d4bd367a358c180cbfeb2aee4c6087f34cc6ace45f1d8f981dc6ee9"
+      },
+      "verified": true
+    }
+  ]
+}
