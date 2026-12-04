@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-04",
+  "local_head": "dbe3747ad9cd898ea437eb0085feba8fc9f95f8d",
+  "remote_branch_verification": {
+    "requested_ref": "feature/ai-producer-agent",
+    "sha": "dbe3747ad9cd898ea437eb0085feba8fc9f95f8d",
+    "html_url": "https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/commit/dbe3747ad9cd898ea437eb0085feba8fc9f95f8d"
+  },
+  "method": "GitHub connector fetch_commit using branch ref; CLI authentication still unavailable",
+  "uploads": [
+    {
+      "path": "agent-service\\PRODUCER_INDEPENDENT_ENV_VALIDATION_20261204.md",
+      "name": "PRODUCER_INDEPENDENT_ENV_VALIDATION_20261204.md",
+      "parent": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "id": "1ZNH1myVHGCAyGluDQ3IwATZuXVwcwMR6",
+      "url": "https://docs.google.com/document/d/1ZNH1myVHGCAyGluDQ3IwATZuXVwcwMR6/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "md5": "3540D55E7C4C1D82A0E4BD430907940C",
+      "size": 7082,
+      "verified": true
+    },
+    {
+      "path": "agent-service\\evidence\\independent-env-20261204\\report.json",
+      "name": "Producer_DAY04_independent_environment_report.json",
+      "parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "id": "1nLCtewhf-aVK7XNV-4fBar_5ggw2nXnE",
+      "url": "https://drive.google.com/file/d/1nLCtewhf-aVK7XNV-4fBar_5ggw2nXnE/view?usp=drivesdk",
+      "md5": "80F9CC12CED19EB0C1B83595EAD69CBD",
+      "size": 7214,
+      "verified": true
+    },
+    {
+      "path": "agent-service\\evidence\\producer-plan-20261204T091919725137+0900\\report.json",
+      "name": "Producer_DAY04_42_tests_report.json",
+      "parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "id": "10PB9jjTSN0KFHI2F-dxUBQl_y3k2CVUG",
+      "url": "https://drive.google.com/file/d/10PB9jjTSN0KFHI2F-dxUBQl_y3k2CVUG/view?usp=drivesdk",
+      "md5": "678732F0C88BE57CD5CAC12CFB96C6E0",
+      "size": 19637,
+      "verified": true
+    },
+    {
+      "path": "temp\\Producer_DAY04_dbe3747_evidence.zip",
+      "name": "Producer_DAY04_dbe3747_evidence.zip",
+      "parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "id": "1dleltrXKM6rLGZQOSedEDvX8yAMTRkGk",
+      "url": "https://drive.google.com/file/d/1dleltrXKM6rLGZQOSedEDvX8yAMTRkGk/view?usp=drivesdk",
+      "md5": "F245BF168FF82DD43E497322822EBADE",
+      "size": 97668,
+      "verified": true
+    },
+    {
+      "path": "agent-service\\PRODUCER_DAY04_GITHUB_HANDOVER_20261204_v0.1.md",
+      "name": "PRODUCER_DAY04_GITHUB_HANDOVER_20261204_v0.1.md",
+      "parent": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "id": "1O8PO_SCaaTL3I3AHLXe16MUBE7gN6peO",
+      "url": "https://docs.google.com/document/d/1O8PO_SCaaTL3I3AHLXe16MUBE7gN6peO/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "md5": "D7BDA6170D1E7250CB63B2BB6B9A84B1",
+      "size": 5354,
+      "verified": true
+    },
+    {
+      "path": "agent-service\\PRODUCER_DEVELOPMENT_LOG_20261204_v0.1.md",
+      "name": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.1.md",
+      "parent": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+      "id": "1Fo9X_eKqw7UqbAYRMtn89uQda8pigGZe",
+      "url": "https://docs.google.com/document/d/1Fo9X_eKqw7UqbAYRMtn89uQda8pigGZe/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "md5": "A260396F94BFDCCD07A1302EAF0E2E62",
+      "size": 2646,
+      "verified": true
+    }
+  ],
+  "verification": "Drive metadata name/parent/size/MD5 matched local original bytes",
+  "commit_push_tests_repeated": false
+}
