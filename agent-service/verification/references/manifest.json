@@ -1,0 +1,49 @@
+{
+  "version": "0.1",
+  "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+  "contract_status": "candidate_not_operationally_approved",
+  "files": [
+    {
+      "path": "references/openapi-v0.13-candidate.json",
+      "sha256": "3671afcaf8bcd818d7d6f969d1b34bc5041d72e99dc0edf13f98a747d762820b",
+      "source_path": "docs/openapi-v0.13-candidate.json",
+      "commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+      "url": "https://drive.google.com/file/d/151I5AbbBcBlvEG2GDxSrRCV6uJymmNQf/view",
+      "contract_status": "candidate",
+      "evidence": "SOURCE_NOT_EXECUTION"
+    },
+    {
+      "path": "references/invoice-workflow-expected.json",
+      "sha256": "be030423c4391c908c43f66f686a05cebd809fdad889f0e34ec9fdc3ae6e0d2f",
+      "source_path": "docs/invoice-workflow-expected.json",
+      "commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+      "url": "https://drive.google.com/file/d/1F7XwU_-2pen7bIXRaSzDsykv8Oh-6o3F/view",
+      "contract_status": "candidate",
+      "evidence": "SOURCE_NOT_EXECUTION"
+    },
+    {
+      "path": "references/registry.json",
+      "sha256": "ff72a7dbef1971090f578e7ae9f7c01da4adf764020c9bfd9952df9f141d9f72",
+      "evidence": "SYNTHETIC",
+      "contract_status": "internal"
+    },
+    {
+      "path": "fixtures/cases.json",
+      "sha256": "fad7c392bba8371f45eed44fa4de398fbf2be44fdde5601201425b92046678c9",
+      "evidence": "SYNTHETIC",
+      "contract_status": "internal"
+    },
+    {
+      "path": "schemas/input.json",
+      "sha256": "c7cb22559257b63e33ed7ece9f823e1b6d1255e6e9bd64aaa8cbd83e398f318d",
+      "evidence": "INTERNAL_SCHEMA",
+      "contract_status": "internal"
+    },
+    {
+      "path": "schemas/output.json",
+      "sha256": "51842bdadc9f9b331e36fddc50c1cbd1516cc0033bc00e3e87ff381a6325b1fa",
+      "evidence": "INTERNAL_SCHEMA",
+      "contract_status": "internal"
+    }
+  ]
+}

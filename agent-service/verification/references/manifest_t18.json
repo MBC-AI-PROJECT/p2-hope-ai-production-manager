@@ -1,0 +1,14 @@
+{
+  "version": "STEP04.1",
+  "kind": "SYNTHETIC_NOT_LIVE",
+  "files": [
+    {
+      "path": "fixtures/t18_closure.json",
+      "sha256": "52b8a488f823904c6fcf5b94f3f90cd4673c826fac97fcba3875213283145460"
+    },
+    {
+      "path": "references/equipment_t18.json",
+      "sha256": "8da2983bb576abedbe8a139f7519f515cf39edb04f1b4acf601641f85afdab9d"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "diagnostic_status",
+    "verification_target",
+    "execution_enabled",
+    "approval_request_eligibility",
+    "backend_validation",
+    "human_approval",
+    "gates",
+    "coverage",
+    "provenance",
+    "call_ledger",
+    "diagnostics",
+    "recommended_actions",
+    "handoff_requests",
+    "blocking_reasons",
+    "verification_checks",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "verification-0.1"
+    },
+    "diagnostic_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REVIEW_REQUIRED",
+        "NOT_TESTED"
+      ]
+    },
+    "verification_target": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_enabled": {
+      "type": "boolean",
+      "const": false
+    },
+    "approval_request_eligibility": {
+      "type": "string",
+      "enum": [
+        "ELIGIBLE",
+        "INELIGIBLE",
+        "UNKNOWN"
+      ]
+    },
+    "backend_validation": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "response"
+      ]
+    },
+    "human_approval": {
+      "type": "object",
+      "required": [
+        "status",
+        "binding_status",
+        "source_kind"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "document_validation",
+        "approval_request_eligibility",
+        "human_approval",
+        "execution_precheck",
+        "revalidation"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "required_checks",
+        "performed_checks",
+        "missing_checks"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "mode",
+        "backend_commit",
+        "response_rule_version",
+        "runtime_rule_version_verified"
+      ]
+    },
+    "call_ledger": {
+      "type": "object",
+      "required": [
+        "attempted_calls",
+        "blocked_calls",
+        "replayed_calls",
+        "mock_calls",
+        "actual_external_calls",
+        "approval_requests",
+        "approval_decisions",
+        "business_executions"
+      ]
+    },
+    "diagnostics": {
+      "type": "array"
+    },
+    "recommended_actions": {
+      "type": "array"
+    },
+    "handoff_requests": {
+      "type": "array"
+    },
+    "blocking_reasons": {
+      "type": "array"
+    },
+    "verification_checks": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array"
+    }
+  }
+}

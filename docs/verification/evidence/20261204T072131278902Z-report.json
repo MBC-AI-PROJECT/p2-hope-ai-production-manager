@@ -1,0 +1,653 @@
+{
+  "timestamp_utc": "20261204T072131278902Z",
+  "mode": "MOCK/SYNTHETIC",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "qa_status": "PASS",
+  "tests": 39,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "denied_external_attempts": [],
+  "observed_external_calls": 0,
+  "approval_decisions": 0,
+  "business_executions": 0,
+  "source_immutable": true,
+  "source_sha256": {
+    "agent-service\\verification\\__init__.py": "68b8c1061b7fcfcee932dcca608fe552542a816be0554e26e3dd6be50272758b",
+    "agent-service\\verification\\contracts.py": "7d37ce9bb0661c37c7532821070235fb80d157cc160140ffe30de3d2c52edc7d",
+    "agent-service\\verification\\explanations.py": "fb5b8dbb0c4a38ec7b90f381a6ea9fbcc91704098c3b1f4012a718dcdcc200fc",
+    "agent-service\\verification\\fixtures\\cases.json": "fad7c392bba8371f45eed44fa4de398fbf2be44fdde5601201425b92046678c9",
+    "agent-service\\verification\\mock_adapter.py": "3a5002f8f04daebac2e64eb9df2fd7ca78e4b0f9fae188a2c30e9facca54b7e9",
+    "agent-service\\verification\\pins.py": "8d724bfd2f1b0df8af4e938be9766636683bd1be54b09821164c1d8d4eaa29b6",
+    "agent-service\\verification\\references\\invoice-workflow-expected.json": "be030423c4391c908c43f66f686a05cebd809fdad889f0e34ec9fdc3ae6e0d2f",
+    "agent-service\\verification\\references\\manifest.json": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+    "agent-service\\verification\\references\\openapi-v0.13-candidate.json": "3671afcaf8bcd818d7d6f969d1b34bc5041d72e99dc0edf13f98a747d762820b",
+    "agent-service\\verification\\references\\registry.json": "ff72a7dbef1971090f578e7ae9f7c01da4adf764020c9bfd9952df9f141d9f72",
+    "agent-service\\verification\\references.py": "40b1d8315c9138058f0d5316da10958a11fbfb8f39b68004e62e93d3cf68622d",
+    "agent-service\\verification\\runtime.py": "a624236ba65b0f7d9d9c4607ce0cf1530210f74caf08bb80c95a749a06f5aba3",
+    "agent-service\\verification\\schemas\\input.json": "c7cb22559257b63e33ed7ece9f823e1b6d1255e6e9bd64aaa8cbd83e398f318d",
+    "agent-service\\verification\\schemas\\output.json": "51842bdadc9f9b331e36fddc50c1cbd1516cc0033bc00e3e87ff381a6325b1fa"
+  },
+  "demo_checks": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true
+  },
+  "demos": [
+    {
+      "demo": "A",
+      "implementation_status": "IMPLEMENTED",
+      "result": {
+        "schema_version": "verification-0.1",
+        "diagnostic_status": "PASS",
+        "verification_target": "ESTIMATE",
+        "execution_enabled": false,
+        "backend_validation": {
+          "outcome": "MOCK_RESPONSE",
+          "http_status": 200,
+          "response": {
+            "data": {
+              "validation_id": "VAL-SYNTHETIC-001",
+              "result": "passed",
+              "errors": []
+            },
+            "meta": {
+              "request_id": "req_synthetic_001",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "human_approval": {
+          "status": "ABSENT",
+          "binding_status": "NOT_APPLICABLE",
+          "source_kind": "SYNTHETIC"
+        },
+        "approval_request_eligibility": "ELIGIBLE",
+        "gates": {
+          "document_validation": "PASS",
+          "approval_request_eligibility": "ELIGIBLE",
+          "human_approval": "NOT_REQUESTED",
+          "execution_precheck": "BLOCKED",
+          "revalidation": "NOT_REQUIRED_FOR_FIXED_FIXTURE"
+        },
+        "diagnostics": [],
+        "recommended_actions": [],
+        "handoff_requests": [],
+        "blocking_reasons": [
+          "LIVE_EXECUTION_DISABLED",
+          "HUMAN_APPROVAL_REQUIRED"
+        ],
+        "verification_checks": [
+          {
+            "check_id": "schema",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "document_binding",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "evidence",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "response_binding",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "backend_integrity",
+            "performed": true,
+            "authority": "mock_backend_attestation",
+            "result": "PASS"
+          }
+        ],
+        "coverage": {
+          "required_checks": [
+            "schema",
+            "document_binding",
+            "evidence",
+            "response_binding",
+            "backend_integrity"
+          ],
+          "performed_checks": [
+            "schema",
+            "document_binding",
+            "evidence",
+            "response_binding",
+            "backend_integrity"
+          ],
+          "missing_checks": []
+        },
+        "provenance": {
+          "mode": "MOCK/SYNTHETIC",
+          "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+          "source_rule_version": "p2-document-validation-v1",
+          "source_rule_version_ref": "backend/api/document_checks.py:16@17b7b321f34accadadea7c224f43067bd6352c89",
+          "response_rule_version": null,
+          "runtime_rule_version_verified": false,
+          "contract_status": "candidate",
+          "response_binding_source": "pinned_fixture_manifest_sidecar",
+          "fixture_key": "estimate",
+          "manifest_sha256": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+          "input_sha256": "9c6db912bc98748a540a6b742e7f11886c2a152b83d74e524c12799d190c2d21",
+          "request_context": {
+            "project_id": "PRJ-VER-001",
+            "document_id": "DOC-ESTIMATE-001",
+            "body": {
+              "expected_target_version": 1,
+              "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          },
+          "validation_binding_mode": "CURRENT_VALIDATION"
+        },
+        "limitations": [
+          "No live validation, authorization, approval or execution.",
+          "Package pins are integrity controls, not signatures against code modification.",
+          "Single-process memory only. Financial engines are not implemented."
+        ],
+        "call_ledger": {
+          "attempted_calls": 1,
+          "blocked_calls": 0,
+          "replayed_calls": 0,
+          "mock_calls": 1,
+          "actual_external_calls": 0,
+          "approval_requests": 0,
+          "approval_decisions": 0,
+          "business_executions": 0
+        }
+      }
+    },
+    {
+      "demo": "B",
+      "implementation_status": "IMPLEMENTED",
+      "result": {
+        "schema_version": "verification-0.1",
+        "diagnostic_status": "FAIL",
+        "verification_target": "ESTIMATE",
+        "execution_enabled": false,
+        "backend_validation": {
+          "outcome": "MOCK_RESPONSE",
+          "http_status": 200,
+          "response": {
+            "data": {
+              "validation_id": "VAL-SYNTHETIC-001",
+              "result": "failed",
+              "errors": [
+                {
+                  "code": "estimate_calculation_mismatch"
+                }
+              ]
+            },
+            "meta": {
+              "request_id": "req_synthetic_001",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "human_approval": {
+          "status": "UNKNOWN",
+          "binding_status": "UNKNOWN",
+          "source_kind": "SYNTHETIC"
+        },
+        "approval_request_eligibility": "INELIGIBLE",
+        "gates": {
+          "document_validation": "FAIL",
+          "approval_request_eligibility": "INELIGIBLE",
+          "human_approval": "NOT_REQUESTED",
+          "execution_precheck": "BLOCKED",
+          "revalidation": "UNKNOWN"
+        },
+        "diagnostics": [
+          {
+            "code": "VER_BACKEND_VALIDATION_FAILED",
+            "backend_code": "estimate_calculation_mismatch",
+            "severity": "error",
+            "description": "\ud569\uc131 Backend \uac80\uc99d\uc774 \uc5c5\ubb34 \uc2e4\ud328\ub97c \ubc18\ud658\ud588\uc2b5\ub2c8\ub2e4.",
+            "field_path": null,
+            "responsible_role": "Estimator"
+          }
+        ],
+        "recommended_actions": [
+          {
+            "action_type": "REVIEW_RECOMMENDATION",
+            "responsible_role": "Estimator",
+            "code": "VER_BACKEND_VALIDATION_FAILED",
+            "description": "\uc6d0\ubcf8 \uc624\ub958 code\uc5d0 \ud574\ub2f9\ud558\ub294 \ubb38\uc11c\ub97c \uc218\uc815\ud558\ub3c4\ub85d PM\uc5d0 \uad8c\uace0\ud558\uc138\uc694."
+          }
+        ],
+        "handoff_requests": [
+          {
+            "action_type": "REVIEW_RECOMMENDATION",
+            "responsible_role": "Estimator",
+            "code": "VER_BACKEND_VALIDATION_FAILED",
+            "description": "\uc6d0\ubcf8 \uc624\ub958 code\uc5d0 \ud574\ub2f9\ud558\ub294 \ubb38\uc11c\ub97c \uc218\uc815\ud558\ub3c4\ub85d PM\uc5d0 \uad8c\uace0\ud558\uc138\uc694.",
+            "recipient": "PM Orchestrator",
+            "dispatch": false
+          }
+        ],
+        "blocking_reasons": [
+          "LIVE_EXECUTION_DISABLED",
+          "VER_BACKEND_VALIDATION_FAILED"
+        ],
+        "verification_checks": [
+          {
+            "check_id": "schema",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "document_binding",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "evidence",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "response_binding",
+            "performed": false,
+            "authority": "local_diagnostic",
+            "result": "NOT_TESTED"
+          },
+          {
+            "check_id": "backend_integrity",
+            "performed": false,
+            "authority": "mock_backend_attestation",
+            "result": "NOT_TESTED"
+          }
+        ],
+        "coverage": {
+          "required_checks": [
+            "schema",
+            "document_binding",
+            "evidence",
+            "response_binding",
+            "backend_integrity"
+          ],
+          "performed_checks": [
+            "schema",
+            "document_binding",
+            "evidence"
+          ],
+          "missing_checks": [
+            "response_binding",
+            "backend_integrity"
+          ]
+        },
+        "provenance": {
+          "mode": "MOCK/SYNTHETIC",
+          "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+          "source_rule_version": "p2-document-validation-v1",
+          "source_rule_version_ref": "backend/api/document_checks.py:16@17b7b321f34accadadea7c224f43067bd6352c89",
+          "response_rule_version": null,
+          "runtime_rule_version_verified": false,
+          "contract_status": "candidate",
+          "response_binding_source": null,
+          "fixture_key": "estimate_failed",
+          "manifest_sha256": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+          "input_sha256": "9c6db912bc98748a540a6b742e7f11886c2a152b83d74e524c12799d190c2d21",
+          "request_context": {
+            "project_id": "PRJ-VER-001",
+            "document_id": "DOC-ESTIMATE-001",
+            "body": {
+              "expected_target_version": 1,
+              "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "limitations": [
+          "No live validation, authorization, approval or execution.",
+          "Package pins are integrity controls, not signatures against code modification.",
+          "Single-process memory only. Financial engines are not implemented."
+        ],
+        "call_ledger": {
+          "attempted_calls": 1,
+          "blocked_calls": 0,
+          "replayed_calls": 0,
+          "mock_calls": 1,
+          "actual_external_calls": 0,
+          "approval_requests": 0,
+          "approval_decisions": 0,
+          "business_executions": 0
+        }
+      }
+    },
+    {
+      "demo": "C",
+      "implementation_status": "IMPLEMENTED",
+      "result": {
+        "schema_version": "verification-0.1",
+        "diagnostic_status": "FAIL",
+        "verification_target": "EMAIL",
+        "execution_enabled": false,
+        "backend_validation": {
+          "outcome": "MOCK_RESPONSE",
+          "http_status": 200,
+          "response": {
+            "data": {
+              "validation_id": "VAL-SYNTHETIC-001",
+              "result": "passed",
+              "errors": []
+            },
+            "meta": {
+              "request_id": "req_synthetic_001",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "human_approval": {
+          "status": "UNKNOWN",
+          "binding_status": "INVALID_BINDING",
+          "source_kind": "SYNTHETIC"
+        },
+        "approval_request_eligibility": "INELIGIBLE",
+        "gates": {
+          "document_validation": "PASS",
+          "approval_request_eligibility": "INELIGIBLE",
+          "human_approval": "NOT_REQUESTED",
+          "execution_precheck": "BLOCKED",
+          "revalidation": "NOT_REQUIRED_FOR_FIXED_FIXTURE"
+        },
+        "diagnostics": [
+          {
+            "code": "VER_APPROVAL_BINDING",
+            "backend_code": null,
+            "severity": "error",
+            "description": "\uc0ac\ub78c \uc2b9\uc778 \ucc38\uc870\uac00 \ud604\uc7ac \ubb38\uc11c\uc640 \uc77c\uce58\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
+            "field_path": null,
+            "responsible_role": "Human"
+          }
+        ],
+        "recommended_actions": [
+          {
+            "action_type": "REVIEW_RECOMMENDATION",
+            "responsible_role": "Human",
+            "code": "VER_APPROVAL_BINDING",
+            "description": "\ubcc0\uacbd \ubc94\uc704\uc758 \uc7ac\uac80\uc99d\uacfc \uc0ac\ub78c \uac80\ud1a0\ub97c \uc694\uccad\ud558\uc138\uc694."
+          }
+        ],
+        "handoff_requests": [
+          {
+            "action_type": "REVIEW_RECOMMENDATION",
+            "responsible_role": "Human",
+            "code": "VER_APPROVAL_BINDING",
+            "description": "\ubcc0\uacbd \ubc94\uc704\uc758 \uc7ac\uac80\uc99d\uacfc \uc0ac\ub78c \uac80\ud1a0\ub97c \uc694\uccad\ud558\uc138\uc694.",
+            "recipient": "PM Orchestrator",
+            "dispatch": false
+          }
+        ],
+        "blocking_reasons": [
+          "LIVE_EXECUTION_DISABLED",
+          "VER_APPROVAL_BINDING"
+        ],
+        "verification_checks": [
+          {
+            "check_id": "schema",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "document_binding",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "evidence",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "response_binding",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "backend_integrity",
+            "performed": true,
+            "authority": "mock_backend_attestation",
+            "result": "PASS"
+          }
+        ],
+        "coverage": {
+          "required_checks": [
+            "schema",
+            "document_binding",
+            "evidence",
+            "response_binding",
+            "backend_integrity"
+          ],
+          "performed_checks": [
+            "schema",
+            "document_binding",
+            "evidence",
+            "response_binding",
+            "backend_integrity"
+          ],
+          "missing_checks": []
+        },
+        "provenance": {
+          "mode": "MOCK/SYNTHETIC",
+          "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+          "source_rule_version": "p2-document-validation-v1",
+          "source_rule_version_ref": "backend/api/document_checks.py:16@17b7b321f34accadadea7c224f43067bd6352c89",
+          "response_rule_version": null,
+          "runtime_rule_version_verified": false,
+          "contract_status": "candidate",
+          "response_binding_source": "pinned_fixture_manifest_sidecar",
+          "fixture_key": "old_approval",
+          "manifest_sha256": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+          "input_sha256": "87b615ec0d2353a09143ba06cbf4a5b173e417ba332d061873884cd7b4b32d05",
+          "request_context": {
+            "project_id": "PRJ-VER-001",
+            "document_id": "DOC-EMAIL-001",
+            "body": {
+              "expected_target_version": 1,
+              "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "validation_binding_mode": "CURRENT_VALIDATION"
+        },
+        "limitations": [
+          "No live validation, authorization, approval or execution.",
+          "Package pins are integrity controls, not signatures against code modification.",
+          "Single-process memory only. Financial engines are not implemented."
+        ],
+        "call_ledger": {
+          "attempted_calls": 1,
+          "blocked_calls": 0,
+          "replayed_calls": 0,
+          "mock_calls": 1,
+          "actual_external_calls": 0,
+          "approval_requests": 0,
+          "approval_decisions": 0,
+          "business_executions": 0
+        }
+      }
+    },
+    {
+      "demo": "D",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "actual_result": "NOT_TESTED",
+      "mode": "MOCK/SYNTHETIC",
+      "actual_external_calls": 0,
+      "execution_enabled": false
+    },
+    {
+      "demo": "E",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "actual_result": "NOT_TESTED",
+      "mode": "MOCK/SYNTHETIC",
+      "actual_external_calls": 0,
+      "execution_enabled": false
+    },
+    {
+      "demo": "F",
+      "implementation_status": "IMPLEMENTED",
+      "result": {
+        "schema_version": "verification-0.1",
+        "diagnostic_status": "REVIEW_REQUIRED",
+        "verification_target": "EMAIL",
+        "execution_enabled": false,
+        "backend_validation": {
+          "outcome": "UNKNOWN",
+          "response": null
+        },
+        "human_approval": {
+          "status": "UNKNOWN",
+          "binding_status": "UNKNOWN",
+          "source_kind": "SYNTHETIC"
+        },
+        "approval_request_eligibility": "UNKNOWN",
+        "gates": {
+          "document_validation": "REVIEW_REQUIRED",
+          "approval_request_eligibility": "UNKNOWN",
+          "human_approval": "NOT_REQUESTED",
+          "execution_precheck": "BLOCKED",
+          "revalidation": "UNKNOWN"
+        },
+        "diagnostics": [
+          {
+            "code": "VER_OUTCOME_UNKNOWN",
+            "backend_code": null,
+            "severity": "review",
+            "description": "Timeout\uc73c\ub85c \uc694\uccad \uacb0\uacfc\ub97c \uc54c \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+            "field_path": null,
+            "responsible_role": "Backend"
+          }
+        ],
+        "recommended_actions": [
+          {
+            "action_type": "REVIEW_RECOMMENDATION",
+            "responsible_role": "Backend",
+            "code": "VER_OUTCOME_UNKNOWN",
+            "description": "\uae30\uc874 \uc694\uccad \uacb0\uacfc\ub97c \ud655\uc778\ud558\uae30 \uc804 \uc0c8 key\ub85c \uc7ac\uc2e4\ud589\ud558\uc9c0 \ub9c8\uc138\uc694."
+          }
+        ],
+        "handoff_requests": [
+          {
+            "action_type": "REVIEW_RECOMMENDATION",
+            "responsible_role": "Backend",
+            "code": "VER_OUTCOME_UNKNOWN",
+            "description": "\uae30\uc874 \uc694\uccad \uacb0\uacfc\ub97c \ud655\uc778\ud558\uae30 \uc804 \uc0c8 key\ub85c \uc7ac\uc2e4\ud589\ud558\uc9c0 \ub9c8\uc138\uc694.",
+            "recipient": "PM Orchestrator",
+            "dispatch": false
+          }
+        ],
+        "blocking_reasons": [
+          "LIVE_EXECUTION_DISABLED",
+          "VER_OUTCOME_UNKNOWN"
+        ],
+        "verification_checks": [
+          {
+            "check_id": "schema",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "document_binding",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "evidence",
+            "performed": true,
+            "authority": "local_diagnostic",
+            "result": "PASS"
+          },
+          {
+            "check_id": "response_binding",
+            "performed": false,
+            "authority": "local_diagnostic",
+            "result": "NOT_TESTED"
+          },
+          {
+            "check_id": "backend_integrity",
+            "performed": false,
+            "authority": "mock_backend_attestation",
+            "result": "NOT_TESTED"
+          }
+        ],
+        "coverage": {
+          "required_checks": [
+            "schema",
+            "document_binding",
+            "evidence",
+            "response_binding",
+            "backend_integrity"
+          ],
+          "performed_checks": [
+            "schema",
+            "document_binding",
+            "evidence"
+          ],
+          "missing_checks": [
+            "response_binding",
+            "backend_integrity"
+          ]
+        },
+        "provenance": {
+          "mode": "MOCK/SYNTHETIC",
+          "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+          "source_rule_version": "p2-document-validation-v1",
+          "source_rule_version_ref": "backend/api/document_checks.py:16@17b7b321f34accadadea7c224f43067bd6352c89",
+          "response_rule_version": null,
+          "runtime_rule_version_verified": false,
+          "contract_status": "candidate",
+          "response_binding_source": null,
+          "fixture_key": "timeout",
+          "manifest_sha256": "84dec9cdb627e83455d4de5bf1c558549b0139a28a726a060d7b59c1a2a01082",
+          "input_sha256": "87b615ec0d2353a09143ba06cbf4a5b173e417ba332d061873884cd7b4b32d05",
+          "request_context": {
+            "project_id": "PRJ-VER-001",
+            "document_id": "DOC-EMAIL-001",
+            "body": {
+              "expected_target_version": 1,
+              "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        },
+        "limitations": [
+          "No live validation, authorization, approval or execution.",
+          "Package pins are integrity controls, not signatures against code modification.",
+          "Single-process memory only. Financial engines are not implemented."
+        ],
+        "call_ledger": {
+          "attempted_calls": 1,
+          "blocked_calls": 0,
+          "replayed_calls": 0,
+          "mock_calls": 1,
+          "actual_external_calls": 0,
+          "approval_requests": 0,
+          "approval_decisions": 0,
+          "business_executions": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Python audit hooks cover socket/subprocess/sqlite/system events; not an OS sandbox.",
+    "Test scenarios remain synthetic, not Backend validation evidence."
+  ]
+}
