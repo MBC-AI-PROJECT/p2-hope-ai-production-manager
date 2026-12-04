@@ -1,0 +1,215 @@
+{
+  "parent": "b3f12d563e0ae42c1b557f9f3dc489a1574f4a82",
+  "branch": "feature/ai-producer-agent",
+  "selected_paths": [
+    "agent-service/PRODUCER_INDEPENDENT_ENV_VALIDATION_20261204.md",
+    "agent-service/evidence/independent-env-20261204/before-hashes.json",
+    "agent-service/evidence/independent-env-20261204/environment.json",
+    "agent-service/evidence/independent-env-20261204/execution.txt",
+    "agent-service/evidence/independent-env-20261204/install-final.txt",
+    "agent-service/evidence/independent-env-20261204/install-report.json",
+    "agent-service/evidence/independent-env-20261204/install-retry.txt",
+    "agent-service/evidence/independent-env-20261204/install.txt",
+    "agent-service/evidence/independent-env-20261204/local-artifacts.json",
+    "agent-service/evidence/independent-env-20261204/pip-check.txt",
+    "agent-service/evidence/independent-env-20261204/prepare.py",
+    "agent-service/evidence/independent-env-20261204/report.json",
+    "agent-service/evidence/independent-env-20261204/validate.py",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P00-BASE.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P01-NORMAL.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P02-MISSING.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P03-NO-EVIDENCE.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P04-SCHEDULE.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P05-BUDGET.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/P06-RISK.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/report.json",
+    "agent-service/evidence/producer-plan-20261204T091919725137+0900/unittest.txt"
+  ],
+  "excluded_paths": [
+    "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+    "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+    "agent-service/evidence/final-review-20261203/completed/final-state.json",
+    "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+    "agent-service/evidence/final-review-20261203/sitecustomize.py.txt"
+  ],
+  "inventory": [
+    {
+      "path": "agent-service/PRODUCER_INDEPENDENT_ENV_VALIDATION_20261204.md",
+      "bytes": 7082,
+      "sha256": "29cc5ae743b6e21b0e7f3bbf49895cb034fa23150f98a2236fab303130b1e725",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/before-hashes.json",
+      "bytes": 6916,
+      "sha256": "4e5f2590d4a8c9ffbf51036cfc22f495665efa0aee6ec20a46ccf02991008386",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/environment.json",
+      "bytes": 2796,
+      "sha256": "d34bbe9dfb439f100a4bb791b327f6497cdd637a41111e00d5b9ac6fe8b4c95b",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/execution.txt",
+      "bytes": 315,
+      "sha256": "33ae290c5b77403a7d3e8fdcb1f2af519649b65280ae0d30e617d723f5a39a1f",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-final.txt",
+      "bytes": 3574,
+      "sha256": "0e10ad78282c087e3b02eed9cb3f962c42f998930adc0fc44f9308da86fd3e5b",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-report.json",
+      "bytes": 112552,
+      "sha256": "bf6c734a69467bca5ca97e35866060283337bbe58e9e8ec53fd75ea80094b2ac",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-retry.txt",
+      "bytes": 3020,
+      "sha256": "32cf5ddcfc9aaa99162f31b80e955fae150968989c5b2ad32b7066fd057d68fd",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install.txt",
+      "bytes": 5510,
+      "sha256": "1aad205b920e77497fddbee32d7236a428daba8066b9ecfe62d5e2d7e898068c",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/local-artifacts.json",
+      "bytes": 8660,
+      "sha256": "aeaf1e9f24730096cf625c4f3910befe7f61e587f8ab0f2336a16df7a3ea681e",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/pip-check.txt",
+      "bytes": 31,
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/prepare.py",
+      "bytes": 2203,
+      "sha256": "6f73d1e58cfe44aa4c8e7914850e4832ab5ba1e95a93bc14450a59da8b6b92bf",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/report.json",
+      "bytes": 7214,
+      "sha256": "6b6cf8aa66ef5135588a28b2e8f2359c1a85a82f94232c241ce819f340ae2662",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/validate.py",
+      "bytes": 3170,
+      "sha256": "fb2e58003f6e139713a61306b094215762e476e6b634a194ddde824df4c6e3db",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P00-BASE.json",
+      "bytes": 18317,
+      "sha256": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P01-NORMAL.json",
+      "bytes": 172095,
+      "sha256": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P02-MISSING.json",
+      "bytes": 15013,
+      "sha256": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P03-NO-EVIDENCE.json",
+      "bytes": 13897,
+      "sha256": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P04-SCHEDULE.json",
+      "bytes": 19300,
+      "sha256": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P05-BUDGET.json",
+      "bytes": 173785,
+      "sha256": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P06-RISK.json",
+      "bytes": 18456,
+      "sha256": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/report.json",
+      "bytes": 19637,
+      "sha256": "9b7324d8558fe0f9bac14c56feb410dc1259bf916380e7981b97e91379817ecd",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/unittest.txt",
+      "bytes": 5284,
+      "sha256": "de5aeda9386a1e5277bd0c86014b84f14b6be904489105252e43fdb6f3342ff5",
+      "include": true
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+      "bytes": 16630,
+      "sha256": "c291a325e2b8522ac10d47445c93226bf6e548d7ab96468cac0cfaac4d05a95f",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+      "bytes": 17326,
+      "sha256": "050e14830a7f2532b5df2b094067fc807323d713a574e882952ca2af24329c38",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "bytes": 7272,
+      "sha256": "b15faafa5dcf3f352ae059bcd9260f7c2897968cf6fbef3be3888e898800c11a",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "bytes": 1108,
+      "sha256": "b46b980d08287ccf35b60271dcba81d6f726618f359819c87e996ccc39f5438f",
+      "include": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "bytes": 1139,
+      "sha256": "a684331602dfa38c20b7206876bb56cab004184c6e0df4571e03715b35cd8e85",
+      "include": false
+    }
+  ],
+  "security_findings": [],
+  "reviewed_placeholders": [
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-report.json",
+      "rule": "credential_url",
+      "line": 173,
+      "reason": "httpx2 public package description: user/pass at example.org; documentation placeholder, not runtime credential"
+    }
+  ],
+  "security_limitations": "Pattern scan and manual content review; not universal proof of absence of secrets. Local execution paths retained as provenance; no credential values.",
+  "baseline_50_unchanged": true,
+  "checkpoint_47_byte_match": true,
+  "exclusions_reason": "Two cache stdout copies duplicate structured local-artifacts.json (one is intermediate). Prior three exclusions retained. No files deleted.",
+  "tests": "Existing Day04 42 PASS; not rerun in Step02",
+  "venv": "Ignored; not staged",
+  "helper_limitations": "prepare.py/validate.py are historical local evidence helpers; depend on local cache and excluded Day03 artifacts. Not portable clean-clone bootstrap scripts. Use reproduction guide and verify_producer_plan.py."
+}

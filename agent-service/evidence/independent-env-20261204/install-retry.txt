@@ -1,0 +1,14 @@
+Looking in links: agent-service/.venv/wheelhouse
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\jsonschema-4.25.1-py3-none-any.whl (from -r agent-service/requirements-producer.txt (line 4))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\referencing-0.37.0-py3-none-any.whl (from -r agent-service/requirements-producer.txt (line 5))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\httpx2-2.17.0-py3-none-any.whl (from -r agent-service/requirements-producer.txt (line 6))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\attrs-26.1.0-py3-none-any.whl (from jsonschema==4.25.1->-r agent-service/requirements-producer.txt (line 4))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\jsonschema_specifications-2025.9.1-py3-none-any.whl (from jsonschema==4.25.1->-r agent-service/requirements-producer.txt (line 4))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\rpds_py-2026.9.1-cp312-cp312-win_amd64.whl (from jsonschema==4.25.1->-r agent-service/requirements-producer.txt (line 4))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\typing_extensions-4.16.0-py3-none-any.whl (from referencing==0.37.0->-r agent-service/requirements-producer.txt (line 5))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\anyio-4.16.0-py3-none-any.whl (from httpx2==2.17.0->-r agent-service/requirements-producer.txt (line 6))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\httpcore2-2.17.0-py3-none-any.whl (from httpx2==2.17.0->-r agent-service/requirements-producer.txt (line 6))
+Processing c:\workspace\mbc ai 데이터 저널리즘 projects\프로젝트. 2_ai_production_manager\06_producer_agent\agent-service\.venv\wheelhouse\idna-3.20-py3-none-any.whl (from httpx2==2.17.0->-r agent-service/requirements-producer.txt (line 6))
+INFO: pip is looking at multiple versions of httpx2 to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement truststore>=0.10; sys_platform != "emscripten" (from httpx2) (from versions: none)
+ERROR: No matching distribution found for truststore>=0.10; sys_platform != "emscripten"
