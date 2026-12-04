@@ -1,0 +1,35 @@
+feat(producer): add persistent live experiment safety gates
+
+CHANGES:
+- Added persistent one-time experiment approval consumption.
+- Blocked approval reuse across processes.
+- Added persistent request and budget reservation ledgers.
+- Preserved reservations after timeout and uncertain billing.
+- Added concurrent execution and reservation safeguards.
+- Added batch-level timeout and deadline enforcement.
+- Required protected approval storage before live HTTP dispatch.
+- Preserved mock-only backend execution boundaries.
+- Added 45 safety validation tests.
+- Preserved original schemas, fixtures and historical evidence.
+- Added technical documentation and Drive handover records.
+
+TEST RESULTS:
+- New Safety Gate tests: 45 PASS
+- Live Preparation regression: 49 PASS
+- Runtime regression: 41 PASS
+- Mapper regression: 42 PASS
+- Hardening regression: 33 PASS
+- Distinct verified tests: 210
+- Final boundary rerun: 94 PASS
+- Prior regression linked by unchanged hashes: 116 PASS
+- Paid model requests: 0
+- STEP09 reused test evidence without rerunning tests.
+
+LIMITATIONS:
+- Actual Windows protected storage provisioning: NOT_TESTED
+- Live LLM execution: NOT_TESTED
+- Provider API acceptance: NOT_TESTED
+- Human evaluation: NOT_TESTED
+- Actual Backend and RAG integration: NOT_TESTED
+- Local budget reservations do not guarantee provider billing limits.
+- Shared team integration: REVIEW_REQUIRED

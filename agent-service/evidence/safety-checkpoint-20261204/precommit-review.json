@@ -1,0 +1,382 @@
+{
+  "baseline_head": "44e02c4cddef9c0d2c0e92f68bb99808276d006f",
+  "branch": "feature/ai-producer-agent",
+  "baseline_files": 308,
+  "unchanged": 305,
+  "changed": [
+    "agent-service/producer_live_adapter.py",
+    "agent-service/producer_live_experiment.py",
+    "agent-service/producer_live_runtime.py"
+  ],
+  "manifest_hash_checks": 37,
+  "security": {
+    "patterns": 6,
+    "hits": [],
+    "scope": "selected text files; not full security audit"
+  },
+  "selected": [
+    {
+      "path": "agent-service/P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+      "sha256": "b38f857cb0330f079f1547a266ebdb21e45343f073925bbcec73b8858be38d14"
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.4.md",
+      "sha256": "f7cb25227731e7fb7f9fc6135315f59448ef61a5a36cbb25e3386a2d1e066db9"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_SAFETY_PLAN_20261204.md",
+      "sha256": "749f2d25879c27c6b530eefeaa138c4021f946cf83f72287a2e59f14acdb3bc4"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/before.json",
+      "sha256": "5539d46fcff61935772800fba55f882d7e8ef4f2eb6796f897e695feb92ff110"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/regression_hardening.txt",
+      "sha256": "985fdf214c751db2c501a43451cea6daca939784739f4af5769434b1adb2f22c"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/regression_mapper.txt",
+      "sha256": "c4b1b983f4bf3798b42f8a964db9ea9dc554d804f86807fe0f9fe2e42c8ead79"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/regression_runtime.txt",
+      "sha256": "5c78027e4d4f66ce2e73b0f749a268702f42ae7f7041dc214eb96d042ccfe96c"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/report.json",
+      "sha256": "f1e55e7dc901fbb74267f0922bfaaa8f1cf6f0935353caa7d6883150b7e8e41d"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/baseline-source/producer_live_adapter.py.v03.txt",
+      "sha256": "6309521a3360e99262d810f6e0c0f5aa97b0861cce77932b06e53bd847a41844"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/baseline-source/producer_live_experiment.py.v03.txt",
+      "sha256": "eb428790ef5bdceec635f47474c726edcbcdd2e1e6754041a705438e669c7512"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/baseline-source/producer_live_runtime.py.v03.txt",
+      "sha256": "74bd067123b8b6e7dd374bbbea8159f46cd01f752f05804b8eba327ad57879c4"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/implementation.diff",
+      "sha256": "6ab64e74176a2b3dcb58c95b15e93248add70e80d3827e1ed177545dddb312cc"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/new_safety.txt",
+      "sha256": "9c3bc92295909534998239eff68ef18805f173fad246f202e4ea00ef04076f1c"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/regression_preparation.txt",
+      "sha256": "bc21def31507fe3c9d9ee1966f6861f56188aee6c1f202cc4834783779b7da5b"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161748937700+0900/report.json",
+      "sha256": "c71a212649393c0388df4f877a276fc37cdc88f4089aad58f3150f924da08ca6"
+    },
+    {
+      "path": "agent-service/producer_live_safety.py",
+      "sha256": "d7aee7e5aacda2c79463206b8bc7a4c200121e51bb04dc821e292f9a7387e119"
+    },
+    {
+      "path": "agent-service/tests/test_producer_live_safety.py",
+      "sha256": "1666432a6b82576258dcce592f3b3f0319577f60c96cfa07bfbafe282ebeaa4c"
+    },
+    {
+      "path": "agent-service/verify_producer_live_safety.py",
+      "sha256": "eb64d183f5b42b26fe0261db3ced08fb804cce0d00c66e716e0a0bb019516919"
+    },
+    {
+      "path": "agent-service/producer_live_adapter.py",
+      "sha256": "e1b515763b7c68ff53609153b197ad8e5eae6122e3de6555b7bd2017f157d788"
+    },
+    {
+      "path": "agent-service/producer_live_experiment.py",
+      "sha256": "1259217a693b617ee330b19d532a1b721b62b5b4f50be0507dedda8fe41e96d8"
+    },
+    {
+      "path": "agent-service/producer_live_runtime.py",
+      "sha256": "5f9adececdbf767d893b1c055c75bcc81779d216c4b4c09bb06f32b626442d31"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_SAFETY_MANIFEST_20261204.json",
+      "sha256": "8a955261efa046c841522c09e61312c41c70659cad630f1cc2e495700698c6cd"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_SAFETY_DRIVE_RECEIPT_20261204.json",
+      "sha256": "f74aea8aaa4c0858b5886549e66241e90fffead4745aa9850af502e376f12502"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP09_PREFLIGHT_20261204.md",
+      "sha256": "7c716fb0e1673822fe8a615277929bf99f1f0b61923ffddbd29711b8e6164a0f"
+    },
+    {
+      "path": "agent-service/evidence/safety-checkpoint-20261204/storage-readonly.json",
+      "sha256": "fddb52fbdba847bf5ece0ce8e3496a0140a8a6b24520211194b27df9087b14fe"
+    },
+    {
+      "path": "agent-service/evidence/safety-checkpoint-20261204/preflight.json",
+      "sha256": "8d4cdb3bceafcc2e89d9d69609486846e10e11a1a740bc4ec11e14c47b513453"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.2.md",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_SAFETY_EVIDENCE_20261204.zip",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_CHECKPOINT_MANIFEST_20261204.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_DRIVE_RECEIPT_20261204.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_GITHUB_CHECKPOINT_20261204_v0.1.md",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_IMPLEMENTATION_HANDOVER_20261204_v0.2.md",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PUSH_COMPLETION_20261204_v0.1.md",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PUSH_COMPLETION_RECEIPT_20261204.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP07_DRIVE_RECEIPT_20261204.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/PRODUCER_STEP07_HANDOVER_20261204.md",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/checkpoint-result.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/prepare.stdout.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/push.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/push.stdout.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/remote-ref.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/selected-final.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/selected-initial.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/staged-audit.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-checkpoint-20261204/staged-numstat.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/expanded-first.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/expanded-second.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-2.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-2.stdout.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-3.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-3.stdout.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new.stdout.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/first.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/red.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/regression.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/regression.stdout.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/upload-assets.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary-2.stderr.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary-2.stdout.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary.stderr.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final-boundary.stdout.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final.stderr.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/final.stdout.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/first.stderr.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/first.stdout.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/live-safety-20261204/upload-assets.json",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152000261831+0900/new-tests.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152000261831+0900/report.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152103973305+0900/new-tests.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152103973305+0900/report.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/approval-bindings-disabled.json",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/baseline-source/producer_live_adapter.py.v03.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/baseline-source/producer_live_experiment.py.v03.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/baseline-source/producer_live_runtime.py.v03.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/implementation.diff",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/new_safety.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161428301838+0900/regression_preparation.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161719955418+0900/new_safety.txt",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-live-safety-20261204T161719955418+0900/report.json",
+      "reason": "Duplicate/intermediate evidence preserved locally; not staged"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/mapper-run.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/mapper-run.stdout.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/ABD.stderr.txt",
+      "reason": "Prior untracked preserved"
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/ABD.stdout.txt",
+      "reason": "Prior untracked preserved"
+    }
+  ],
+  "tests_rerun": false
+}

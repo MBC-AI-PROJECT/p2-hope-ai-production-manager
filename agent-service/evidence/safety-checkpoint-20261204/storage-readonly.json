@@ -1,0 +1,34 @@
+﻿{
+    "date":  "2026-12-04",
+    "path":  "C:\\Users\\EZ\\AppData\\Local\\TEAM_HOPE\\ProducerLiveSafety",
+    "exists":  false,
+    "ancestor_checks":  [
+                            {
+                                "path":  "C:\\Users\\EZ\\AppData\\Local",
+                                "reparse":  false,
+                                "link_type":  null
+                            },
+                            {
+                                "path":  "C:\\Users\\EZ\\AppData",
+                                "reparse":  false,
+                                "link_type":  null
+                            },
+                            {
+                                "path":  "C:\\Users\\EZ",
+                                "reparse":  false,
+                                "link_type":  null
+                            },
+                            {
+                                "path":  "C:\\Users",
+                                "reparse":  false,
+                                "link_type":  null
+                            },
+                            {
+                                "path":  "C:\\",
+                                "reparse":  false,
+                                "link_type":  null
+                            }
+                        ],
+    "acl_status":  "NOT_APPLICABLE_DIRECTORY_MISSING",
+    "storage_changed":  false
+}

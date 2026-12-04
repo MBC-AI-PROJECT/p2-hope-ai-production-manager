@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-04",
+  "status": "SAVED_AND_VERIFIED",
+  "files_count": 5,
+  "checks": [
+    "name",
+    "parent",
+    "size",
+    "MD5",
+    "SHA256"
+  ],
+  "files": [
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+      "name": "P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+      "size": 13262,
+      "sha256": "b38f857cb0330f079f1547a266ebdb21e45343f073925bbcec73b8858be38d14",
+      "md5": "196bf9ad4a931dcab66dc385806764e8",
+      "folder": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "uploadName": "P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+      "remote": {
+        "id": "13WjReuFuWezx4tLAduBrHY63XyQD1kal",
+        "title": "P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+        "mime_type": null,
+        "size": "13262",
+        "url": "https://docs.google.com/document/d/13WjReuFuWezx4tLAduBrHY63XyQD1kal/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "196bf9ad4a931dcab66dc385806764e8",
+        "sha256_checksum": "b38f857cb0330f079f1547a266ebdb21e45343f073925bbcec73b8858be38d14"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\PRODUCER_DEVELOPMENT_LOG_20261204_v0.4.md",
+      "name": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.4.md",
+      "size": 2615,
+      "sha256": "f7cb25227731e7fb7f9fc6135315f59448ef61a5a36cbb25e3386a2d1e066db9",
+      "md5": "1e96aa0ef78c8915f73e76ca8f531b9d",
+      "folder": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+      "uploadName": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.4.md",
+      "remote": {
+        "id": "1YNNetk5o2_2fy2Zqhmv6AulKp5GsfYyn",
+        "title": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.4.md",
+        "mime_type": null,
+        "size": "2615",
+        "url": "https://docs.google.com/document/d/1YNNetk5o2_2fy2Zqhmv6AulKp5GsfYyn/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "1e96aa0ef78c8915f73e76ca8f531b9d",
+        "sha256_checksum": "f7cb25227731e7fb7f9fc6135315f59448ef61a5a36cbb25e3386a2d1e066db9"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\report.json",
+      "name": "report.json",
+      "size": 34570,
+      "sha256": "c71a212649393c0388df4f877a276fc37cdc88f4089aad58f3150f924da08ca6",
+      "md5": "bac9a2f683370cea18884fdcf6781f17",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_SAFETY_REPORT_20261204.json",
+      "remote": {
+        "id": "12vqWi53nB2M_fBQPFOreXVKotmxfH2O0",
+        "title": "PRODUCER_LIVE_SAFETY_REPORT_20261204.json",
+        "mime_type": null,
+        "size": "34570",
+        "url": "https://drive.google.com/file/d/12vqWi53nB2M_fBQPFOreXVKotmxfH2O0/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/12vqWi53nB2M_fBQPFOreXVKotmxfH2O0/view?usp=drivesdk",
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "bac9a2f683370cea18884fdcf6781f17",
+        "sha256_checksum": "c71a212649393c0388df4f877a276fc37cdc88f4089aad58f3150f924da08ca6"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\PRODUCER_LIVE_SAFETY_MANIFEST_20261204.json",
+      "name": "PRODUCER_LIVE_SAFETY_MANIFEST_20261204.json",
+      "size": 10738,
+      "sha256": "8a955261efa046c841522c09e61312c41c70659cad630f1cc2e495700698c6cd",
+      "md5": "177a7978085132f7f4833f2dcfc16e55",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_SAFETY_MANIFEST_20261204.json",
+      "remote": {
+        "id": "1ChnoDfDvj9tb7568wuYDhXNwwT0kOQqq",
+        "title": "PRODUCER_LIVE_SAFETY_MANIFEST_20261204.json",
+        "mime_type": null,
+        "size": "10738",
+        "url": "https://drive.google.com/file/d/1ChnoDfDvj9tb7568wuYDhXNwwT0kOQqq/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/1ChnoDfDvj9tb7568wuYDhXNwwT0kOQqq/view?usp=drivesdk",
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "177a7978085132f7f4833f2dcfc16e55",
+        "sha256_checksum": "8a955261efa046c841522c09e61312c41c70659cad630f1cc2e495700698c6cd"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\PRODUCER_LIVE_SAFETY_EVIDENCE_20261204.zip",
+      "name": "PRODUCER_LIVE_SAFETY_EVIDENCE_20261204.zip",
+      "size": 74376,
+      "sha256": "2357deb4d95f60eb44ab8e848a3efb6dcb42fe15971c4d209dfd9b19d1353719",
+      "md5": "1b8b2e9649f6965bc8e39f907f5fb2ce",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_SAFETY_EVIDENCE_20261204.zip",
+      "remote": {
+        "id": "1-3HFGeFkJHCUDj8R2I5jFNyvcDioAPlo",
+        "title": "PRODUCER_LIVE_SAFETY_EVIDENCE_20261204.zip",
+        "mime_type": null,
+        "size": "74376",
+        "url": "https://drive.google.com/file/d/1-3HFGeFkJHCUDj8R2I5jFNyvcDioAPlo/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/1-3HFGeFkJHCUDj8R2I5jFNyvcDioAPlo/view?usp=drivesdk",
+        "file_or_folder": null,
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "1b8b2e9649f6965bc8e39f907f5fb2ce",
+        "sha256_checksum": "2357deb4d95f60eb44ab8e848a3efb6dcb42fe15971c4d209dfd9b19d1353719"
+      },
+      "verification": "PASS"
+    }
+  ],
+  "head": "44e02c4cddef9c0d2c0e92f68bb99808276d006f",
+  "new_tests": 45,
+  "regression_tests": 165,
+  "paid_requests": 0,
+  "actual_approvals_and_ledgers_shared": false
+}

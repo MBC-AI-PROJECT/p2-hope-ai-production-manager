@@ -1,0 +1,38 @@
+test_audit_deadline_before_dispatch (test_producer_runtime_v02.HardeningTests.test_audit_deadline_before_dispatch) ... ok
+test_audit_denied_and_no_secret (test_producer_runtime_v02.HardeningTests.test_audit_denied_and_no_secret) ... ok
+test_audit_dispatched_error (test_producer_runtime_v02.HardeningTests.test_audit_dispatched_error) ... ok
+test_audit_success_and_counters (test_producer_runtime_v02.HardeningTests.test_audit_success_and_counters) ... ok
+test_confirmed_fatal_risk (test_producer_runtime_v02.HardeningTests.test_confirmed_fatal_risk) ... ok
+test_conflicted_creative_information (test_producer_runtime_v02.HardeningTests.test_conflicted_creative_information) ... ok
+test_conflicting_safety (test_producer_runtime_v02.HardeningTests.test_conflicting_safety) ... ok
+test_delegation_cannot_claim_customer_confirmation (test_producer_runtime_v02.HardeningTests.test_delegation_cannot_claim_customer_confirmation) ... ok
+test_delegation_marked_proposal (test_producer_runtime_v02.HardeningTests.test_delegation_marked_proposal) ... ok
+test_delegation_without_source_rejected (test_producer_runtime_v02.HardeningTests.test_delegation_without_source_rejected) ... ok
+test_explicit_no_reference (test_producer_runtime_v02.HardeningTests.test_explicit_no_reference) ... ok
+test_host_request_scope_mismatch (test_producer_runtime_v02.HardeningTests.test_host_request_scope_mismatch) ... ok
+test_many_days (test_producer_runtime_v02.HardeningTests.test_many_days) ... ok
+test_missing_permission (test_producer_runtime_v02.HardeningTests.test_missing_permission) ... ok
+test_negated_danger_is_not_approval (test_producer_runtime_v02.HardeningTests.test_negated_danger_is_not_approval) ... ok
+test_new_electrical_risk (test_producer_runtime_v02.HardeningTests.test_new_electrical_risk) ... ok
+test_nonconsecutive_days (test_producer_runtime_v02.HardeningTests.test_nonconsecutive_days) ... ok
+test_one_day (test_producer_runtime_v02.HardeningTests.test_one_day) ... ok
+test_original_P06 (test_producer_runtime_v02.HardeningTests.test_original_P06) ... ok
+test_other_project_principal (test_producer_runtime_v02.HardeningTests.test_other_project_principal) ... ok
+test_preparation_overlaps_shoot (test_producer_runtime_v02.HardeningTests.test_preparation_overlaps_shoot) ... ok
+test_production_task_outside_shoot_days (test_producer_runtime_v02.HardeningTests.test_production_task_outside_shoot_days) ... ok
+test_rag_disabled_direct_request_denied (test_producer_runtime_v02.HardeningTests.test_rag_disabled_direct_request_denied) ... ok
+test_rag_disabled_missing_still_missing (test_producer_runtime_v02.HardeningTests.test_rag_disabled_missing_still_missing) ... ok
+test_rag_disabled_not_exposed (test_producer_runtime_v02.HardeningTests.test_rag_disabled_not_exposed) ... ok
+test_rag_disabled_stops_as_review (test_producer_runtime_v02.HardeningTests.test_rag_disabled_stops_as_review) ... ok
+test_safe_conditions_claim_is_not_approval (test_producer_runtime_v02.HardeningTests.test_safe_conditions_claim_is_not_approval) ... ok
+test_shooting_duplicate_date (test_producer_runtime_v02.HardeningTests.test_shooting_duplicate_date) ... ok
+test_shooting_missing_day (test_producer_runtime_v02.HardeningTests.test_shooting_missing_day) ... ok
+test_tool_before_authorization (test_producer_runtime_v02.HardeningTests.test_tool_before_authorization) ... ok
+test_two_days (test_producer_runtime_v02.HardeningTests.test_two_days) ... ok
+test_uncertain_safety (test_producer_runtime_v02.HardeningTests.test_uncertain_safety) ... ok
+test_unknown_creative_information (test_producer_runtime_v02.HardeningTests.test_unknown_creative_information) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 29.751s
+
+OK

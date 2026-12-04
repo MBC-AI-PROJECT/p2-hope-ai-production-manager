@@ -146,7 +146,7 @@ class HTTPTransport:
 
 
 class ProducerModelAdapter:
-    def __init__(self,*,provider,transport,limits=None,budget=None,approval=None):
+    def __init__(self,*,provider,transport,limits=None,budget=None,approval=None,safety_gate=None):
         require(provider in MODELS,'MODEL_NOT_ALLOWED')
         require(type(transport) in (StubTransport,HTTPTransport),'TRANSPORT_NOT_ALLOWED')
         self.provider=provider;self.model=MODELS[provider];self.transport=transport
@@ -155,12 +155,20 @@ class ProducerModelAdapter:
         self.request_count=0;self.reserved=Decimal(0);self.usage=[];self.history=[];self.pending=[]
         self.seen=set();self.consumed=0;self.context_prefix=None;self.finished=False;self.busy=False;self.input=None
         self.initial_messages=None;self.message_prefix=[]
+        self.safety_gate=safety_gate;self.safety_request=None
 
     def admit(self,inp):
         require(self.input is None,'ADAPTER_ALREADY_ADMITTED')
         if self.kind=='live':self.approval.check(self.provider,inp,self.limits,self.budget)
         self.input=deepcopy(inp)
-        if self.kind=='live':self.transport._gate=lambda:self.approval.check(self.provider,self.input,self.limits,self.budget)
+        if self.kind=='live':self.transport._gate=self._http_gate
+
+    def _http_gate(self):
+        from producer_live_safety import SafetyGate
+        self.approval.check(self.provider,self.input,self.limits,self.budget)
+        require(type(self.safety_gate) is SafetyGate and not self.safety_gate.test_only and self.safety_request is not None,'PERSISTENT_GATE_REQUIRED')
+        self.safety_gate.check_adapter(self.provider,self.input,self.limits,self.budget)
+        self.safety_gate.verify_dispatch(self.safety_request)
 
     def _conversation(self,context,tools):
         prefix={k:v for k,v in context.items() if k!='messages'}
@@ -206,17 +214,27 @@ class ProducerModelAdapter:
         try:return await self._complete(context,tools,max_output_tokens)
         except BaseException as exc:
             self.finished=True
+            if self.safety_gate is not None:self.safety_gate.halted=True
             # Once a request was dispatched, retain all reservations and stop batch.
             if self.request_count:self.budget.halted=True
             if isinstance(exc,(asyncio.CancelledError,KeyboardInterrupt,SystemExit)):raise
-            if isinstance(exc,LiveError):raise
-            if isinstance(exc,asyncio.TimeoutError):raise LiveError('MODEL_TIMEOUT') from None
+            from producer_live_safety import SafetyError
+            if isinstance(exc,(LiveError,SafetyError)):raise
+            if isinstance(exc,asyncio.TimeoutError):
+                if self.safety_gate is not None:self.safety_gate.remaining()
+                raise LiveError('MODEL_TIMEOUT') from None
             raise LiveError('MODEL_RESPONSE_OR_TRANSPORT_ERROR') from None
         finally:self.busy=False
 
     async def _complete(self,context,tools,tokens):
         require(not self.finished and not self.budget.halted,'ADAPTER_FINISHED')
         if self.kind=='live':self.approval.check(self.provider,self.input,self.limits,self.budget)
+        if self.kind=='live':
+            from producer_live_safety import SafetyGate
+            require(type(self.safety_gate) is SafetyGate and not self.safety_gate.test_only,'PERSISTENT_GATE_REQUIRED')
+        case_key=None
+        if self.safety_gate is not None:
+            case_key=self.safety_gate.check_adapter(self.provider,self.input,self.limits,self.budget)
         require(self.request_count<self.limits.max_model_calls,'MODEL_LIMIT')
         require(type(tokens) is int and 0<tokens<=self.limits.max_output_tokens,'OUTPUT_TOKEN_LIMIT')
         names=[t['name'] for t in tools];require(len(names)==len(set(names)) and set(names)<=ALLOWED,'TOOL_NOT_ALLOWED')
@@ -226,8 +244,14 @@ class ProducerModelAdapter:
         require(bound<=self.limits.max_input_tokens,'INPUT_TOKEN_LIMIT')
         price_in,price_out=PRICES[self.provider];reservation=Decimal(bound)*price_in+Decimal(tokens)*price_out
         require(self.reserved+reservation<=Decimal(self.limits.case_usd),'CASE_BUDGET_LIMIT')
-        self.budget.reserve(reservation);self.reserved+=reservation;self.request_count+=1
-        raw=await asyncio.wait_for(self.transport.send(self.provider,payload,self.limits.request_timeout),self.limits.request_timeout)
+        self.budget.reserve(reservation);self.reserved+=reservation
+        timeout=self.limits.request_timeout
+        if self.safety_gate is not None:
+            self.safety_request=self.safety_gate.reserve(case_key,reservation)
+            self.safety_gate.dispatch(self.safety_request)
+            timeout=min(timeout,self.safety_gate.remaining())
+        self.request_count+=1
+        raw=await asyncio.wait_for(self.transport.send(self.provider,payload,timeout),timeout)
         require(isinstance(raw,dict) and len(encode(raw).encode())<=2097152,'MODEL_RESPONSE_INVALID')
         if self.provider=='openai':
             u=raw.get('usage');require(isinstance(u,dict),'USAGE_UNAVAILABLE')
@@ -244,6 +268,7 @@ class ProducerModelAdapter:
         cost=Decimal(inp)*price_in+Decimal(out)*price_out
         self.usage.append(dict(input_tokens=inp,output_tokens=out,reasoning_tokens=reason,estimated_usd=str(cost),reserved_usd=str(reservation)))
         self.budget.actual+=cost
+        if self.safety_gate is not None:self.safety_gate.record_usage(self.safety_request,self.usage[-1])
         require(inp<=bound and out<=tokens and cost<=reservation,'USAGE_BOUND_EXCEEDED')
         calls=[];texts=[]
         if self.provider=='openai':
