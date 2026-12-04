@@ -33,6 +33,10 @@ ERRORS = {
 
 
 WRITE_ERRORS = {
+    "ALLOCATION_CONFLICT": "The payment allocation conflicts with the available amount or an existing allocation.",
+    "PAYMENT_NOT_CONFIRMED": "The payment must be confirmed before allocation.",
+    "PAYMENT_SNAPSHOT_STALE": "Confirmed payments changed after this invoice version was created.",
+    "CLOSE_CONDITIONS_NOT_MET": "The project settlement is not ready for closure.",
     "DUPLICATE_PAYMENT": "This payment reference is already registered.",
     "OVERPAYMENT": "Confirming this payment would exceed the contract total.",
     "CUSTOMER_ACCEPTANCE_REQUIRED": "An explicit customer acceptance without unresolved conditions is required.",

@@ -21,10 +21,15 @@ def invalid(reason):
 
 
 def locked_document(db, key):
-    project = db.scalar(select(D.c.project_id).where(D.c.id == key))
-    if project is None:
+    identity = db.execute(select(D.c.project_id, D.c.target_type).where(D.c.id == key)).one_or_none()
+    if identity is None:
         raise ApiError(404)
+    project, kind = identity
     require_project(db, project, update=True)
+    if kind == "INVOICE":
+        from backend.api.invoice_service import lock_invoice_contract
+
+        lock_invoice_contract(db, key, project)
     row = db.execute(select(D).where(D.c.id == key, D.c.project_id == project)
                      .with_for_update()).mappings().one_or_none()
     if row is None:
@@ -53,13 +58,32 @@ def require_current_pass(db, document, validation_id):
         raise invalid("current_passed_validation_required")
     errors = checks.document_errors(db, document)
     if errors:
+        if document["target_type"] == "INVOICE" and errors[0]["code"] == "payment_snapshot_stale":
+            raise ApiError(409, code="PAYMENT_SNAPSHOT_STALE")
         raise invalid(errors[0]["code"])
+
+
+def verify_invoice_approval_stage(db, document):
+    if document["target_type"] == "INVOICE":
+        from backend.api.invoice_service import lock_invoice_contract
+
+        _, project = lock_invoice_contract(db, document["id"], document["project_id"])
+        if project["status"] != "invoicing":
+            raise ApiError(409, "project_not_invoicing", code="INVALID_TRANSITION")
 
 
 def validate(db, actor, trace, payload, key):
     document = locked_document(db, key)
     match_request(document, payload)
     require_state(document, (*REQUEST_STATES, "approved"))
+    if document["target_type"] == "INVOICE":
+        from backend.api import invoice_service
+
+        approved = invoice_service.approved_approval(db, document)
+        if approved is not None:
+            contract, _ = invoice_service.lock_invoice_contract(db, key, document["project_id"])
+            invoice_service.require_approved_invoice(db, document, contract, approved)
+            return ValidationResult(validation_id=approved["validation_id"], result="passed", errors=[])
     errors = checks.document_errors(db, document)
     result = "failed" if errors else "passed"
     validation_id = "VAL-" + uuid4().hex
@@ -77,6 +101,7 @@ def validate(db, actor, trace, payload, key):
 def request_approval(db, actor, trace, payload, key):
     document = locked_document(db, payload.document_version_id)
     require_state(document, REQUEST_STATES)
+    verify_invoice_approval_stage(db, document)
     exists = select(A.c.id).where(A.c.document_version_id == document["id"],
                                  A.c.approval_status.in_(("pending", "approved"))).exists()
     if db.scalar(select(exists)):
@@ -99,6 +124,7 @@ def decide(db, actor, trace, payload, key):
     document = locked_document(db, document_id)
     match_request(document, payload)
     require_state(document, REQUEST_STATES)
+    verify_invoice_approval_stage(db, document)
     pending = db.execute(select(A).where(A.c.id == key, A.c.document_version_id == document_id)
                          .with_for_update()).mappings().one_or_none()
     if pending is None:

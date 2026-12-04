@@ -104,7 +104,7 @@ def test_allowed_transition_uses_audit_and_single_update(monkeypatch, start, tar
     ("awaiting_client", "confirmed", 1, None, "INVALID_TRANSITION"),
     ("confirmed", "in_production", 1, "active_contract_required", "INVALID_TRANSITION"),
     ("in_production", "delivered", 1, "active_contract_required", "INVALID_TRANSITION"),
-    ("awaiting_payment", "closed", 1, None, "INVALID_TRANSITION"),
+    ("awaiting_payment", "closed", 1, "active_contract_required", "INVALID_TRANSITION"),
     ("closed", "planning", 1, None, "INVALID_TRANSITION"),
     ("cancelled", "inquiry", 1, None, "INVALID_TRANSITION"),
     ("inquiry", "planning", MAX_DB_INT, "project_revision_limit", "INVALID_TRANSITION"),

@@ -483,17 +483,76 @@ def fulfillment_examples():
                 delivery_events=delivery_events, transitions=CANDIDATE_FULFILLMENT_TRANSITIONS)
 
 
+CANDIDATE_SETTLEMENT_TRANSITIONS = [
+    {"from": "delivered", "to": "invoicing", "requires": "billable delivery and current ready draft"},
+    {"from": "invoicing", "to": "awaiting_payment", "requires": "latest invoice with linked human approval"},
+    {"from": "awaiting_payment", "to": "closed", "requires": "approved invoice, accepted delivery, zero balance and no known blockers"},
+]
+
+
+def invoice_examples():
+    from backend.api.core import WRITE_ERRORS
+    from backend.api import invoice_schemas as invoices, invoice_service
+
+    at = datetime(2026, 12, 4, 4, tzinfo=UTC)
+    contract = dict(id="CONTRACT-EXAMPLE", currency="KRW", total_krw=1936000)
+    deposit = dict(payment_id="PAY-DEPOSIT-EXAMPLE", amount_krw=500000, currency="KRW", kind="deposit",
+        reference="SYNTH-DEPOSIT", evidence_id="SRC-DEPOSIT", revision=2, confirmed_by="OPERATOR-EXAMPLE",
+        confirmed_at=at.isoformat())
+    extra = dict(deposit, payment_id="PAY-PARTIAL-EXAMPLE", amount_krw=100000,
+                 kind="balance", reference="SYNTH-PARTIAL", evidence_id="SRC-PARTIAL")
+    create = invoices.CreateInvoice(contract_id=contract["id"], kind="final")
+    revise = invoices.ReviseInvoice(expected_target_version=1, reason="A new partial payment was confirmed")
+    allocation = invoices.AllocatePayment(payment_id=deposit["payment_id"], amount_krw=500000)
+    meta = read.Meta(request_id="req_example")
+    examples = {}
+    for op, path, body, version, snapshot in (
+        ("B30", "/invoices", create, 1, [deposit]),
+        ("B33", "/invoices/DOC-INVOICE-1/versions", revise, 2, [deposit, extra]),
+    ):
+        identity = dict(project_id="PRJ-003", target_type="INVOICE", target_id="INVOICE-EXAMPLE",
+                        target_version=version)
+        fields = invoice_service.invoice_payload(contract, snapshot)
+        data = invoices.InvoiceCreated(document_version_id=f"DOC-INVOICE-{version}", status="draft",
+            materialization_status="ready", created_at=at, content_hash=invoice_service.invoice_hash(identity, fields),
+            **identity, **fields)
+        examples[op] = dict(method="POST", path="/api/v1" + path, status=201, request=body.model_dump(mode="json"),
+                            response=read.Success(data=data, meta=meta).model_dump(mode="json"))
+    examples["B34"] = dict(method="POST", path="/api/v1/invoices/DOC-INVOICE-2/payment-allocations", status=201,
+        request=allocation.model_dump(mode="json"),
+        response=read.Success(data=invoices.PaymentAllocated(allocation_id="ALLOC-EXAMPLE"), meta=meta)
+        .model_dump(mode="json"))
+    errors = {}
+    for name, status, code, reason in (
+        ("duplicate_final_invoice", 409, "DUPLICATE_RESOURCE", "final_invoice_already_exists"),
+        ("stale_invoice", 409, "STALE_VERSION", None),
+        ("payment_snapshot_changed", 409, "PAYMENT_SNAPSHOT_STALE", None),
+        ("unapproved_invoice", 409, "REVIEW_REQUIRED", "approved_invoice_required"),
+        ("unconfirmed_payment", 409, "PAYMENT_NOT_CONFIRMED", None),
+        ("allocation_exceeds_amount", 409, "ALLOCATION_CONFLICT", "allocation_exceeds_available_amount"),
+        ("pending_payment", 409, "CLOSE_CONDITIONS_NOT_MET", "pending_payment_exists"),
+        ("closed_project", 409, "INVALID_TRANSITION", "project_closed"),
+    ):
+        error = read.ErrorDetail(code=code, message=WRITE_ERRORS.get(code, ERRORS[status][1]),
+                                 details={"reason": reason} if reason else {})
+        errors[name] = dict(status=status, response=read.Failure(
+            error=error, request_id=meta.request_id).model_dump(mode="json"))
+    return dict(evidence="EXPECTED", contract_status="candidate", examples=examples, errors=errors,
+                transitions=CANDIDATE_SETTLEMENT_TRANSITIONS)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.12-candidate",
+    candidate = dict(openapi, **{"x-handoff-version": "0.13-candidate",
                                  "x-candidate-b29-offer-transitions": CANDIDATE_OFFER_TRANSITIONS,
-                                 "x-candidate-b29-fulfillment-transitions": CANDIDATE_FULFILLMENT_TRANSITIONS})
+                                 "x-candidate-b29-fulfillment-transitions": CANDIDATE_FULFILLMENT_TRANSITIONS,
+                                 "x-candidate-b29-settlement-transitions": CANDIDATE_SETTLEMENT_TRANSITIONS})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.12-candidate.json", candidate),
+                              ("openapi-v0.13-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
@@ -504,7 +563,8 @@ def main():
                               ("email-workflow-expected.json", email_workflow_examples()),
                               ("customer-workflow-expected.json", customer_workflow_examples()),
                               ("customer-workflow-v0.2-expected.json", customer_workflow_v2_examples()),
-                              ("fulfillment-expected.json", fulfillment_examples())):
+                              ("fulfillment-expected.json", fulfillment_examples()),
+                              ("invoice-workflow-expected.json", invoice_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

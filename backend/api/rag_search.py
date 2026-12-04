@@ -57,7 +57,7 @@ def verified_corpus(db):
 
 def search(db, actor, trace, payload, project_id):
     if payload.project_id is not None:
-        require_project(db, payload.project_id)
+        require_project(db, payload.project_id, allow_closed=True)
     try:
         corpus = verified_corpus(db)
         ranked = engine.rank(payload.query, corpus)

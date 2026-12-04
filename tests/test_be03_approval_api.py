@@ -100,9 +100,11 @@ def test_role_matrix_and_collisions(credentials, approver, monkeypatch):
         check(client.get(BASE + "/projects", headers=headers(credentials, "READ")), 403, "FORBIDDEN")
 
 
-@pytest.mark.parametrize("kind", ["INVOICE", "AUTOMATION_ACTION"])
-def test_unsupported_types_are_failed(kind):
-    assert document_checks.document_errors(None, {"target_type": kind}) == [{"code":"unsupported_document_type"}]
+@pytest.mark.parametrize(("kind", "reason"), [
+    ("INVOICE", "invoice_document_binding_missing"), ("AUTOMATION_ACTION", "unsupported_document_type"),
+])
+def test_missing_binding_or_unsupported_type_fails(kind, reason):
+    assert document_checks.document_errors(None, {"target_type": kind}) == [{"code": reason}]
 
 
 def test_email_original_canonical_payload():
