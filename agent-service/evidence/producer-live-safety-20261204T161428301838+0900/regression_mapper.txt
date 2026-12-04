@@ -1,0 +1,47 @@
+test_can_submit_estimate_tampering_blocked (test_producer_plan_mapping.ProducerPlanTests.test_can_submit_estimate_tampering_blocked) ... ok
+test_external_schema_reference_never_resolves (test_producer_plan_mapping.ProducerPlanTests.test_external_schema_reference_never_resolves) ... ok
+test_future_existing_plan_version_is_not_assumed_zero (test_producer_plan_mapping.ProducerPlanTests.test_future_existing_plan_version_is_not_assumed_zero) ... ok
+test_group_a_P00 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P00) ... ok
+test_group_a_P01 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P01) ... ok
+test_group_a_P02 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P02) ... ok
+test_group_a_P03 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P03) ... ok
+test_group_a_P04 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P04) ... ok
+test_group_a_P05 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P05) ... ok
+test_group_a_P06 (test_producer_plan_mapping.ProducerPlanTests.test_group_a_P06) ... ok
+test_group_b_accepted_external_review (test_producer_plan_mapping.ProducerPlanTests.test_group_b_accepted_external_review) ... ok
+test_invalid_output_and_unknown_request_field (test_producer_plan_mapping.ProducerPlanTests.test_invalid_output_and_unknown_request_field) ... ok
+test_mapper_identity_mismatch (test_producer_plan_mapping.ProducerPlanTests.test_mapper_identity_mismatch) ... ok
+test_missing_latest_state_blocks_candidate (test_producer_plan_mapping.ProducerPlanTests.test_missing_latest_state_blocks_candidate) ... ok
+test_mock_promoted_to_backend_evidence_blocked (test_producer_plan_mapping.ProducerPlanTests.test_mock_promoted_to_backend_evidence_blocked) ... ok
+test_native_go_never_becomes_synthetic_candidate (test_producer_plan_mapping.ProducerPlanTests.test_native_go_never_becomes_synthetic_candidate) ... ok
+test_native_request_requires_original_source_ids (test_producer_plan_mapping.ProducerPlanTests.test_native_request_requires_original_source_ids) ... ok
+test_negative_go_without_stored_review (test_producer_plan_mapping.ProducerPlanTests.test_negative_go_without_stored_review) ... ok
+test_negative_hash_mismatch (test_producer_plan_mapping.ProducerPlanTests.test_negative_hash_mismatch) ... ok
+test_negative_input_stale (test_producer_plan_mapping.ProducerPlanTests.test_negative_input_stale) ... ok
+test_negative_latest_version_mismatch (test_producer_plan_mapping.ProducerPlanTests.test_negative_latest_version_mismatch) ... ok
+test_negative_missing_detail_hash (test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_detail_hash) ... ok
+test_negative_missing_review_id (test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_review_id) ... ok
+test_negative_no_review (test_producer_plan_mapping.ProducerPlanTests.test_negative_no_review) ... ok
+test_negative_option_absent (test_producer_plan_mapping.ProducerPlanTests.test_negative_option_absent) ... ok
+test_negative_other_project (test_producer_plan_mapping.ProducerPlanTests.test_negative_other_project) ... ok
+test_negative_plan_version_mismatch (test_producer_plan_mapping.ProducerPlanTests.test_negative_plan_version_mismatch) ... ok
+test_negative_receipt_plan_mismatch (test_producer_plan_mapping.ProducerPlanTests.test_negative_receipt_plan_mismatch) ... ok
+test_negative_rejected (test_producer_plan_mapping.ProducerPlanTests.test_negative_rejected) ... ok
+test_negative_revision_changed (test_producer_plan_mapping.ProducerPlanTests.test_negative_revision_changed) ... ok
+test_negative_snapshot_mismatch (test_producer_plan_mapping.ProducerPlanTests.test_negative_snapshot_mismatch) ... ok
+test_negative_tampered_saved_result (test_producer_plan_mapping.ProducerPlanTests.test_negative_tampered_saved_result) ... ok
+test_negative_unknown_review_project (test_producer_plan_mapping.ProducerPlanTests.test_negative_unknown_review_project) ... ok
+test_negative_unresolved_policy (test_producer_plan_mapping.ProducerPlanTests.test_negative_unresolved_policy) ... ok
+test_negative_wrong_review_link (test_producer_plan_mapping.ProducerPlanTests.test_negative_wrong_review_link) ... ok
+test_offline_boundary_denies_review_transition_estimate (test_producer_plan_mapping.ProducerPlanTests.test_offline_boundary_denies_review_transition_estimate) ... ok
+test_real_transport_rejected (test_producer_plan_mapping.ProducerPlanTests.test_real_transport_rejected) ... ok
+test_registry_substitution_blocked (test_producer_plan_mapping.ProducerPlanTests.test_registry_substitution_blocked) ... ok
+test_response_ids_are_extracted_not_hardcoded (test_producer_plan_mapping.ProducerPlanTests.test_response_ids_are_extracted_not_hardcoded) ... ok
+test_selected_option_missing_in_consistent_plan (test_producer_plan_mapping.ProducerPlanTests.test_selected_option_missing_in_consistent_plan) ... ok
+test_strict_revision_and_plan_version (test_producer_plan_mapping.ProducerPlanTests.test_strict_revision_and_plan_version) ... ok
+test_unresolved_cost_policy_in_consistent_plan (test_producer_plan_mapping.ProducerPlanTests.test_unresolved_cost_policy_in_consistent_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 3.816s
+
+OK

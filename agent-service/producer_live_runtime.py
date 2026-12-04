@@ -33,11 +33,14 @@ class ProducerPreparedRuntime(ProducerRuntime):
                           reserved_usd=str(self.model.reserved),live_model_quality='NOT_TESTED')
             return result
         except asyncio.CancelledError:
+            if self.model.safety_gate is not None:self.model.safety_gate.halted=True
             self.model.budget.halted=True;raise
         except Exception as exc:
+            if self.model.safety_gate is not None:self.model.safety_gate.halted=True
             if self.model.request_count:self.model.budget.halted=True
             code='TIME_LIMIT' if isinstance(exc,TimeoutError) else exc.code if isinstance(exc,AgentError) else 'VALIDATION_FAILED'
             return dict(status='FAIL',error=code,disposition='REVIEW_REQUIRED',can_submit_estimate=False,
-                tool_calls=deepcopy(self.tools.calls),tool_audit=deepcopy(self.tools.audit),tool_counts=self.tools.counts(),
+                tool_calls=deepcopy(getattr(self.tools,'calls',[])),tool_audit=deepcopy(getattr(self.tools,'audit',[])),
+                tool_counts=self.tools.counts() if type(self.tools) is ProducerMockTools else {},
                 model_calls=self.model_calls,provider_requests=self.model.request_count,usage=deepcopy(self.model.usage),
                 reserved_usd=str(self.model.reserved),elapsed_seconds=time.monotonic()-self.started,live_model_quality='NOT_TESTED')

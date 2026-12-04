@@ -7,6 +7,7 @@ import argparse
 import asyncio
 from dataclasses import asdict
 import json
+import uuid
 from pathlib import Path
 from agent_runtime import canonical_hash
 from communication_agent import unique_object
@@ -15,6 +16,7 @@ from producer_live_runtime import ProducerPreparedRuntime
 from producer_runtime import HostContext
 from producer_runtime_tools import ProducerMockTools
 from producer_live_cases import make_case
+from producer_live_safety import SafetyGate,experiment_scope,private_root,need,load_private_approval
 
 
 def binding(case,provider,limits,budget):
@@ -25,28 +27,43 @@ def binding(case,provider,limits,budget):
 
 async def main_async(args):
     limits=LiveLimits();budget=Budget(max_requests=10,max_usd='3.00');cases=[make_case(n) for n in args.cases]
+    seconds=getattr(args,'batch_seconds',240)
+    need(len(cases)<=2 and len({c['case_id'] for c in cases})==len(cases) and 0<seconds<=240,'SAFETY_CONFIG_INVALID')
+    scope=experiment_scope(args.provider,MODELS[args.provider],limits,budget,cases,seconds,PRICE_DATE)
     if args.mode=='prepare':
         return dict(status='PREPARED_NOT_EXECUTED',provider=args.provider,model=MODELS[args.provider],limits=asdict(limits),
                     budget=dict(max_requests=budget.max_requests,max_usd=str(budget.max_usd)),
                     bindings={c['case_id']:binding(c,args.provider,limits,budget) for c in cases},
+                    experiment_binding=dict(approved=False,experiment_id=str(uuid.uuid4()),scope_hash=canonical_hash(scope),expires_at='',operator_reference=''),
+                    experiment_scope=scope,batch_seconds=seconds,
                     live_generation='NOT_TESTED',account_availability='NOT_VERIFIED')
     if not args.approval_file:return dict(status='FAIL',error='LIVE_NOT_APPROVED',provider_requests=0)
-    approvals=json.loads(Path(args.approval_file).read_text(encoding='utf-8'),object_pairs_hook=unique_object)
+    approvals=load_private_approval(args.approval_file)
+    need(set(approvals)=={'experiment','cases'} and approvals['experiment'].get('approved') is True,'LIVE_NOT_APPROVED')
+    gate=SafetyGate(private_root(),approvals['experiment'],scope)
     # Validate whole batch before dispatching any request; missing approval never means consent.
     records=[];models=[]
     for c in cases:
-        approval=Approval(**approvals.get(c['case_id'],{}));approval.check(args.provider,c['input'],limits,budget)
-        models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval))
-    for c,model in zip(cases,models):
-        result=await ProducerPreparedRuntime(model,ProducerMockTools(c['input'],c['backend'])).run(c['input'],HostContext.from_input(c['input']))
-        records.append(dict(case_id=c['case_id'],result=result))
-        if result['status']!='PASS' or budget.halted:break
+        approval=Approval(**approvals['cases'].get(c['case_id'],{}));approval.check(args.provider,c['input'],limits,budget)
+        models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
+    try:
+        async with asyncio.timeout(gate.remaining()):
+            for c,model in zip(cases,models):
+                gate.check()
+                result=await ProducerPreparedRuntime(model,ProducerMockTools(c['input'],c['backend'])).run(c['input'],HostContext.from_input(c['input']))
+                records.append(dict(case_id=c['case_id'],result=result))
+                if result['status']!='PASS' or budget.halted:break
+                gate.check()
+    except TimeoutError:
+        budget.halted=True
+        return dict(status='FAIL',error='BATCH_TIMEOUT',records=records,provider_requests=budget.requests,reserved_usd=str(budget.reserved),human_scores=None)
     return dict(status='REVIEW_REQUIRED',records=records,provider_requests=budget.requests,reserved_usd=str(budget.reserved),estimated_usd=str(budget.actual),human_scores=None)
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['prepare','live'],default='prepare')
     parser.add_argument('--provider',choices=list(MODELS),default='openai');parser.add_argument('--cases',nargs='+',type=int,default=[1,3]);parser.add_argument('--approval-file')
+    parser.add_argument('--batch-seconds',type=float,default=240)
     args=parser.parse_args()
     try:
         result=asyncio.run(main_async(args))

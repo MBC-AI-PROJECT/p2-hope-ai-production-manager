@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-04",
+  "branch": "feature/ai-producer-agent",
+  "head": "44e02c4cddef9c0d2c0e92f68bb99808276d006f",
+  "remote_verified_sha": "44e02c4cddef9c0d2c0e92f68bb99808276d006f",
+  "remote_source": "GitHub connector GET git/ref/heads/feature/ai-producer-agent at STEP08 start",
+  "status": "OFFLINE_PASS_NOT_COMMITTED",
+  "files": [
+    {
+      "path": "agent-service\\P2_AI_Producer_Live_Safety_Gate_김형석_20261204_v0.1.md",
+      "sha256": "b38f857cb0330f079f1547a266ebdb21e45343f073925bbcec73b8858be38d14",
+      "bytes": 13262,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\PRODUCER_DEVELOPMENT_LOG_20261204_v0.4.md",
+      "sha256": "f7cb25227731e7fb7f9fc6135315f59448ef61a5a36cbb25e3386a2d1e066db9",
+      "bytes": 2615,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\PRODUCER_LIVE_SAFETY_PLAN_20261204.md",
+      "sha256": "749f2d25879c27c6b530eefeaa138c4021f946cf83f72287a2e59f14acdb3bc4",
+      "bytes": 1806,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\before.json",
+      "sha256": "5539d46fcff61935772800fba55f882d7e8ef4f2eb6796f897e695feb92ff110",
+      "bytes": 57953,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\final-boundary-2.stderr.txt",
+      "sha256": "9226b10859932955dccec8e8d37496b74cda8c44c3741cdcd0c569f0a49f93d4",
+      "bytes": 33128,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\final-boundary-2.stdout.txt",
+      "sha256": "9909369c806c5abf2abf9fe8ad294bbb1340d730e393d90471f73f30bf8cf1f6",
+      "bytes": 564,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\final-boundary.stderr.txt",
+      "sha256": "c888fe6c76d6b3b7950be95b9dacc262318dbcc24c6b6be0863d2dd3c6b6cde3",
+      "bytes": 4558,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\final-boundary.stdout.txt",
+      "sha256": "d3cabfd3e2e4780c6e0d26c8efb151c6499528940b59e9895fca405344cdf988",
+      "bytes": 564,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\final.stderr.txt",
+      "sha256": "39bb4eb2e2cbf5d77a657eed7bf2e6167a44e6c332759e77f0b2bb91690d4bff",
+      "bytes": 125820,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\final.stdout.txt",
+      "sha256": "a4d331f1d2bb125f3e777d4db6d0b70a2f401922083a08038d7c3a99f50cc470",
+      "bytes": 564,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\first.stderr.txt",
+      "sha256": "807667c16d74dd84dd9f37a8fbac805f0f6ed7921dfd28e20ab98031a0844c53",
+      "bytes": 8076,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\live-safety-20261204\\first.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\baseline-source\\producer_live_adapter.py.v03.txt",
+      "sha256": "6309521a3360e99262d810f6e0c0f5aa97b0861cce77932b06e53bd847a41844",
+      "bytes": 18440,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\baseline-source\\producer_live_experiment.py.v03.txt",
+      "sha256": "eb428790ef5bdceec635f47474c726edcbcdd2e1e6754041a705438e669c7512",
+      "bytes": 3454,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\baseline-source\\producer_live_runtime.py.v03.txt",
+      "sha256": "74bd067123b8b6e7dd374bbbea8159f46cd01f752f05804b8eba327ad57879c4",
+      "bytes": 2995,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\implementation.diff",
+      "sha256": "c5495ee3a65a9d4c8d457a17bcc573f1974da202d36639d763cf4b515851e7b6",
+      "bytes": 12247,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\new_safety.txt",
+      "sha256": "aadc5c4815aa4d106a080960b228e51da5bb77e37fc3e443b2961ad52c7a274e",
+      "bytes": 4696,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\regression_hardening.txt",
+      "sha256": "985fdf214c751db2c501a43451cea6daca939784739f4af5769434b1adb2f22c",
+      "bytes": 3784,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\regression_mapper.txt",
+      "sha256": "c4b1b983f4bf3798b42f8a964db9ea9dc554d804f86807fe0f9fe2e42c8ead79",
+      "bytes": 5284,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\regression_preparation.txt",
+      "sha256": "c8c517077a5fbc5eba58944136d917717d3d0d332f25b6bb0302b237eb93e1d0",
+      "bytes": 5835,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\regression_runtime.txt",
+      "sha256": "5c78027e4d4f66ce2e73b0f749a268702f42ae7f7041dc214eb96d042ccfe96c",
+      "bytes": 3918,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161428301838+0900\\report.json",
+      "sha256": "f1e55e7dc901fbb74267f0922bfaaa8f1cf6f0935353caa7d6883150b7e8e41d",
+      "bytes": 32435,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161719955418+0900\\new_safety.txt",
+      "sha256": "a23f23ab36ef58dccd8ed5f0f9d61fe2da7bda99bde648bd11deeef00e6a6ccd",
+      "bytes": 6415,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161719955418+0900\\report.json",
+      "sha256": "c71473492b4f566057636ad74cfa58b1a4c2ba5c38d533f89e7533c5ae5beb8f",
+      "bytes": 8251,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\baseline-source\\producer_live_adapter.py.v03.txt",
+      "sha256": "6309521a3360e99262d810f6e0c0f5aa97b0861cce77932b06e53bd847a41844",
+      "bytes": 18440,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\baseline-source\\producer_live_experiment.py.v03.txt",
+      "sha256": "eb428790ef5bdceec635f47474c726edcbcdd2e1e6754041a705438e669c7512",
+      "bytes": 3454,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\baseline-source\\producer_live_runtime.py.v03.txt",
+      "sha256": "74bd067123b8b6e7dd374bbbea8159f46cd01f752f05804b8eba327ad57879c4",
+      "bytes": 2995,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\implementation.diff",
+      "sha256": "6ab64e74176a2b3dcb58c95b15e93248add70e80d3827e1ed177545dddb312cc",
+      "bytes": 12422,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\new_safety.txt",
+      "sha256": "9c3bc92295909534998239eff68ef18805f173fad246f202e4ea00ef04076f1c",
+      "bytes": 5312,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\regression_preparation.txt",
+      "sha256": "bc21def31507fe3c9d9ee1966f6861f56188aee6c1f202cc4834783779b7da5b",
+      "bytes": 5835,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\report.json",
+      "sha256": "c71a212649393c0388df4f877a276fc37cdc88f4089aad58f3150f924da08ca6",
+      "bytes": 34570,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\producer_live_safety.py",
+      "sha256": "d7aee7e5aacda2c79463206b8bc7a4c200121e51bb04dc821e292f9a7387e119",
+      "bytes": 15008,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\tests\\test_producer_live_safety.py",
+      "sha256": "1666432a6b82576258dcce592f3b3f0319577f60c96cfa07bfbafe282ebeaa4c",
+      "bytes": 19852,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\verify_producer_live_safety.py",
+      "sha256": "eb64d183f5b42b26fe0261db3ced08fb804cce0d00c66e716e0a0bb019516919",
+      "bytes": 5637,
+      "change": "NEW"
+    },
+    {
+      "path": "agent-service\\producer_live_adapter.py",
+      "sha256": "e1b515763b7c68ff53609153b197ad8e5eae6122e3de6555b7bd2017f157d788",
+      "bytes": 19886,
+      "change": "MODIFIED"
+    },
+    {
+      "path": "agent-service\\producer_live_experiment.py",
+      "sha256": "1259217a693b617ee330b19d532a1b721b62b5b4f50be0507dedda8fe41e96d8",
+      "bytes": 4650,
+      "change": "MODIFIED"
+    },
+    {
+      "path": "agent-service\\producer_live_runtime.py",
+      "sha256": "5f9adececdbf767d893b1c055c75bcc81779d216c4b4c09bb06f32b626442d31",
+      "bytes": 3259,
+      "change": "MODIFIED"
+    }
+  ],
+  "preservation": {
+    "baseline": 308,
+    "unchanged": 305,
+    "modified": [
+      "agent-service/producer_live_adapter.py",
+      "agent-service/producer_live_experiment.py",
+      "agent-service/producer_live_runtime.py"
+    ],
+    "original_212_unchanged": true
+  },
+  "new_tests": 45,
+  "regression_tests": 165,
+  "final_report": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-live-safety-20261204T161748937700+0900\\report.json",
+  "security": {
+    "patterns": 6,
+    "scanned_files": 37,
+    "hits": 0,
+    "live_approval_or_ledger_included": false,
+    "test_store_residue": 0,
+    "scope": "Pattern scan, not complete security audit"
+  },
+  "limitations": [
+    "Live LLM/Backend/DB/RAG NOT_TESTED",
+    "Private live ACL setup NOT_TESTED",
+    "Single host local filesystem; no malicious-admin protection or billing guarantee"
+  ],
+  "exclusions": [
+    "Real approval/private runtime ledger/API keys: never created/read or shared",
+    "Ignored .venv/cache/temp helpers and synthetic transient test stores",
+    "Intermediate failed runs preserved locally, not treated as final PASS"
+  ],
+  "git_mutations": [],
+  "self_hash": "Stored separately in Drive receipt"
+}

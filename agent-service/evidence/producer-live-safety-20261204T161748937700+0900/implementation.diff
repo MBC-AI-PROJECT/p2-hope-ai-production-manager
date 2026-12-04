@@ -1,0 +1,181 @@
+diff --git a/agent-service/producer_live_adapter.py b/agent-service/producer_live_adapter.py
+index 986988f..bd65565 100644
+--- a/agent-service/producer_live_adapter.py
++++ b/agent-service/producer_live_adapter.py
+@@ -146,7 +146,7 @@ class HTTPTransport:
+ 
+ 
+ class ProducerModelAdapter:
+-    def __init__(self,*,provider,transport,limits=None,budget=None,approval=None):
++    def __init__(self,*,provider,transport,limits=None,budget=None,approval=None,safety_gate=None):
+         require(provider in MODELS,'MODEL_NOT_ALLOWED')
+         require(type(transport) in (StubTransport,HTTPTransport),'TRANSPORT_NOT_ALLOWED')
+         self.provider=provider;self.model=MODELS[provider];self.transport=transport
+@@ -155,12 +155,20 @@ class ProducerModelAdapter:
+         self.request_count=0;self.reserved=Decimal(0);self.usage=[];self.history=[];self.pending=[]
+         self.seen=set();self.consumed=0;self.context_prefix=None;self.finished=False;self.busy=False;self.input=None
+         self.initial_messages=None;self.message_prefix=[]
++        self.safety_gate=safety_gate;self.safety_request=None
+ 
+     def admit(self,inp):
+         require(self.input is None,'ADAPTER_ALREADY_ADMITTED')
+         if self.kind=='live':self.approval.check(self.provider,inp,self.limits,self.budget)
+         self.input=deepcopy(inp)
+-        if self.kind=='live':self.transport._gate=lambda:self.approval.check(self.provider,self.input,self.limits,self.budget)
++        if self.kind=='live':self.transport._gate=self._http_gate
++
++    def _http_gate(self):
++        from producer_live_safety import SafetyGate
++        self.approval.check(self.provider,self.input,self.limits,self.budget)
++        require(type(self.safety_gate) is SafetyGate and not self.safety_gate.test_only and self.safety_request is not None,'PERSISTENT_GATE_REQUIRED')
++        self.safety_gate.check_adapter(self.provider,self.input,self.limits,self.budget)
++        self.safety_gate.verify_dispatch(self.safety_request)
+ 
+     def _conversation(self,context,tools):
+         prefix={k:v for k,v in context.items() if k!='messages'}
+@@ -206,17 +214,27 @@ class ProducerModelAdapter:
+         try:return await self._complete(context,tools,max_output_tokens)
+         except BaseException as exc:
+             self.finished=True
++            if self.safety_gate is not None:self.safety_gate.halted=True
+             # Once a request was dispatched, retain all reservations and stop batch.
+             if self.request_count:self.budget.halted=True
+             if isinstance(exc,(asyncio.CancelledError,KeyboardInterrupt,SystemExit)):raise
+-            if isinstance(exc,LiveError):raise
+-            if isinstance(exc,asyncio.TimeoutError):raise LiveError('MODEL_TIMEOUT') from None
++            from producer_live_safety import SafetyError
++            if isinstance(exc,(LiveError,SafetyError)):raise
++            if isinstance(exc,asyncio.TimeoutError):
++                if self.safety_gate is not None:self.safety_gate.remaining()
++                raise LiveError('MODEL_TIMEOUT') from None
+             raise LiveError('MODEL_RESPONSE_OR_TRANSPORT_ERROR') from None
+         finally:self.busy=False
+ 
+     async def _complete(self,context,tools,tokens):
+         require(not self.finished and not self.budget.halted,'ADAPTER_FINISHED')
+         if self.kind=='live':self.approval.check(self.provider,self.input,self.limits,self.budget)
++        if self.kind=='live':
++            from producer_live_safety import SafetyGate
++            require(type(self.safety_gate) is SafetyGate and not self.safety_gate.test_only,'PERSISTENT_GATE_REQUIRED')
++        case_key=None
++        if self.safety_gate is not None:
++            case_key=self.safety_gate.check_adapter(self.provider,self.input,self.limits,self.budget)
+         require(self.request_count<self.limits.max_model_calls,'MODEL_LIMIT')
+         require(type(tokens) is int and 0<tokens<=self.limits.max_output_tokens,'OUTPUT_TOKEN_LIMIT')
+         names=[t['name'] for t in tools];require(len(names)==len(set(names)) and set(names)<=ALLOWED,'TOOL_NOT_ALLOWED')
+@@ -226,8 +244,14 @@ class ProducerModelAdapter:
+         require(bound<=self.limits.max_input_tokens,'INPUT_TOKEN_LIMIT')
+         price_in,price_out=PRICES[self.provider];reservation=Decimal(bound)*price_in+Decimal(tokens)*price_out
+         require(self.reserved+reservation<=Decimal(self.limits.case_usd),'CASE_BUDGET_LIMIT')
+-        self.budget.reserve(reservation);self.reserved+=reservation;self.request_count+=1
+-        raw=await asyncio.wait_for(self.transport.send(self.provider,payload,self.limits.request_timeout),self.limits.request_timeout)
++        self.budget.reserve(reservation);self.reserved+=reservation
++        timeout=self.limits.request_timeout
++        if self.safety_gate is not None:
++            self.safety_request=self.safety_gate.reserve(case_key,reservation)
++            self.safety_gate.dispatch(self.safety_request)
++            timeout=min(timeout,self.safety_gate.remaining())
++        self.request_count+=1
++        raw=await asyncio.wait_for(self.transport.send(self.provider,payload,timeout),timeout)
+         require(isinstance(raw,dict) and len(encode(raw).encode())<=2097152,'MODEL_RESPONSE_INVALID')
+         if self.provider=='openai':
+             u=raw.get('usage');require(isinstance(u,dict),'USAGE_UNAVAILABLE')
+@@ -244,6 +268,7 @@ class ProducerModelAdapter:
+         cost=Decimal(inp)*price_in+Decimal(out)*price_out
+         self.usage.append(dict(input_tokens=inp,output_tokens=out,reasoning_tokens=reason,estimated_usd=str(cost),reserved_usd=str(reservation)))
+         self.budget.actual+=cost
++        if self.safety_gate is not None:self.safety_gate.record_usage(self.safety_request,self.usage[-1])
+         require(inp<=bound and out<=tokens and cost<=reservation,'USAGE_BOUND_EXCEEDED')
+         calls=[];texts=[]
+         if self.provider=='openai':
+diff --git a/agent-service/producer_live_experiment.py b/agent-service/producer_live_experiment.py
+index 46bd3cf..23a189f 100644
+--- a/agent-service/producer_live_experiment.py
++++ b/agent-service/producer_live_experiment.py
+@@ -7,6 +7,7 @@ import argparse
+ import asyncio
+ from dataclasses import asdict
+ import json
++import uuid
+ from pathlib import Path
+ from agent_runtime import canonical_hash
+ from communication_agent import unique_object
+@@ -15,6 +16,7 @@ from producer_live_runtime import ProducerPreparedRuntime
+ from producer_runtime import HostContext
+ from producer_runtime_tools import ProducerMockTools
+ from producer_live_cases import make_case
++from producer_live_safety import SafetyGate,experiment_scope,private_root,need,load_private_approval
+ 
+ 
+ def binding(case,provider,limits,budget):
+@@ -25,28 +27,43 @@ def binding(case,provider,limits,budget):
+ 
+ async def main_async(args):
+     limits=LiveLimits();budget=Budget(max_requests=10,max_usd='3.00');cases=[make_case(n) for n in args.cases]
++    seconds=getattr(args,'batch_seconds',240)
++    need(len(cases)<=2 and len({c['case_id'] for c in cases})==len(cases) and 0<seconds<=240,'SAFETY_CONFIG_INVALID')
++    scope=experiment_scope(args.provider,MODELS[args.provider],limits,budget,cases,seconds,PRICE_DATE)
+     if args.mode=='prepare':
+         return dict(status='PREPARED_NOT_EXECUTED',provider=args.provider,model=MODELS[args.provider],limits=asdict(limits),
+                     budget=dict(max_requests=budget.max_requests,max_usd=str(budget.max_usd)),
+                     bindings={c['case_id']:binding(c,args.provider,limits,budget) for c in cases},
++                    experiment_binding=dict(approved=False,experiment_id=str(uuid.uuid4()),scope_hash=canonical_hash(scope),expires_at='',operator_reference=''),
++                    experiment_scope=scope,batch_seconds=seconds,
+                     live_generation='NOT_TESTED',account_availability='NOT_VERIFIED')
+     if not args.approval_file:return dict(status='FAIL',error='LIVE_NOT_APPROVED',provider_requests=0)
+-    approvals=json.loads(Path(args.approval_file).read_text(encoding='utf-8'),object_pairs_hook=unique_object)
++    approvals=load_private_approval(args.approval_file)
++    need(set(approvals)=={'experiment','cases'} and approvals['experiment'].get('approved') is True,'LIVE_NOT_APPROVED')
++    gate=SafetyGate(private_root(),approvals['experiment'],scope)
+     # Validate whole batch before dispatching any request; missing approval never means consent.
+     records=[];models=[]
+     for c in cases:
+-        approval=Approval(**approvals.get(c['case_id'],{}));approval.check(args.provider,c['input'],limits,budget)
+-        models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval))
+-    for c,model in zip(cases,models):
+-        result=await ProducerPreparedRuntime(model,ProducerMockTools(c['input'],c['backend'])).run(c['input'],HostContext.from_input(c['input']))
+-        records.append(dict(case_id=c['case_id'],result=result))
+-        if result['status']!='PASS' or budget.halted:break
++        approval=Approval(**approvals['cases'].get(c['case_id'],{}));approval.check(args.provider,c['input'],limits,budget)
++        models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
++    try:
++        async with asyncio.timeout(gate.remaining()):
++            for c,model in zip(cases,models):
++                gate.check()
++                result=await ProducerPreparedRuntime(model,ProducerMockTools(c['input'],c['backend'])).run(c['input'],HostContext.from_input(c['input']))
++                records.append(dict(case_id=c['case_id'],result=result))
++                if result['status']!='PASS' or budget.halted:break
++                gate.check()
++    except TimeoutError:
++        budget.halted=True
++        return dict(status='FAIL',error='BATCH_TIMEOUT',records=records,provider_requests=budget.requests,reserved_usd=str(budget.reserved),human_scores=None)
+     return dict(status='REVIEW_REQUIRED',records=records,provider_requests=budget.requests,reserved_usd=str(budget.reserved),estimated_usd=str(budget.actual),human_scores=None)
+ 
+ 
+ def main():
+     parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['prepare','live'],default='prepare')
+     parser.add_argument('--provider',choices=list(MODELS),default='openai');parser.add_argument('--cases',nargs='+',type=int,default=[1,3]);parser.add_argument('--approval-file')
++    parser.add_argument('--batch-seconds',type=float,default=240)
+     args=parser.parse_args()
+     try:
+         result=asyncio.run(main_async(args))
+diff --git a/agent-service/producer_live_runtime.py b/agent-service/producer_live_runtime.py
+index 8f3177a..e35ce6b 100644
+--- a/agent-service/producer_live_runtime.py
++++ b/agent-service/producer_live_runtime.py
+@@ -33,11 +33,14 @@ class ProducerPreparedRuntime(ProducerRuntime):
+                           reserved_usd=str(self.model.reserved),live_model_quality='NOT_TESTED')
+             return result
+         except asyncio.CancelledError:
++            if self.model.safety_gate is not None:self.model.safety_gate.halted=True
+             self.model.budget.halted=True;raise
+         except Exception as exc:
++            if self.model.safety_gate is not None:self.model.safety_gate.halted=True
+             if self.model.request_count:self.model.budget.halted=True
+             code='TIME_LIMIT' if isinstance(exc,TimeoutError) else exc.code if isinstance(exc,AgentError) else 'VALIDATION_FAILED'
+             return dict(status='FAIL',error=code,disposition='REVIEW_REQUIRED',can_submit_estimate=False,
+-                tool_calls=deepcopy(self.tools.calls),tool_audit=deepcopy(self.tools.audit),tool_counts=self.tools.counts(),
++                tool_calls=deepcopy(getattr(self.tools,'calls',[])),tool_audit=deepcopy(getattr(self.tools,'audit',[])),
++                tool_counts=self.tools.counts() if type(self.tools) is ProducerMockTools else {},
+                 model_calls=self.model_calls,provider_requests=self.model.request_count,usage=deepcopy(self.model.usage),
+                 reserved_usd=str(self.model.reserved),elapsed_seconds=time.monotonic()-self.started,live_model_quality='NOT_TESTED')
