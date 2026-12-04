@@ -65,15 +65,31 @@ class Config:
     read_token: str | None = field(repr=False)
 
     database_url: str | None = field(default=None, repr=False)
+    database_target: str = "local"
 
     @classmethod
     def from_environment(cls):
-        return cls(os.getenv("APP_MODE", "demo"), os.getenv("P2_API_DATABASE"),
-                   os.getenv("P2_DEMO_READ_TOKEN"), os.getenv("DATABASE_URL") or None)
+        database_target = os.getenv("P2_DB_TARGET", "local").strip().lower()
+        database_url = None
+        if database_target == "supabase":
+            database_url = os.getenv("DATABASE_URL", "").strip() or None
+        return cls(
+            mode=os.getenv("APP_MODE", "demo"),
+            database=os.getenv("P2_API_DATABASE"),
+            read_token=os.getenv("P2_DEMO_READ_TOKEN"),
+            database_url=database_url,
+            database_target=database_target,
+        )
 
     @property
     def valid(self):
-        return self.mode == "demo" and (bool(self.database_url) or self.database in (DEV, TEST))
+        if self.mode != "demo":
+            return False
+
+        if self.database_target == "supabase":
+            return bool(self.database_url)
+
+        return self.database_target == "local" and self.database in (DEV, TEST)
 
 
 def authorize(config, credentials):
