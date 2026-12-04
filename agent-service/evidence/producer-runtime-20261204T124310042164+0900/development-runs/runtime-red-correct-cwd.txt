@@ -1,0 +1,28 @@
+﻿python.exe : test_producer_runtime (unittest.loader._FailedTest.test_producer_runtime) ... ERROR
+위치 줄:2 문자:22
++ ... ONUTF8='1'; & './.venv/Scripts/python.exe' -B -m unittest discover -s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_producer_r...time) ... ERROR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+======================================================================
+ERROR: test_producer_runtime (unittest.loader._FailedTest.test_producer_runtime)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_producer_runtime
+Traceback (most recent call last):
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 11, in <module>
+    from producer_runtime import ProducerRuntime, RuntimeLimits, HostContext
+ModuleNotFoundError: No module named 'producer_runtime'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

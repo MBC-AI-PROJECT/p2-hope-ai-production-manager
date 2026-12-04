@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "output": {
+    "result_version": "0.1",
+    "project_id": "MOCK-PRD-P04-SCHEDULE",
+    "project_revision": 1,
+    "snapshot_id": "MOCK-SNAPSHOT-P04-SCHEDULE",
+    "production_purpose": {
+      "value": "신규 기업 서비스 소개",
+      "state": "confirmed",
+      "source_refs": [
+        "REF-EMAIL"
+      ],
+      "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+    },
+    "production_summary": "Offline validation stopped: schedule_conflict",
+    "options": [],
+    "missing_information": [],
+    "clarification_questions": [],
+    "conflicts": [],
+    "global_risks": [],
+    "contingency": {
+      "intent": "include",
+      "suggested_bps": 1000,
+      "approved_bps": null,
+      "basis": null,
+      "amount_krw": null,
+      "policy_status": "pending_review"
+    },
+    "producer_fee": {
+      "intent": "separate_item",
+      "amount_krw": null,
+      "pricing_basis": null,
+      "policy_status": "pending_review",
+      "duplicate_check": "pending_review"
+    },
+    "decision": "REVIEW",
+    "decision_reason": "schedule_conflict",
+    "handoff": {
+      "status": "blocked",
+      "option_ids": [],
+      "can_submit_estimate": false,
+      "blockers": [
+        "schedule_conflict",
+        "mock_evidence_not_live",
+        "policy_pending"
+      ],
+      "required_next_action": "사람 검토 및 입력 보완"
+    },
+    "proposed_next_step": "human_review",
+    "stop_reason": "schedule_conflict",
+    "source_refs": [
+      "REF-PROJECT",
+      "REF-EMAIL"
+    ],
+    "evidence_ids": [],
+    "rate_refs": []
+  },
+  "save_request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "MOCK-PRD-P04-SCHEDULE",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P04-SCHEDULE",
+      "production_purpose": {
+        "value": "신규 기업 서비스 소개",
+        "state": "confirmed",
+        "source_refs": [
+          "REF-EMAIL"
+        ],
+        "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+      },
+      "production_summary": "Offline validation stopped: schedule_conflict",
+      "options": [],
+      "missing_information": [],
+      "clarification_questions": [],
+      "conflicts": [],
+      "global_risks": [],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "REVIEW",
+      "decision_reason": "schedule_conflict",
+      "handoff": {
+        "status": "blocked",
+        "option_ids": [],
+        "can_submit_estimate": false,
+        "blockers": [
+          "schedule_conflict",
+          "mock_evidence_not_live",
+          "policy_pending"
+        ],
+        "required_next_action": "사람 검토 및 입력 보완"
+      },
+      "proposed_next_step": "human_review",
+      "stop_reason": "schedule_conflict",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL"
+      ],
+      "evidence_ids": [],
+      "rate_refs": []
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "MOCK-PRD-P04-SCHEDULE",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P04-SCHEDULE",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "MOCK-EML-P04-SCHEDULE",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P04-SCHEDULE",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "2026-12-06부터 2일 촬영, 2026-12-06까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-KB",
+        "kind": "rag",
+        "source_id": "MOCK-SOURCE-P04-SCHEDULE",
+        "chunk_id": "MOCK-CHUNK-P04-SCHEDULE",
+        "project_id": null,
+        "scope": "shared",
+        "origin": "mock_kb",
+        "excerpt": "합성 검토용 제작 지식: 단일 장소 인터뷰와 시설 B-roll은 1~2 카메라, 촬영감독·보조·음향·조명, 각 촬영일 데이터 이중 백업, 편집·색보정·음향 정리·기본 자막·검토·납품을 계획할 수 있다. 실제 장비 호환·가용성·안전은 사람 확인. 가동 설비 내부는 안전 격리 및 허가 없이는 촬영을 제안하지 않는다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P04-SCHEDULE"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "DETERMINISTIC_STOP",
+  "live_generation": "NOT_TESTED",
+  "events": [
+    {
+      "stage": "Brief & Scope Analysis",
+      "skills": [
+        "PS-01",
+        "PS-02"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Risk & Validation",
+      "skills": [
+        "PS-08"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Estimator Handoff",
+      "skills": [
+        "PS-09"
+      ],
+      "status": "ENTER"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P04-SCHEDULE",
+      "transport": "memory_mock",
+      "response_digest": "0ffe20cd3dfc9ddf10cd84c68d3fb03e8c0ae0856c206918cca3d4dbb12645a2",
+      "backend_request_id": "MOCK-B04-P04-SCHEDULE",
+      "elapsed_seconds": 0.10999999986961484
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P04-SCHEDULE/emails",
+      "transport": "memory_mock",
+      "response_digest": "3d71dee4d3be8cc9bdf5846cf8fe98279d11dcc6760bb4ee5929024465be7c92",
+      "backend_request_id": "MOCK-B06-P04-SCHEDULE",
+      "elapsed_seconds": 0.10899999993853271
+    }
+  ],
+  "model_calls": 0,
+  "tool_audit": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P04-SCHEDULE",
+      "transport": "memory_mock",
+      "response_digest": "0ffe20cd3dfc9ddf10cd84c68d3fb03e8c0ae0856c206918cca3d4dbb12645a2",
+      "backend_request_id": "MOCK-B04-P04-SCHEDULE",
+      "elapsed_seconds": 0.10999999986961484
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P04-SCHEDULE/emails",
+      "transport": "memory_mock",
+      "response_digest": "3d71dee4d3be8cc9bdf5846cf8fe98279d11dcc6760bb4ee5929024465be7c92",
+      "backend_request_id": "MOCK-B06-P04-SCHEDULE",
+      "elapsed_seconds": 0.10899999993853271
+    }
+  ],
+  "tool_counts": {
+    "requested": 2,
+    "allowed": 2,
+    "dispatched": 2,
+    "blocked": 0
+  },
+  "forbidden_calls": {
+    "save": 0,
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "elapsed_seconds": 0.6410000000614673
+}

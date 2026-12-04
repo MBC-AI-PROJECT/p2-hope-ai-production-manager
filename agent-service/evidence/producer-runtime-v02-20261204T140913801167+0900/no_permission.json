@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "error": "FORBIDDEN",
+  "disposition": "REVIEW_REQUIRED",
+  "events": [],
+  "tool_calls": [],
+  "tool_audit": [],
+  "tool_counts": {
+    "requested": 0,
+    "allowed": 0,
+    "dispatched": 0,
+    "blocked": 0
+  },
+  "model_calls": 0,
+  "elapsed_seconds": 0.0940000000409782
+}

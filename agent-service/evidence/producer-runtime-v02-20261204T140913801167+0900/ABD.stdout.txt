@@ -1,0 +1,1 @@
+{"status": "PASS", "exit_code": 0, "report": "C:\\WORKSPACE\\MBC AI \ub370\uc774\ud130 \uc800\ub110\ub9ac\uc998 PROJECTS\\\ud504\ub85c\uc81d\ud2b8. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-runtime-20261204T140940434110+0900\\report.json"}

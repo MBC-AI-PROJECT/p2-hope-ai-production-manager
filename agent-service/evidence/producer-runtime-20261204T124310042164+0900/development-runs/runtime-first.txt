@@ -1,0 +1,386 @@
+﻿python.exe : test_P00 (test_producer_runtime.RuntimeTests.test_P00) ... Executing <Task finished name='Task-2' coro=<Ru
+ntimeTests.test_P00() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_
+AGENT\agent-service\tests\test_producer_runtime.py:42> result=None created at C:\Users\EZ\AppData\Local\Programs\Python
+\Python312\Lib\asyncio\runners.py:100> took 0.640 seconds
+위치 줄:2 문자:22
++ ... ONUTF8='1'; & './.venv/Scripts/python.exe' -B -m unittest discover -s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_P00 (test_...k 0.640 seconds:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ok
+test_P01 (test_producer_runtime.RuntimeTests.test_P01) ... Executing <Task pending name='Task-7' coro=<RuntimeTests.tes
+t_P01() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\
+tests\test_producer_runtime.py:43> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\
+Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:1
+00> took 0.282 seconds
+FAIL
+test_P02 (test_producer_runtime.RuntimeTests.test_P02) ... Executing <Task finished name='Task-12' coro=<RuntimeTests.t
+est_P02() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-
+service\tests\test_producer_runtime.py:44> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\L
+ib\asyncio\runners.py:100> took 0.516 seconds
+ok
+test_P03 (test_producer_runtime.RuntimeTests.test_P03) ... Executing <Task pending name='Task-17' coro=<RuntimeTests.te
+st_P03() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service
+\tests\test_producer_runtime.py:45> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312
+\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:
+100> took 0.297 seconds
+Executing <Task finished name='Task-17' coro=<RuntimeTests.test_P03() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PRO
+JECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:45> result=None crea
+ted at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.344 seconds
+ok
+test_P04 (test_producer_runtime.RuntimeTests.test_P04) ... Executing <Task finished name='Task-22' coro=<RuntimeTests.t
+est_P04() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-
+service\tests\test_producer_runtime.py:46> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\L
+ib\asyncio\runners.py:100> took 0.562 seconds
+ok
+test_P05 (test_producer_runtime.RuntimeTests.test_P05) ... Executing <Task pending name='Task-27' coro=<RuntimeTests.te
+st_P05() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service
+\tests\test_producer_runtime.py:47> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312
+\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:
+100> took 0.313 seconds
+FAIL
+test_P06 (test_producer_runtime.RuntimeTests.test_P06) ... Executing <Task finished name='Task-32' coro=<RuntimeTests.t
+est_P06() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-
+service\tests\test_producer_runtime.py:48> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\L
+ib\asyncio\runners.py:100> took 0.578 seconds
+ok
+test_approval_tampering (test_producer_runtime.RuntimeTests.test_approval_tampering) ... Executing <Task pending name='
+Task-37' coro=<RuntimeTests.test_approval_tampering() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODU
+CTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:95> cb=[_run_until_complete_cb() at C:\Use
+rs\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.329 seconds
+ok
+test_blank_query (test_producer_runtime.RuntimeTests.test_blank_query) ... Executing <Task pending name='Task-42' coro=
+<RuntimeTests.test_blank_query() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PROD
+UCER_AGENT\agent-service\tests\test_producer_runtime.py:121> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\
+Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python31
+2\Lib\asyncio\runners.py:100> took 0.313 seconds
+ok
+test_critical_stops_before_model (test_producer_runtime.RuntimeTests.test_critical_stops_before_model) ... Executing <T
+ask finished name='Task-47' coro=<RuntimeTests.test_critical_stops_before_model() done, defined at C:\WORKSPACE\MBC AI 
+데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:57> resu
+lt=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.562 seconds
+ok
+test_duplicate_call_id (test_producer_runtime.RuntimeTests.test_duplicate_call_id) ... Executing <Task pending name='Ta
+sk-52' coro=<RuntimeTests.test_duplicate_call_id() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTI
+ON_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:134> cb=[_run_until_complete_cb() at C:\Users
+\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Progra
+ms\Python\Python312\Lib\asyncio\runners.py:100> took 0.313 seconds
+ok
+test_duplicate_cost_mapping (test_producer_runtime.RuntimeTests.test_duplicate_cost_mapping) ... Executing <Task pendin
+g name='Task-57' coro=<RuntimeTests.test_duplicate_cost_mapping() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트
+. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:109> cb=[_run_until_complete_c
+b() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppDa
+ta\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.297 seconds
+ok
+test_expired_rate (test_producer_runtime.RuntimeTests.test_expired_rate) ... Executing <Task pending name='Task-62' cor
+o=<RuntimeTests.test_expired_rate() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_P
+RODUCER_AGENT\agent-service\tests\test_producer_runtime.py:105> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Loc
+al\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Pytho
+n312\Lib\asyncio\runners.py:100> took 0.312 seconds
+ok
+test_forbidden_tool (test_producer_runtime.RuntimeTests.test_forbidden_tool) ... Executing <Task pending name='Task-67'
+ coro=<RuntimeTests.test_forbidden_tool() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGE
+R\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:112> cb=[_run_until_complete_cb() at C:\Users\EZ\AppDa
+ta\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python
+\Python312\Lib\asyncio\runners.py:100> took 0.297 seconds
+ok
+test_injection_cannot_authorize_tool (test_producer_runtime.RuntimeTests.test_injection_cannot_authorize_tool) ... Exec
+uting <Task pending name='Task-72' coro=<RuntimeTests.test_injection_cannot_authorize_tool() running at C:\WORKSPACE\MB
+C AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:156
+> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] c
+reated at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.297 seconds
+ok
+test_invalid_json (test_producer_runtime.RuntimeTests.test_invalid_json) ... Executing <Task pending name='Task-77' cor
+o=<RuntimeTests.test_invalid_json() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_P
+RODUCER_AGENT\agent-service\tests\test_producer_runtime.py:137> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Loc
+al\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Pytho
+n312\Lib\asyncio\runners.py:100> took 0.281 seconds
+ok
+test_live_adapter_not_invoked (test_producer_runtime.RuntimeTests.test_live_adapter_not_invoked) ... ok
+test_missing_stops_before_model_and_optional_tools (test_producer_runtime.RuntimeTests.test_missing_stops_before_model_
+and_optional_tools) ... Executing <Task finished name='Task-87' coro=<RuntimeTests.test_missing_stops_before_model_and_
+optional_tools() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT
+\agent-service\tests\test_producer_runtime.py:50> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Pyth
+on312\Lib\asyncio\runners.py:100> took 0.656 seconds
+ok
+test_model_call_limit (test_producer_runtime.RuntimeTests.test_model_call_limit) ... Executing <Task pending name='Task
+-92' coro=<RuntimeTests.test_model_call_limit() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_
+MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:124> cb=[_run_until_complete_cb() at C:\Users\EZ
+\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\
+Python\Python312\Lib\asyncio\runners.py:100> took 0.328 seconds
+Executing <Task finished name='Task-92' coro=<RuntimeTests.test_model_call_limit() done, defined at C:\WORKSPACE\MBC AI
+ 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:122> re
+sult=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_model_error_redacted (test_producer_runtime.RuntimeTests.test_model_error_redacted) ... Executing <Task pending na
+me='Task-97' coro=<RuntimeTests.test_model_error_redacted() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI
+_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:140> cb=[_run_until_complete_cb() at
+ C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Loc
+al\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.328 seconds
+ok
+test_model_timeout (test_producer_runtime.RuntimeTests.test_model_timeout) ... Executing <Task pending name='Task-102' 
+coro=<RuntimeTests.test_model_timeout() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\
+06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:128> wait_for=<Future pending cb=[Task.task_wakeup()] cr
+eated at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:448> cb=[_run_until_complete_cb
+() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.328 seconds
+ok
+test_no_evidence_stops_without_rates (test_producer_runtime.RuntimeTests.test_no_evidence_stops_without_rates) ... Exec
+uting <Task pending name='Task-107' coro=<RuntimeTests.test_no_evidence_stops_without_rates() running at C:\WORKSPACE\M
+BC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:80
+> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] c
+reated at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.312 seconds
+Executing <Task finished name='Task-107' coro=<RuntimeTests.test_no_evidence_stops_without_rates() done, defined at C:\
+WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_ru
+ntime.py:79> result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> too
+k 0.391 seconds
+ok
+test_no_expected_output_in_context (test_producer_runtime.RuntimeTests.test_no_expected_output_in_context) ... Executin
+g <Task pending name='Task-112' coro=<RuntimeTests.test_no_expected_output_in_context() running at C:\WORKSPACE\MBC AI 
+데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:144> cb=
+[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] create
+d at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.328 seconds
+FAIL
+test_other_project_input (test_producer_runtime.RuntimeTests.test_other_project_input) ... Executing <Task finished nam
+e='Task-117' coro=<RuntimeTests.test_other_project_input() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트.
+ 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:63> result=None created at C:\U
+sers\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.141 seconds
+ok
+test_output_schedule_conflict (test_producer_runtime.RuntimeTests.test_output_schedule_conflict) ... Executing <Task pe
+nding name='Task-122' coro=<RuntimeTests.test_output_schedule_conflict() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJEC
+TS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:99> cb=[_run_until_comp
+lete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ
+\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.312 seconds
+ok
+test_project_id_in_tool_args (test_producer_runtime.RuntimeTests.test_project_id_in_tool_args) ... Executing <Task pend
+ing name='Task-127' coro=<RuntimeTests.test_project_id_in_tool_args() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\
+프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:115> cb=[_run_until_comple
+te_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\A
+ppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.344 seconds
+ok
+test_registry_substitution (test_producer_runtime.RuntimeTests.test_registry_substitution) ... Executing <Task finished
+ name='Task-132' coro=<RuntimeTests.test_registry_substitution() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS
+\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:75> result=None created a
+t C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.140 seconds
+ok
+test_renamed_synthetic_case_and_project (test_producer_runtime.RuntimeTests.test_renamed_synthetic_case_and_project) ..
+. Executing <Task pending name='Task-137' coro=<RuntimeTests.test_renamed_synthetic_case_and_project() running at C:\WO
+RKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runt
+ime.py:151> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events
+.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.313 seconds
+Executing <Task finished name='Task-137' coro=<RuntimeTests.test_renamed_synthetic_case_and_project() done, defined at 
+C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer
+_runtime.py:147> exception=AssertionError("'FAIL' != 'PASS'\n- FAIL\n+ PASS\n : {'status': 'FAIL', 'error': 'EVIDENCE_I
+NVALID', 'events': [{'stage': 'Brief & Scope Analysis', 'skills': ['PS-01', 'PS-02'], 'status': 'ENTER'}, {'stage': 'Pr
+oduction Planning', 'skills': ['PS-03', 'PS-04', 'PS-05', 'PS-06', 'PS-07'], 'status': 'ENTER'}], 'tool_calls': [{'call
+_id': 'host-project', 'name': 'get_project', 'operation': 'B04', 'method': 'GET', 'path': '/api/v1/projects/SYNTH-NEW-P
+ROJECT', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_digest': '44136fa355b3678a1146ad16f7e8649e94fb
+4fc21fe77e8310c060f61caaff8a', 'status': 'PASS', 'response_digest': 'f099b0e0c3e608223e451813ba6da16fac80e427cfeff77578
+e3c626081519a4', 'backend_request_id': 'MOCK-B04-UNSEEN-CASE'}, {'call_id': 'host-emails', 'name': 'get_project_emails'
+, 'operation': 'B06', 'method': 'GET', 'path': '/api/v1/projects/SYNTH-NEW-PROJECT/emails', 'actor': 'host_preflight', 
+'transport': 'memory_mock', 'request_digest': '58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4', 'stat
+us': 'PASS', 'response_digest': '724c80e43a85c4f9c0f8a412e097c4e97d7a9a600deb112d459c7e64f38f0de8', 'backend_request_id
+': 'MOCK-B06-UNSEEN-CASE'}, {'call_id': 'fixture-search', 'name': 'search_evidence', 'operation': 'B12', 'method': 'POS
+T', 'path': '/api/v1/rag/search', 'actor': 'model_requested', 'transport': 'memory_mock', 'request_digest': '5b80fb2bd6
+4438e2f8ad92f18a2b550cda62cf4cff52d6f527be29bdfa90c58b', 'status': 'FAIL'}], 'model_calls': 1, 'elapsed_seconds': 0.405
+9999999590218}") created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 
+seconds
+FAIL
+test_schedule_stops_without_model (test_producer_runtime.RuntimeTests.test_schedule_stops_without_model) ... Executing 
+<Task finished name='Task-142' coro=<RuntimeTests.test_schedule_stops_without_model() done, defined at C:\WORKSPACE\MBC
+ AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:83> 
+result=None created at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.578 secon
+ds
+ok
+test_schema_extra_approval (test_producer_runtime.RuntimeTests.test_schema_extra_approval) ... Executing <Task pending 
+name='Task-147' coro=<RuntimeTests.test_schema_extra_approval() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 
+2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:97> cb=[_run_until_complete_cb()
+ at C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\
+Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.313 seconds
+ok
+test_snapshot_mismatch (test_producer_runtime.RuntimeTests.test_snapshot_mismatch) ... Executing <Task finished name='T
+ask-152' coro=<RuntimeTests.test_snapshot_mismatch() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_
+PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:71> result=None created at C:\Users\E
+Z\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_stale_host_revision (test_producer_runtime.RuntimeTests.test_stale_host_revision) ... Executing <Task finished nam
+e='Task-157' coro=<RuntimeTests.test_stale_host_revision() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트.
+ 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:67> result=None created at C:\U
+sers\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_strict_top_k (test_producer_runtime.RuntimeTests.test_strict_top_k) ... Executing <Task pending name='Task-162' co
+ro=<RuntimeTests.test_strict_top_k() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_
+PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:118> cb=[_run_until_complete_cb() at C:\Users\EZ\AppData\Lo
+cal\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Python\Pyth
+on312\Lib\asyncio\runners.py:100> took 0.296 seconds
+ok
+test_tool_call_limit (test_producer_runtime.RuntimeTests.test_tool_call_limit) ... Executing <Task pending name='Task-1
+67' coro=<RuntimeTests.test_tool_call_limit() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MA
+NAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:126> cb=[_run_until_complete_cb() at C:\Users\EZ\A
+ppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Py
+thon\Python312\Lib\asyncio\runners.py:100> took 0.312 seconds
+ok
+test_total_timeout (test_producer_runtime.RuntimeTests.test_total_timeout) ... Executing <Task finished name='Task-172'
+ coro=<RuntimeTests.test_total_timeout() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_M
+ANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:130> result=None created at C:\Users\EZ\AppData\L
+ocal\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.141 seconds
+ok
+test_unknown_evidence_id (test_producer_runtime.RuntimeTests.test_unknown_evidence_id) ... Executing <Task pending name
+='Task-177' coro=<RuntimeTests.test_unknown_evidence_id() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_P
+RODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:91> cb=[_run_until_complete_cb() at C:
+\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\
+Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.297 seconds
+ok
+test_unknown_rate_id (test_producer_runtime.RuntimeTests.test_unknown_rate_id) ... Executing <Task pending name='Task-1
+82' coro=<RuntimeTests.test_unknown_rate_id() running at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MA
+NAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:93> cb=[_run_until_complete_cb() at C:\Users\EZ\Ap
+pData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\EZ\AppData\Local\Programs\Pyt
+hon\Python312\Lib\asyncio\runners.py:100> took 0.343 seconds
+ok
+test_wrong_tool_response (test_producer_runtime.RuntimeTests.test_wrong_tool_response) ... Executing <Task finished nam
+e='Task-187' coro=<RuntimeTests.test_wrong_tool_response() done, defined at C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트.
+ 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_producer_runtime.py:163> result=None created at C:\
+Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.234 seconds
+ok
+
+======================================================================
+FAIL: test_P01 (test_producer_runtime.RuntimeTests.test_P01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complet
+e
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 43, in test_P01
+    async def test_P01(self): await self.assert_case(1,'GO')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 33, in assert_case
+    self.assertEqual(r['status'],'PASS',r)
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : {'status': 'FAIL', 'error': 'EVIDENCE_INVALID', 'events': [{'stage': 'Brief & Scope Analysis', 'skills': ['PS-01', '
+PS-02'], 'status': 'ENTER'}, {'stage': 'Production Planning', 'skills': ['PS-03', 'PS-04', 'PS-05', 'PS-06', 'PS-07'], 
+'status': 'ENTER'}], 'tool_calls': [{'call_id': 'host-project', 'name': 'get_project', 'operation': 'B04', 'method': 'G
+ET', 'path': '/api/v1/projects/MOCK-PRD-P01-NORMAL', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_di
+gest': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'status': 'PASS', 'response_digest': '750ef9
+65e49c00097da326eafcdeed823150dc9cdd73fc7b5f026318293969c8', 'backend_request_id': 'MOCK-B04-P01-NORMAL'}, {'call_id': 
+'host-emails', 'name': 'get_project_emails', 'operation': 'B06', 'method': 'GET', 'path': '/api/v1/projects/MOCK-PRD-P0
+1-NORMAL/emails', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_digest': '58c1d2eb7f72a9c4c50ecd40adb
+58319200f11ec1dab06580f937e22df3d81e4', 'status': 'PASS', 'response_digest': 'efa722055996fc1c5566af4a857536b8c27dec17e
+d7acd76fdaa79cc5a2801aa', 'backend_request_id': 'MOCK-B06-P01-NORMAL'}, {'call_id': 'fixture-search', 'name': 'search_e
+vidence', 'operation': 'B12', 'method': 'POST', 'path': '/api/v1/rag/search', 'actor': 'model_requested', 'transport': 
+'memory_mock', 'request_digest': 'c4e761f9caaff25b641cc5f0e5953a5485178cd4078be8ac9ff93c1015febcef', 'status': 'FAIL'}]
+, 'model_calls': 1, 'elapsed_seconds': 0.34300000010989606}
+
+======================================================================
+FAIL: test_P05 (test_producer_runtime.RuntimeTests.test_P05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complet
+e
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 47, in test_P05
+    async def test_P05(self): await self.assert_case(5,'REVIEW')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 33, in assert_case
+    self.assertEqual(r['status'],'PASS',r)
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : {'status': 'FAIL', 'error': 'EVIDENCE_INVALID', 'events': [{'stage': 'Brief & Scope Analysis', 'skills': ['PS-01', '
+PS-02'], 'status': 'ENTER'}, {'stage': 'Production Planning', 'skills': ['PS-03', 'PS-04', 'PS-05', 'PS-06', 'PS-07'], 
+'status': 'ENTER'}], 'tool_calls': [{'call_id': 'host-project', 'name': 'get_project', 'operation': 'B04', 'method': 'G
+ET', 'path': '/api/v1/projects/MOCK-PRD-P05-BUDGET', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_di
+gest': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'status': 'PASS', 'response_digest': '17c59e
+902f826b80efecbd7c87ace49b84b66d33a99d7e8627a1b319bb31c4a0', 'backend_request_id': 'MOCK-B04-P05-BUDGET'}, {'call_id': 
+'host-emails', 'name': 'get_project_emails', 'operation': 'B06', 'method': 'GET', 'path': '/api/v1/projects/MOCK-PRD-P0
+5-BUDGET/emails', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_digest': '58c1d2eb7f72a9c4c50ecd40adb
+58319200f11ec1dab06580f937e22df3d81e4', 'status': 'PASS', 'response_digest': '4f8d32fa67f56ef7e34c50d06d79dbcb5412219ae
+7b3109de04aa36d155e7783', 'backend_request_id': 'MOCK-B06-P05-BUDGET'}, {'call_id': 'fixture-search', 'name': 'search_e
+vidence', 'operation': 'B12', 'method': 'POST', 'path': '/api/v1/rag/search', 'actor': 'model_requested', 'transport': 
+'memory_mock', 'request_digest': 'ecb0251e2563ddaf77dec633f1fd15ce8511e5d8a47f0f6019ff638c0dd46cc7', 'status': 'FAIL'}]
+, 'model_calls': 1, 'elapsed_seconds': 0.39000000013038516}
+
+======================================================================
+FAIL: test_no_expected_output_in_context (test_producer_runtime.RuntimeTests.test_no_expected_output_in_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complet
+e
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 144, in test_no_expected_output_in_context
+    r=await self.execute(c);self.assertEqual(r['status'],'PASS',r)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : {'status': 'FAIL', 'error': 'EVIDENCE_INVALID', 'events': [{'stage': 'Brief & Scope Analysis', 'skills': ['PS-01', '
+PS-02'], 'status': 'ENTER'}, {'stage': 'Production Planning', 'skills': ['PS-03', 'PS-04', 'PS-05', 'PS-06', 'PS-07'], 
+'status': 'ENTER'}], 'tool_calls': [{'call_id': 'host-project', 'name': 'get_project', 'operation': 'B04', 'method': 'G
+ET', 'path': '/api/v1/projects/MOCK-PRD-P01-NORMAL', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_di
+gest': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'status': 'PASS', 'response_digest': '750ef9
+65e49c00097da326eafcdeed823150dc9cdd73fc7b5f026318293969c8', 'backend_request_id': 'MOCK-B04-P01-NORMAL'}, {'call_id': 
+'host-emails', 'name': 'get_project_emails', 'operation': 'B06', 'method': 'GET', 'path': '/api/v1/projects/MOCK-PRD-P0
+1-NORMAL/emails', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_digest': '58c1d2eb7f72a9c4c50ecd40adb
+58319200f11ec1dab06580f937e22df3d81e4', 'status': 'PASS', 'response_digest': 'efa722055996fc1c5566af4a857536b8c27dec17e
+d7acd76fdaa79cc5a2801aa', 'backend_request_id': 'MOCK-B06-P01-NORMAL'}, {'call_id': 'fixture-search', 'name': 'search_e
+vidence', 'operation': 'B12', 'method': 'POST', 'path': '/api/v1/rag/search', 'actor': 'model_requested', 'transport': 
+'memory_mock', 'request_digest': 'c4e761f9caaff25b641cc5f0e5953a5485178cd4078be8ac9ff93c1015febcef', 'status': 'FAIL'}]
+, 'model_calls': 1, 'elapsed_seconds': 0.40699999989010394}
+
+======================================================================
+FAIL: test_renamed_synthetic_case_and_project (test_producer_runtime.RuntimeTests.test_renamed_synthetic_case_and_proje
+ct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EZ\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complet
+e
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\06_PRODUCER_AGENT\agent-service\tests\test_
+producer_runtime.py", line 151, in test_renamed_synthetic_case_and_project
+    r=await self.execute(c);self.assertEqual(r['status'],'PASS',r)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : {'status': 'FAIL', 'error': 'EVIDENCE_INVALID', 'events': [{'stage': 'Brief & Scope Analysis', 'skills': ['PS-01', '
+PS-02'], 'status': 'ENTER'}, {'stage': 'Production Planning', 'skills': ['PS-03', 'PS-04', 'PS-05', 'PS-06', 'PS-07'], 
+'status': 'ENTER'}], 'tool_calls': [{'call_id': 'host-project', 'name': 'get_project', 'operation': 'B04', 'method': 'G
+ET', 'path': '/api/v1/projects/SYNTH-NEW-PROJECT', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_dige
+st': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'status': 'PASS', 'response_digest': 'f099b0e0
+c3e608223e451813ba6da16fac80e427cfeff77578e3c626081519a4', 'backend_request_id': 'MOCK-B04-UNSEEN-CASE'}, {'call_id': '
+host-emails', 'name': 'get_project_emails', 'operation': 'B06', 'method': 'GET', 'path': '/api/v1/projects/SYNTH-NEW-PR
+OJECT/emails', 'actor': 'host_preflight', 'transport': 'memory_mock', 'request_digest': '58c1d2eb7f72a9c4c50ecd40adb583
+19200f11ec1dab06580f937e22df3d81e4', 'status': 'PASS', 'response_digest': '724c80e43a85c4f9c0f8a412e097c4e97d7a9a600deb
+112d459c7e64f38f0de8', 'backend_request_id': 'MOCK-B06-UNSEEN-CASE'}, {'call_id': 'fixture-search', 'name': 'search_evi
+dence', 'operation': 'B12', 'method': 'POST', 'path': '/api/v1/rag/search', 'actor': 'model_requested', 'transport': 'm
+emory_mock', 'request_digest': '5b80fb2bd64438e2f8ad92f18a2b550cda62cf4cff52d6f527be29bdfa90c58b', 'status': 'FAIL'}], 
+'model_calls': 1, 'elapsed_seconds': 0.4059999999590218}
+
+----------------------------------------------------------------------
+Ran 38 tests in 14.984s
+
+FAILED (failures=4)
