@@ -88,8 +88,8 @@ def test_seed_twice_and_conflict_rollback(db):
     assert db.scalar(select(m.client.c.id).where(m.client.c.id == "ROLLBACK-CLIENT")) is None
 
 
-def document(c, key, kind, target=None):
-    add(c, m.document_version, id=key, project_id="PRJ-003", target_type=kind,
+def document(c, key, kind, target=None, *, project="PRJ-003"):
+    add(c, m.document_version, id=key, project_id=project, target_type=kind,
         target_id=target or key, target_version=1, content_hash=HASH,
         materialization_status="assembling", status="draft")
 
@@ -98,9 +98,9 @@ def ready(c, key):
     c.execute(m.document_version.update().where(m.document_version.c.id == key).values(materialization_status="ready"))
 
 
-def quote(c, key):
-    document(c, key, "ESTIMATE")
-    add(c, m.estimate, document_version_id=key, project_id="PRJ-003", target_type="ESTIMATE",
+def quote(c, key, *, project="PRJ-003"):
+    document(c, key, "ESTIMATE", project=project)
+    add(c, m.estimate, document_version_id=key, project_id=project, target_type="ESTIMATE",
         currency="KRW", pricing_date=date(2026, 12, 1), scope_json={}, fee_bps=1000, tax_bps=1000,
         subtotal_krw=1600000, fee_krw=160000, taxable_krw=1760000, tax_krw=176000, total_krw=1936000)
 
@@ -148,19 +148,19 @@ def test_document_and_rate_constraints(db):
     reject(db, "23503", lambda: approval(db, "MAIL", "EMAIL", "VAL-QUOTE", state="pending"))
 
 
-def contract(c, key):
-    quote(c, key)
+def contract(c, key, *, project="PRJ-003", email_id="EML-003"):
+    quote(c, key, project=project)
     item(c, key, key+"-CREW", "RATE-P-03", 600000)
     item(c, key, key+"-CAM", "RATE-E-01", 200000)
     ready(c, key)
     approval(c, key, "ESTIMATE")
     evidence = "SRC-" + key
-    add(c, m.source, id=evidence, project_id="PRJ-003", uri="fixture:"+key,
+    add(c, m.source, id=evidence, project_id=project, uri="fixture:"+key,
         synthetic=True, title="Synthetic test evidence", review_status="fixture")
-    add(c, m.customer_response, id="RESP-"+key, project_id="PRJ-003", estimate_document_id=key, email_id="EML-003",
+    add(c, m.customer_response, id="RESP-"+key, project_id=project, estimate_document_id=key, email_id=email_id,
         response_type="explicit_acceptance", evidence_id=evidence, unresolved_conditions_json=[],
         verified_by="synthetic-test", observed_at=AT)
-    add(c, m.contract, id=key, project_id="PRJ-003", estimate_document_id=key, customer_response_id="RESP-"+key,
+    add(c, m.contract, id=key, project_id=project, estimate_document_id=key, customer_response_id="RESP-"+key,
         internal_approval_id="APP-"+key, currency="KRW", total_krw=1936000, payment_terms_json={},
         deposit_due_krw=500000, status="active")
 

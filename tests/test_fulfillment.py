@@ -27,9 +27,9 @@ def seed_evidence(db, key, project, provider, digest):
         review_status="synthetic_local", synthetic=True, source_hash=digest))
 
 
-def seed_payment(db, reference, amount, *, project=PROJECT):
+def seed_payment(db, reference, amount, *, project=PROJECT, kind="deposit"):
     paid_at = datetime.now(UTC) - timedelta(minutes=1)
-    body = dict(reference=reference, amount_krw=amount, currency="KRW", paid_at=paid_at, kind="deposit")
+    body = dict(reference=reference, amount_krw=amount, currency="KRW", paid_at=paid_at, kind=kind)
     key = "SRC-" + reference
     seed_evidence(db, key, project, service.PAYMENT_PROVIDER, service.payment_evidence_hash(project, body))
     return dict(body, paid_at=paid_at.isoformat(), evidence_id=key)
@@ -84,6 +84,7 @@ def exercise_fulfillment(client, operator, agent, reader, contract_id, revision,
         assert check(client.get("/api/v1" + payments, headers=reader), 200)["data"]["items"] == []
         return
     close = dict(expected_revision=started["revision"], to_status="delivered", reason="Synthetic acceptance")
+    check(post(client, agent, "/invoices", dict(contract_id=contract_id, kind="final")), 409, "INVALID_TRANSITION")
     check(post(client, operator, TRANSITION, close), 409, "INVALID_TRANSITION")
     delivery = dict(status="delivered", delivered_at=datetime.now(UTC).isoformat(), evidence_id="SRC-DELIVERY")
     check(post(client, operator, deliveries, dict(delivery, status="accepted")), 409, "INVALID_TRANSITION")
@@ -111,10 +112,12 @@ def exercise_fulfillment(client, operator, agent, reader, contract_id, revision,
     accepted = check(post(client, operator, deliveries, accept, "accept-delivery"), 201)
     assert accepted["data"]["delivery_id"] == sent["delivery_id"]
     assert check(post(client, operator, deliveries, accept, "accept-delivery"), 201) == accepted
-    assert check(post(client, operator, TRANSITION, close), 200)["data"]["status"] == "delivered"
+    delivered = check(post(client, operator, TRANSITION, close), 200)["data"]
+    assert delivered["status"] == "delivered"
     final = check(client.get(detail, headers=reader), 200)["data"]
     assert final["delivery"]["confirmed_by"] == "OPERATOR" and final["delivery"]["status"] == "accepted"
     assert final["remaining_balance_krw"] == 1436000
+    return delivered["revision"], amounts["payment_id"]
 
 
 def test_candidate_fulfillment_contract_preserves_v011(credentials, approver):
@@ -126,7 +129,9 @@ def test_candidate_fulfillment_contract_preserves_v011(credentials, approver):
         assert all(schema["paths"][path][verb] == spec for verb, spec in methods.items())
     for section, entries in baseline["components"].items():
         assert all(schema["components"][section][key] == value for key, value in entries.items())
-    assert sum(map(len, schema["paths"].values())) == 38
+    before_invoice = {op["operationId"] for methods in schema["paths"].values()
+                      for op in methods.values() if op["operationId"] not in ("B30", "B33", "B34")}
+    assert len(before_invoice) == 38
     ops = (("get", "/contracts/{id}", "B24"), ("post", "/contracts/{id}/payments", "B25"),
            ("post", "/payments/{id}/confirm", "B26"), ("get", "/contracts/{id}/payments", "B27"),
            ("post", "/contracts/{id}/deliveries", "B28"))

@@ -132,7 +132,8 @@ def test_customer_candidate_contract_and_auth(credentials, approver):
         assert all(schema["components"][section][name] == spec for name, spec in entries.items())
     assert sum(map(len, old["paths"].values())) == 32
     pre_fulfillment = {op["operationId"] for methods in schema["paths"].values()
-                       for op in methods.values() if op["operationId"] not in ("B24", "B25", "B26", "B27", "B28")}
+                       for op in methods.values()
+                       if op["operationId"] not in ("B24", "B25", "B26", "B27", "B28", "B30", "B33", "B34")}
     assert len(pre_fulfillment) == 33
     estimate = dict(document_version_id="DOC-EXAMPLE", content_hash="1"*64)
     record = response_body(estimate, "EML-003", "SRC-EXAMPLE")
@@ -320,11 +321,14 @@ def test_candidate_reply_evidence_auth_and_payload(credentials, approver):
               422, "INVALID_INPUT")
 
 
-@pytest.mark.parametrize("deposit_required", [True, False])
+@pytest.mark.parametrize(("deposit_required", "settlement"), [
+    (True, "close"), (False, None), (True, "revise"),
+])
 def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(database, credentials, approver,
-                                                                          monkeypatch, deposit_required):
+                                                                          monkeypatch, deposit_required, settlement):
     from datetime import date
     from test_fulfillment import exercise_fulfillment, fulfillment_sources
+    from test_invoice_workflow import exercise_invoice, seed_invoice_sources
     from test_production_plan import REQUIREMENTS, plan_body, review_body, review_path
 
     engine, _ = database
@@ -333,6 +337,7 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
     with engine.begin() as db:
         ingest(db)
         deposit = fulfillment_sources(db)
+        payment_sources = seed_invoice_sources(db) if settlement else None
     agent, operator, reader = (headers(credentials, role) for role in ("AGENT", "OPERATOR", "READ"))
     with http_client() as client:
         def transition(revision, status, **references):
@@ -444,5 +449,8 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
             m.audit_log.c.action == "customer_reply_evidence.register")).mappings().one()
         assert recorded["target_id"] == evidence and recorded["actor_id"] == "OPERATOR"
     with http_client() as client:
-        exercise_fulfillment(client, operator, agent, reader, contract["contract_id"],
-                             waiting["revision"] + 1, deposit, deposit_required, monkeypatch)
+        delivered = exercise_fulfillment(client, operator, agent, reader, contract["contract_id"],
+                                         waiting["revision"] + 1, deposit, deposit_required, monkeypatch)
+        if settlement:
+            exercise_invoice(client, engine, operator, agent, reader, approver, contract["contract_id"],
+                             delivered, payment_sources, settlement, monkeypatch)

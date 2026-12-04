@@ -86,13 +86,20 @@ def require_client(db, key):
         raise ApiError(404)
 
 
-def require_project(db, key, *, update=False):
+def require_project(db, key, *, update=False, allow_closed=False):
     query = select(*reads.PROJECT_COLUMNS).select_from(reads.PROJECTS).where(
         *reads.SYNTHETIC, m.project.c.id == key)
     row = db.execute(query.with_for_update(of=(m.project, m.client), read=not update)).mappings().one_or_none()
     if row is None:
         raise ApiError(404)
+    if not allow_closed:
+        require_open_project(row)
     return row
+
+
+def require_open_project(project):
+    if project["status"] == "closed":
+        raise ApiError(409, "project_closed", code="INVALID_TRANSITION")
 
 
 def new_project(db, title, client_id, fields):
@@ -161,15 +168,15 @@ def update_requirements(db, actor, trace, payload, project_id):
 
 def create_draft(db, actor, trace, payload, project_id):
     project_id = payload.project_id
-    require_project(db, project_id)
-    fields = store_email_version(db, payload, "DRAFT-" + uuid4().hex, 1)
+    project = require_project(db, project_id, allow_closed=True)
+    fields = store_email_version(db, payload, "DRAFT-" + uuid4().hex, 1, project=project)
     doc_id = fields["document_version_id"]
     audit(db, actor, trace, "email_draft.create", doc_id, project_id,
           {"content_hash": fields["content_hash"]})
     return DraftCreated(**fields)
 
 
-def store_email_version(db, payload, target_id, version):
+def store_email_version(db, payload, target_id, version, *, project=None):
     project_id = payload.project_id
     related = payload.related_estimate_document_id
     if related is not None:
@@ -184,6 +191,8 @@ def store_email_version(db, payload, target_id, version):
             raise ApiError(422, code="VALIDATION_FAILED")
         if reference["materialization_status"] != "ready":
             raise ApiError(422, "estimate_not_ready", code="VALIDATION_FAILED")
+    if project is not None:
+        require_open_project(project)
     doc_id = "DOC-" + uuid4().hex
     canonical = payload.model_dump(mode="json")
     fields = dict(project_id=project_id, target_type="EMAIL", target_id=target_id, target_version=version)

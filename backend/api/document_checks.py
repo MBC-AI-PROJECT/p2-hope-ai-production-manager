@@ -123,7 +123,15 @@ def email_issue(db, document):
     return estimate_issue(db, estimate)
 
 
-HANDLERS = {"EMAIL": email_issue, "ESTIMATE": estimate_issue}
+def invoice_issue(db, document):
+    from backend.api.invoice_service import invoice_issue as verify
+
+    if "id" not in document or "project_id" not in document:
+        return "invoice_document_binding_missing"
+    return verify(db, document)
+
+
+HANDLERS = {"EMAIL": email_issue, "ESTIMATE": estimate_issue, "INVOICE": invoice_issue}
 
 
 def document_errors(db, document):

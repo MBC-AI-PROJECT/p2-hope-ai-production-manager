@@ -240,20 +240,31 @@ def verify_contract_authority(db, row):
 
 
 def gate_project_transition(db, project_id, edge):
+    row = project_contract(db, project_id)
+    verify_contract_authority(db, row)
+    if edge[1] == "in_production":
+        require_deposit(db, row)
+        return {"contract_id": row["id"], "confirmed_deposit_krw": balance(db, row).confirmed_deposit_krw}
+    return accepted_delivery(db, row)
+
+
+def project_contract(db, project_id):
     keys = db.scalars(select(C.c.id).where(C.c.project_id == project_id).limit(2)).all()
     if not keys:
         raise invalid_transition("active_contract_required")
     if len(keys) > 1:
         raise ApiError(409, "multiple_contracts")
-    row, _ = contract(db, keys[0], write=True)
-    verify_contract_authority(db, row)
-    if edge[1] == "in_production":
-        terms = payment_terms(row)
-        amounts = balance(db, row)
-        if terms.deposit_required_before_start and amounts.confirmed_deposit_krw < terms.deposit_due_krw:
-            raise invalid_transition("required_deposit_not_confirmed")
-        return {"contract_id": row["id"], "confirmed_deposit_krw": amounts.confirmed_deposit_krw}
+    return contract(db, keys[0], write=True)[0]
 
+
+def require_deposit(db, row):
+    terms = payment_terms(row)
+    if terms.deposit_required_before_start and balance(db, row).confirmed_deposit_krw < terms.deposit_due_krw:
+        raise invalid_transition("required_deposit_not_confirmed")
+
+
+def accepted_delivery(db, row):
+    project_id = row["project_id"]
     delivery = delivery_row(db, row["id"], write=True)
     if delivery is None or delivery["status"] != "accepted" or not delivery["confirmed_by"]:
         raise invalid_transition("accepted_delivery_required")
