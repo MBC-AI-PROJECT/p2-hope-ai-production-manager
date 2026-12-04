@@ -28,6 +28,7 @@ ERRORS = {
     422: ("VALIDATION_ERROR", "Invalid request parameters."),
     429: ("RATE_LIMITED", "Too many requests."),
     500: ("INTERNAL_ERROR", "An unexpected error occurred."),
+    501: ("FEATURE_DISABLED", "This feature is disabled in the current mode."),
     503: ("SERVICE_UNAVAILABLE", "The read API is temporarily unavailable."),
 }
 

@@ -36,6 +36,11 @@ def local_app(monkeypatch):
 def test_full_openapi_inventory():
     paths = create_app().openapi()["paths"]
     existing = {
+        ("post", "/agent-runs"): "B35",
+        ("post", "/agent-runs/{id}/events"): "B36",
+        ("patch", "/agent-runs/{id}"): "B37",
+        ("get", "/agent-runs"): "B38",
+        ("get", "/agent-runs/{id}"): "B39",
         ("get", "/health"): "B41", ("get", "/projects"): "B03", ("get", "/projects/{id}"): "B04",
         ("get", "/projects/{id}/emails"): "B06", ("get", "/dashboard/summary"): "B40",
         ("get", "/clients"): "B01", ("get", "/rates"): "B13", ("post", "/projects"): "B02",

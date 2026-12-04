@@ -206,7 +206,9 @@ def test_invoice_candidate_preserves_v012_and_checks_shapes(credentials, approve
         assert all(schema["paths"][path][verb] == spec for verb, spec in methods.items())
     for section, entries in baseline["components"].items():
         assert all(schema["components"][section][key] == value for key, value in entries.items())
-    assert sum(map(len, schema["paths"].values())) == 41
+    before_runs = {op["operationId"] for methods in schema["paths"].values() for op in methods.values()
+                   if op["operationId"] not in ("B35", "B36", "B37", "B38", "B39")}
+    assert len(before_runs) == 41
     cases = (("B30", "/invoices", dict(contract_id="CONTRACT-EXAMPLE", kind="final"), {"amount_due_krw": 0}),
              ("B33", "/invoices/{id}/versions", dict(expected_target_version=1, reason="Update"),
               {"expected_target_version": True}),

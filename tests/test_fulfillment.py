@@ -130,7 +130,8 @@ def test_candidate_fulfillment_contract_preserves_v011(credentials, approver):
     for section, entries in baseline["components"].items():
         assert all(schema["components"][section][key] == value for key, value in entries.items())
     before_invoice = {op["operationId"] for methods in schema["paths"].values()
-                      for op in methods.values() if op["operationId"] not in ("B30", "B33", "B34")}
+                      for op in methods.values()
+                      if op["operationId"] not in ("B30", "B33", "B34", "B35", "B36", "B37", "B38", "B39")}
     assert len(before_invoice) == 38
     ops = (("get", "/contracts/{id}", "B24"), ("post", "/contracts/{id}/payments", "B25"),
            ("post", "/payments/{id}/confirm", "B26"), ("get", "/contracts/{id}/payments", "B27"),

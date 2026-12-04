@@ -133,7 +133,8 @@ def test_customer_candidate_contract_and_auth(credentials, approver):
     assert sum(map(len, old["paths"].values())) == 32
     pre_fulfillment = {op["operationId"] for methods in schema["paths"].values()
                        for op in methods.values()
-                       if op["operationId"] not in ("B24", "B25", "B26", "B27", "B28", "B30", "B33", "B34")}
+                       if op["operationId"] not in ("B24", "B25", "B26", "B27", "B28", "B30", "B33", "B34",
+                                                    "B35", "B36", "B37", "B38", "B39")}
     assert len(pre_fulfillment) == 33
     estimate = dict(document_version_id="DOC-EXAMPLE", content_hash="1"*64)
     record = response_body(estimate, "EML-003", "SRC-EXAMPLE")
