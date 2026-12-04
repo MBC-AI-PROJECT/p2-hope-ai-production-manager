@@ -10,6 +10,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from backend.api import approval_schemas as approvals, approval_service
 from backend.api import customer_progress, customer_schemas as customer, customer_service
 from backend.api import email_schemas as email, email_service
+from backend.api import fulfillment_schemas as fulfillment, fulfillment_service
 from backend.api.history_schemas import Approval
 from backend.api import estimate_schemas as estimates, estimate_write
 from backend.api import plan_schemas as plans, plan_service, rag_search, transition_service
@@ -135,6 +136,27 @@ def operator_only(actor: Actor):
     if actor[1:] != ("human", "operator"):
         raise ApiError(403)
     return actor
+
+
+@router.post("/contracts/{id}/payments", operation_id="B25", status_code=201,
+             response_model=read.Success[fulfillment.PaymentRecorded], openapi_extra={"x-contract-status": "candidate"})
+def record_payment(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(operator_only)],
+                   digest: BodyHash, key: Key, body: fulfillment.RecordPayment):
+    return service.run_write(request, actor, key, digest, 201, fulfillment_service.record_payment, body, id)
+
+
+@router.post("/payments/{id}/confirm", operation_id="B26",
+             response_model=read.Success[fulfillment.PaymentConfirmed], openapi_extra={"x-contract-status": "candidate"})
+def confirm_payment(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(operator_only)],
+                    digest: BodyHash, key: Key, body: fulfillment.ConfirmPayment):
+    return service.run_write(request, actor, key, digest, 200, fulfillment_service.confirm_payment, body, id)
+
+
+@router.post("/contracts/{id}/deliveries", operation_id="B28", status_code=201,
+             response_model=read.Success[fulfillment.DeliveryRecorded], openapi_extra={"x-contract-status": "candidate"})
+def record_delivery(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(operator_only)],
+                    digest: BodyHash, key: Key, body: fulfillment.RecordDelivery):
+    return service.run_write(request, actor, key, digest, 201, fulfillment_service.record_delivery, body, id)
 
 
 @router.post("/projects/{id}/customer-responses", operation_id="B22", status_code=201,

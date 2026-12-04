@@ -5,7 +5,7 @@ from pydantic import ValidationError
 from sqlalchemy import select
 
 from backend.api.core import ApiError
-from backend.api import customer_progress, plan_service
+from backend.api import customer_progress, fulfillment_service, plan_service
 from backend.api.service import project_dto
 from backend.api.write_schemas import RequirementsInput
 from backend.api.write_service import REQUIREMENT_KEYS, audit, require_project, requirements
@@ -57,9 +57,10 @@ def transition_project(db, actor, trace, payload, project_id):
     edge = (project["status"], payload.to_status)
     plan_edge = edge == ("planning", "estimating")
     offer_edge = edge in customer_progress.OFFER_TRANSITIONS
+    fulfillment_edge = edge in fulfillment_service.FULFILLMENT_EDGES
     if plan_edge and not (payload.plan_version_id and payload.plan_review_id):
         raise ApiError(409, "production_plan_evidence_unavailable")
-    if not (plan_edge or offer_edge) and edge not in INITIAL_TRANSITIONS:
+    if not (plan_edge or offer_edge or fulfillment_edge) and edge not in INITIAL_TRANSITIONS:
         raise ApiError(409, code="INVALID_TRANSITION")
     if revision >= MAX_DB_INT:
         raise ApiError(409, "project_revision_limit", code="INVALID_TRANSITION")
@@ -68,7 +69,7 @@ def transition_project(db, actor, trace, payload, project_id):
     if bool(missing) != INITIAL_TRANSITIONS.get(edge, False):
         reason = "requirements_complete" if not missing else "requirements_incomplete"
         raise ApiError(409, reason, code="INVALID_TRANSITION")
-    if not offer_edge:
+    if not (offer_edge or fulfillment_edge):
         verify_optional_evidence(db, project_id, payload.evidence_id)
     plan = {}
     if plan_edge:
@@ -80,6 +81,9 @@ def transition_project(db, actor, trace, payload, project_id):
         raise ApiError(422, "unexpected_plan_transition_reference", code="VALIDATION_FAILED")
     if offer_edge:
         plan["offer"] = customer_progress.gate_project_transition(db, project, edge)
+        verify_optional_evidence(db, project_id, payload.evidence_id)
+    if fulfillment_edge:
+        plan["fulfillment"] = fulfillment_service.gate_project_transition(db, project_id, edge)
         verify_optional_evidence(db, project_id, payload.evidence_id)
 
     result = project_dto(dict(project, status=payload.to_status, revision=revision + 1))

@@ -50,7 +50,8 @@ def test_candidate_contract_preserves_existing_operations(credentials, approver)
         assert all(current["components"][section][name] == schema for name, schema in entries.items())
     before_customer_api = {op["operationId"] for methods in current["paths"].values()
                            for op in methods.values()
-                           if op["operationId"] not in ("B22", "B23", "candidateCustomerReplyEvidence")}
+                           if op["operationId"] not in ("B22", "B23", "candidateCustomerReplyEvidence",
+                                                         "B24", "B25", "B26", "B27", "B28")}
     assert len(before_customer_api) == 30
     with TestClient(app) as client:
         for op, suffix, body, bad in (

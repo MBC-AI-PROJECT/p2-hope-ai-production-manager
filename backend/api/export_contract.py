@@ -419,16 +419,81 @@ def customer_workflow_v2_examples():
     return fixture
 
 
+CANDIDATE_FULFILLMENT_TRANSITIONS = [
+    {"from": "confirmed", "to": "in_production", "requires": "active contract and required confirmed deposit"},
+    {"from": "in_production", "to": "delivered", "requires": "accepted delivery with human and evidence record"},
+]
+
+
+def fulfillment_examples():
+    from backend.api import fulfillment_schemas as f
+    from backend.api.core import WRITE_ERRORS
+    from backend.api.customer_schemas import PaymentTerms
+
+    at = datetime(2026, 12, 4, 1, tzinfo=UTC)
+    terms = PaymentTerms(currency="KRW", deposit_due_krw=500000, deposit_required_before_start=True,
+                         final_trigger="delivery_accepted")
+    recorded = f.RecordPayment(reference="SYNTH-DEPOSIT-1", kind="deposit", amount_krw=500000,
+                               currency="KRW", paid_at=at, evidence_id="SRC-DEPOSIT-EXAMPLE")
+    check_payment = f.ConfirmPayment(expected_revision=1, decision="confirmed", comment="Synthetic receipt verified")
+    paid = dict(confirmed_deposit_krw=500000, confirmed_paid_krw=500000, remaining_balance_krw=1436000)
+    payment = f.PaymentConfirmed(**recorded.model_dump(), **paid, payment_id="PAY-EXAMPLE",
+        contract_id="CONTRACT-EXAMPLE", confirmation_status="confirmed", confirmed_by="OPERATOR-EXAMPLE",
+        confirmed_at=at, revision=2)
+    summary = f.ContractDetail(**paid, contract_id="CONTRACT-EXAMPLE", project_id="PRJ-003",
+        estimate_document_id="DOC-EST-EXAMPLE", status="active", currency="KRW", total_krw=1936000,
+        deposit_due_krw=500000, payment_terms=terms, delivery=None)
+    meta = read.Meta(request_id="req_example")
+    contract_path = "/api/v1/contracts/CONTRACT-EXAMPLE"
+    delivery = f.RecordDelivery(status="pending", delivered_at=None, evidence_id=None)
+    cases = (
+        ("B24", "GET", contract_path, 200, None, summary),
+        ("B25", "POST", contract_path + "/payments", 201, recorded,
+         f.PaymentRecorded(payment_id=payment.payment_id, contract_id=payment.contract_id,
+             confirmation_status="pending", revision=1, confirmed_paid_krw=0, remaining_balance_krw=1936000)),
+        ("B26", "POST", "/api/v1/payments/PAY-EXAMPLE/confirm", 200, check_payment, payment),
+        ("B27", "GET", contract_path + "/payments", 200, None, read.Page[f.PaymentDetail](
+            items=[f.PaymentDetail.model_validate(payment.model_dump())], next_cursor=None)),
+        ("B28", "POST", contract_path + "/deliveries", 201, delivery,
+         f.DeliveryRecorded(delivery_id="DELIVERY-EXAMPLE", status="pending")),
+    )
+    examples = {}
+    for op, method, path, status, request, data in cases:
+        examples[op] = dict(method=method, path=path, status=status,
+            response=read.Success(data=data, meta=meta).model_dump(mode="json"))
+        if request is not None:
+            examples[op]["request"] = request.model_dump(mode="json")
+    errors = {}
+    for name, status, code, reason in (
+        ("duplicate_payment", 409, "DUPLICATE_PAYMENT", None),
+        ("stale_revision", 409, "STALE_VERSION", None),
+        ("overpayment", 409, "OVERPAYMENT", "payment_exceeds_contract_balance"),
+        ("payment_rejection", 409, "REVIEW_REQUIRED", "payment_rejection_requires_schema_review"),
+        ("deposit_gate", 409, "INVALID_TRANSITION", "required_deposit_not_confirmed"),
+        ("delivery_gate", 409, "INVALID_TRANSITION", "accepted_delivery_required"),
+        ("invalid_evidence", 422, "VALIDATION_FAILED", "invalid_fulfillment_evidence"),
+    ):
+        error = read.ErrorDetail(code=code, message=WRITE_ERRORS.get(code, ERRORS[status][1]),
+                                 details={"reason": reason} if reason else {})
+        errors[name] = dict(status=status, response=read.Failure(
+            error=error, request_id=meta.request_id).model_dump(mode="json"))
+    delivery_events = [f.RecordDelivery(status=status, delivered_at=at, evidence_id="SRC-DELIVERY-EXAMPLE")
+                       .model_dump(mode="json") for status in ("delivered", "accepted")]
+    return dict(evidence="EXPECTED", contract_status="candidate", examples=examples, errors=errors,
+                delivery_events=delivery_events, transitions=CANDIDATE_FULFILLMENT_TRANSITIONS)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.11-candidate",
-                                 "x-candidate-b29-offer-transitions": CANDIDATE_OFFER_TRANSITIONS})
+    candidate = dict(openapi, **{"x-handoff-version": "0.12-candidate",
+                                 "x-candidate-b29-offer-transitions": CANDIDATE_OFFER_TRANSITIONS,
+                                 "x-candidate-b29-fulfillment-transitions": CANDIDATE_FULFILLMENT_TRANSITIONS})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.11-candidate.json", candidate),
+                              ("openapi-v0.12-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
@@ -438,7 +503,8 @@ def main():
                               ("production-plan-expected.json", production_plan_examples()),
                               ("email-workflow-expected.json", email_workflow_examples()),
                               ("customer-workflow-expected.json", customer_workflow_examples()),
-                              ("customer-workflow-v0.2-expected.json", customer_workflow_v2_examples())):
+                              ("customer-workflow-v0.2-expected.json", customer_workflow_v2_examples()),
+                              ("fulfillment-expected.json", fulfillment_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

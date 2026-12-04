@@ -131,7 +131,9 @@ def test_customer_candidate_contract_and_auth(credentials, approver):
     for section, entries in old["components"].items():
         assert all(schema["components"][section][name] == spec for name, spec in entries.items())
     assert sum(map(len, old["paths"].values())) == 32
-    assert sum(map(len, schema["paths"].values())) == 33
+    pre_fulfillment = {op["operationId"] for methods in schema["paths"].values()
+                       for op in methods.values() if op["operationId"] not in ("B24", "B25", "B26", "B27", "B28")}
+    assert len(pre_fulfillment) == 33
     estimate = dict(document_version_id="DOC-EXAMPLE", content_hash="1"*64)
     record = response_body(estimate, "EML-003", "SRC-EXAMPLE")
     accept = confirmation(estimate, {"approval_id": "APR-EXAMPLE"}, {"response_id": "RESP-EXAMPLE"})
@@ -318,9 +320,11 @@ def test_candidate_reply_evidence_auth_and_payload(credentials, approver):
               422, "INVALID_INPUT")
 
 
+@pytest.mark.parametrize("deposit_required", [True, False])
 def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(database, credentials, approver,
-                                                                          monkeypatch):
+                                                                          monkeypatch, deposit_required):
     from datetime import date
+    from test_fulfillment import exercise_fulfillment, fulfillment_sources
     from test_production_plan import REQUIREMENTS, plan_body, review_body, review_path
 
     engine, _ = database
@@ -328,6 +332,7 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
     monkeypatch.setattr(estimate_write, "pricing_date", lambda: date(2026, 12, 2))
     with engine.begin() as db:
         ingest(db)
+        deposit = fulfillment_sources(db)
     agent, operator, reader = (headers(credentials, role) for role in ("AGENT", "OPERATOR", "READ"))
     with http_client() as client:
         def transition(revision, status, **references):
@@ -378,6 +383,8 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
         check(post(client, agent, RESPONSE, response_body(estimate, unrelated, evidence)), 422, "VALIDATION_FAILED")
         response = capture(client, agent, estimate, email, evidence)
         payload = confirmation(estimate, approval, response, waiting["revision"])
+        if not deposit_required:
+            payload["payment_terms"] = dict(TERMS, deposit_due_krw=0, deposit_required_before_start=False)
 
         def fail_audit(*args):
             raise RuntimeError("Injected after contract and project writes")
@@ -411,7 +418,7 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
             key = "contract-once"
         contract = successes[0]["data"]
         assert contract["total_krw"] == contract["remaining_balance_krw"] == 1936000
-        assert contract["deposit_due_krw"] == 500000
+        assert contract["deposit_due_krw"] == (500000 if deposit_required else 0)
         assert contract["confirmed_deposit_krw"] == contract["confirmed_paid_krw"] == 0
         check(post(client, operator, CONFIRM, dict(payload, payment_terms=dict(TERMS, deposit_due_krw=1)), key),
               409, "IDEMPOTENCY_CONFLICT")
@@ -436,3 +443,6 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
         recorded = db.execute(select(m.audit_log).where(
             m.audit_log.c.action == "customer_reply_evidence.register")).mappings().one()
         assert recorded["target_id"] == evidence and recorded["actor_id"] == "OPERATOR"
+    with http_client() as client:
+        exercise_fulfillment(client, operator, agent, reader, contract["contract_id"],
+                             waiting["revision"] + 1, deposit, deposit_required, monkeypatch)
