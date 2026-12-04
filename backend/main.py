@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend.api import history_schemas as hs, history_service as history
 from backend.api import fulfillment_schemas as fs, fulfillment_service as fulfillment
 from backend.api import plan_schemas, plan_service, repository as repo, schemas as s, service
+from backend.api import run_schemas as runs, run_service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
 from backend.api.write_routes import router as writes
 from backend.db.connection import engine_for
@@ -83,6 +84,19 @@ def emails(request: Request, id: ProjectId, db: DB, limit: Limit = 20, cursor: C
 @protected.get("/dashboard/summary", operation_id="B40", response_model=s.Success[s.DashboardSummary])
 def dashboard(request: Request, mode: Literal["demo"], db: DB):
     return success(request, service.dashboard(db))
+
+
+@protected.get("/agent-runs", operation_id="B38", response_model=s.Success[s.Page[runs.RunView]],
+               responses=error_models(404), openapi_extra={"x-contract-status": "candidate"})
+def agent_runs(request: Request, db: DB, project_id: s.Identifier | None = None,
+               status: runs.RunStatus | None = None, limit: Limit = 20, cursor: Cursor = None):
+    return success(request, run_service.list_runs(db, project_id, status, limit, cursor))
+
+
+@protected.get("/agent-runs/{id}", operation_id="B39", response_model=s.Success[runs.RunDetail],
+               responses=error_models(404), openapi_extra={"x-contract-status": "candidate"})
+def agent_run(request: Request, id: ProjectId, db: DB):
+    return success(request, run_service.detail(db, id))
 
 
 @protected.get("/clients", operation_id="B01", response_model=s.Success[s.Page[s.Client]])

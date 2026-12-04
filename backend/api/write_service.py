@@ -54,6 +54,13 @@ def run_write(request, actor, key, body_hash, status, operation, payload, projec
                                  project_id, prior["response_json"])
                 return prior["response_json"]
             data = operation(db, principal_id, request.state.request_id, payload, project_id)
+            if key.startswith("run:RUN-"):
+                from backend.api.run_service import OUTPUT_OPERATIONS, link_receipt
+
+                if request.scope["route"].operation_id in OUTPUT_OPERATIONS:
+                    if (kind, role) != ("agent", "agent"):
+                        raise ApiError(403)
+                    link_receipt(db, principal_id, request.state.request_id, key)
             packed = success(request, data).model_dump(mode="json")
             db.execute(table.update().where(*match).values(http_status=status, response_json=packed))
         return packed

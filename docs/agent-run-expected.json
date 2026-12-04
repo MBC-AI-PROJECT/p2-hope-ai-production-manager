@@ -1,0 +1,286 @@
+{
+  "evidence": "EXPECTED",
+  "contract_status": "candidate",
+  "examples": {
+    "B35": {
+      "method": "POST",
+      "path": "/api/v1/agent-runs",
+      "status": 201,
+      "response": {
+        "data": {
+          "run_id": "RUN-11111111111111111111111111111111",
+          "status": "queued",
+          "revision": 1
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      },
+      "request": {
+        "project_id": "PRJ-001",
+        "workflow": "intake",
+        "mode": "demo",
+        "prompt_version": "communication-0.3"
+      }
+    },
+    "B36": {
+      "method": "POST",
+      "path": "/api/v1/agent-runs/RUN-11111111111111111111111111111111/events",
+      "status": 201,
+      "response": {
+        "data": {
+          "event_id": "EVENT-EXAMPLE"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      },
+      "request": {
+        "sequence": 1,
+        "stage": "approval_request",
+        "event_type": "tool_result",
+        "tool_name": "POST /approvals",
+        "result_code": "WAITING_HUMAN",
+        "evidence_ids": [
+          "EML-001"
+        ]
+      }
+    },
+    "B37": {
+      "method": "PATCH",
+      "path": "/api/v1/agent-runs/RUN-11111111111111111111111111111111",
+      "status": 200,
+      "response": {
+        "data": {
+          "run_id": "RUN-11111111111111111111111111111111",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "running",
+          "prompt_version": "communication-0.3",
+          "revision": 2,
+          "parent_run_id": null,
+          "created_at": "2026-12-04T05:00:00Z",
+          "error_code": null
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      },
+      "request": {
+        "expected_revision": 1,
+        "status": "running",
+        "error_code": null
+      }
+    },
+    "B38": {
+      "method": "GET",
+      "path": "/api/v1/agent-runs?project_id=PRJ-001",
+      "status": 200,
+      "response": {
+        "data": {
+          "items": [
+            {
+              "run_id": "RUN-11111111111111111111111111111111",
+              "project_id": "PRJ-001",
+              "workflow": "intake",
+              "mode": "demo",
+              "status": "waiting_human",
+              "prompt_version": "communication-0.3",
+              "revision": 3,
+              "parent_run_id": null,
+              "created_at": "2026-12-04T05:00:00Z",
+              "error_code": null
+            }
+          ],
+          "next_cursor": null
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B39": {
+      "method": "GET",
+      "path": "/api/v1/agent-runs/RUN-11111111111111111111111111111111",
+      "status": 200,
+      "response": {
+        "data": {
+          "run": {
+            "run_id": "RUN-11111111111111111111111111111111",
+            "project_id": "PRJ-001",
+            "workflow": "intake",
+            "mode": "demo",
+            "status": "waiting_human",
+            "prompt_version": "communication-0.3",
+            "revision": 3,
+            "parent_run_id": null,
+            "created_at": "2026-12-04T05:00:00Z",
+            "error_code": null
+          },
+          "events": [
+            {
+              "event_id": "EVENT-EXAMPLE",
+              "sequence": 1,
+              "stage": "approval_request",
+              "event_type": "tool_result",
+              "tool_name": "POST /approvals",
+              "result_code": "WAITING_HUMAN",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "created_at": "2026-12-04T05:00:00Z"
+            }
+          ],
+          "output_refs": [
+            {
+              "document_version_id": "DOC-EXAMPLE",
+              "approval_id": "APR-EXAMPLE",
+              "plan_version_id": null
+            }
+          ],
+          "output_refs_status": "verified_only"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  },
+  "errors": {
+    "live_disabled": {
+      "status": 501,
+      "response": {
+        "error": {
+          "code": "FEATURE_DISABLED",
+          "message": "This feature is disabled in the current mode.",
+          "details": {
+            "reason": "live_agent_runs_disabled"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "duplicate_sequence": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "DUPLICATE_RESOURCE",
+          "message": "The resource already exists.",
+          "details": {
+            "reason": "agent_event_sequence_exists"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "sequence_gap": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {
+            "reason": "agent_event_sequence_out_of_order"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "terminal_transition": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {
+            "reason": "agent_run_transition_not_allowed"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "run_revision": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "The current revision differs from the expected revision.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "invalid_evidence": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "invalid_agent_event_evidence"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "output_scope": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "agent_output_run_scope_mismatch"
+          }
+        },
+        "request_id": "req_example"
+      }
+    }
+  },
+  "unverified_detail": {
+    "data": {
+      "run": {
+        "run_id": "RUN-11111111111111111111111111111111",
+        "project_id": "PRJ-001",
+        "workflow": "intake",
+        "mode": "demo",
+        "status": "waiting_human",
+        "prompt_version": "communication-0.3",
+        "revision": 3,
+        "parent_run_id": null,
+        "created_at": "2026-12-04T05:00:00Z",
+        "error_code": null
+      },
+      "events": [
+        {
+          "event_id": "EVENT-EXAMPLE",
+          "sequence": 1,
+          "stage": "approval_request",
+          "event_type": "tool_result",
+          "tool_name": "POST /approvals",
+          "result_code": "WAITING_HUMAN",
+          "evidence_ids": [
+            "EML-001"
+          ],
+          "created_at": "2026-12-04T05:00:00Z"
+        }
+      ],
+      "output_refs": null,
+      "output_refs_status": "REVIEW_REQUIRED"
+    },
+    "meta": {
+      "request_id": "req_example",
+      "schema_version": "1.1"
+    }
+  },
+  "run_output_keys": {
+    "draft": "run:RUN-11111111111111111111111111111111:draft-1",
+    "approval_request": "run:RUN-11111111111111111111111111111111:request-approval-1"
+  }
+}

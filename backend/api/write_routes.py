@@ -15,6 +15,7 @@ from backend.api import invoice_schemas as invoices, invoice_service
 from backend.api.history_schemas import Approval
 from backend.api import estimate_schemas as estimates, estimate_write
 from backend.api import plan_schemas as plans, plan_service, rag_search, transition_service
+from backend.api import run_schemas as runs, run_service
 from backend.api import schemas as read, write_schemas as s, write_service as service
 from backend.api.core import ApiError, DEMO_WRITE_BINDINGS
 from backend.db.hashing import content_hash
@@ -84,6 +85,12 @@ def approver_only(actor: Authenticated):
     return actor
 
 
+def agent_only(actor: Authenticated):
+    if actor[1:] != ("agent", "agent"):
+        raise ApiError(403)
+    return actor
+
+
 Actor = Annotated[Identity, Depends(ordinary_actor)]
 BodyHash = Annotated[str, Depends(request_hash)]
 Key = Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=128,
@@ -137,6 +144,29 @@ def operator_only(actor: Actor):
     if actor[1:] != ("human", "operator"):
         raise ApiError(403)
     return actor
+
+
+@router.post("/agent-runs", operation_id="B35", status_code=201,
+             response_model=read.Success[runs.RunCreated], responses={501: {"model": read.Failure}},
+             openapi_extra={"x-contract-status": "candidate"})
+def create_run(request: Request, actor: Annotated[Identity, Depends(agent_only)], digest: BodyHash,
+               key: Key, body: runs.CreateRun):
+    return service.run_write(request, actor, key, digest, 201, run_service.create, body)
+
+
+@router.post("/agent-runs/{id}/events", operation_id="B36", status_code=201,
+             response_model=read.Success[runs.RunEventCreated], responses={501: {"model": read.Failure}},
+             openapi_extra={"x-contract-status": "candidate"})
+def record_run_event(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(agent_only)],
+                     digest: BodyHash, key: Key, body: runs.RecordRunEvent):
+    return service.run_write(request, actor, key, digest, 201, run_service.record_event, body, id)
+
+
+@router.patch("/agent-runs/{id}", operation_id="B37", response_model=read.Success[runs.RunView],
+              responses={501: {"model": read.Failure}}, openapi_extra={"x-contract-status": "candidate"})
+def update_run(request: Request, id: ProjectId, actor: Annotated[Identity, Depends(agent_only)],
+               digest: BodyHash, key: Key, body: runs.UpdateRun):
+    return service.run_write(request, actor, key, digest, 200, run_service.update, body, id)
 
 
 @router.post("/invoices", operation_id="B30", status_code=201, response_model=read.Success[invoices.InvoiceCreated],

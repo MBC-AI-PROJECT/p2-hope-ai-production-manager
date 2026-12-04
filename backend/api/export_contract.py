@@ -541,18 +541,76 @@ def invoice_examples():
                 transitions=CANDIDATE_SETTLEMENT_TRANSITIONS)
 
 
+def agent_run_examples():
+    from backend.api import run_schemas as s
+    from backend.api.core import WRITE_ERRORS
+
+    at = datetime(2026, 12, 4, 5, tzinfo=UTC)
+    key = "RUN-" + "1" * 32
+    root = "/api/v1/agent-runs"
+    create = s.CreateRun(project_id="PRJ-001", workflow="intake", mode="demo", prompt_version="communication-0.3")
+    created = s.RunCreated(run_id=key, status="queued", revision=1)
+    running = s.RunView(run_id=key, **create.model_dump(), status="running", revision=2,
+                        parent_run_id=None, error_code=None, created_at=at)
+    record = s.RecordRunEvent(sequence=1, stage="approval_request", event_type="tool_result",
+                             tool_name="POST /approvals", result_code="WAITING_HUMAN", evidence_ids=["EML-001"])
+    event = s.RunEventCreated(event_id="EVENT-EXAMPLE")
+    waiting = running.model_copy(update={"status": "waiting_human", "revision": 3})
+    detail = s.RunDetail(run=waiting, events=[s.EventView(**record.model_dump(), event_id=event.event_id, created_at=at)],
+        output_refs=[s.OutputReference(document_version_id="DOC-EXAMPLE", approval_id="APR-EXAMPLE")],
+        output_refs_status="verified_only")
+    meta = read.Meta(request_id="req_example")
+    cases = (
+        ("B35", "POST", root, 201, create, created),
+        ("B36", "POST", f"{root}/{key}/events", 201, record, event),
+        ("B37", "PATCH", f"{root}/{key}", 200, s.UpdateRun(expected_revision=1, status="running"), running),
+        ("B38", "GET", f"{root}?project_id=PRJ-001", 200, None, read.Page[s.RunView](items=[waiting], next_cursor=None)),
+        ("B39", "GET", f"{root}/{key}", 200, None, detail),
+    )
+    examples = {}
+    for op, method, path, status, body, result in cases:
+        examples[op] = dict(method=method, path=path, status=status,
+                            response=read.Success(data=result, meta=meta).model_dump(mode="json"))
+        if body is not None:
+            examples[op]["request"] = body.model_dump(mode="json")
+    errors = {}
+    for name, status, code, reason in (
+        ("live_disabled", 501, "FEATURE_DISABLED", "live_agent_runs_disabled"),
+        ("duplicate_sequence", 409, "DUPLICATE_RESOURCE", "agent_event_sequence_exists"),
+        ("sequence_gap", 409, "INVALID_TRANSITION", "agent_event_sequence_out_of_order"),
+        ("terminal_transition", 409, "INVALID_TRANSITION", "agent_run_transition_not_allowed"),
+        ("run_revision", 409, "STALE_VERSION", None),
+        ("invalid_evidence", 422, "VALIDATION_FAILED", "invalid_agent_event_evidence"),
+        ("output_scope", 422, "VALIDATION_FAILED", "agent_output_run_scope_mismatch"),
+    ):
+        error = read.ErrorDetail(code=code, message=WRITE_ERRORS.get(code, ERRORS[status][1]),
+                                 details={"reason": reason} if reason else {})
+        errors[name] = dict(status=status, response=read.Failure(
+            error=error, request_id=meta.request_id).model_dump(mode="json"))
+    unverified = detail.model_copy(update={"output_refs": None, "output_refs_status": "REVIEW_REQUIRED"})
+    return dict(evidence="EXPECTED", contract_status="candidate", examples=examples, errors=errors,
+                unverified_detail=read.Success(data=unverified, meta=meta).model_dump(mode="json"),
+                run_output_keys={"draft": f"run:{key}:draft-1", "approval_request": f"run:{key}:request-approval-1"})
+
+
 def main():
+    from backend.api.run_service import EVENT_STATES, OUTPUT_OPERATIONS, TRANSITIONS
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     target = parser.parse_args().directory
     target.mkdir(parents=True, exist_ok=True)
     openapi = create_app().openapi()
-    candidate = dict(openapi, **{"x-handoff-version": "0.13-candidate",
+    candidate = dict(openapi, **{"x-handoff-version": "0.14-candidate",
                                  "x-candidate-b29-offer-transitions": CANDIDATE_OFFER_TRANSITIONS,
                                  "x-candidate-b29-fulfillment-transitions": CANDIDATE_FULFILLMENT_TRANSITIONS,
-                                 "x-candidate-b29-settlement-transitions": CANDIDATE_SETTLEMENT_TRANSITIONS})
+                                 "x-candidate-b29-settlement-transitions": CANDIDATE_SETTLEMENT_TRANSITIONS,
+                                 "x-candidate-agent-run": {"transitions": TRANSITIONS, "event_states": EVENT_STATES,
+                                     "event_sequence": "contiguous_from_1",
+                                     "output_key_format": "run:<run_id>:<operation-key>",
+                                     "output_operations": sorted(OUTPUT_OPERATIONS)}})
     for filename, payload in (("openapi.json", openapi),
-                              ("openapi-v0.13-candidate.json", candidate),
+                              ("openapi-v0.14-candidate.json", candidate),
                               ("be03-write-expected.json", {"evidence": "EXPECTED", "examples": examples()}),
                               ("be03-history-expected.json", history_examples()),
                               ("be05-estimate-expected.json", estimate_examples()),
@@ -564,7 +622,8 @@ def main():
                               ("customer-workflow-expected.json", customer_workflow_examples()),
                               ("customer-workflow-v0.2-expected.json", customer_workflow_v2_examples()),
                               ("fulfillment-expected.json", fulfillment_examples()),
-                              ("invoice-workflow-expected.json", invoice_examples())):
+                              ("invoice-workflow-expected.json", invoice_examples()),
+                              ("agent-run-expected.json", agent_run_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
