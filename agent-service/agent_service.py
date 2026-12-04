@@ -1,4 +1,4 @@
-"""G01/G02/G03 candidate internal service; no paid model or real write execution.
+"""G01/G02/G03 candidate service; real writes only via a verified local TEST host.
 
 The supported Communication steps stop at a documented REVIEW_REQUIRED boundary.
 This is not an approved complete intake workflow or durable Backend run storage.
@@ -26,7 +26,7 @@ NEVER_RETRY = frozenset({'STALE_VERSION', 'UNAUTHENTICATED', 'FORBIDDEN', 'PROJE
 
 class AgentService:
     def __init__(self, backend, *, model_factory=FakeInquiryModel, store=None, enable_mock_writes=False,
-                 schemas=None, total_seconds=120):
+                 schemas=None, total_seconds=120, test_write_policy=None):
         if type(enable_mock_writes) is not bool or isinstance(total_seconds, bool) or not isinstance(total_seconds, (int, float)) or not math.isfinite(total_seconds) or total_seconds <= 0:
             raise ValueError('Invalid service configuration')
         self.backend = backend
@@ -34,6 +34,10 @@ class AgentService:
         self.store = store or MemoryRunStore()
         self.schemas = deepcopy(schemas or load_package()['schemas'])
         self.enable_mock_writes = enable_mock_writes
+        if test_write_policy is not None and (enable_mock_writes or
+                test_write_policy is not backend.test_write_policy or not backend.test_writes_enabled):
+            raise ValueError('Invalid TEST write policy')
+        self.test_write_policy = test_write_policy
         self.total_seconds = total_seconds
         self._lock = asyncio.Lock()
         # A bound Adapter owns its event journal. Serialize execution and retry
@@ -77,7 +81,7 @@ class AgentService:
             raise ServiceError('MODE_NOT_SUPPORTED', 422)
         principal.require(request['project_id'], 'read')
         principal.require(request['project_id'], 'run')
-        if self.enable_mock_writes:
+        if self.enable_mock_writes or self.test_write_policy is not None:
             principal.require(request['project_id'], 'write')
         if request['project_id'] not in self.backend.project_ids:
             raise ServiceError('FORBIDDEN', 403)
@@ -145,7 +149,7 @@ class AgentService:
             parent = self.store.get(run_id)
             self._authorize(parent, principal, 'run')
             principal.require(parent['request']['project_id'], 'read')
-            if self.enable_mock_writes:
+            if self.enable_mock_writes or self.test_write_policy is not None:
                 principal.require(parent['request']['project_id'], 'write')
             if parent['backend_principal'] != self.backend.principal_id:
                 raise ServiceError('PRINCIPAL_CHANGED', 403)
@@ -221,6 +225,15 @@ class AgentService:
             record['diagnostics']['backend_events'] = events
             record['diagnostics']['backend_called'] = not self.backend.is_mock and bool(events)
             record['diagnostics']['mock_write_calls'] = sum(event['method'] != 'GET' for event in events) if self.backend.is_mock else 0
+            http_writes = [e for e in events if e['method'] != 'GET' and e['transport'] == 'http']
+            record['diagnostics']['http_write_calls'] = len(http_writes)
+            record['diagnostics']['http_write_successes'] = sum(e['result'] == 'success' for e in http_writes)
+            record['diagnostics']['http_write_unconfirmed'] = sum(
+                e['result'] in ('request_started', 'response_validated', 'BACKEND_TRANSPORT_ERROR',
+                                'BACKEND_RESPONSE_INVALID') or (e['http_status'] or 0) >= 500 or
+                (e['result'] != 'success' and e['http_status'] is not None and e['http_status'] < 400)
+                for e in http_writes)
+            record['diagnostics']['writes_performed'] = any(e['result'] == 'success' for e in http_writes)
             self.store.put(record)
         return self._envelope(record['snapshot'], 'RunSnapshotEnvelope')
 
@@ -282,13 +295,16 @@ class AgentService:
             record['checkpoints'][stage] = saved
         else:
             saved['state'] = 'pending'
-        self._stage(record, stage, 'running', 'MOCK_WRITE_REQUESTED')
+        self._stage(record, stage, 'running', 'MOCK_WRITE_REQUESTED' if self.backend.is_mock else 'TEST_HTTP_WRITE_REQUESTED')
         return saved
 
     async def _execute(self, record):
         if 'requirements_analysis' not in record['checkpoints']:
             await self._analyze(record)
-        if not (self.enable_mock_writes and self.backend.is_mock and self.backend.writes_enabled and record['write_permission']):
+        mock_allowed = self.enable_mock_writes and self.backend.is_mock
+        test_allowed = (self.test_write_policy is not None and
+                        self.test_write_policy is self.backend.test_write_policy and self.backend.test_writes_enabled)
+        if not ((mock_allowed or test_allowed) and self.backend.writes_enabled and record['write_permission']):
             self._stage(record, 'requirements_store', 'skipped', 'WRITES_NOT_ENABLED')
             raise ServiceError('WORKFLOW_REVIEW_REQUIRED', 409)
         checkpoint = record['checkpoints'].get('requirements_store')
