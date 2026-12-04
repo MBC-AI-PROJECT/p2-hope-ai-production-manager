@@ -1,0 +1,957 @@
+{
+  "evidence": "ACTUAL_OFFLINE_EXECUTION",
+  "date": "2026-12-03",
+  "review": "PASS_SCOPED_OFFLINE",
+  "test_groups": {
+    "existing": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    },
+    "regression": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    }
+  },
+  "scenario_rows": [
+    {
+      "scenario": "PM-01",
+      "expected_new": {
+        "communication": 1,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 1,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 1,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "MISSING_REQUIREMENTS",
+      "status": "waiting_clarification",
+      "note": "same and different event IDs",
+      "expected_status": "waiting_clarification",
+      "pass": true
+    },
+    {
+      "scenario": "PM-02-CLOSED",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 1,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "MISSING_REQUIREMENTS",
+      "status": "waiting_clarification",
+      "note": "no answer, keep waiting",
+      "expected_status": "waiting_clarification",
+      "pass": true
+    },
+    {
+      "scenario": "PM-02",
+      "expected_new": {
+        "communication": 0,
+        "producer": 1,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 1,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 1,
+        "producer": 1,
+        "estimator": 0
+      },
+      "reason": "REQUIREMENTS_READY",
+      "status": "waiting_producer",
+      "note": "updated snapshot revision 2",
+      "expected_status": "waiting_producer",
+      "pass": true
+    },
+    {
+      "scenario": "PM-03-SEQUENCE",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 1,
+        "producer": 1,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "P00-derived synthetic sequential input; original unchanged",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P00-BASE",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P01-NORMAL",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P02-MISSING",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P03-NO-EVIDENCE",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P04-SCHEDULE",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P05-BUDGET",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "P06-RISK",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "waiting_review",
+      "note": "official EXPECTED_MOCK; no server execution",
+      "expected_status": "waiting_review",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-REVIEW-ONLY",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_RESULT_REQUIRED",
+      "status": "waiting_transition",
+      "note": "review does not imply B29",
+      "expected_status": "waiting_transition",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 1
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 1
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 1
+      },
+      "reason": "HUMAN_REVIEW_AND_B29_VERIFIED",
+      "status": "handed_off",
+      "note": "independent synthetic B29 success",
+      "expected_status": "handed_off",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-review_without_b29",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_RESULT_REQUIRED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-shoot_conditions_changed",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "PRODUCTION_INPUT_CHANGED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-other_project_review",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_PROJECT_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-other_plan_review",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "PLAN_VERSION_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-content_hash_mismatch",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "CONTENT_HASH_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-B29_REVIEW_REQUIRED",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_REQUIRED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-B29_STALE_VERSION",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "STALE_VERSION",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-human_rejected",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_NOT_ACCEPTED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-missing_review_record",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "REVIEW_RECORD_REQUIRED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-uncorrelated_success",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_CORRELATION_MISSING",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-outdated_current_plan",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "PLAN_VERSION_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-input_current_false",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "PRODUCTION_INPUT_CHANGED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-wrong_transition_source",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "TRANSITION_NOT_CONFIRMED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-request_other_review",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_REVIEW_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-wrong_revision_increment",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_REVISION_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-wrong_response_project",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_PROJECT_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-missing_reviewer",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "INVALID_INPUT_OR_ADAPTER_RESULT",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-option_B",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "OPTION_NOT_ACCEPTED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-changed_evidence",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "PRODUCTION_INPUT_CHANGED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-changed_snapshot",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "PRODUCTION_INPUT_CHANGED",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-missing_response_metadata",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "INVALID_INPUT_OR_ADAPTER_RESULT",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "PM-04-wrong_request_path",
+      "expected_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_new": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "actual_cumulative": {
+        "communication": 0,
+        "producer": 0,
+        "estimator": 0
+      },
+      "reason": "B29_REQUEST_MISMATCH",
+      "status": "blocked",
+      "note": "negative regression",
+      "expected_status": "blocked",
+      "pass": true
+    }
+  ],
+  "communication_regression": [
+    {
+      "module": "test_communication",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "test_agent_runtime",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "test_harness",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "test_backend_adapter",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "test_agent_service",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unexpected_io_attempts": {
+    "pm": 0,
+    "communication": 0,
+    "pinned": 0
+  },
+  "pinned_test_groups": {
+    "existing": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    },
+    "regression": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    }
+  },
+  "pinned_scenario_count": 35,
+  "pinned_all_scenarios_pass": true,
+  "communication_source_unchanged": true,
+  "probes": [
+    {
+      "case": "inquiry_bypasses_missing_clarification",
+      "expected_producer": 0,
+      "actual_producer": 0,
+      "state": "blocked"
+    },
+    {
+      "case": "null_b29_result_reference",
+      "expected_estimator": 0,
+      "actual_estimator": 0,
+      "state": "blocked",
+      "handoff_result_ref": null
+    },
+    {
+      "case": "non_object_event",
+      "expected": "safe blocked",
+      "actual": "returned"
+    }
+  ],
+  "integrity": {
+    "preserved": [
+      {
+        "file": "agent-service/tests/test_pm_orchestrator.py",
+        "sha256": "8a13f42b248931b6523e23bda81282c005678f07d7cba61f36a47b6515f5473f",
+        "unchanged": true
+      },
+      {
+        "file": "agent-service/pm_orchestrator/scenarios.py",
+        "sha256": "5c3f3cf638306e9405151ee95a875b799eb8ea4ee44bc4b0f8e13ca227fecc97",
+        "unchanged": true
+      }
+    ],
+    "fixtures": [
+      {
+        "file": "openapi.json",
+        "sha256": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380",
+        "unchanged": true
+      },
+      {
+        "file": "producer_expected.json",
+        "sha256": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+        "unchanged": true
+      },
+      {
+        "file": "plan_expected.json",
+        "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+        "unchanged": true
+      }
+    ],
+    "runtime_commit": "9f082822bbcdd71665c4f7ede1c9c06d4cbe0fa4",
+    "pinned": [
+      {
+        "file": "agent_runtime.py",
+        "sha256": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+        "matches_commit": true
+      },
+      {
+        "file": "communication_agent.py",
+        "sha256": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+        "matches_commit": true
+      }
+    ]
+  },
+  "remaining_state_display_probe": {
+    "before": "handed_off",
+    "after_human_review": "waiting_transition",
+    "estimator_count": 1,
+    "priority": "P2",
+    "fixed": false
+  },
+  "integration": "NOT_TESTED"
+}
