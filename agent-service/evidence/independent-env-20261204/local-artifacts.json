@@ -1,0 +1,177 @@
+[
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "filename": "jsonschema-4.26.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\1\\1\\2\\7\\e\\1127e3d2d646b8b978b6f86221cfed3abb713e990a117406d3ce6b47.body",
+    "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "filename": "httpcore-1.0.9-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\1\\6\\0\\d\\3\\160d3e8f69a7eca4743b16bea3eecb80155f94e8435ce6481997004c.body",
+    "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "filename": "rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\2\\7\\4\\1\\9\\274193c007d2a9362ff3917fddff572703d28b76202e95431f293889.body",
+    "sha256": "5ce8943f79c2210f7abcc28e86367b03b28d95027fd01c46d2472373ae70c86f"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.25.1",
+    "filename": "jsonschema-4.25.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\3\\0\\e\\b\\9\\30eb97ff7113ee8853a50e624e8dfeb194d410077b038f70fc290a1c.body",
+    "sha256": "3fba0169e345c7175110351d456342c364814cfcf3b964ba4587f22915230a63"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "filename": "h11-0.16.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\3\\0\\e\\f\\1\\30ef132248ab98ab0a92d2d15ee6957bdad5542ffbb630d3a32f7721.body",
+    "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.10.23",
+    "filename": "certifi-2026.10.23-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\3\\4\\1\\7\\0\\341703dbb77865b7fa311cf922015eaa7820372ce966af1c1e1da06b.body",
+    "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.7.22",
+    "filename": "certifi-2026.7.22-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\4\\1\\9\\6\\f\\4196fb32cd5477509fa68e914f1472976a27100798a6d4a646f26472.body",
+    "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775"
+  },
+  {
+    "name": "idna",
+    "version": "3.20",
+    "filename": "idna-3.20-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\5\\5\\7\\8\\f\\5578f04015bc72d34ccff0865612606d646694de3865112ddef4292f.body",
+    "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+  },
+  {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\5\\d\\e\\7\\4\\5de74aa606aaf8588141cbe765382839ecb0982f091a947770ca6fa8.body",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.15.1",
+    "filename": "httpcore2-2.15.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\6\\9\\a\\7\\2\\69a724741b5394448b399a1c5696cf3baefcda563ff08a4827ab81b2.body",
+    "sha256": "730f603058c260a3288378217b464713350c23e3b8fe8bba753701054032d98a"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.10.19",
+    "filename": "certifi-2026.10.19-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\7\\a\\c\\5\\6\\7ac569260608bc01ebbf673a42f4e1b65643197d26839fda8a02099a.body",
+    "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "filename": "certifi-2026.11.20-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\9\\0\\4\\e\\3\\904e39355247192fd26d9f9cf5bde4431cba0e4264d996eecd4aa0db.body",
+    "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.16.0",
+    "filename": "httpx2-2.16.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\9\\4\\2\\3\\e\\9423e6b87c6b333789ba497de3b98565653f989a3424201ce0d98926.body",
+    "sha256": "fd2c5d7909e8d86fe92d53020c310ca0e4e431b838c207c5754b9bbf0308d49a"
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "filename": "referencing-0.37.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\9\\8\\0\\6\\4\\9806464430c23d93c717be0a494a22ece76de403154ebf770ebd0e44.body",
+    "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "filename": "attrs-26.1.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\b\\1\\4\\e\\c\\b14ec1286f8ec83b268f9c52cdccd1001d22496d6e01ba5b4fd8aeb4.body",
+    "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+  },
+  {
+    "name": "anyio",
+    "version": "4.15.1",
+    "filename": "anyio-4.15.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\b\\7\\d\\9\\a\\b7d9a230086177660ab1ad8f7fa1dc27b263e590ff025ddb48285323.body",
+    "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101"
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\c\\9\\2\\3\\4\\c92343c66b0dc7638b486b828ba26c07e51fe308e9da38034706d11f.body",
+    "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5",
+    "filename": "truststore-0.10.5-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\c\\a\\9\\7\\8\\ca978c7e54e2f3680fd3409aa38033e92a71bed02ad244c4fafa57c6.body",
+    "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.17.0",
+    "filename": "httpx2-2.17.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\c\\a\\c\\f\\3\\cacf3b3ed8376474a828b2a0224ded01c334675222a1471da41718b8.body",
+    "sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.15.1",
+    "filename": "httpx2-2.15.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\c\\e\\2\\6\\a\\ce26aa47f8920ddbdcaf8968ac35f99ba49332c9207c59911880d1d1.body",
+    "sha256": "75841cd83d16b417f7d6da8f2089ce8120806efdbf96af37d46c5129c49015be"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.16.0",
+    "filename": "httpcore2-2.16.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\d\\6\\4\\d\\5\\d64d50317dc3738227bab6c6e50e6bb8036f019c07e7cb2e5bafd6b9.body",
+    "sha256": "5c4358319f2602d984ad93182c9fee5160f22e9da7babdda870a5e7c4e2dc34f"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.13.1",
+    "filename": "httpcore2-2.13.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\d\\c\\2\\c\\9\\dc2c9d101417d2a639c4b3be5b6260862f313c8b7ed1ba8e25766db1.body",
+    "sha256": "e1e05d4f25f7d7d496bfb96748f6f4b67657b03da069b3a68c36069f3db73d0a"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.13.1",
+    "filename": "httpx2-2.13.1-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\d\\c\\a\\9\\c\\dca9c2e8e1ac327bba6c7c714643ed32e261e6a1d705ada04f1f0994.body",
+    "sha256": "6dff50fabc270ee5fd25d845d0b078ed20564579744d6d962850975996d2f9a4"
+  },
+  {
+    "name": "anyio",
+    "version": "4.16.0",
+    "filename": "anyio-4.16.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\e\\2\\d\\3\\8\\e2d38c5f2fefad69adcd6c60d42e5200d3e5c94bfa2585dabdf8f7a8.body",
+    "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.17.0",
+    "filename": "httpcore2-2.17.0-py3-none-any.whl",
+    "source": "C:\\Users\\EZ\\AppData\\Local\\pip\\Cache\\http-v2\\f\\f\\2\\6\\3\\ff26390ca9b3cb7322154be2076cdc45a00d3bb306c1fad9b7cf905c.body",
+    "sha256": "72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f"
+  }
+]

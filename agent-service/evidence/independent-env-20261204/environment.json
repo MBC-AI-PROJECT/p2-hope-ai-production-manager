@@ -1,0 +1,37 @@
+{
+  "executable": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+  "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "prefix": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv",
+  "base_prefix": "C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312",
+  "sys_path": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\independent-env-20261204",
+    "C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+    "C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+    "C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+    "C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312",
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv",
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Lib\\site-packages"
+  ],
+  "packages": {
+    "anyio": "4.16.0",
+    "attrs": "26.1.0",
+    "h11": "0.16.0",
+    "httpcore2": "2.17.0",
+    "httpx2": "2.17.0",
+    "idna": "3.20",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "pip": "25.0.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "truststore": "0.10.5",
+    "typing_extensions": "4.16.0"
+  },
+  "module_paths": {
+    "jsonschema": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Lib\\site-packages\\jsonschema\\__init__.py",
+    "referencing": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Lib\\site-packages\\referencing\\__init__.py",
+    "httpx2": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Lib\\site-packages\\httpx2\\__init__.py"
+  },
+  "pyvenv_cfg": "home = C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312\ninclude-system-site-packages = false\nversion = 3.12.10\nexecutable = C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\ncommand = C:\\Users\\EZ\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m venv C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\n",
+  "external_downloads": false
+}

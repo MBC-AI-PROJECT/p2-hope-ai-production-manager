@@ -1,0 +1,201 @@
+{
+  "started_at": "2026-12-04T09:19:19.443942+09:00",
+  "command": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+    "-B",
+    "verify_producer_plan.py"
+  ],
+  "cwd": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service",
+  "elapsed_seconds": 5.126536899944767,
+  "exit_code": 0,
+  "report_paths": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-plan-20261204T091919725137+0900\\report.json"
+  ],
+  "preserved_files": 50,
+  "changed_files": [],
+  "independent_environment": true,
+  "pip_check_exit_code": 0,
+  "historical_communication_211": "NOT_RERUN",
+  "live_services": "NOT_TESTED",
+  "git_writes": false,
+  "verifier_status": "PASS",
+  "tests": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "records": [
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_can_submit_estimate_tampering_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_external_schema_reference_never_resolves",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_future_existing_plan_version_is_not_assumed_zero",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P00",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P01",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P02",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P03",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P04",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P05",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P06",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_b_accepted_external_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_invalid_output_and_unknown_request_field",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_mapper_identity_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_missing_latest_state_blocks_candidate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_mock_promoted_to_backend_evidence_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_native_go_never_becomes_synthetic_candidate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_native_request_requires_original_source_ids",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_go_without_stored_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_hash_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_input_stale",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_latest_version_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_detail_hash",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_review_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_no_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_option_absent",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_other_project",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_plan_version_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_receipt_plan_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_revision_changed",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_snapshot_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_tampered_saved_result",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_unknown_review_project",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_unresolved_policy",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_wrong_review_link",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_offline_boundary_denies_review_transition_estimate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_real_transport_rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_registry_substitution_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_response_ids_are_extracted_not_hardcoded",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_selected_option_missing_in_consistent_plan",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_strict_revision_and_plan_version",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_plan_mapping.ProducerPlanTests.test_unresolved_cost_policy_in_consistent_plan",
+        "status": "PASS"
+      }
+    ]
+  },
+  "verifier_elapsed_seconds": 4.82451,
+  "status": "PASS"
+}
