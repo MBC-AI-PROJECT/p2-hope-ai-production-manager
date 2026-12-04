@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend.api import history_schemas as hs, history_service as history
+from backend.api import fulfillment_schemas as fs, fulfillment_service as fulfillment
 from backend.api import plan_schemas, plan_service, repository as repo, schemas as s, service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
 from backend.api.write_routes import router as writes
@@ -125,6 +126,18 @@ def approvals(request: Request, db: DB, target_type: hs.TargetType | None = None
               project_id: s.Identifier | None = None, approval_status: hs.ApprovalStatus | None = None,
               limit: Limit = 20, cursor: Cursor = None):
     return success(request, history.approval_list(db, target_type, project_id, approval_status, limit, cursor))
+
+
+@protected.get("/contracts/{id}", operation_id="B24", response_model=s.Success[fs.ContractDetail],
+               responses=error_models(404), openapi_extra={"x-contract-status": "candidate"})
+def contract_detail(request: Request, id: ProjectId, db: DB):
+    return success(request, fulfillment.contract_detail(db, id))
+
+
+@protected.get("/contracts/{id}/payments", operation_id="B27", response_model=s.Success[s.Page[fs.PaymentDetail]],
+               responses=error_models(404), openapi_extra={"x-contract-status": "candidate"})
+def contract_payments(request: Request, id: ProjectId, db: DB, limit: Limit = 20, cursor: Cursor = None):
+    return success(request, fulfillment.payment_list(db, id, limit, cursor))
 
 
 @protected.get("/invoices", operation_id="B31", response_model=s.Success[s.Page[hs.Invoice]],
