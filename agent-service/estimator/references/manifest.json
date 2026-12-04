@@ -1,0 +1,153 @@
+[
+  {
+    "id": "1E-hDH416yFO4ubDk3z9OJq7jF-VwfsUM",
+    "file": "producer-source.json",
+    "title": "P2_AI_Producer_Agent_Schema_Mock_김형석_20261202_v0.1.json",
+    "url": "https://drive.google.com/file/d/1E-hDH416yFO4ubDk3z9OJq7jF-VwfsUM/view",
+    "modified_time": "2026-12-02T08:02:31.752Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "original_bytes",
+    "bytes": 508561,
+    "sha256": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04"
+  },
+  {
+    "id": "1GolyC-qz578-xuw02ErKe5T3C9q1s8dT",
+    "file": "openapi-v0.7.json",
+    "title": "P2_BE_OpenAPI_20261202_v0.7-candidate.json",
+    "url": "https://drive.google.com/file/d/1GolyC-qz578-xuw02ErKe5T3C9q1s8dT/view",
+    "modified_time": "2026-12-02T09:06:59.470Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "original_bytes",
+    "bytes": 153009,
+    "sha256": "f4169f047a52e8bca108850a414b7ccbf0d161be8f527f11689d55d8c9a15878"
+  },
+  {
+    "id": "1Ee-a0VMuQioGO-K-g-H6D9QV6OITEOrX",
+    "file": "estimate-source.json",
+    "title": "P2_BE_EstimateAPI_Fixtures_이진욱_20261202_v0.1.json",
+    "url": "https://drive.google.com/file/d/1Ee-a0VMuQioGO-K-g-H6D9QV6OITEOrX/view",
+    "modified_time": "2026-12-02T06:53:21.151Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "original_bytes",
+    "bytes": 4597,
+    "sha256": "237f683efad5031dac0fb7d9f1f957743d75c5ae31fbf319f6c23f574845215a"
+  },
+  {
+    "id": "133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup",
+    "file": "master-plan.md",
+    "title": "P2_MASTER_PLAN_20261201_v0.3.md",
+    "url": "https://drive.google.com/file/d/133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup/view",
+    "modified_time": "2026-12-01T06:24:55.152Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "connector_text_utf8",
+    "bytes": 110331,
+    "sha256": "9f2b1f6ecc7136d46dfee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552"
+  },
+  {
+    "id": "12GpPJpiP6QEeyMLp1EBSkT0KYqqpG2Sw",
+    "file": "automation-plan.md",
+    "title": "P2_AI_AGENT_AUTOMATION_PLAN_김형석_20261201_v0.1.md",
+    "url": "https://drive.google.com/file/d/12GpPJpiP6QEeyMLp1EBSkT0KYqqpG2Sw/view",
+    "modified_time": "2026-12-01T07:41:22.551Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "connector_text_utf8",
+    "bytes": 39693,
+    "sha256": "e86c4f85d687af26ae5cecde473c7a9a7ab5461966feb84415206d73e3dfd9d9"
+  },
+  {
+    "id": "1R9EghQgAxvNVGEa_-C5wCU2bFWPF2DcHJZpcffBwx0g",
+    "file": "producer-context.md",
+    "title": "P2_AI_Producer_Agent_Context_Schema_김형석_20261202_v0.3",
+    "url": "https://drive.google.com/file/d/1R9EghQgAxvNVGEa_-C5wCU2bFWPF2DcHJZpcffBwx0g/view",
+    "modified_time": "2026-12-02T09:08:17.013Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "connector_text_utf8",
+    "bytes": 11815,
+    "sha256": "fd55e6d7f3a7fa153c271f78e0f9f0e2b5c79080853eddadf2092ff4929e3011"
+  },
+  {
+    "id": "1PYlPUZp2RNTJxO1LU8qApwqxAUTGdkby",
+    "file": "production-plan-proposal.md",
+    "title": "P2_BE_ProductionPlan_DB_API_계약제안서_이진욱_20261203_v0.1.md",
+    "url": "https://drive.google.com/file/d/1PYlPUZp2RNTJxO1LU8qApwqxAUTGdkby/view",
+    "modified_time": "2026-12-03T05:56:13.434Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "connector_text_utf8",
+    "bytes": 10560,
+    "sha256": "6be8d2467d7f5125cc76069f65af5bdafadef876afef3d7a57c8f9dfcd989c5f"
+  },
+  {
+    "id": "1X3PozGk5jpy6dWiRYzvPucT7MAGsd86P",
+    "file": "kb-compatibility.md",
+    "title": "P2_BE_KB_B12호환성및통합설계_이진욱_20261203_v0.1.md",
+    "url": "https://drive.google.com/file/d/1X3PozGk5jpy6dWiRYzvPucT7MAGsd86P/view",
+    "modified_time": "2026-12-03T04:12:50.106Z",
+    "retrieved_date_kst": "2026-12-03",
+    "storage": "connector_text_utf8",
+    "bytes": 20401,
+    "sha256": "b12e723811d34732ff498d282794ab1ba59ed3fa69fd50a6a2db8bddd971375e"
+  },
+  {
+    "file": "rates-source.csv",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 1849,
+    "sha256": "3f1933098abd93e0049ba25d67794e673fdbdee2dbae989a60b07dadcc2414fc"
+  },
+  {
+    "file": "policy-loader-source.txt",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 3480,
+    "sha256": "ed6cc4dfa337bab107387d124d72bca51d2a86d82e8ffbddf130a2e481ad3e74"
+  },
+  {
+    "file": "estimate-write-source.txt",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 8229,
+    "sha256": "85ed359facc057bad6215631a38aa3b5c2e4dc3ea8d20a1bad5b19157475f396"
+  },
+  {
+    "file": "rate-seed-source.txt",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 5736,
+    "sha256": "2d9fd97ca7fb6d487399bc7f4b78bb909c647ea197f716626a2f0d580862b0a5"
+  },
+  {
+    "file": "POL-01.md",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 478,
+    "sha256": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+  },
+  {
+    "file": "POL-02.md",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 288,
+    "sha256": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+  },
+  {
+    "file": "POL-03.md",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 277,
+    "sha256": "2b40746634829be47bd66c2467742c7ce3a62f33cad9406d4d7a7d649d91b0fc"
+  },
+  {
+    "file": "POL-04.md",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 419,
+    "sha256": "c5db015fc992c874d9fe3b7a36d9e93ba9542898660e07032fbce5c16dd023ad"
+  },
+  {
+    "file": "POL-05.md",
+    "origin": "git blob",
+    "commit": "9d59533b344778234f917ec58987f4b2e9a74ad9",
+    "bytes": 542,
+    "sha256": "a2c0f8e1e24df127767d3b465eb8b065bf481c77744119375e56e6d8b85b1cb2"
+  }
+]

@@ -1,0 +1,3 @@
+# Estimator private reference copies: keep local, never stage.
+/estimator/references/master-plan.md
+/estimator/references/automation-plan.md

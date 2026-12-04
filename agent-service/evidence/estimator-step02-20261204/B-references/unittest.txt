@@ -1,0 +1,6 @@
+test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

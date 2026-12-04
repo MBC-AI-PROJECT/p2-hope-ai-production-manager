@@ -1,0 +1,272 @@
+{
+  "started_at_kst": "2026-12-04T09:49:39.967080+09:00",
+  "mode": "MOCK / SYNTHETIC",
+  "command": "python agent-service/verify_estimator.py --scope product",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "scope": "product",
+  "reference_integrity": "NOT_TESTED",
+  "head": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "collected": 51,
+  "passed": 51,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 0.555434,
+  "tests": [
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T01_initial",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T02_revised",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T03_missing_rate",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T04_invalid_rate",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T05_policy_missing",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T06_reason_invalid",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T07_stale_no_retry",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T08_equipment_unknown",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T09_covered_without_extension",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T10_strict_quantity_days",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T11_unapproved_evidence",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T12_prices_forbidden_on_wire",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T13_exactly_one_human_option",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T14_live_transport_model_rejected",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T15_b15_blocked_when_changed_production_plan_not_reviewed",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T16_official_b15_unchanged",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T17_same_revision_changes",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T18_other_review_binding",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_EST_T19_unapproved_wire_fields",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_all_original_producer_outputs_validate_unchanged",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_authentication_and_idempotency_headers",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_backend_permission_and_server_failures",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_demo_all_scenarios",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_equipment_confirmation_conflicts",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_errors_preserved_no_retry",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_idempotency_replay_and_conflict",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_injection_is_inert_text",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_malformed_json_is_rejected",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_non_synthetic_and_unknown_tool",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_official_producer_output_policy_remains_blocked",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_policy_fee_and_duplicate_evidence",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_policy_tampering_is_rejected",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_pricing_date_must_match_rate_reference",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_required_cost_missing_or_duplicate_or_unknown",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_requirements_schedule_disagreement",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_response_validation_and_wrong_project",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_selected_option_not_sum",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_snapshot_requirement_is_complete",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_timeout_does_not_retry_or_create_fallback",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_transition_revision_only_does_not_invalidate_review",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator.EstimatorTests.test_wire_bounds_and_strict_types",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_qa.PreCommitQATests.test_changed_reason_cannot_reuse_fixture_content_hash",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_qa.PreCommitQATests.test_demo_does_not_pass_unrelated_stop_reasons",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_qa.PreCommitQATests.test_demo_does_not_pass_wrong_success_amount",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_qa.PreCommitQATests.test_positive_amount_corruption_is_rejected_without_calculation",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_qa.PreCommitQATests.test_unmatched_valid_request_is_not_fixed_success",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_qa.PreCommitQATests.test_unpaired_unicode_is_structured_invalid_input",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_supply.SupplyTests.test_missing_raw_is_failure",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_supply.SupplyTests.test_recipe_and_existing_conflict",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_supply.SupplyTests.test_scope_partition_preserves_all_cases",
+      "verdict": "PASS"
+    },
+    {
+      "test": "test_estimator_supply.SupplyTests.test_wrong_raw_is_failure",
+      "verdict": "PASS"
+    }
+  ],
+  "demo_verdict": "PASS",
+  "not_tested": [
+    "live LLM",
+    "live Backend HTTP/DB/calculations",
+    "RAG ingestion",
+    "Producer runtime integration",
+    "Frontend integration",
+    "team reproduction"
+  ],
+  "input_sha256": {
+    "estimator\\__init__.py": "86d54adeb9cbef089c84613510b0dc550851fde74b5c556f1136e05537d4542a",
+    "estimator\\contracts.py": "33f6aa2fe1f5f5e7dd7a3a88318300047dec91464f90ef3a33c75417be80081c",
+    "estimator\\demo.py": "e4ca90dce82a06f32dda9407d7450c725fb4478e9f088bad4de890f68f679f13",
+    "estimator\\fixtures\\covered.json": "37cacfd16e9431965f3e0f6e18681742189d797a6a24d8a818517ddd3fb50107",
+    "estimator\\fixtures\\derived-responses.json": "6c305cb6116ca4587b40d4c33351ee88fddb364fb9bd945d1bf7f9723628c3ce",
+    "estimator\\fixtures\\initial.json": "5f05fb77f8d6943c873412b3fa214dba75a26384e06aedde3a142b0e03be3269",
+    "estimator\\fixtures\\revised.json": "8d50b58c46e748c00f25134219d65802c82fa55aed0ded6b1b0e6fd84edaebb5",
+    "estimator\\fixtures\\unknown-equipment.json": "a3d0625a03ee996bec7f3d192379e8d91134b3ce88eb9c8f267e74f0863a3eed",
+    "estimator\\mock_backend.py": "0903148e6ab4b0b29c50cad9966f2200933555c996265cfa774556db8c7223af",
+    "estimator\\prompts\\estimator_v0.1.md": "de91b8e2e1e41991e60d1b43906f223200e6925de6ecc4f1d86434daf396879c",
+    "estimator\\README.md": "c031f035b80a26de3b74f417a1f975c54b1cbef6c3d3f4478b63fa344d427fa4",
+    "estimator\\reference-supply.json": "4cbb9b813343758667ffb8bf8475bf53b97ab940349af0b59d66afb7e573f3df",
+    "estimator\\references\\estimate-source.json": "237f683efad5031dac0fb7d9f1f957743d75c5ae31fbf319f6c23f574845215a",
+    "estimator\\references\\estimate-write-source.txt": "85ed359facc057bad6215631a38aa3b5c2e4dc3ea8d20a1bad5b19157475f396",
+    "estimator\\references\\followup-comparison.json": "fbdfa581e0bd8a20762deb2aeba4e07b2e69dcc3d8675061dcf7e74e44039b67",
+    "estimator\\references\\kb-compatibility.md": "b12e723811d34732ff498d282794ab1ba59ed3fa69fd50a6a2db8bddd971375e",
+    "estimator\\references\\manifest.json": "1d9214ae68823c568f58ed779de24aef3a536c7346b281bfb733efc146367f9e",
+    "estimator\\references\\openapi-v0.7.json": "f4169f047a52e8bca108850a414b7ccbf0d161be8f527f11689d55d8c9a15878",
+    "estimator\\references\\POL-01.md": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+    "estimator\\references\\POL-02.md": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+    "estimator\\references\\POL-03.md": "2b40746634829be47bd66c2467742c7ce3a62f33cad9406d4d7a7d649d91b0fc",
+    "estimator\\references\\POL-04.md": "c5db015fc992c874d9fe3b7a36d9e93ba9542898660e07032fbce5c16dd023ad",
+    "estimator\\references\\POL-05.md": "a2c0f8e1e24df127767d3b465eb8b065bf481c77744119375e56e6d8b85b1cb2",
+    "estimator\\references\\policy-loader-source.txt": "ed6cc4dfa337bab107387d124d72bca51d2a86d82e8ffbddf130a2e481ad3e74",
+    "estimator\\references\\producer-context.md": "fd55e6d7f3a7fa153c271f78e0f9f0e2b5c79080853eddadf2092ff4929e3011",
+    "estimator\\references\\producer-source.json": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+    "estimator\\references\\production-plan-proposal.md": "6be8d2467d7f5125cc76069f65af5bdafadef876afef3d7a57c8f9dfcd989c5f",
+    "estimator\\references\\rate-seed-source.txt": "2d9fd97ca7fb6d487399bc7f4b78bb909c647ea197f716626a2f0d580862b0a5",
+    "estimator\\references\\rates-source.csv": "3f1933098abd93e0049ba25d67794e673fdbdee2dbae989a60b07dadcc2414fc",
+    "estimator\\schemas\\context.json": "2c542c82fcfd82902baa6bd920ec79b29eae6a7adf18bdc19f1aa45634f71fe5",
+    "estimator\\schemas\\raw-plan.json": "a3d6fe42d63e6032676ec127448f9e87228139e5f0535ba55190869225b12736",
+    "estimator\\schemas\\result.json": "939804796c2f97d667850612059ae4f2ae3e098e5162c49b54966a1f11d0fc2d",
+    "estimator\\workflow.py": "7947b093d76ce69827774c18f725d57522c1708eedd91c142f5f11e07c84d0ce",
+    "tests\\test_estimator.py": "e07139854f72bcaef3432cf092b3e4e1ec03a9f57939b23c1ae685e348f6d49c",
+    "tests\\test_estimator_qa.py": "516d3698734333cc677ed4405fc8826edc303ef8e8532fe144dc782e060caca4",
+    "tests\\test_estimator_supply.py": "36254a72d8c98ead824393a6a07aa89f2e8a0559875f1645fc2b4c021b374c9b",
+    "verify_estimator.py": "e39dd04cfd4793b0ec8fc30295a62182a8a29f9d6d79dee295af5e90331127b4",
+    "requirements-estimator.txt": "58a12832e1de240d69575a29f4ed798234179548e6c7948769dc62020395bd89",
+    "supply_estimator_references.py": "6638b66dad091cd3a843ca94c097e0b08e1990bc334f69263b0f69d590a53bc1"
+  },
+  "verdict": "PASS"
+}

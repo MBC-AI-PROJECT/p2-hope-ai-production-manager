@@ -1,0 +1,38 @@
+test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) ... 
+  test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='master-plan.md') ... ERROR
+  test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='automation-plan.md') ... ERROR
+
+======================================================================
+ERROR: test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='master-plan.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\07_ESTIMATOR_AGENT\local-estimator-private\case-step02\agent-service\tests\test_estimator.py", line 348, in test_reference_manifest_integrity
+    self.assertEqual(entry['sha256'],sha256((ROOT/'references'/entry['file']).read_bytes()).hexdigest())
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\07_ESTIMATOR_AGENT\\local-estimator-private\\case-step02\\agent-service\\estimator\\references\\master-plan.md'
+
+======================================================================
+ERROR: test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='automation-plan.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\07_ESTIMATOR_AGENT\local-estimator-private\case-step02\agent-service\tests\test_estimator.py", line 348, in test_reference_manifest_integrity
+    self.assertEqual(entry['sha256'],sha256((ROOT/'references'/entry['file']).read_bytes()).hexdigest())
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\07_ESTIMATOR_AGENT\\local-estimator-private\\case-step02\\agent-service\\estimator\\references\\automation-plan.md'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=2)

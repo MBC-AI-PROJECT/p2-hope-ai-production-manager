@@ -1,0 +1,69 @@
+test_EST_T01_initial (test_estimator.EstimatorTests.test_EST_T01_initial) ... ok
+test_EST_T02_revised (test_estimator.EstimatorTests.test_EST_T02_revised) ... ok
+test_EST_T03_missing_rate (test_estimator.EstimatorTests.test_EST_T03_missing_rate) ... ok
+test_EST_T04_invalid_rate (test_estimator.EstimatorTests.test_EST_T04_invalid_rate) ... ok
+test_EST_T05_policy_missing (test_estimator.EstimatorTests.test_EST_T05_policy_missing) ... ok
+test_EST_T06_reason_invalid (test_estimator.EstimatorTests.test_EST_T06_reason_invalid) ... ok
+test_EST_T07_stale_no_retry (test_estimator.EstimatorTests.test_EST_T07_stale_no_retry) ... ok
+test_EST_T08_equipment_unknown (test_estimator.EstimatorTests.test_EST_T08_equipment_unknown) ... ok
+test_EST_T09_covered_without_extension (test_estimator.EstimatorTests.test_EST_T09_covered_without_extension) ... ok
+test_EST_T10_strict_quantity_days (test_estimator.EstimatorTests.test_EST_T10_strict_quantity_days) ... ok
+test_EST_T11_unapproved_evidence (test_estimator.EstimatorTests.test_EST_T11_unapproved_evidence) ... ok
+test_EST_T12_prices_forbidden_on_wire (test_estimator.EstimatorTests.test_EST_T12_prices_forbidden_on_wire) ... ok
+test_EST_T13_exactly_one_human_option (test_estimator.EstimatorTests.test_EST_T13_exactly_one_human_option) ... ok
+test_EST_T14_live_transport_model_rejected (test_estimator.EstimatorTests.test_EST_T14_live_transport_model_rejected) ... ok
+test_EST_T15_b15_blocked_when_changed_production_plan_not_reviewed (test_estimator.EstimatorTests.test_EST_T15_b15_blocked_when_changed_production_plan_not_reviewed) ... ok
+test_EST_T16_official_b15_unchanged (test_estimator.EstimatorTests.test_EST_T16_official_b15_unchanged) ... ok
+test_EST_T17_same_revision_changes (test_estimator.EstimatorTests.test_EST_T17_same_revision_changes) ... ok
+test_EST_T18_other_review_binding (test_estimator.EstimatorTests.test_EST_T18_other_review_binding) ... ok
+test_EST_T19_unapproved_wire_fields (test_estimator.EstimatorTests.test_EST_T19_unapproved_wire_fields) ... ok
+test_all_original_producer_outputs_validate_unchanged (test_estimator.EstimatorTests.test_all_original_producer_outputs_validate_unchanged) ... ok
+test_authentication_and_idempotency_headers (test_estimator.EstimatorTests.test_authentication_and_idempotency_headers) ... ok
+test_backend_permission_and_server_failures (test_estimator.EstimatorTests.test_backend_permission_and_server_failures) ... ok
+test_demo_all_scenarios (test_estimator.EstimatorTests.test_demo_all_scenarios) ... ok
+test_equipment_confirmation_conflicts (test_estimator.EstimatorTests.test_equipment_confirmation_conflicts) ... ok
+test_errors_preserved_no_retry (test_estimator.EstimatorTests.test_errors_preserved_no_retry) ... ok
+test_idempotency_replay_and_conflict (test_estimator.EstimatorTests.test_idempotency_replay_and_conflict) ... ok
+test_injection_is_inert_text (test_estimator.EstimatorTests.test_injection_is_inert_text) ... ok
+test_malformed_json_is_rejected (test_estimator.EstimatorTests.test_malformed_json_is_rejected) ... ok
+test_non_synthetic_and_unknown_tool (test_estimator.EstimatorTests.test_non_synthetic_and_unknown_tool) ... ok
+test_official_producer_output_policy_remains_blocked (test_estimator.EstimatorTests.test_official_producer_output_policy_remains_blocked) ... ok
+test_policy_fee_and_duplicate_evidence (test_estimator.EstimatorTests.test_policy_fee_and_duplicate_evidence) ... ok
+test_policy_tampering_is_rejected (test_estimator.EstimatorTests.test_policy_tampering_is_rejected) ... ok
+test_pricing_date_must_match_rate_reference (test_estimator.EstimatorTests.test_pricing_date_must_match_rate_reference) ... ok
+test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) ... 
+  test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='master-plan.md') ... FAIL
+test_required_cost_missing_or_duplicate_or_unknown (test_estimator.EstimatorTests.test_required_cost_missing_or_duplicate_or_unknown) ... ok
+test_requirements_schedule_disagreement (test_estimator.EstimatorTests.test_requirements_schedule_disagreement) ... ok
+test_response_validation_and_wrong_project (test_estimator.EstimatorTests.test_response_validation_and_wrong_project) ... ok
+test_selected_option_not_sum (test_estimator.EstimatorTests.test_selected_option_not_sum) ... ok
+test_snapshot_requirement_is_complete (test_estimator.EstimatorTests.test_snapshot_requirement_is_complete) ... ok
+test_timeout_does_not_retry_or_create_fallback (test_estimator.EstimatorTests.test_timeout_does_not_retry_or_create_fallback) ... ok
+test_transition_revision_only_does_not_invalidate_review (test_estimator.EstimatorTests.test_transition_revision_only_does_not_invalidate_review) ... ok
+test_wire_bounds_and_strict_types (test_estimator.EstimatorTests.test_wire_bounds_and_strict_types) ... ok
+test_changed_reason_cannot_reuse_fixture_content_hash (test_estimator_qa.PreCommitQATests.test_changed_reason_cannot_reuse_fixture_content_hash) ... ok
+test_demo_does_not_pass_unrelated_stop_reasons (test_estimator_qa.PreCommitQATests.test_demo_does_not_pass_unrelated_stop_reasons) ... ok
+test_demo_does_not_pass_wrong_success_amount (test_estimator_qa.PreCommitQATests.test_demo_does_not_pass_wrong_success_amount) ... ok
+test_positive_amount_corruption_is_rejected_without_calculation (test_estimator_qa.PreCommitQATests.test_positive_amount_corruption_is_rejected_without_calculation) ... ok
+test_unmatched_valid_request_is_not_fixed_success (test_estimator_qa.PreCommitQATests.test_unmatched_valid_request_is_not_fixed_success) ... ok
+test_unpaired_unicode_is_structured_invalid_input (test_estimator_qa.PreCommitQATests.test_unpaired_unicode_is_structured_invalid_input) ... ok
+test_missing_raw_is_failure (test_estimator_supply.SupplyTests.test_missing_raw_is_failure) ... ok
+test_recipe_and_existing_conflict (test_estimator_supply.SupplyTests.test_recipe_and_existing_conflict) ... ok
+test_scope_partition_preserves_all_cases (test_estimator_supply.SupplyTests.test_scope_partition_preserves_all_cases) ... ok
+test_wrong_raw_is_failure (test_estimator_supply.SupplyTests.test_wrong_raw_is_failure) ... ok
+
+======================================================================
+FAIL: test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='master-plan.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\07_ESTIMATOR_AGENT\local-estimator-private\case-step02\agent-service\tests\test_estimator.py", line 348, in test_reference_manifest_integrity
+    self.assertEqual(entry['sha256'],sha256((ROOT/'references'/entry['file']).read_bytes()).hexdigest())
+AssertionError: '9f2b1f6ecc7136d46dfee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552' != '06d02a917dc1c81c55666266f47737cb6f11e95579c9ef757c9bb84eac6b27bb'
+- 9f2b1f6ecc7136d46dfee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552
++ 06d02a917dc1c81c55666266f47737cb6f11e95579c9ef757c9bb84eac6b27bb
+
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.557s
+
+FAILED (failures=1)

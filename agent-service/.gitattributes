@@ -1,0 +1,15 @@
+# Preserve Estimator byte hashes across Git checkouts; do not affect other agents.
+/.gitattributes -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/.gitignore -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/estimator/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/evidence/estimator-*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/tests/test_estimator*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/requirements-estimator.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/verify_estimator.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/supply_estimator_references.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/share_estimator_evidence.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Saved unittest output intentionally ends progress lines with a space.
+/evidence/estimator-*/**/unittest.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Official connector snapshots retain their original trailing blank line.
+/estimator/references/kb-compatibility.md whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+/estimator/references/production-plan-proposal.md whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
