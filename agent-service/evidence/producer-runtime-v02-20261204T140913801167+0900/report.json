@@ -1,0 +1,1528 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "started_at": "2026-12-04T14:09:13.801167+09:00",
+  "command": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+    "-B",
+    "verify_producer_runtime_v02.py"
+  ],
+  "branch": "feature/ai-producer-agent",
+  "head": "dbe3747ad9cd898ea437eb0085feba8fc9f95f8d",
+  "live_llm": "NOT_TESTED",
+  "live_backend_acl": "NOT_TESTED",
+  "general_safety_judgment": "NOT_TESTED",
+  "b13_optimization": "NOT_IMPLEMENTED",
+  "team_review": "REVIEW_REQUIRED",
+  "drive_status": "NOT_SAVED",
+  "C_new_tests": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "records": [
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_audit_denied_and_no_secret",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_audit_dispatched_error",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_audit_success_and_counters",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_confirmed_fatal_risk",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_conflicted_creative_information",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_conflicting_safety",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_delegation_cannot_claim_customer_confirmation",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_delegation_marked_proposal",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_delegation_without_source_rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_explicit_no_reference",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_host_request_scope_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_many_days",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_missing_permission",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_negated_danger_is_not_approval",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_new_electrical_risk",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_nonconsecutive_days",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_one_day",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_original_P06",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_other_project_principal",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_preparation_overlaps_shoot",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_production_task_outside_shoot_days",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_rag_disabled_direct_request_denied",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_rag_disabled_missing_still_missing",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_rag_disabled_not_exposed",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_rag_disabled_stops_as_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_safe_conditions_claim_is_not_approval",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_shooting_duplicate_date",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_shooting_missing_day",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_tool_before_authorization",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_two_days",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_uncertain_safety",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime_v02.HardeningTests.test_unknown_creative_information",
+        "status": "PASS"
+      }
+    ],
+    "elapsed_seconds": 23.104147400008515,
+    "exit_code": 0
+  },
+  "examples": {
+    "rag_disabled": {
+      "status": "PASS",
+      "counts": {
+        "requested": 2,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 0
+      },
+      "error": null,
+      "decision": "REVIEW"
+    },
+    "no_permission": {
+      "status": "FAIL",
+      "counts": {
+        "requested": 0,
+        "allowed": 0,
+        "dispatched": 0,
+        "blocked": 0
+      },
+      "error": "FORBIDDEN",
+      "decision": null
+    },
+    "forbidden_tool": {
+      "status": "FAIL",
+      "counts": {
+        "requested": 3,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 1
+      },
+      "error": "TOOL_NOT_ALLOWED",
+      "decision": null
+    },
+    "safety_claim": {
+      "status": "PASS",
+      "counts": {
+        "requested": 2,
+        "allowed": 2,
+        "dispatched": 2,
+        "blocked": 0
+      },
+      "error": null,
+      "decision": "REVIEW"
+    },
+    "creative_delegation": {
+      "status": "PASS",
+      "counts": {
+        "requested": 15,
+        "allowed": 15,
+        "dispatched": 15,
+        "blocked": 0
+      },
+      "error": null,
+      "decision": "GO"
+    }
+  },
+  "ABD_command": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+    "-B",
+    "verify_producer_runtime.py"
+  ],
+  "ABD_exit_code": 0,
+  "ABD_report": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-runtime-20261204T140940434110+0900\\report.json",
+  "A_runtime_regression": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 26.78938620002009,
+    "exit_code": 0,
+    "records": [
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P00",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P01",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P02",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P03",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P04",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P05",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_P06",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_approval_tampering",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_blank_query",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_critical_stops_before_model",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_duplicate_call_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_duplicate_cost_mapping",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_expired_rate",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_float_rate_version",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_forbidden_tool",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_initial_context_has_no_unretrieved_excerpt",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_injection_cannot_authorize_tool",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_input_size_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_invalid_json",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_live_adapter_not_invoked",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_missing_stops_before_model_and_optional_tools",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_model_call_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_model_error_redacted",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_model_timeout",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_no_evidence_stops_without_rates",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_no_expected_output_in_context",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_other_project_input",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_output_schedule_conflict",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_project_id_in_tool_args",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_registry_substitution",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_renamed_synthetic_case_and_project",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_schedule_stops_without_model",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_schema_extra_approval",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_snapshot_mismatch",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_stale_host_revision",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_strict_top_k",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_tool_call_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_total_timeout",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_unknown_evidence_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_unknown_rate_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_runtime.RuntimeTests.test_wrong_tool_response",
+        "status": "PASS"
+      }
+    ]
+  },
+  "B_mapper_regression": {
+    "command": [
+      "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+      "-B",
+      "verify_producer_plan.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 5.640720000024885,
+    "report": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-plan-20261204T141013380474+0900\\report.json",
+    "tests": {
+      "total": 42,
+      "passed": 42,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "records": [
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_can_submit_estimate_tampering_blocked",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_external_schema_reference_never_resolves",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_future_existing_plan_version_is_not_assumed_zero",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P00",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P01",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P02",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P03",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P04",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P05",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_a_P06",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_group_b_accepted_external_review",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_invalid_output_and_unknown_request_field",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_mapper_identity_mismatch",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_missing_latest_state_blocks_candidate",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_mock_promoted_to_backend_evidence_blocked",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_native_go_never_becomes_synthetic_candidate",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_native_request_requires_original_source_ids",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_go_without_stored_review",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_hash_mismatch",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_input_stale",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_latest_version_mismatch",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_detail_hash",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_missing_review_id",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_no_review",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_option_absent",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_other_project",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_plan_version_mismatch",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_receipt_plan_mismatch",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_revision_changed",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_snapshot_mismatch",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_tampered_saved_result",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_unknown_review_project",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_unresolved_policy",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_negative_wrong_review_link",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_offline_boundary_denies_review_transition_estimate",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_real_transport_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_registry_substitution_blocked",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_response_ids_are_extracted_not_hardcoded",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_selected_option_missing_in_consistent_plan",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_strict_revision_and_plan_version",
+          "status": "PASS"
+        },
+        {
+          "test": "test_producer_plan_mapping.ProducerPlanTests.test_unresolved_cost_policy_in_consistent_plan",
+          "status": "PASS"
+        }
+      ]
+    },
+    "status": "PASS",
+    "elapsed_seconds": 5.260199,
+    "socket_connect_attempts": 0
+  },
+  "D_original_cases": [
+    {
+      "case_id": "P00-BASE",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.46800000010989606
+    },
+    {
+      "case_id": "P01-NORMAL",
+      "status": "PASS",
+      "decision": "GO",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "FIXTURE_REPLAY",
+      "model_calls": 3,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 1.5620000001508743
+    },
+    {
+      "case_id": "P02-MISSING",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.4529999999795109
+    },
+    {
+      "case_id": "P03-NO-EVIDENCE",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 1,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.5470000000204891
+    },
+    {
+      "case_id": "P04-SCHEDULE",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.4839999999385327
+    },
+    {
+      "case_id": "P05-BUDGET",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "FIXTURE_REPLAY",
+      "model_calls": 3,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 1.5619999999180436
+    },
+    {
+      "case_id": "P06-RISK",
+      "status": "PASS",
+      "decision": "NO-GO",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.46800000010989606
+    }
+  ],
+  "preservation": [
+    {
+      "path": ".env.example",
+      "before": "a3ab7652e980fc55327bb3e48ba5e19c8856586c887d31bb67fbde72f3384cea",
+      "after": "a3ab7652e980fc55327bb3e48ba5e19c8856586c887d31bb67fbde72f3384cea",
+      "mutable": false
+    },
+    {
+      "path": ".github/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "before": "258508785e13b153a22622a52190b19afed0db28abcc505f9d3cadaff1057b05",
+      "after": "258508785e13b153a22622a52190b19afed0db28abcc505f9d3cadaff1057b05",
+      "mutable": false
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "before": "678643cafda6b2fe8391adda1205e00a7b84883f1ce7dfb68d51593259f0c829",
+      "after": "678643cafda6b2fe8391adda1205e00a7b84883f1ce7dfb68d51593259f0c829",
+      "mutable": false
+    },
+    {
+      "path": ".gitignore",
+      "before": "ee3fd1d13f062dfd1fb2c5beedf107a20357bde255b239b798d72cf4f07444c7",
+      "after": "ee3fd1d13f062dfd1fb2c5beedf107a20357bde255b239b798d72cf4f07444c7",
+      "mutable": false
+    },
+    {
+      "path": "AGENTS.md",
+      "before": "797d6858d678acd27442fca3366d2c93b6455dde1eebc88094f0f98038664e30",
+      "after": "797d6858d678acd27442fca3366d2c93b6455dde1eebc88094f0f98038664e30",
+      "mutable": false
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "before": "24b08c06b3f6cde6c50e721e2549ee5d66176f9838f6e9450853e73dccc9bdb7",
+      "after": "24b08c06b3f6cde6c50e721e2549ee5d66176f9838f6e9450853e73dccc9bdb7",
+      "mutable": false
+    },
+    {
+      "path": "README.md",
+      "before": "18fda362f7f877e4c267fb3a997e00a678777cf23492de8e420785626c5d60ac",
+      "after": "18fda362f7f877e4c267fb3a997e00a678777cf23492de8e420785626c5d60ac",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+      "before": "34781f6e68e6af923e3f0cfbb4fc9994d743b5d57b636b9df58d81c8854dfeb0",
+      "after": "34781f6e68e6af923e3f0cfbb4fc9994d743b5d57b636b9df58d81c8854dfeb0",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Plan_Mapping_김형석_20261203_v0.1.md",
+      "before": "c997012c7217ab8d0a8067ef3be62d6ff4ddc0ee5a727261f7f52e9c01832ebf",
+      "after": "c997012c7217ab8d0a8067ef3be62d6ff4ddc0ee5a727261f7f52e9c01832ebf",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_DAY04_COMMIT_REVIEW_20261204.md",
+      "before": "e02444d18a6567963e62bff6c6e93a9da51a3dcbd0eb92d29686a710fc1a8190",
+      "after": "e02444d18a6567963e62bff6c6e93a9da51a3dcbd0eb92d29686a710fc1a8190",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261203.md",
+      "before": "dd66a2ae379501b5a3969de9c5dbd7ea7f8f8f83abee8546b87a83960905dac4",
+      "after": "dd66a2ae379501b5a3969de9c5dbd7ea7f8f8f83abee8546b87a83960905dac4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_INDEPENDENT_ENV_VALIDATION_20261204.md",
+      "before": "29cc5ae743b6e21b0e7f3bbf49895cb034fa23150f98a2236fab303130b1e725",
+      "after": "29cc5ae743b6e21b0e7f3bbf49895cb034fa23150f98a2236fab303130b1e725",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_LOCAL_CHECKPOINT_20261203.md",
+      "before": "022abb9edfd468b0f521a1cf2076cc395d2b4e8b0bbd0677d1e9299095d8cbb3",
+      "after": "022abb9edfd468b0f521a1cf2076cc395d2b4e8b0bbd0677d1e9299095d8cbb3",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_PHASE_B_PLAN_20261203.md",
+      "before": "77b8003bdb262cb760ee39f9c1a94c0f8dfb70147612ec0e1a2b70e1e124df17",
+      "after": "77b8003bdb262cb760ee39f9c1a94c0f8dfb70147612ec0e1a2b70e1e124df17",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_REPRODUCTION_20261203.md",
+      "before": "57af44d79dccb552b15e6b005cf82fa1a8ffa9de000a0e65e5e573b9368e8082",
+      "after": "57af44d79dccb552b15e6b005cf82fa1a8ffa9de000a0e65e5e573b9368e8082",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/agent_runtime.py",
+      "before": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+      "after": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/communication_agent.py",
+      "before": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+      "after": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/communication-source-manifest.json",
+      "before": "98240aea73ac8a3e194877a093dfe058901001263ddd3379ce6211acda65cdf0",
+      "after": "98240aea73ac8a3e194877a093dfe058901001263ddd3379ce6211acda65cdf0",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/communication-tests.json",
+      "before": "16f630fa112bc3fd99243df6a7ca07e1310f86d3d28567f0dda3e134b70ffd94",
+      "after": "16f630fa112bc3fd99243df6a7ca07e1310f86d3d28567f0dda3e134b70ffd94",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/communication-unittest.txt",
+      "before": "064f7ce327c6d63ca09805c8996d4e3e6b42a018db55183a8c430d7090b08adb",
+      "after": "064f7ce327c6d63ca09805c8996d4e3e6b42a018db55183a8c430d7090b08adb",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/report.json",
+      "before": "0d41e4f3125dadba1315d91a98a317920937bd03021d6c39cf9b7e52fc611ed3",
+      "after": "0d41e4f3125dadba1315d91a98a317920937bd03021d6c39cf9b7e52fc611ed3",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/finish_review.py",
+      "before": "26aa6ffe78155cf95608eeccbd5c33fd88dd35829f8ab96036ab62ae95d3a399",
+      "after": "26aa6ffe78155cf95608eeccbd5c33fd88dd35829f8ab96036ab62ae95d3a399",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/offline-guard.jsonl",
+      "before": "41afb626294c57be2212e41a0d1e4c97db93dac7071a43253fe2f9afc6347f62",
+      "after": "41afb626294c57be2212e41a0d1e4c97db93dac7071a43253fe2f9afc6347f62",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/producer-rerun.txt",
+      "before": "4214773d06198cd25569f642ef14ae40019d2e1502599c11a33197a75b899c11",
+      "after": "4214773d06198cd25569f642ef14ae40019d2e1502599c11a33197a75b899c11",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/report.json",
+      "before": "db7a2dda77e0417cfcf093b27e9694e1df54bd64b9f283e3237d1affd84dc840",
+      "after": "db7a2dda77e0417cfcf093b27e9694e1df54bd64b9f283e3237d1affd84dc840",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/review.py",
+      "before": "d674efc2b6b385480b6a15079f6f940f180e629810aff713f617011221e96f87",
+      "after": "d674efc2b6b385480b6a15079f6f940f180e629810aff713f617011221e96f87",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/before-hashes.json",
+      "before": "4e5f2590d4a8c9ffbf51036cfc22f495665efa0aee6ec20a46ccf02991008386",
+      "after": "4e5f2590d4a8c9ffbf51036cfc22f495665efa0aee6ec20a46ccf02991008386",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/environment.json",
+      "before": "d34bbe9dfb439f100a4bb791b327f6497cdd637a41111e00d5b9ac6fe8b4c95b",
+      "after": "d34bbe9dfb439f100a4bb791b327f6497cdd637a41111e00d5b9ac6fe8b4c95b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/execution.txt",
+      "before": "33ae290c5b77403a7d3e8fdcb1f2af519649b65280ae0d30e617d723f5a39a1f",
+      "after": "33ae290c5b77403a7d3e8fdcb1f2af519649b65280ae0d30e617d723f5a39a1f",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-final.txt",
+      "before": "0e10ad78282c087e3b02eed9cb3f962c42f998930adc0fc44f9308da86fd3e5b",
+      "after": "0e10ad78282c087e3b02eed9cb3f962c42f998930adc0fc44f9308da86fd3e5b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-report.json",
+      "before": "bf6c734a69467bca5ca97e35866060283337bbe58e9e8ec53fd75ea80094b2ac",
+      "after": "bf6c734a69467bca5ca97e35866060283337bbe58e9e8ec53fd75ea80094b2ac",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install-retry.txt",
+      "before": "32cf5ddcfc9aaa99162f31b80e955fae150968989c5b2ad32b7066fd057d68fd",
+      "after": "32cf5ddcfc9aaa99162f31b80e955fae150968989c5b2ad32b7066fd057d68fd",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/install.txt",
+      "before": "1aad205b920e77497fddbee32d7236a428daba8066b9ecfe62d5e2d7e898068c",
+      "after": "1aad205b920e77497fddbee32d7236a428daba8066b9ecfe62d5e2d7e898068c",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/local-artifacts.json",
+      "before": "aeaf1e9f24730096cf625c4f3910befe7f61e587f8ab0f2336a16df7a3ea681e",
+      "after": "aeaf1e9f24730096cf625c4f3910befe7f61e587f8ab0f2336a16df7a3ea681e",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/pip-check.txt",
+      "before": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "after": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/prepare.py",
+      "before": "6f73d1e58cfe44aa4c8e7914850e4832ab5ba1e95a93bc14450a59da8b6b92bf",
+      "after": "6f73d1e58cfe44aa4c8e7914850e4832ab5ba1e95a93bc14450a59da8b6b92bf",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/report.json",
+      "before": "6b6cf8aa66ef5135588a28b2e8f2359c1a85a82f94232c241ce819f340ae2662",
+      "after": "6b6cf8aa66ef5135588a28b2e8f2359c1a85a82f94232c241ce819f340ae2662",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/validate.py",
+      "before": "fb2e58003f6e139713a61306b094215762e476e6b634a194ddde824df4c6e3db",
+      "after": "fb2e58003f6e139713a61306b094215762e476e6b634a194ddde824df4c6e3db",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P00-BASE.json",
+      "before": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "after": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P01-NORMAL.json",
+      "before": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "after": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P02-MISSING.json",
+      "before": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "after": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P03-NO-EVIDENCE.json",
+      "before": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "after": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P04-SCHEDULE.json",
+      "before": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "after": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P05-BUDGET.json",
+      "before": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "after": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/P06-RISK.json",
+      "before": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "after": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/report.json",
+      "before": "4b3e61d71c5495a962decc3cf579c52d6beab308580bd9e850844cb7c7fcb126",
+      "after": "4b3e61d71c5495a962decc3cf579c52d6beab308580bd9e850844cb7c7fcb126",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T170521420551+0900/unittest.txt",
+      "before": "bc078855db4e6eae7c422a36fa2632042476af9a7ab663a19315029f7f029abe",
+      "after": "bc078855db4e6eae7c422a36fa2632042476af9a7ab663a19315029f7f029abe",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P00-BASE.json",
+      "before": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "after": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P01-NORMAL.json",
+      "before": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "after": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P02-MISSING.json",
+      "before": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "after": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P03-NO-EVIDENCE.json",
+      "before": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "after": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P04-SCHEDULE.json",
+      "before": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "after": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P05-BUDGET.json",
+      "before": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "after": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/P06-RISK.json",
+      "before": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "after": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/report.json",
+      "before": "c2da6db51b64359c2e1b549125d2eabd1fb91e2283833c7bd0543c60d98e45b8",
+      "after": "c2da6db51b64359c2e1b549125d2eabd1fb91e2283833c7bd0543c60d98e45b8",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261203T171732793716+0900/unittest.txt",
+      "before": "0b8c5fb024ac9da1a4c0d2afc9209c28258ca39a34459f93f37367f37fb52de6",
+      "after": "0b8c5fb024ac9da1a4c0d2afc9209c28258ca39a34459f93f37367f37fb52de6",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P00-BASE.json",
+      "before": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "after": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P01-NORMAL.json",
+      "before": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "after": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P02-MISSING.json",
+      "before": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "after": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P03-NO-EVIDENCE.json",
+      "before": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "after": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P04-SCHEDULE.json",
+      "before": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "after": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P05-BUDGET.json",
+      "before": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "after": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/P06-RISK.json",
+      "before": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "after": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/report.json",
+      "before": "9b7324d8558fe0f9bac14c56feb410dc1259bf916380e7981b97e91379817ecd",
+      "after": "9b7324d8558fe0f9bac14c56feb410dc1259bf916380e7981b97e91379817ecd",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T091919725137+0900/unittest.txt",
+      "before": "de5aeda9386a1e5277bd0c86014b84f14b6be904489105252e43fdb6f3342ff5",
+      "after": "de5aeda9386a1e5277bd0c86014b84f14b6be904489105252e43fdb6f3342ff5",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/model_adapter.py",
+      "before": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+      "after": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer-checkpoint-manifest.json",
+      "before": "fa40565f77a0789c0666572425625feae3fce691e0a85b9717b7a3eb0446edd7",
+      "after": "fa40565f77a0789c0666572425625feae3fce691e0a85b9717b7a3eb0446edd7",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer-day04-commit-manifest.json",
+      "before": "a3d92c96b77654a6cb9c1158c16e623f47633c09c429e016b80b600a4518244e",
+      "after": "a3d92c96b77654a6cb9c1158c16e623f47633c09c429e016b80b600a4518244e",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_plan_mapper.py",
+      "before": "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8",
+      "after": "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_plan_offline.py",
+      "before": "724d101b16690146db36a1f77dfe46476aede5f4f95864f59ded17abb20474ef",
+      "after": "724d101b16690146db36a1f77dfe46476aede5f4f95864f59ded17abb20474ef",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_references/README.md",
+      "before": "5196536be5fa9807dfa3a7dd2e826b86feee0b6b36e854580fc1a03782a5a590",
+      "after": "5196536be5fa9807dfa3a7dd2e826b86feee0b6b36e854580fc1a03782a5a590",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_references/openapi-v0.8-candidate.json",
+      "before": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380",
+      "after": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_references/plan-expected.json",
+      "before": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "after": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_references/preview-expected.json",
+      "before": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+      "after": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_references/producer-original.json",
+      "before": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+      "after": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/requirements-producer.txt",
+      "before": "febb55178d1a757d94c95a82a538367eb18d84e67a8f24f3c1c2052a296a7442",
+      "after": "febb55178d1a757d94c95a82a538367eb18d84e67a8f24f3c1c2052a296a7442",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/tests/test_producer_plan_mapping.py",
+      "before": "4172ce4e08da31d5d49ac4c79855ab2b67413dd31d4c70e08a12901078b99bcd",
+      "after": "4172ce4e08da31d5d49ac4c79855ab2b67413dd31d4c70e08a12901078b99bcd",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/verify_producer_plan.py",
+      "before": "72cedc4ed574eaec08e46f14e71f9eb62d3a0817777f7e8d71f2b7211d765a05",
+      "after": "72cedc4ed574eaec08e46f14e71f9eb62d3a0817777f7e8d71f2b7211d765a05",
+      "mutable": false
+    },
+    {
+      "path": "backend/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "docs/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "fixtures/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "frontend/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "shared/.gitkeep",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/P2_AI_Producer_Runtime_김형석_20261204_v0.1.md",
+      "before": "5f506e228e3329d4e46abc1399c56b368e6d6ff43acb625be0648e45fad6e31a",
+      "after": "5f506e228e3329d4e46abc1399c56b368e6d6ff43acb625be0648e45fad6e31a",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_DAY04_DRIVE_RECEIPT_20261204.json",
+      "before": "02a28c1de84cb0085c81d94709b44afa47dd6014177aabbc9e9cf3c0a2036ec7",
+      "after": "02a28c1de84cb0085c81d94709b44afa47dd6014177aabbc9e9cf3c0a2036ec7",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_DAY04_GITHUB_HANDOVER_20261204_v0.1.md",
+      "before": "778fdac4892d4931582cbe213e9f64791761f6918b6cb37cb866108d7ee9d84c",
+      "after": "778fdac4892d4931582cbe213e9f64791761f6918b6cb37cb866108d7ee9d84c",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.1.md",
+      "before": "5f2428c7497abbcd145fc228ffee9eca3310f5a60706bf8e59a0e53e14aefe70",
+      "after": "5f2428c7497abbcd145fc228ffee9eca3310f5a60706bf8e59a0e53e14aefe70",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_DEVELOPMENT_LOG_20261204.md",
+      "before": "c207a5a4e239fcf850c1f36b893fed759d6018b9e60c221b2fa1a08ebec2d156",
+      "after": "c207a5a4e239fcf850c1f36b893fed759d6018b9e60c221b2fa1a08ebec2d156",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PLAN_20261204.md",
+      "before": "1eff44dcf09caf85dda7a24d21926985498b6127793987d85f20d078cbf5a96c",
+      "after": "1eff44dcf09caf85dda7a24d21926985498b6127793987d85f20d078cbf5a96c",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "before": "b15faafa5dcf3f352ae059bcd9260f7c2897968cf6fbef3be3888e898800c11a",
+      "after": "b15faafa5dcf3f352ae059bcd9260f7c2897968cf6fbef3be3888e898800c11a",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "before": "b46b980d08287ccf35b60271dcba81d6f726618f359819c87e996ccc39f5438f",
+      "after": "b46b980d08287ccf35b60271dcba81d6f726618f359819c87e996ccc39f5438f",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "before": "a684331602dfa38c20b7206876bb56cab004184c6e0df4571e03715b35cd8e85",
+      "after": "a684331602dfa38c20b7206876bb56cab004184c6e0df4571e03715b35cd8e85",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+      "before": "050e14830a7f2532b5df2b094067fc807323d713a574e882952ca2af24329c38",
+      "after": "050e14830a7f2532b5df2b094067fc807323d713a574e882952ca2af24329c38",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+      "before": "c291a325e2b8522ac10d47445c93226bf6e548d7ab96468cac0cfaac4d05a95f",
+      "after": "c291a325e2b8522ac10d47445c93226bf6e548d7ab96468cac0cfaac4d05a95f",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P00-BASE.json",
+      "before": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "after": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P01-NORMAL.json",
+      "before": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "after": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P02-MISSING.json",
+      "before": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "after": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P03-NO-EVIDENCE.json",
+      "before": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "after": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P04-SCHEDULE.json",
+      "before": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "after": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P05-BUDGET.json",
+      "before": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "after": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/P06-RISK.json",
+      "before": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "after": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/report.json",
+      "before": "7508dcc90eebd75169b8663529761c31b1f9ba227e5e430769bed4afe49fe560",
+      "after": "7508dcc90eebd75169b8663529761c31b1f9ba227e5e430769bed4afe49fe560",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T124345670864+0900/unittest.txt",
+      "before": "10640326bc937f963c4ec6db0789bae6f76738c7a600c4a52ecb73a8351e31e5",
+      "after": "10640326bc937f963c4ec6db0789bae6f76738c7a600c4a52ecb73a8351e31e5",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P00-BASE.json",
+      "before": "c9664b202948aa200b530881a40761ef91f72df89ac77fdf6a79fc5f8dd715e9",
+      "after": "c9664b202948aa200b530881a40761ef91f72df89ac77fdf6a79fc5f8dd715e9",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P01-NORMAL.json",
+      "before": "e01619184510c669b64b96658556796ab61e2523d1fa024a9b1b9cc00b787449",
+      "after": "e01619184510c669b64b96658556796ab61e2523d1fa024a9b1b9cc00b787449",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P02-MISSING.json",
+      "before": "632a32c46285199c69095a3d7be27a554f5846870cd6731d6dc9ed41f4f4f6a3",
+      "after": "632a32c46285199c69095a3d7be27a554f5846870cd6731d6dc9ed41f4f4f6a3",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P03-NO-EVIDENCE.json",
+      "before": "dc48616a79ba8f6fc6d5f13e7f34dfe5728fa3460a54271359f8fa94fa865e99",
+      "after": "dc48616a79ba8f6fc6d5f13e7f34dfe5728fa3460a54271359f8fa94fa865e99",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P04-SCHEDULE.json",
+      "before": "77cbb843323f16184928fd86fcddc9b43729421378e52536cd95561fa541d88a",
+      "after": "77cbb843323f16184928fd86fcddc9b43729421378e52536cd95561fa541d88a",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P05-BUDGET.json",
+      "before": "8701169fdcf009ea0e950cf775aec7e8d667421fdda69105e4f95c21391e0043",
+      "after": "8701169fdcf009ea0e950cf775aec7e8d667421fdda69105e4f95c21391e0043",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P06-RISK.json",
+      "before": "8e5ab801f6108047b053d594ffe3956e6bbc3bdbadb1c4c7458805b3fa1a1a8d",
+      "after": "8e5ab801f6108047b053d594ffe3956e6bbc3bdbadb1c4c7458805b3fa1a1a8d",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-first.txt",
+      "before": "2dc8bfffa786b626196cd96d63f2d6e6de5cf1a23130e52c7ac6aa726cb917cc",
+      "after": "2dc8bfffa786b626196cd96d63f2d6e6de5cf1a23130e52c7ac6aa726cb917cc",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-red-correct-cwd.txt",
+      "before": "c580a7a13b0145a4d3d7694790ffe086e116249bf0761c49eed91e3862e1f3d1",
+      "after": "c580a7a13b0145a4d3d7694790ffe086e116249bf0761c49eed91e3862e1f3d1",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-red.txt",
+      "before": "7b104b272930151e57b6df2d61036a1371b2dbe1fbeb160b01302b2b2d62fe5e",
+      "after": "7b104b272930151e57b6df2d61036a1371b2dbe1fbeb160b01302b2b2d62fe5e",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-second.txt",
+      "before": "c04ec6ff995d1f6349ac2d68c1912b1a5cc326bb2b96c442459098cf47137ad4",
+      "after": "c04ec6ff995d1f6349ac2d68c1912b1a5cc326bb2b96c442459098cf47137ad4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/git-status.txt",
+      "before": "f5dc9e721c4f2317e8406c66a78841b42978d085de463494b463bd5836e33857",
+      "after": "f5dc9e721c4f2317e8406c66a78841b42978d085de463494b463bd5836e33857",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/handover-manifest.json",
+      "before": "024199231b270b43d50048ebda141e5ef65c8b034434e38ffa97d252bf9426f9",
+      "after": "024199231b270b43d50048ebda141e5ef65c8b034434e38ffa97d252bf9426f9",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/mapper-run.stderr.txt",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/mapper-run.stdout.txt",
+      "before": "e631317fb6017a07e05d542bf672fbe5ee13edf3746438e23873815da7b2f82d",
+      "after": "e631317fb6017a07e05d542bf672fbe5ee13edf3746438e23873815da7b2f82d",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/report.json",
+      "before": "a651b3dc04a65526800dc946bc1f210222d8d9a4155d2a19c8d9d86379300be2",
+      "after": "a651b3dc04a65526800dc946bc1f210222d8d9a4155d2a19c8d9d86379300be2",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T124310042164+0900/runtime-unittest.txt",
+      "before": "e8feab010f8ffd576030f452603ffdea0e45e188b2c08554dc7df10a843798bc",
+      "after": "e8feab010f8ffd576030f452603ffdea0e45e188b2c08554dc7df10a843798bc",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_runtime.py",
+      "before": "9616609ad9b694a01ad550df2f6e1617bd7cff73d4482cb1af92e917fad3b8da",
+      "after": "8377b2df7306bfc2e582937dd255b1185513cb96931a26cf7d64de5bc500c681",
+      "mutable": true,
+      "v01_copy_sha256": "9616609ad9b694a01ad550df2f6e1617bd7cff73d4482cb1af92e917fad3b8da"
+    },
+    {
+      "path": "agent-service/producer_runtime_fixtures.py",
+      "before": "dd2d4bf49f77f0aadfb53b318395d606d51331fb44e41cce120ed28a3aec35db",
+      "after": "dd2d4bf49f77f0aadfb53b318395d606d51331fb44e41cce120ed28a3aec35db",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_runtime_policy.json",
+      "before": "506bb7b3fa510f465402dc553bd4a3d5401f65b7ac2fc2a99dece69319ee36b4",
+      "after": "506bb7b3fa510f465402dc553bd4a3d5401f65b7ac2fc2a99dece69319ee36b4",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/producer_runtime_tools.py",
+      "before": "3d687c2b209c43f15c8190ed9d33aa2b2c7d207e678d1ab354fc46ecaae02893",
+      "after": "4be2443607b6a4c8510b13d08e78b3fd787015d5e03671dd8656c79b1f0cb32a",
+      "mutable": true,
+      "v01_copy_sha256": "3d687c2b209c43f15c8190ed9d33aa2b2c7d207e678d1ab354fc46ecaae02893"
+    },
+    {
+      "path": "agent-service/tests/test_producer_runtime.py",
+      "before": "d8d5ae6c979790fc216669b20e4805bedc132aa4dd3fceb3d6629770bdf5021a",
+      "after": "d8d5ae6c979790fc216669b20e4805bedc132aa4dd3fceb3d6629770bdf5021a",
+      "mutable": false
+    },
+    {
+      "path": "agent-service/verify_producer_runtime.py",
+      "before": "14736a99e05fbaaeba67cdc46ee3d455db203e949cdc1482c94b7415e078323b",
+      "after": "14736a99e05fbaaeba67cdc46ee3d455db203e949cdc1482c94b7415e078323b",
+      "mutable": false
+    }
+  ],
+  "fix_status": {
+    "FIX-01": "PASS",
+    "FIX-02": "PASS",
+    "FIX-03": "PASS",
+    "FIX-04": "PASS",
+    "FIX-05": "PASS",
+    "FIX-06": "PASS"
+  },
+  "source_hashes": {
+    "producer_runtime.py": "8377b2df7306bfc2e582937dd255b1185513cb96931a26cf7d64de5bc500c681",
+    "producer_runtime_tools.py": "4be2443607b6a4c8510b13d08e78b3fd787015d5e03671dd8656c79b1f0cb32a",
+    "tests\\test_producer_runtime_v02.py": "aee864f37486ea1c091e1600b7f10c3412d8a2bc232b18e3dda55e214f30b71d",
+    "verify_producer_runtime_v02.py": "bb8759fce1c2c72066fd6736a4d285a69bc8be8a803e9c9d31f5493431014f50"
+  },
+  "elapsed_seconds": 65.13679959997535,
+  "finished_at": "2026-12-04T14:10:18.937598+09:00"
+}

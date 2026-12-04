@@ -1,0 +1,46 @@
+test_P00 (test_producer_runtime.RuntimeTests.test_P00) ... ok
+test_P01 (test_producer_runtime.RuntimeTests.test_P01) ... ok
+test_P02 (test_producer_runtime.RuntimeTests.test_P02) ... ok
+test_P03 (test_producer_runtime.RuntimeTests.test_P03) ... ok
+test_P04 (test_producer_runtime.RuntimeTests.test_P04) ... ok
+test_P05 (test_producer_runtime.RuntimeTests.test_P05) ... ok
+test_P06 (test_producer_runtime.RuntimeTests.test_P06) ... ok
+test_approval_tampering (test_producer_runtime.RuntimeTests.test_approval_tampering) ... ok
+test_blank_query (test_producer_runtime.RuntimeTests.test_blank_query) ... ok
+test_critical_stops_before_model (test_producer_runtime.RuntimeTests.test_critical_stops_before_model) ... ok
+test_duplicate_call_id (test_producer_runtime.RuntimeTests.test_duplicate_call_id) ... ok
+test_duplicate_cost_mapping (test_producer_runtime.RuntimeTests.test_duplicate_cost_mapping) ... ok
+test_expired_rate (test_producer_runtime.RuntimeTests.test_expired_rate) ... ok
+test_float_rate_version (test_producer_runtime.RuntimeTests.test_float_rate_version) ... ok
+test_forbidden_tool (test_producer_runtime.RuntimeTests.test_forbidden_tool) ... ok
+test_initial_context_has_no_unretrieved_excerpt (test_producer_runtime.RuntimeTests.test_initial_context_has_no_unretrieved_excerpt) ... ok
+test_injection_cannot_authorize_tool (test_producer_runtime.RuntimeTests.test_injection_cannot_authorize_tool) ... ok
+test_input_size_limit (test_producer_runtime.RuntimeTests.test_input_size_limit) ... ok
+test_invalid_json (test_producer_runtime.RuntimeTests.test_invalid_json) ... ok
+test_live_adapter_not_invoked (test_producer_runtime.RuntimeTests.test_live_adapter_not_invoked) ... ok
+test_missing_stops_before_model_and_optional_tools (test_producer_runtime.RuntimeTests.test_missing_stops_before_model_and_optional_tools) ... ok
+test_model_call_limit (test_producer_runtime.RuntimeTests.test_model_call_limit) ... ok
+test_model_error_redacted (test_producer_runtime.RuntimeTests.test_model_error_redacted) ... ok
+test_model_timeout (test_producer_runtime.RuntimeTests.test_model_timeout) ... ok
+test_no_evidence_stops_without_rates (test_producer_runtime.RuntimeTests.test_no_evidence_stops_without_rates) ... ok
+test_no_expected_output_in_context (test_producer_runtime.RuntimeTests.test_no_expected_output_in_context) ... ok
+test_other_project_input (test_producer_runtime.RuntimeTests.test_other_project_input) ... ok
+test_output_schedule_conflict (test_producer_runtime.RuntimeTests.test_output_schedule_conflict) ... ok
+test_project_id_in_tool_args (test_producer_runtime.RuntimeTests.test_project_id_in_tool_args) ... ok
+test_registry_substitution (test_producer_runtime.RuntimeTests.test_registry_substitution) ... ok
+test_renamed_synthetic_case_and_project (test_producer_runtime.RuntimeTests.test_renamed_synthetic_case_and_project) ... ok
+test_schedule_stops_without_model (test_producer_runtime.RuntimeTests.test_schedule_stops_without_model) ... ok
+test_schema_extra_approval (test_producer_runtime.RuntimeTests.test_schema_extra_approval) ... ok
+test_snapshot_mismatch (test_producer_runtime.RuntimeTests.test_snapshot_mismatch) ... ok
+test_stale_host_revision (test_producer_runtime.RuntimeTests.test_stale_host_revision) ... ok
+test_strict_top_k (test_producer_runtime.RuntimeTests.test_strict_top_k) ... ok
+test_tool_call_limit (test_producer_runtime.RuntimeTests.test_tool_call_limit) ... ok
+test_total_timeout (test_producer_runtime.RuntimeTests.test_total_timeout) ... ok
+test_unknown_evidence_id (test_producer_runtime.RuntimeTests.test_unknown_evidence_id) ... ok
+test_unknown_rate_id (test_producer_runtime.RuntimeTests.test_unknown_rate_id) ... ok
+test_wrong_tool_response (test_producer_runtime.RuntimeTests.test_wrong_tool_response) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 32.931s
+
+OK

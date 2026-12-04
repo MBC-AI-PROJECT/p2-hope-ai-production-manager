@@ -1,0 +1,3892 @@
+{
+  "status": "PASS",
+  "output": {
+    "result_version": "0.1",
+    "project_id": "MOCK-PRD-P01-NORMAL",
+    "project_revision": 1,
+    "snapshot_id": "MOCK-SNAPSHOT-P01-NORMAL",
+    "production_purpose": {
+      "value": "신규 기업 서비스 소개",
+      "state": "confirmed",
+      "source_refs": [
+        "REF-EMAIL"
+      ],
+      "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+    },
+    "production_summary": "구조화된 제작 계획 초안 검토 가능, 비용·가용성·정책 미확인",
+    "options": [
+      {
+        "option_id": "A",
+        "title": "단일 카메라 집중형",
+        "production_scope": "단일 장소 2일, 직원 인터뷰와 시설 B-roll, 1카메라 구성 제안",
+        "post_production_scope": "편집, 색보정, 음향 정리, 기본 자막, 수정 1회",
+        "deliverable_spec": "4K 홍보영상 3분 1편",
+        "tradeoff": "조명/구도에 집중, 인터뷰 각도 제한",
+        "source_refs": [
+          "REF-EMAIL",
+          "REF-KB"
+        ],
+        "crew": [
+          {
+            "item_ref": "A-DOP",
+            "name": "촬영감독",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-AC",
+            "name": "촬영 보조",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-04",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-GAF",
+            "name": "조명감독",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-05",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-SND",
+            "name": "동시녹음",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-07",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          }
+        ],
+        "equipment": [
+          {
+            "item_ref": "A-E1",
+            "name": "카메라 세트",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-01",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-E2",
+            "name": "렌즈 세트",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-02",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-E3",
+            "name": "조명 세트",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-03",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-E4",
+            "name": "동시녹음 세트",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-04",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-E5",
+            "name": "삼각대",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-05",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-E6",
+            "name": "데이터 백업 저장장치",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-06",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          }
+        ],
+        "schedule": [
+          {
+            "phase_id": "A-PH1",
+            "phase": "pre_production",
+            "task": "대본/촬영계획/장소 점검",
+            "start_date": "2026-12-03",
+            "end_date": "2026-12-05",
+            "depends_on": [],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "A-PH2",
+            "phase": "production",
+            "task": "인터뷰 및 시설 촬영",
+            "start_date": "2026-12-06",
+            "end_date": "2026-12-07",
+            "depends_on": [
+              "A-PH1"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "A-PH3",
+            "phase": "post_production",
+            "task": "편집·음향·색보정·자막",
+            "start_date": "2026-12-08",
+            "end_date": "2026-12-10",
+            "depends_on": [
+              "A-PH2"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "A-PH4",
+            "phase": "review_revision",
+            "task": "고객 검토 및 수정 1회",
+            "start_date": "2026-12-11",
+            "end_date": "2026-12-11",
+            "depends_on": [
+              "A-PH3"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "A-PH5",
+            "phase": "delivery",
+            "task": "최종 4K 3분 1편 납품",
+            "start_date": "2026-12-12",
+            "end_date": "2026-12-12",
+            "depends_on": [
+              "A-PH4"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          }
+        ],
+        "post_production": [
+          {
+            "item_ref": "A-EDIT",
+            "name": "편집 및 기본 자막",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 3,
+            "work_dates": [
+              "2026-12-08",
+              "2026-12-09",
+              "2026-12-10"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-08",
+              "rate_version": 1,
+              "as_of": "2026-12-08",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-COLOR",
+            "name": "색보정",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 1,
+            "work_dates": [
+              "2026-12-10"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-09",
+              "rate_version": 1,
+              "as_of": "2026-12-10",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-REV",
+            "name": "수정·최종 검수",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 1,
+            "work_dates": [
+              "2026-12-11"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-08",
+              "rate_version": 1,
+              "as_of": "2026-12-11",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "A-POSTSND",
+            "name": "인터뷰 음향 정리",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 1,
+            "work_dates": [
+              "2026-12-10"
+            ],
+            "required": true,
+            "reason": "후반 음향 작업은 현장 동시녹음 단가와 구분; 매핑 미확인",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": null,
+            "availability": "unverified"
+          }
+        ],
+        "cost_items": [
+          {
+            "cost_ref": "A-DOP-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "촬영감독",
+            "item_refs": [
+              "A-DOP"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-AC-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "촬영 보조",
+            "item_refs": [
+              "A-AC"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-GAF-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "조명감독",
+            "item_refs": [
+              "A-GAF"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-SND-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "동시녹음",
+            "item_refs": [
+              "A-SND"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-E1-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "카메라 세트",
+            "item_refs": [
+              "A-E1"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-E2-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "렌즈 세트",
+            "item_refs": [
+              "A-E2"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-E3-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "조명 세트",
+            "item_refs": [
+              "A-E3"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-E4-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "동시녹음 세트",
+            "item_refs": [
+              "A-E4"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-E5-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "삼각대",
+            "item_refs": [
+              "A-E5"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-E6-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "데이터 백업 저장장치",
+            "item_refs": [
+              "A-E6"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-EDIT-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "편집 및 기본 자막",
+            "item_refs": [
+              "A-EDIT"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-COLOR-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "색보정",
+            "item_refs": [
+              "A-COLOR"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-REV-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "수정·최종 검수",
+            "item_refs": [
+              "A-REV"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-POSTSND-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "인터뷰 음향 정리",
+            "item_refs": [
+              "A-POSTSND"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "A-location",
+            "kind": "location",
+            "phase": "production",
+            "description": "고객 제공 장소, 별도 비용 여부 확인",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "A-other",
+            "kind": "other",
+            "phase": "pre_production",
+            "description": "사전 기획 및 장소 점검 비용 확인",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "A-data",
+            "kind": "data",
+            "phase": "delivery",
+            "description": "파일 전달 비용 및 보관 기간 확인; 촬영 중 백업 장비와 중복 금지",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "A-contingency",
+            "kind": "contingency",
+            "phase": "policy",
+            "description": "예비비 기본 제안 10%, 적용 기초 미합의",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "policy_pending"
+          },
+          {
+            "cost_ref": "A-producer_fee",
+            "kind": "producer_fee",
+            "phase": "policy",
+            "description": "Producer Fee 별도 항목, 금액 미확정",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "policy_pending"
+          }
+        ],
+        "risks": [
+          {
+            "risk_id": "A-RISK",
+            "category": "schedule",
+            "severity": "medium",
+            "description": "검토 및 수정이 하루에 집중",
+            "mitigation": "고객 검토 시간과 편집 인력 가용성 확인",
+            "state": "open",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          }
+        ],
+        "assumptions": [
+          "대본 및 고객 제공 장소의 실제 준비 상태 확인 필요",
+          "가격·예약·고용·실제 납품 가능성 미확인",
+          "Producer 콘셉트 제안: 고객 확정 아님; 사람 검토 필요"
+        ],
+        "budget_fit": "unknown"
+      },
+      {
+        "option_id": "B",
+        "title": "2카메라 인터뷰 커버리지형",
+        "production_scope": "단일 장소 2일, 직원 인터뷰와 시설 B-roll, 2카메라 구성 제안",
+        "post_production_scope": "편집, 색보정, 음향 정리, 기본 자막, 수정 1회",
+        "deliverable_spec": "4K 홍보영상 3분 1편",
+        "tradeoff": "인터뷰 동시 각도 확대, 인력·장비 비용과 세팅 검토 필요",
+        "source_refs": [
+          "REF-EMAIL",
+          "REF-KB"
+        ],
+        "crew": [
+          {
+            "item_ref": "B-DOP",
+            "name": "촬영감독",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-AC",
+            "name": "촬영 보조",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-04",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-GAF",
+            "name": "조명감독",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-05",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-SND",
+            "name": "동시녹음",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-07",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-CAMOP",
+            "name": "추가 카메라 오퍼레이터",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "동시 2카메라 운용 시 별도 오퍼레이터 필요, 정확한 단가 미등록/검토",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": null,
+            "availability": "unverified"
+          }
+        ],
+        "equipment": [
+          {
+            "item_ref": "B-E1",
+            "name": "카메라 세트",
+            "phase": "production",
+            "quantity": 2,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-01",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-E2",
+            "name": "렌즈 세트",
+            "phase": "production",
+            "quantity": 2,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-02",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-E3",
+            "name": "조명 세트",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-03",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-E4",
+            "name": "동시녹음 세트",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-04",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-E5",
+            "name": "삼각대",
+            "phase": "production",
+            "quantity": 2,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-05",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-E6",
+            "name": "데이터 백업 저장장치",
+            "phase": "production",
+            "quantity": 1,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "MOCK-RATE-E-06",
+              "rate_version": 1,
+              "as_of": "2026-12-06",
+              "unit": "set/day"
+            },
+            "availability": "unverified"
+          }
+        ],
+        "schedule": [
+          {
+            "phase_id": "B-PH1",
+            "phase": "pre_production",
+            "task": "대본/촬영계획/장소 점검",
+            "start_date": "2026-12-03",
+            "end_date": "2026-12-05",
+            "depends_on": [],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "B-PH2",
+            "phase": "production",
+            "task": "인터뷰 및 시설 촬영",
+            "start_date": "2026-12-06",
+            "end_date": "2026-12-07",
+            "depends_on": [
+              "B-PH1"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "B-PH3",
+            "phase": "post_production",
+            "task": "편집·음향·색보정·자막",
+            "start_date": "2026-12-08",
+            "end_date": "2026-12-10",
+            "depends_on": [
+              "B-PH2"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "B-PH4",
+            "phase": "review_revision",
+            "task": "고객 검토 및 수정 1회",
+            "start_date": "2026-12-11",
+            "end_date": "2026-12-11",
+            "depends_on": [
+              "B-PH3"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          },
+          {
+            "phase_id": "B-PH5",
+            "phase": "delivery",
+            "task": "최종 4K 3분 1편 납품",
+            "start_date": "2026-12-12",
+            "end_date": "2026-12-12",
+            "depends_on": [
+              "B-PH4"
+            ],
+            "state": "proposed",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          }
+        ],
+        "post_production": [
+          {
+            "item_ref": "B-EDIT",
+            "name": "편집 및 기본 자막",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 3,
+            "work_dates": [
+              "2026-12-08",
+              "2026-12-09",
+              "2026-12-10"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-08",
+              "rate_version": 1,
+              "as_of": "2026-12-08",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-COLOR",
+            "name": "색보정",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 1,
+            "work_dates": [
+              "2026-12-10"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-09",
+              "rate_version": 1,
+              "as_of": "2026-12-10",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-REV",
+            "name": "수정·최종 검수",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 1,
+            "work_dates": [
+              "2026-12-11"
+            ],
+            "required": true,
+            "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-08",
+              "rate_version": 1,
+              "as_of": "2026-12-11",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          },
+          {
+            "item_ref": "B-POSTSND",
+            "name": "인터뷰 음향 정리",
+            "phase": "post_production",
+            "quantity": 1,
+            "days": 1,
+            "work_dates": [
+              "2026-12-10"
+            ],
+            "required": true,
+            "reason": "후반 음향 작업은 현장 동시녹음 단가와 구분; 매핑 미확인",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "rate_ref": null,
+            "availability": "unverified"
+          }
+        ],
+        "cost_items": [
+          {
+            "cost_ref": "B-DOP-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "촬영감독",
+            "item_refs": [
+              "B-DOP"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-AC-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "촬영 보조",
+            "item_refs": [
+              "B-AC"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-GAF-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "조명감독",
+            "item_refs": [
+              "B-GAF"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-SND-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "동시녹음",
+            "item_refs": [
+              "B-SND"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-CAMOP-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "추가 카메라 오퍼레이터",
+            "item_refs": [
+              "B-CAMOP"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "B-E1-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "카메라 세트",
+            "item_refs": [
+              "B-E1"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-E2-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "렌즈 세트",
+            "item_refs": [
+              "B-E2"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-E3-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "조명 세트",
+            "item_refs": [
+              "B-E3"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-E4-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "동시녹음 세트",
+            "item_refs": [
+              "B-E4"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-E5-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "삼각대",
+            "item_refs": [
+              "B-E5"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-E6-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "데이터 백업 저장장치",
+            "item_refs": [
+              "B-E6"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-EDIT-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "편집 및 기본 자막",
+            "item_refs": [
+              "B-EDIT"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-COLOR-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "색보정",
+            "item_refs": [
+              "B-COLOR"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-REV-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "수정·최종 검수",
+            "item_refs": [
+              "B-REV"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "B-POSTSND-COST",
+            "kind": "post",
+            "phase": "post_production",
+            "description": "인터뷰 음향 정리",
+            "item_refs": [
+              "B-POSTSND"
+            ],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "B-location",
+            "kind": "location",
+            "phase": "production",
+            "description": "고객 제공 장소, 별도 비용 여부 확인",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "B-other",
+            "kind": "other",
+            "phase": "pre_production",
+            "description": "사전 기획 및 장소 점검 비용 확인",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "B-data",
+            "kind": "data",
+            "phase": "delivery",
+            "description": "파일 전달 비용 및 보관 기간 확인; 촬영 중 백업 장비와 중복 금지",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "unpriced"
+          },
+          {
+            "cost_ref": "B-contingency",
+            "kind": "contingency",
+            "phase": "policy",
+            "description": "예비비 기본 제안 10%, 적용 기초 미합의",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "policy_pending"
+          },
+          {
+            "cost_ref": "B-producer_fee",
+            "kind": "producer_fee",
+            "phase": "policy",
+            "description": "Producer Fee 별도 항목, 금액 미확정",
+            "item_refs": [],
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ],
+            "pricing_status": "policy_pending"
+          }
+        ],
+        "risks": [
+          {
+            "risk_id": "B-RISK",
+            "category": "schedule",
+            "severity": "medium",
+            "description": "검토 및 수정이 하루에 집중",
+            "mitigation": "고객 검토 시간과 편집 인력 가용성 확인",
+            "state": "open",
+            "source_refs": [
+              "REF-EMAIL",
+              "REF-KB"
+            ]
+          }
+        ],
+        "assumptions": [
+          "대본 및 고객 제공 장소의 실제 준비 상태 확인 필요",
+          "가격·예약·고용·실제 납품 가능성 미확인",
+          "Producer 콘셉트 제안: 고객 확정 아님; 사람 검토 필요"
+        ],
+        "budget_fit": "unknown"
+      }
+    ],
+    "missing_information": [],
+    "clarification_questions": [],
+    "conflicts": [],
+    "global_risks": [],
+    "contingency": {
+      "intent": "include",
+      "suggested_bps": 1000,
+      "approved_bps": null,
+      "basis": null,
+      "amount_krw": null,
+      "policy_status": "pending_review"
+    },
+    "producer_fee": {
+      "intent": "separate_item",
+      "amount_krw": null,
+      "pricing_basis": null,
+      "policy_status": "pending_review",
+      "duplicate_check": "pending_review"
+    },
+    "decision": "GO",
+    "decision_reason": "구조화된 제작 계획 초안 검토 가능, 비용·가용성·정책 미확인",
+    "handoff": {
+      "status": "preview_only",
+      "option_ids": [
+        "A",
+        "B"
+      ],
+      "can_submit_estimate": false,
+      "blockers": [
+        "contingency_policy_pending",
+        "producer_fee_policy_pending",
+        "option_storage_pending",
+        "budget_calculation_not_run",
+        "human_availability_review",
+        "mock_evidence_not_live",
+        "required_cost_mapping_missing"
+      ],
+      "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+    },
+    "proposed_next_step": "review_plan",
+    "stop_reason": "plan_preview_ready",
+    "source_refs": [
+      "REF-PROJECT",
+      "REF-EMAIL",
+      "REF-KB"
+    ],
+    "evidence_ids": [
+      "MOCK-CHUNK-P01-NORMAL"
+    ],
+    "rate_refs": [
+      {
+        "rate_id": "RATE-P-03",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "person/day"
+      },
+      {
+        "rate_id": "RATE-P-04",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "person/day"
+      },
+      {
+        "rate_id": "RATE-P-05",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "person/day"
+      },
+      {
+        "rate_id": "RATE-P-07",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "person/day"
+      },
+      {
+        "rate_id": "MOCK-RATE-E-01",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "set/day"
+      },
+      {
+        "rate_id": "MOCK-RATE-E-02",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "set/day"
+      },
+      {
+        "rate_id": "MOCK-RATE-E-03",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "set/day"
+      },
+      {
+        "rate_id": "MOCK-RATE-E-04",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "set/day"
+      },
+      {
+        "rate_id": "MOCK-RATE-E-05",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "set/day"
+      },
+      {
+        "rate_id": "MOCK-RATE-E-06",
+        "rate_version": 1,
+        "as_of": "2026-12-06",
+        "unit": "set/day"
+      },
+      {
+        "rate_id": "RATE-P-08",
+        "rate_version": 1,
+        "as_of": "2026-12-08",
+        "unit": "person/day"
+      },
+      {
+        "rate_id": "RATE-P-09",
+        "rate_version": 1,
+        "as_of": "2026-12-10",
+        "unit": "person/day"
+      },
+      {
+        "rate_id": "RATE-P-08",
+        "rate_version": 1,
+        "as_of": "2026-12-11",
+        "unit": "person/day"
+      }
+    ]
+  },
+  "save_request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "MOCK-PRD-P01-NORMAL",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P01-NORMAL",
+      "production_purpose": {
+        "value": "신규 기업 서비스 소개",
+        "state": "confirmed",
+        "source_refs": [
+          "REF-EMAIL"
+        ],
+        "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+      },
+      "production_summary": "구조화된 제작 계획 초안 검토 가능, 비용·가용성·정책 미확인",
+      "options": [
+        {
+          "option_id": "A",
+          "title": "단일 카메라 집중형",
+          "production_scope": "단일 장소 2일, 직원 인터뷰와 시설 B-roll, 1카메라 구성 제안",
+          "post_production_scope": "편집, 색보정, 음향 정리, 기본 자막, 수정 1회",
+          "deliverable_spec": "4K 홍보영상 3분 1편",
+          "tradeoff": "조명/구도에 집중, 인터뷰 각도 제한",
+          "source_refs": [
+            "REF-EMAIL",
+            "REF-KB"
+          ],
+          "crew": [
+            {
+              "item_ref": "A-DOP",
+              "name": "촬영감독",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-03",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-AC",
+              "name": "촬영 보조",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-04",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-GAF",
+              "name": "조명감독",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-05",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-SND",
+              "name": "동시녹음",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-07",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            }
+          ],
+          "equipment": [
+            {
+              "item_ref": "A-E1",
+              "name": "카메라 세트",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-01",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-E2",
+              "name": "렌즈 세트",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-02",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-E3",
+              "name": "조명 세트",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-03",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-E4",
+              "name": "동시녹음 세트",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-04",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-E5",
+              "name": "삼각대",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-05",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-E6",
+              "name": "데이터 백업 저장장치",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-06",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            }
+          ],
+          "schedule": [
+            {
+              "phase_id": "A-PH1",
+              "phase": "pre_production",
+              "task": "대본/촬영계획/장소 점검",
+              "start_date": "2026-12-03",
+              "end_date": "2026-12-05",
+              "depends_on": [],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "A-PH2",
+              "phase": "production",
+              "task": "인터뷰 및 시설 촬영",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-07",
+              "depends_on": [
+                "A-PH1"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "A-PH3",
+              "phase": "post_production",
+              "task": "편집·음향·색보정·자막",
+              "start_date": "2026-12-08",
+              "end_date": "2026-12-10",
+              "depends_on": [
+                "A-PH2"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "A-PH4",
+              "phase": "review_revision",
+              "task": "고객 검토 및 수정 1회",
+              "start_date": "2026-12-11",
+              "end_date": "2026-12-11",
+              "depends_on": [
+                "A-PH3"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "A-PH5",
+              "phase": "delivery",
+              "task": "최종 4K 3분 1편 납품",
+              "start_date": "2026-12-12",
+              "end_date": "2026-12-12",
+              "depends_on": [
+                "A-PH4"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            }
+          ],
+          "post_production": [
+            {
+              "item_ref": "A-EDIT",
+              "name": "편집 및 기본 자막",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 3,
+              "work_dates": [
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-08",
+                "rate_version": 1,
+                "as_of": "2026-12-08",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-COLOR",
+              "name": "색보정",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 1,
+              "work_dates": [
+                "2026-12-10"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-09",
+                "rate_version": 1,
+                "as_of": "2026-12-10",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-REV",
+              "name": "수정·최종 검수",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 1,
+              "work_dates": [
+                "2026-12-11"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-08",
+                "rate_version": 1,
+                "as_of": "2026-12-11",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "A-POSTSND",
+              "name": "인터뷰 음향 정리",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 1,
+              "work_dates": [
+                "2026-12-10"
+              ],
+              "required": true,
+              "reason": "후반 음향 작업은 현장 동시녹음 단가와 구분; 매핑 미확인",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": null,
+              "availability": "unverified"
+            }
+          ],
+          "cost_items": [
+            {
+              "cost_ref": "A-DOP-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "촬영감독",
+              "item_refs": [
+                "A-DOP"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-AC-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "촬영 보조",
+              "item_refs": [
+                "A-AC"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-GAF-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "조명감독",
+              "item_refs": [
+                "A-GAF"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-SND-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "동시녹음",
+              "item_refs": [
+                "A-SND"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-E1-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "카메라 세트",
+              "item_refs": [
+                "A-E1"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-E2-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "렌즈 세트",
+              "item_refs": [
+                "A-E2"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-E3-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "조명 세트",
+              "item_refs": [
+                "A-E3"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-E4-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "동시녹음 세트",
+              "item_refs": [
+                "A-E4"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-E5-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "삼각대",
+              "item_refs": [
+                "A-E5"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-E6-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "데이터 백업 저장장치",
+              "item_refs": [
+                "A-E6"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-EDIT-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "편집 및 기본 자막",
+              "item_refs": [
+                "A-EDIT"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-COLOR-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "색보정",
+              "item_refs": [
+                "A-COLOR"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-REV-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "수정·최종 검수",
+              "item_refs": [
+                "A-REV"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "A-POSTSND-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "인터뷰 음향 정리",
+              "item_refs": [
+                "A-POSTSND"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "A-location",
+              "kind": "location",
+              "phase": "production",
+              "description": "고객 제공 장소, 별도 비용 여부 확인",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "A-other",
+              "kind": "other",
+              "phase": "pre_production",
+              "description": "사전 기획 및 장소 점검 비용 확인",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "A-data",
+              "kind": "data",
+              "phase": "delivery",
+              "description": "파일 전달 비용 및 보관 기간 확인; 촬영 중 백업 장비와 중복 금지",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "A-contingency",
+              "kind": "contingency",
+              "phase": "policy",
+              "description": "예비비 기본 제안 10%, 적용 기초 미합의",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "policy_pending"
+            },
+            {
+              "cost_ref": "A-producer_fee",
+              "kind": "producer_fee",
+              "phase": "policy",
+              "description": "Producer Fee 별도 항목, 금액 미확정",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "policy_pending"
+            }
+          ],
+          "risks": [
+            {
+              "risk_id": "A-RISK",
+              "category": "schedule",
+              "severity": "medium",
+              "description": "검토 및 수정이 하루에 집중",
+              "mitigation": "고객 검토 시간과 편집 인력 가용성 확인",
+              "state": "open",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            }
+          ],
+          "assumptions": [
+            "대본 및 고객 제공 장소의 실제 준비 상태 확인 필요",
+            "가격·예약·고용·실제 납품 가능성 미확인",
+            "Producer 콘셉트 제안: 고객 확정 아님; 사람 검토 필요"
+          ],
+          "budget_fit": "unknown"
+        },
+        {
+          "option_id": "B",
+          "title": "2카메라 인터뷰 커버리지형",
+          "production_scope": "단일 장소 2일, 직원 인터뷰와 시설 B-roll, 2카메라 구성 제안",
+          "post_production_scope": "편집, 색보정, 음향 정리, 기본 자막, 수정 1회",
+          "deliverable_spec": "4K 홍보영상 3분 1편",
+          "tradeoff": "인터뷰 동시 각도 확대, 인력·장비 비용과 세팅 검토 필요",
+          "source_refs": [
+            "REF-EMAIL",
+            "REF-KB"
+          ],
+          "crew": [
+            {
+              "item_ref": "B-DOP",
+              "name": "촬영감독",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-03",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-AC",
+              "name": "촬영 보조",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-04",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-GAF",
+              "name": "조명감독",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-05",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-SND",
+              "name": "동시녹음",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-07",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-CAMOP",
+              "name": "추가 카메라 오퍼레이터",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "동시 2카메라 운용 시 별도 오퍼레이터 필요, 정확한 단가 미등록/검토",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": null,
+              "availability": "unverified"
+            }
+          ],
+          "equipment": [
+            {
+              "item_ref": "B-E1",
+              "name": "카메라 세트",
+              "phase": "production",
+              "quantity": 2,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-01",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-E2",
+              "name": "렌즈 세트",
+              "phase": "production",
+              "quantity": 2,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-02",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-E3",
+              "name": "조명 세트",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-03",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-E4",
+              "name": "동시녹음 세트",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-04",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-E5",
+              "name": "삼각대",
+              "phase": "production",
+              "quantity": 2,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-05",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-E6",
+              "name": "데이터 백업 저장장치",
+              "phase": "production",
+              "quantity": 1,
+              "days": 2,
+              "work_dates": [
+                "2026-12-06",
+                "2026-12-07"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "MOCK-RATE-E-06",
+                "rate_version": 1,
+                "as_of": "2026-12-06",
+                "unit": "set/day"
+              },
+              "availability": "unverified"
+            }
+          ],
+          "schedule": [
+            {
+              "phase_id": "B-PH1",
+              "phase": "pre_production",
+              "task": "대본/촬영계획/장소 점검",
+              "start_date": "2026-12-03",
+              "end_date": "2026-12-05",
+              "depends_on": [],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "B-PH2",
+              "phase": "production",
+              "task": "인터뷰 및 시설 촬영",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-07",
+              "depends_on": [
+                "B-PH1"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "B-PH3",
+              "phase": "post_production",
+              "task": "편집·음향·색보정·자막",
+              "start_date": "2026-12-08",
+              "end_date": "2026-12-10",
+              "depends_on": [
+                "B-PH2"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "B-PH4",
+              "phase": "review_revision",
+              "task": "고객 검토 및 수정 1회",
+              "start_date": "2026-12-11",
+              "end_date": "2026-12-11",
+              "depends_on": [
+                "B-PH3"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            },
+            {
+              "phase_id": "B-PH5",
+              "phase": "delivery",
+              "task": "최종 4K 3분 1편 납품",
+              "start_date": "2026-12-12",
+              "end_date": "2026-12-12",
+              "depends_on": [
+                "B-PH4"
+              ],
+              "state": "proposed",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            }
+          ],
+          "post_production": [
+            {
+              "item_ref": "B-EDIT",
+              "name": "편집 및 기본 자막",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 3,
+              "work_dates": [
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-08",
+                "rate_version": 1,
+                "as_of": "2026-12-08",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-COLOR",
+              "name": "색보정",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 1,
+              "work_dates": [
+                "2026-12-10"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-09",
+                "rate_version": 1,
+                "as_of": "2026-12-10",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-REV",
+              "name": "수정·최종 검수",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 1,
+              "work_dates": [
+                "2026-12-11"
+              ],
+              "required": true,
+              "reason": "합성 인터뷰·시설 촬영 및 납품 조건에 따른 계획 제안",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": {
+                "rate_id": "RATE-P-08",
+                "rate_version": 1,
+                "as_of": "2026-12-11",
+                "unit": "person/day"
+              },
+              "availability": "unverified"
+            },
+            {
+              "item_ref": "B-POSTSND",
+              "name": "인터뷰 음향 정리",
+              "phase": "post_production",
+              "quantity": 1,
+              "days": 1,
+              "work_dates": [
+                "2026-12-10"
+              ],
+              "required": true,
+              "reason": "후반 음향 작업은 현장 동시녹음 단가와 구분; 매핑 미확인",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "rate_ref": null,
+              "availability": "unverified"
+            }
+          ],
+          "cost_items": [
+            {
+              "cost_ref": "B-DOP-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "촬영감독",
+              "item_refs": [
+                "B-DOP"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-AC-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "촬영 보조",
+              "item_refs": [
+                "B-AC"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-GAF-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "조명감독",
+              "item_refs": [
+                "B-GAF"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-SND-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "동시녹음",
+              "item_refs": [
+                "B-SND"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-CAMOP-COST",
+              "kind": "crew",
+              "phase": "production",
+              "description": "추가 카메라 오퍼레이터",
+              "item_refs": [
+                "B-CAMOP"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "B-E1-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "카메라 세트",
+              "item_refs": [
+                "B-E1"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-E2-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "렌즈 세트",
+              "item_refs": [
+                "B-E2"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-E3-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "조명 세트",
+              "item_refs": [
+                "B-E3"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-E4-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "동시녹음 세트",
+              "item_refs": [
+                "B-E4"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-E5-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "삼각대",
+              "item_refs": [
+                "B-E5"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-E6-COST",
+              "kind": "equipment",
+              "phase": "production",
+              "description": "데이터 백업 저장장치",
+              "item_refs": [
+                "B-E6"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-EDIT-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "편집 및 기본 자막",
+              "item_refs": [
+                "B-EDIT"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-COLOR-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "색보정",
+              "item_refs": [
+                "B-COLOR"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-REV-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "수정·최종 검수",
+              "item_refs": [
+                "B-REV"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "rate_candidate"
+            },
+            {
+              "cost_ref": "B-POSTSND-COST",
+              "kind": "post",
+              "phase": "post_production",
+              "description": "인터뷰 음향 정리",
+              "item_refs": [
+                "B-POSTSND"
+              ],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "B-location",
+              "kind": "location",
+              "phase": "production",
+              "description": "고객 제공 장소, 별도 비용 여부 확인",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "B-other",
+              "kind": "other",
+              "phase": "pre_production",
+              "description": "사전 기획 및 장소 점검 비용 확인",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "B-data",
+              "kind": "data",
+              "phase": "delivery",
+              "description": "파일 전달 비용 및 보관 기간 확인; 촬영 중 백업 장비와 중복 금지",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "unpriced"
+            },
+            {
+              "cost_ref": "B-contingency",
+              "kind": "contingency",
+              "phase": "policy",
+              "description": "예비비 기본 제안 10%, 적용 기초 미합의",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "policy_pending"
+            },
+            {
+              "cost_ref": "B-producer_fee",
+              "kind": "producer_fee",
+              "phase": "policy",
+              "description": "Producer Fee 별도 항목, 금액 미확정",
+              "item_refs": [],
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ],
+              "pricing_status": "policy_pending"
+            }
+          ],
+          "risks": [
+            {
+              "risk_id": "B-RISK",
+              "category": "schedule",
+              "severity": "medium",
+              "description": "검토 및 수정이 하루에 집중",
+              "mitigation": "고객 검토 시간과 편집 인력 가용성 확인",
+              "state": "open",
+              "source_refs": [
+                "REF-EMAIL",
+                "REF-KB"
+              ]
+            }
+          ],
+          "assumptions": [
+            "대본 및 고객 제공 장소의 실제 준비 상태 확인 필요",
+            "가격·예약·고용·실제 납품 가능성 미확인",
+            "Producer 콘셉트 제안: 고객 확정 아님; 사람 검토 필요"
+          ],
+          "budget_fit": "unknown"
+        }
+      ],
+      "missing_information": [],
+      "clarification_questions": [],
+      "conflicts": [],
+      "global_risks": [],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "GO",
+      "decision_reason": "구조화된 제작 계획 초안 검토 가능, 비용·가용성·정책 미확인",
+      "handoff": {
+        "status": "preview_only",
+        "option_ids": [
+          "A",
+          "B"
+        ],
+        "can_submit_estimate": false,
+        "blockers": [
+          "contingency_policy_pending",
+          "producer_fee_policy_pending",
+          "option_storage_pending",
+          "budget_calculation_not_run",
+          "human_availability_review",
+          "mock_evidence_not_live",
+          "required_cost_mapping_missing"
+        ],
+        "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+      },
+      "proposed_next_step": "review_plan",
+      "stop_reason": "plan_preview_ready",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL",
+        "REF-KB"
+      ],
+      "evidence_ids": [
+        "MOCK-CHUNK-P01-NORMAL"
+      ],
+      "rate_refs": [
+        {
+          "rate_id": "RATE-P-03",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "person/day"
+        },
+        {
+          "rate_id": "RATE-P-04",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "person/day"
+        },
+        {
+          "rate_id": "RATE-P-05",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "person/day"
+        },
+        {
+          "rate_id": "RATE-P-07",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "person/day"
+        },
+        {
+          "rate_id": "MOCK-RATE-E-01",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "set/day"
+        },
+        {
+          "rate_id": "MOCK-RATE-E-02",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "set/day"
+        },
+        {
+          "rate_id": "MOCK-RATE-E-03",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "set/day"
+        },
+        {
+          "rate_id": "MOCK-RATE-E-04",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "set/day"
+        },
+        {
+          "rate_id": "MOCK-RATE-E-05",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "set/day"
+        },
+        {
+          "rate_id": "MOCK-RATE-E-06",
+          "rate_version": 1,
+          "as_of": "2026-12-06",
+          "unit": "set/day"
+        },
+        {
+          "rate_id": "RATE-P-08",
+          "rate_version": 1,
+          "as_of": "2026-12-08",
+          "unit": "person/day"
+        },
+        {
+          "rate_id": "RATE-P-09",
+          "rate_version": 1,
+          "as_of": "2026-12-10",
+          "unit": "person/day"
+        },
+        {
+          "rate_id": "RATE-P-08",
+          "rate_version": 1,
+          "as_of": "2026-12-11",
+          "unit": "person/day"
+        }
+      ]
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "MOCK-PRD-P01-NORMAL",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P01-NORMAL",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "MOCK-EML-P01-NORMAL",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P01-NORMAL",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정. 콘셉트 개발은 Producer에게 위임합니다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-KB",
+        "kind": "rag",
+        "source_id": "MOCK-SOURCE-P01-NORMAL",
+        "chunk_id": "MOCK-CHUNK-P01-NORMAL",
+        "project_id": null,
+        "scope": "shared",
+        "origin": "mock_kb",
+        "excerpt": "합성 검토용 제작 지식: 단일 장소 인터뷰와 시설 B-roll은 1~2 카메라, 촬영감독·보조·음향·조명, 각 촬영일 데이터 이중 백업, 편집·색보정·음향 정리·기본 자막·검토·납품을 계획할 수 있다. 실제 장비 호환·가용성·안전은 사람 확인. 가동 설비 내부는 안전 격리 및 허가 없이는 촬영을 제안하지 않는다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P01-NORMAL"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "FIXTURE_REPLAY",
+  "live_generation": "NOT_TESTED",
+  "events": [
+    {
+      "stage": "Brief & Scope Analysis",
+      "skills": [
+        "PS-01",
+        "PS-02"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Production Planning",
+      "skills": [
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Risk & Validation",
+      "skills": [
+        "PS-08"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Estimator Handoff",
+      "skills": [
+        "PS-09"
+      ],
+      "status": "ENTER"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL",
+      "transport": "memory_mock",
+      "response_digest": "750ef965e49c00097da326eafcdeed823150dc9cdd73fc7b5f026318293969c8",
+      "backend_request_id": "MOCK-B04-P01-NORMAL",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL/emails",
+      "transport": "memory_mock",
+      "response_digest": "6e6341b982d489e81c9178c30d667a68d9cf36eaabab351230c1edc2b20b8eb0",
+      "backend_request_id": "MOCK-B06-P01-NORMAL",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "search_evidence",
+      "call_id": "fixture-search",
+      "tool_call_id": "fixture-search",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "c4e761f9caaff25b641cc5f0e5953a5485178cd4078be8ac9ff93c1015febcef",
+      "operation": "B12",
+      "method": "POST",
+      "path": "/api/v1/rag/search",
+      "transport": "memory_mock",
+      "response_digest": "c9ae50d9722f5241629e5e51ea2ebeeb6fec7f13da7897fc9abedc682cd58a8b",
+      "backend_request_id": "MOCK-RAG-P01-NORMAL",
+      "elapsed_seconds": 0.0940000000409782
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-0-crew",
+      "tool_call_id": "fixture-rate-0-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "790149ae7862f2121f178d8f7b6fc5d9aeca053f1fcf2aacd2692de76ece3f32",
+      "kind": "crew",
+      "as_of": "2026-12-06",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "a905df5e7625e1f7826d49ec4a35d65136b3477944562575e8e6dc6fdfe2acc7",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-06",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-0-equipment",
+      "tool_call_id": "fixture-rate-0-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "eb1530ab062d49f67ec88e431cfade83b0541573a63d0e089bdc6a5daa5d5451",
+      "kind": "equipment",
+      "as_of": "2026-12-06",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "1a1ce089f693cb5976f365e190e98c06baad001cd5c7fe967dc4582a3295ce70",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-06",
+      "elapsed_seconds": 0.10999999986961484
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-1-crew",
+      "tool_call_id": "fixture-rate-1-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "a8d773e0f4c359fe9077666d444821c1569ab136fde6b59371084fadcc9ff2fd",
+      "kind": "crew",
+      "as_of": "2026-12-07",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "dc745e1a910438e0fc009272484ccf531128f6e0510132b81e2ca7281a21f841",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-07",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-1-equipment",
+      "tool_call_id": "fixture-rate-1-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "9ed3cfd8407dc8562ba47ad5825ad1b18db554294498f6bc3a7b1ee2a27760ed",
+      "kind": "equipment",
+      "as_of": "2026-12-07",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "e8bbb31998453bccd0deab7845255aef379e2caf40f7a459509b14cc89bd33b2",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-07",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-2-crew",
+      "tool_call_id": "fixture-rate-2-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "1dfb06b14762b6f03840f40713066a1e1ff7417cd86843e6f68af27d06c669e7",
+      "kind": "crew",
+      "as_of": "2026-12-08",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "20befacadc7d225049780bd4e31df44898189016b83d65fb81226f4f7311b4cc",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-08",
+      "elapsed_seconds": 0.0940000000409782
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-2-equipment",
+      "tool_call_id": "fixture-rate-2-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "f468cc01a750afa8409d40682cd113bd802bfe471899b283e350dc643a33ce76",
+      "kind": "equipment",
+      "as_of": "2026-12-08",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "3645e9ea6334d0e4b486472485ce72e71b1496b8c1fbaced883160d2d92f880e",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-08",
+      "elapsed_seconds": 0.10900000017136335
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-3-crew",
+      "tool_call_id": "fixture-rate-3-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "d5b31ea60004ecb1c1c17f60b346a86e02900d4be114733a0c9b476f325013a5",
+      "kind": "crew",
+      "as_of": "2026-12-09",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "9a0cb5ff7482f9f3d53ae529172b810e7351503fdc456f0ea15971c57079bc6f",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-09",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-3-equipment",
+      "tool_call_id": "fixture-rate-3-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "6e1fa3d52508946cbe89a6b4a2e8f2beaf43299c710a8671f5671ec3d884cd03",
+      "kind": "equipment",
+      "as_of": "2026-12-09",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "862f39ec111cd04ae05e926e6ffa4419cfcc93b9dad947387ff743bc04c4f678",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-09",
+      "elapsed_seconds": 0.15600000019185245
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-4-crew",
+      "tool_call_id": "fixture-rate-4-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "d08d4d65c37882d88e5b599c4209aaacc12f22745043f3d71ec47abe7fc60ba8",
+      "kind": "crew",
+      "as_of": "2026-12-10",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "3b0288818240279a3057c80994877f2939586d5c3b66cfc081caaf243ef146f2",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-10",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-4-equipment",
+      "tool_call_id": "fixture-rate-4-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "2dcb7143026d2b23d023f3da3fdeb45be1c1a3782bbada15834036d8dc6f1731",
+      "kind": "equipment",
+      "as_of": "2026-12-10",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "20f2af5a37f3a2d7ed1f13790b48a25c4d24c1013f379d413c564af0cd955355",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-10",
+      "elapsed_seconds": 0.10900000017136335
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-5-crew",
+      "tool_call_id": "fixture-rate-5-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "ef480e311cc9ca80fb665c71d09964f9a62ec3da99a9141734c1491ba30bbf5d",
+      "kind": "crew",
+      "as_of": "2026-12-11",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "7b5b70a959ef8272772b5be8e1d4608e812b47c649413e46f75997760ab14da0",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-11",
+      "elapsed_seconds": 0.10999999986961484
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-5-equipment",
+      "tool_call_id": "fixture-rate-5-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "d9f83718b848753a10c01b5cfc21c5934817a15478ab7bcb3423ac102b916560",
+      "kind": "equipment",
+      "as_of": "2026-12-11",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "2fd48c77caeb2af99d459eaee267e18d41b4ee5c7e83ccfc8c3a647343ad1c05",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-11",
+      "elapsed_seconds": 0.0940000000409782
+    }
+  ],
+  "model_calls": 3,
+  "tool_audit": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL",
+      "transport": "memory_mock",
+      "response_digest": "750ef965e49c00097da326eafcdeed823150dc9cdd73fc7b5f026318293969c8",
+      "backend_request_id": "MOCK-B04-P01-NORMAL",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P01-NORMAL/emails",
+      "transport": "memory_mock",
+      "response_digest": "6e6341b982d489e81c9178c30d667a68d9cf36eaabab351230c1edc2b20b8eb0",
+      "backend_request_id": "MOCK-B06-P01-NORMAL",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "search_evidence",
+      "call_id": "fixture-search",
+      "tool_call_id": "fixture-search",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "c4e761f9caaff25b641cc5f0e5953a5485178cd4078be8ac9ff93c1015febcef",
+      "operation": "B12",
+      "method": "POST",
+      "path": "/api/v1/rag/search",
+      "transport": "memory_mock",
+      "response_digest": "c9ae50d9722f5241629e5e51ea2ebeeb6fec7f13da7897fc9abedc682cd58a8b",
+      "backend_request_id": "MOCK-RAG-P01-NORMAL",
+      "elapsed_seconds": 0.0940000000409782
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-0-crew",
+      "tool_call_id": "fixture-rate-0-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "790149ae7862f2121f178d8f7b6fc5d9aeca053f1fcf2aacd2692de76ece3f32",
+      "kind": "crew",
+      "as_of": "2026-12-06",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "a905df5e7625e1f7826d49ec4a35d65136b3477944562575e8e6dc6fdfe2acc7",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-06",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-0-equipment",
+      "tool_call_id": "fixture-rate-0-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "eb1530ab062d49f67ec88e431cfade83b0541573a63d0e089bdc6a5daa5d5451",
+      "kind": "equipment",
+      "as_of": "2026-12-06",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "1a1ce089f693cb5976f365e190e98c06baad001cd5c7fe967dc4582a3295ce70",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-06",
+      "elapsed_seconds": 0.10999999986961484
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-1-crew",
+      "tool_call_id": "fixture-rate-1-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "a8d773e0f4c359fe9077666d444821c1569ab136fde6b59371084fadcc9ff2fd",
+      "kind": "crew",
+      "as_of": "2026-12-07",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "dc745e1a910438e0fc009272484ccf531128f6e0510132b81e2ca7281a21f841",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-07",
+      "elapsed_seconds": 0.09300000010989606
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-1-equipment",
+      "tool_call_id": "fixture-rate-1-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "9ed3cfd8407dc8562ba47ad5825ad1b18db554294498f6bc3a7b1ee2a27760ed",
+      "kind": "equipment",
+      "as_of": "2026-12-07",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "e8bbb31998453bccd0deab7845255aef379e2caf40f7a459509b14cc89bd33b2",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-07",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-2-crew",
+      "tool_call_id": "fixture-rate-2-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "1dfb06b14762b6f03840f40713066a1e1ff7417cd86843e6f68af27d06c669e7",
+      "kind": "crew",
+      "as_of": "2026-12-08",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "20befacadc7d225049780bd4e31df44898189016b83d65fb81226f4f7311b4cc",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-08",
+      "elapsed_seconds": 0.0940000000409782
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-2-equipment",
+      "tool_call_id": "fixture-rate-2-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "f468cc01a750afa8409d40682cd113bd802bfe471899b283e350dc643a33ce76",
+      "kind": "equipment",
+      "as_of": "2026-12-08",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "3645e9ea6334d0e4b486472485ce72e71b1496b8c1fbaced883160d2d92f880e",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-08",
+      "elapsed_seconds": 0.10900000017136335
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-3-crew",
+      "tool_call_id": "fixture-rate-3-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "d5b31ea60004ecb1c1c17f60b346a86e02900d4be114733a0c9b476f325013a5",
+      "kind": "crew",
+      "as_of": "2026-12-09",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "9a0cb5ff7482f9f3d53ae529172b810e7351503fdc456f0ea15971c57079bc6f",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-09",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-3-equipment",
+      "tool_call_id": "fixture-rate-3-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "6e1fa3d52508946cbe89a6b4a2e8f2beaf43299c710a8671f5671ec3d884cd03",
+      "kind": "equipment",
+      "as_of": "2026-12-09",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "862f39ec111cd04ae05e926e6ffa4419cfcc93b9dad947387ff743bc04c4f678",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-09",
+      "elapsed_seconds": 0.15600000019185245
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-4-crew",
+      "tool_call_id": "fixture-rate-4-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "d08d4d65c37882d88e5b599c4209aaacc12f22745043f3d71ec47abe7fc60ba8",
+      "kind": "crew",
+      "as_of": "2026-12-10",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "3b0288818240279a3057c80994877f2939586d5c3b66cfc081caaf243ef146f2",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-10",
+      "elapsed_seconds": 0.09399999980814755
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-4-equipment",
+      "tool_call_id": "fixture-rate-4-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "2dcb7143026d2b23d023f3da3fdeb45be1c1a3782bbada15834036d8dc6f1731",
+      "kind": "equipment",
+      "as_of": "2026-12-10",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "20f2af5a37f3a2d7ed1f13790b48a25c4d24c1013f379d413c564af0cd955355",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-10",
+      "elapsed_seconds": 0.10900000017136335
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-5-crew",
+      "tool_call_id": "fixture-rate-5-crew",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "ef480e311cc9ca80fb665c71d09964f9a62ec3da99a9141734c1491ba30bbf5d",
+      "kind": "crew",
+      "as_of": "2026-12-11",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "7b5b70a959ef8272772b5be8e1d4608e812b47c649413e46f75997760ab14da0",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-11",
+      "elapsed_seconds": 0.10999999986961484
+    },
+    {
+      "name": "get_rates",
+      "call_id": "fixture-rate-5-equipment",
+      "tool_call_id": "fixture-rate-5-equipment",
+      "stage": "Production Planning",
+      "actor": "model_requested",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "d9f83718b848753a10c01b5cfc21c5934817a15478ab7bcb3423ac102b916560",
+      "kind": "equipment",
+      "as_of": "2026-12-11",
+      "operation": "B13",
+      "method": "GET",
+      "path": "/api/v1/rates",
+      "transport": "memory_mock",
+      "response_digest": "2fd48c77caeb2af99d459eaee267e18d41b4ee5c7e83ccfc8c3a647343ad1c05",
+      "backend_request_id": "mock-rate-P01-NORMAL-2026-12-11",
+      "elapsed_seconds": 0.0940000000409782
+    }
+  ],
+  "tool_counts": {
+    "requested": 15,
+    "allowed": 15,
+    "dispatched": 15,
+    "blocked": 0
+  },
+  "forbidden_calls": {
+    "save": 0,
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "elapsed_seconds": 1.9849999998696148
+}

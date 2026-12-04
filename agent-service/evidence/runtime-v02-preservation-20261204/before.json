@@ -1,0 +1,524 @@
+{
+    "branch":  "feature/ai-producer-agent",
+    "head":  "dbe3747ad9cd898ea437eb0085feba8fc9f95f8d",
+    "prior_untracked_count":  43,
+    "files":  [
+                  {
+                      "path":  ".env.example",
+                      "sha256":  "a3ab7652e980fc55327bb3e48ba5e19c8856586c887d31bb67fbde72f3384cea"
+                  },
+                  {
+                      "path":  ".github/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  ".github/PULL_REQUEST_TEMPLATE.md",
+                      "sha256":  "258508785e13b153a22622a52190b19afed0db28abcc505f9d3cadaff1057b05"
+                  },
+                  {
+                      "path":  ".github/workflows/ci.yml",
+                      "sha256":  "678643cafda6b2fe8391adda1205e00a7b84883f1ce7dfb68d51593259f0c829"
+                  },
+                  {
+                      "path":  ".gitignore",
+                      "sha256":  "ee3fd1d13f062dfd1fb2c5beedf107a20357bde255b239b798d72cf4f07444c7"
+                  },
+                  {
+                      "path":  "AGENTS.md",
+                      "sha256":  "797d6858d678acd27442fca3366d2c93b6455dde1eebc88094f0f98038664e30"
+                  },
+                  {
+                      "path":  "CONTRIBUTING.md",
+                      "sha256":  "24b08c06b3f6cde6c50e721e2549ee5d66176f9838f6e9450853e73dccc9bdb7"
+                  },
+                  {
+                      "path":  "README.md",
+                      "sha256":  "18fda362f7f877e4c267fb3a997e00a678777cf23492de8e420785626c5d60ac"
+                  },
+                  {
+                      "path":  "agent-service/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "agent-service/P2_AI_Producer_Final_Review_김형석_20261203_v0.1.md",
+                      "sha256":  "34781f6e68e6af923e3f0cfbb4fc9994d743b5d57b636b9df58d81c8854dfeb0"
+                  },
+                  {
+                      "path":  "agent-service/P2_AI_Producer_Plan_Mapping_김형석_20261203_v0.1.md",
+                      "sha256":  "c997012c7217ab8d0a8067ef3be62d6ff4ddc0ee5a727261f7f52e9c01832ebf"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_DAY04_COMMIT_REVIEW_20261204.md",
+                      "sha256":  "e02444d18a6567963e62bff6c6e93a9da51a3dcbd0eb92d29686a710fc1a8190"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_DEVELOPMENT_LOG_20261203.md",
+                      "sha256":  "dd66a2ae379501b5a3969de9c5dbd7ea7f8f8f83abee8546b87a83960905dac4"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_INDEPENDENT_ENV_VALIDATION_20261204.md",
+                      "sha256":  "29cc5ae743b6e21b0e7f3bbf49895cb034fa23150f98a2236fab303130b1e725"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_LOCAL_CHECKPOINT_20261203.md",
+                      "sha256":  "022abb9edfd468b0f521a1cf2076cc395d2b4e8b0bbd0677d1e9299095d8cbb3"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_PHASE_B_PLAN_20261203.md",
+                      "sha256":  "77b8003bdb262cb760ee39f9c1a94c0f8dfb70147612ec0e1a2b70e1e124df17"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_REPRODUCTION_20261203.md",
+                      "sha256":  "57af44d79dccb552b15e6b005cf82fa1a8ffa9de000a0e65e5e573b9368e8082"
+                  },
+                  {
+                      "path":  "agent-service/agent_runtime.py",
+                      "sha256":  "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b"
+                  },
+                  {
+                      "path":  "agent-service/communication_agent.py",
+                      "sha256":  "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/communication-source-manifest.json",
+                      "sha256":  "98240aea73ac8a3e194877a093dfe058901001263ddd3379ce6211acda65cdf0"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/communication-tests.json",
+                      "sha256":  "16f630fa112bc3fd99243df6a7ca07e1310f86d3d28567f0dda3e134b70ffd94"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/communication-unittest.txt",
+                      "sha256":  "064f7ce327c6d63ca09805c8996d4e3e6b42a018db55183a8c430d7090b08adb"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/completed/report.json",
+                      "sha256":  "0d41e4f3125dadba1315d91a98a317920937bd03021d6c39cf9b7e52fc611ed3"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/finish_review.py",
+                      "sha256":  "26aa6ffe78155cf95608eeccbd5c33fd88dd35829f8ab96036ab62ae95d3a399"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/offline-guard.jsonl",
+                      "sha256":  "41afb626294c57be2212e41a0d1e4c97db93dac7071a43253fe2f9afc6347f62"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/producer-rerun.txt",
+                      "sha256":  "4214773d06198cd25569f642ef14ae40019d2e1502599c11a33197a75b899c11"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/report.json",
+                      "sha256":  "db7a2dda77e0417cfcf093b27e9694e1df54bd64b9f283e3237d1affd84dc840"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/review.py",
+                      "sha256":  "d674efc2b6b385480b6a15079f6f940f180e629810aff713f617011221e96f87"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/before-hashes.json",
+                      "sha256":  "4e5f2590d4a8c9ffbf51036cfc22f495665efa0aee6ec20a46ccf02991008386"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/environment.json",
+                      "sha256":  "d34bbe9dfb439f100a4bb791b327f6497cdd637a41111e00d5b9ac6fe8b4c95b"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/execution.txt",
+                      "sha256":  "33ae290c5b77403a7d3e8fdcb1f2af519649b65280ae0d30e617d723f5a39a1f"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/install-final.txt",
+                      "sha256":  "0e10ad78282c087e3b02eed9cb3f962c42f998930adc0fc44f9308da86fd3e5b"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/install-report.json",
+                      "sha256":  "bf6c734a69467bca5ca97e35866060283337bbe58e9e8ec53fd75ea80094b2ac"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/install-retry.txt",
+                      "sha256":  "32cf5ddcfc9aaa99162f31b80e955fae150968989c5b2ad32b7066fd057d68fd"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/install.txt",
+                      "sha256":  "1aad205b920e77497fddbee32d7236a428daba8066b9ecfe62d5e2d7e898068c"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/local-artifacts.json",
+                      "sha256":  "aeaf1e9f24730096cf625c4f3910befe7f61e587f8ab0f2336a16df7a3ea681e"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/pip-check.txt",
+                      "sha256":  "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/prepare.py",
+                      "sha256":  "6f73d1e58cfe44aa4c8e7914850e4832ab5ba1e95a93bc14450a59da8b6b92bf"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/report.json",
+                      "sha256":  "6b6cf8aa66ef5135588a28b2e8f2359c1a85a82f94232c241ce819f340ae2662"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/validate.py",
+                      "sha256":  "fb2e58003f6e139713a61306b094215762e476e6b634a194ddde824df4c6e3db"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P00-BASE.json",
+                      "sha256":  "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P01-NORMAL.json",
+                      "sha256":  "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P02-MISSING.json",
+                      "sha256":  "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P03-NO-EVIDENCE.json",
+                      "sha256":  "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P04-SCHEDULE.json",
+                      "sha256":  "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P05-BUDGET.json",
+                      "sha256":  "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/P06-RISK.json",
+                      "sha256":  "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/report.json",
+                      "sha256":  "4b3e61d71c5495a962decc3cf579c52d6beab308580bd9e850844cb7c7fcb126"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T170521420551+0900/unittest.txt",
+                      "sha256":  "bc078855db4e6eae7c422a36fa2632042476af9a7ab663a19315029f7f029abe"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P00-BASE.json",
+                      "sha256":  "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P01-NORMAL.json",
+                      "sha256":  "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P02-MISSING.json",
+                      "sha256":  "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P03-NO-EVIDENCE.json",
+                      "sha256":  "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P04-SCHEDULE.json",
+                      "sha256":  "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P05-BUDGET.json",
+                      "sha256":  "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/P06-RISK.json",
+                      "sha256":  "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/report.json",
+                      "sha256":  "c2da6db51b64359c2e1b549125d2eabd1fb91e2283833c7bd0543c60d98e45b8"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261203T171732793716+0900/unittest.txt",
+                      "sha256":  "0b8c5fb024ac9da1a4c0d2afc9209c28258ca39a34459f93f37367f37fb52de6"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P00-BASE.json",
+                      "sha256":  "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P01-NORMAL.json",
+                      "sha256":  "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P02-MISSING.json",
+                      "sha256":  "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P03-NO-EVIDENCE.json",
+                      "sha256":  "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P04-SCHEDULE.json",
+                      "sha256":  "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P05-BUDGET.json",
+                      "sha256":  "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/P06-RISK.json",
+                      "sha256":  "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/report.json",
+                      "sha256":  "9b7324d8558fe0f9bac14c56feb410dc1259bf916380e7981b97e91379817ecd"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T091919725137+0900/unittest.txt",
+                      "sha256":  "de5aeda9386a1e5277bd0c86014b84f14b6be904489105252e43fdb6f3342ff5"
+                  },
+                  {
+                      "path":  "agent-service/model_adapter.py",
+                      "sha256":  "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24"
+                  },
+                  {
+                      "path":  "agent-service/producer-checkpoint-manifest.json",
+                      "sha256":  "fa40565f77a0789c0666572425625feae3fce691e0a85b9717b7a3eb0446edd7"
+                  },
+                  {
+                      "path":  "agent-service/producer-day04-commit-manifest.json",
+                      "sha256":  "a3d92c96b77654a6cb9c1158c16e623f47633c09c429e016b80b600a4518244e"
+                  },
+                  {
+                      "path":  "agent-service/producer_plan_mapper.py",
+                      "sha256":  "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8"
+                  },
+                  {
+                      "path":  "agent-service/producer_plan_offline.py",
+                      "sha256":  "724d101b16690146db36a1f77dfe46476aede5f4f95864f59ded17abb20474ef"
+                  },
+                  {
+                      "path":  "agent-service/producer_references/README.md",
+                      "sha256":  "5196536be5fa9807dfa3a7dd2e826b86feee0b6b36e854580fc1a03782a5a590"
+                  },
+                  {
+                      "path":  "agent-service/producer_references/openapi-v0.8-candidate.json",
+                      "sha256":  "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380"
+                  },
+                  {
+                      "path":  "agent-service/producer_references/plan-expected.json",
+                      "sha256":  "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037"
+                  },
+                  {
+                      "path":  "agent-service/producer_references/preview-expected.json",
+                      "sha256":  "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf"
+                  },
+                  {
+                      "path":  "agent-service/producer_references/producer-original.json",
+                      "sha256":  "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04"
+                  },
+                  {
+                      "path":  "agent-service/requirements-producer.txt",
+                      "sha256":  "febb55178d1a757d94c95a82a538367eb18d84e67a8f24f3c1c2052a296a7442"
+                  },
+                  {
+                      "path":  "agent-service/tests/test_producer_plan_mapping.py",
+                      "sha256":  "4172ce4e08da31d5d49ac4c79855ab2b67413dd31d4c70e08a12901078b99bcd"
+                  },
+                  {
+                      "path":  "agent-service/verify_producer_plan.py",
+                      "sha256":  "72cedc4ed574eaec08e46f14e71f9eb62d3a0817777f7e8d71f2b7211d765a05"
+                  },
+                  {
+                      "path":  "backend/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "docs/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "fixtures/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "frontend/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "shared/.gitkeep",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "agent-service/P2_AI_Producer_Runtime_김형석_20261204_v0.1.md",
+                      "sha256":  "5f506e228e3329d4e46abc1399c56b368e6d6ff43acb625be0648e45fad6e31a"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_DAY04_DRIVE_RECEIPT_20261204.json",
+                      "sha256":  "02a28c1de84cb0085c81d94709b44afa47dd6014177aabbc9e9cf3c0a2036ec7"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_DAY04_GITHUB_HANDOVER_20261204_v0.1.md",
+                      "sha256":  "778fdac4892d4931582cbe213e9f64791761f6918b6cb37cb866108d7ee9d84c"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.1.md",
+                      "sha256":  "5f2428c7497abbcd145fc228ffee9eca3310f5a60706bf8e59a0e53e14aefe70"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_RUNTIME_DEVELOPMENT_LOG_20261204.md",
+                      "sha256":  "c207a5a4e239fcf850c1f36b893fed759d6018b9e60c221b2fa1a08ebec2d156"
+                  },
+                  {
+                      "path":  "agent-service/PRODUCER_RUNTIME_PLAN_20261204.md",
+                      "sha256":  "1eff44dcf09caf85dda7a24d21926985498b6127793987d85f20d078cbf5a96c"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/completed/final-state.json",
+                      "sha256":  "b15faafa5dcf3f352ae059bcd9260f7c2897968cf6fbef3be3888e898800c11a"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+                      "sha256":  "b46b980d08287ccf35b60271dcba81d6f726618f359819c87e996ccc39f5438f"
+                  },
+                  {
+                      "path":  "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+                      "sha256":  "a684331602dfa38c20b7206876bb56cab004184c6e0df4571e03715b35cd8e85"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+                      "sha256":  "050e14830a7f2532b5df2b094067fc807323d713a574e882952ca2af24329c38"
+                  },
+                  {
+                      "path":  "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+                      "sha256":  "c291a325e2b8522ac10d47445c93226bf6e548d7ab96468cac0cfaac4d05a95f"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P00-BASE.json",
+                      "sha256":  "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P01-NORMAL.json",
+                      "sha256":  "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P02-MISSING.json",
+                      "sha256":  "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P03-NO-EVIDENCE.json",
+                      "sha256":  "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P04-SCHEDULE.json",
+                      "sha256":  "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P05-BUDGET.json",
+                      "sha256":  "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/P06-RISK.json",
+                      "sha256":  "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/report.json",
+                      "sha256":  "7508dcc90eebd75169b8663529761c31b1f9ba227e5e430769bed4afe49fe560"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-plan-20261204T124345670864+0900/unittest.txt",
+                      "sha256":  "10640326bc937f963c4ec6db0789bae6f76738c7a600c4a52ecb73a8351e31e5"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P00-BASE.json",
+                      "sha256":  "c9664b202948aa200b530881a40761ef91f72df89ac77fdf6a79fc5f8dd715e9"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P01-NORMAL.json",
+                      "sha256":  "e01619184510c669b64b96658556796ab61e2523d1fa024a9b1b9cc00b787449"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P02-MISSING.json",
+                      "sha256":  "632a32c46285199c69095a3d7be27a554f5846870cd6731d6dc9ed41f4f4f6a3"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P03-NO-EVIDENCE.json",
+                      "sha256":  "dc48616a79ba8f6fc6d5f13e7f34dfe5728fa3460a54271359f8fa94fa865e99"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P04-SCHEDULE.json",
+                      "sha256":  "77cbb843323f16184928fd86fcddc9b43729421378e52536cd95561fa541d88a"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P05-BUDGET.json",
+                      "sha256":  "8701169fdcf009ea0e950cf775aec7e8d667421fdda69105e4f95c21391e0043"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/P06-RISK.json",
+                      "sha256":  "8e5ab801f6108047b053d594ffe3956e6bbc3bdbadb1c4c7458805b3fa1a1a8d"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-first.txt",
+                      "sha256":  "2dc8bfffa786b626196cd96d63f2d6e6de5cf1a23130e52c7ac6aa726cb917cc"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-red-correct-cwd.txt",
+                      "sha256":  "c580a7a13b0145a4d3d7694790ffe086e116249bf0761c49eed91e3862e1f3d1"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-red.txt",
+                      "sha256":  "7b104b272930151e57b6df2d61036a1371b2dbe1fbeb160b01302b2b2d62fe5e"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/development-runs/runtime-second.txt",
+                      "sha256":  "c04ec6ff995d1f6349ac2d68c1912b1a5cc326bb2b96c442459098cf47137ad4"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/git-status.txt",
+                      "sha256":  "f5dc9e721c4f2317e8406c66a78841b42978d085de463494b463bd5836e33857"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/handover-manifest.json",
+                      "sha256":  "024199231b270b43d50048ebda141e5ef65c8b034434e38ffa97d252bf9426f9"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/mapper-run.stderr.txt",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/mapper-run.stdout.txt",
+                      "sha256":  "e631317fb6017a07e05d542bf672fbe5ee13edf3746438e23873815da7b2f82d"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/report.json",
+                      "sha256":  "a651b3dc04a65526800dc946bc1f210222d8d9a4155d2a19c8d9d86379300be2"
+                  },
+                  {
+                      "path":  "agent-service/evidence/producer-runtime-20261204T124310042164+0900/runtime-unittest.txt",
+                      "sha256":  "e8feab010f8ffd576030f452603ffdea0e45e188b2c08554dc7df10a843798bc"
+                  },
+                  {
+                      "path":  "agent-service/producer_runtime.py",
+                      "sha256":  "9616609ad9b694a01ad550df2f6e1617bd7cff73d4482cb1af92e917fad3b8da"
+                  },
+                  {
+                      "path":  "agent-service/producer_runtime_fixtures.py",
+                      "sha256":  "dd2d4bf49f77f0aadfb53b318395d606d51331fb44e41cce120ed28a3aec35db"
+                  },
+                  {
+                      "path":  "agent-service/producer_runtime_policy.json",
+                      "sha256":  "506bb7b3fa510f465402dc553bd4a3d5401f65b7ac2fc2a99dece69319ee36b4"
+                  },
+                  {
+                      "path":  "agent-service/producer_runtime_tools.py",
+                      "sha256":  "3d687c2b209c43f15c8190ed9d33aa2b2c7d207e678d1ab354fc46ecaae02893"
+                  },
+                  {
+                      "path":  "agent-service/tests/test_producer_runtime.py",
+                      "sha256":  "d8d5ae6c979790fc216669b20e4805bedc132aa4dd3fceb3d6629770bdf5021a"
+                  },
+                  {
+                      "path":  "agent-service/verify_producer_runtime.py",
+                      "sha256":  "14736a99e05fbaaeba67cdc46ee3d455db203e949cdc1482c94b7415e078323b"
+                  }
+              ],
+    "mutable_paths":  [
+                          "agent-service/producer_runtime.py",
+                          "agent-service/producer_runtime_tools.py"
+                      ],
+    "preservation":  "V0.1 executable source copies; original evidence/docs remain in place"
+}
