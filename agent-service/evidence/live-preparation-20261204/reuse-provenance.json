@@ -1,0 +1,23 @@
+[
+  {
+    "source": "agent-service/openai_adapter.py",
+    "commit": "1b6b6a7a78b708c55d0826d1711cca659c908c93",
+    "sha256": "ed50163ba298c7831c25722b0fd276f2170cfb3aa214648978cc8789e8377fc8",
+    "symbols": [
+      "OpenAIError",
+      "strict_schema",
+      "parse_arguments"
+    ],
+    "current_worktree_source": "NOT_USED; Git object read only"
+  },
+  {
+    "source": "agent-service/gemini_adapter.py",
+    "commit": "1b6b6a7a78b708c55d0826d1711cca659c908c93",
+    "sha256": "0649976cfd67f43838352b158b25ccd6e43917230f089bfb41766971e4e262b6",
+    "symbols": [
+      "GeminiError",
+      "provider_schema"
+    ],
+    "current_worktree_source": "NOT_USED; Git object read only"
+  }
+]

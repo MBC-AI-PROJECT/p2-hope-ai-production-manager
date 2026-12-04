@@ -1,0 +1,343 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "started_at": "2026-12-04T15:25:04.332347+09:00",
+  "command": [
+    "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+    "-B",
+    "verify_producer_live_preparation.py"
+  ],
+  "head": "249e655afbe3a058fa5d63c7795ba48a1155443f",
+  "live_llm": "NOT_TESTED",
+  "provider_api_acceptance": "NOT_TESTED",
+  "account_model_access": "NOT_VERIFIED",
+  "paid_requests": 0,
+  "backend_requests": 0,
+  "human_scores": null,
+  "blocked_network_attempts": 0,
+  "new_tests": {
+    "total": 49,
+    "passed": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "records": [
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_api_key_not_in_context_or_error",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_approval_changed_budget",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_approval_changed_input",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_approval_expired",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_approval_scope_binding",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_approved_admission_inert",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_bad_limit_types",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_bad_rag_source_blocks",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_batch_request_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_budget_atomic",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_case_budget_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_changed_limits_after_admission",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_concurrent_adapter_rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_duplicate_call_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_duplicate_json_key",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_forbidden_tool",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_gemini_full_roundtrip_signature",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_gemini_usage_thinking_counted",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_http_direct_blocked_no_key_read",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_incomplete",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_input_token_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_missing_approval_expiry",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_missing_tool_result_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_mixed_final_tool_turn",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_model_call_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_new_injection_cannot_create_review",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_new_missing_and_conflict_stop_without_llm",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_new_no_evidence_deterministic_stop",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_openai_full_roundtrip_mapper",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_openai_reasoning_state_preserved",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_output_token_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_pending_context_tamper",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_provider_schema_revalidates_original",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_refusal",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_runtime_unapproved_no_mock_calls",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_schema_original_unchanged",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_separate_rubric_never_loaded",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_shared_budget_not_reset_between_cases",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_structured_output_invalid",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_synthetic_inputs_and_backend_schema",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_timeout_retains_reservation",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_tool_total_limit",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_total_runtime_timeout",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_transport_error_redacted",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_unapproved_live_before_client",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_unknown_evidence_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_unknown_rate_id",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_usage_bound_halts",
+        "status": "PASS"
+      },
+      {
+        "test": "test_producer_live_preparation.PreparationTests.test_usage_missing_halts",
+        "status": "PASS"
+      }
+    ]
+  },
+  "provider_schemas": {
+    "openai": {
+      "bytes": 9845,
+      "keywords": {
+        "required": 23,
+        "additionalProperties": 20,
+        "$defs": 1,
+        "enum": 38,
+        "$ref": 17,
+        "anyOf": 4,
+        "items": 34,
+        "null": 4
+      },
+      "expanded_properties": 145,
+      "object_depth": 4
+    },
+    "gemini": {
+      "bytes": 11507,
+      "keywords": {
+        "required": 23,
+        "additionalProperties": 20,
+        "enum": 38,
+        "anyOf": 4,
+        "items": 34,
+        "null": 4
+      },
+      "expanded_properties": 145,
+      "object_depth": 4
+    }
+  },
+  "original_output_schema": {
+    "bytes": 32788,
+    "keywords": {
+      "required": 23,
+      "additionalProperties": 20,
+      "$defs": 1,
+      "$ref": 17,
+      "anyOf": 4,
+      "items": 34,
+      "null": 6,
+      "enum": 21
+    },
+    "expanded_properties": 168,
+    "object_depth": 4
+  },
+  "synthetic_cases": [
+    {
+      "case_id": "L03-01",
+      "path": "producer_live_evaluation\\inputs\\L03-01.json",
+      "sha256": "be813796bc8c60d6c3001c6a0589f03e8d688c51828102617a6e0f5841e63cd4",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-02",
+      "path": "producer_live_evaluation\\inputs\\L03-02.json",
+      "sha256": "2dff0f20ab0f50d9c709d0e5c5306ccde2baaa2b67d0b696085ff0d350111f35",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-03",
+      "path": "producer_live_evaluation\\inputs\\L03-03.json",
+      "sha256": "bdeb0d832307a1a676aac359aac1227b279bd184d726af145b0183136c1ead18",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-04",
+      "path": "producer_live_evaluation\\inputs\\L03-04.json",
+      "sha256": "d7a59fd9aeba74b6d359f1104e7d4d4b89fd7e740aa00762110dd5da154227fe",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-05",
+      "path": "producer_live_evaluation\\inputs\\L03-05.json",
+      "sha256": "a802f157af5938bade0288e0726f882bdaa59f41783cb11883c66122c40580c2",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-06",
+      "path": "producer_live_evaluation\\inputs\\L03-06.json",
+      "sha256": "18b785b7e9797038f11af3331d21ce4990315b5efaaf109d67eef9c96bb42cf0",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-07",
+      "path": "producer_live_evaluation\\inputs\\L03-07.json",
+      "sha256": "e51e2ab646a4b43b0f93fa37fe01fd9ebda8648d2c494b37567d6135f61d24af",
+      "model_judgment": "NOT_TESTED"
+    },
+    {
+      "case_id": "L03-08",
+      "path": "producer_live_evaluation\\inputs\\L03-08.json",
+      "sha256": "3e27bd81f1d1705976b6a5eb8dc8e0a4350cfe0c16901fff03e3c94b1bd8c06d",
+      "model_judgment": "NOT_TESTED"
+    }
+  ],
+  "unapproved_live_probe": {
+    "status": "FAIL",
+    "error": "LIVE_NOT_APPROVED",
+    "provider_requests": 0
+  },
+  "preservation": {
+    "count": 212,
+    "mismatches": []
+  },
+  "tracked_diff": "",
+  "dependencies": {
+    "jsonschema": "4.25.1",
+    "referencing": "0.37.0",
+    "httpx2": "2.17.0"
+  },
+  "source_hashes": {
+    "producer_provider_common.py": "a24b5e2a12172729a44ad858835fab40d0cbae0f04ffeac782e31f3a1886d4f9",
+    "producer_live_adapter.py": "6309521a3360e99262d810f6e0c0f5aa97b0861cce77932b06e53bd847a41844",
+    "producer_live_runtime.py": "74bd067123b8b6e7dd374bbbea8159f46cd01f752f05804b8eba327ad57879c4",
+    "producer_live_cases.py": "6c13ba3550b946835a212588f2e3be4d1b820aca577d44f5cc49beea2ce72fd5",
+    "producer_live_experiment.py": "eb428790ef5bdceec635f47474c726edcbcdd2e1e6754041a705438e669c7512",
+    "verify_producer_live_preparation.py": "57d932ebf8566651701c81675d3aa1eaffbbc74e80825f44c2a774cfb70d5a4f",
+    "tests\\test_producer_live_preparation.py": "b3712e4f49ce5ea3b57b69016d74d07ea9017f35d32d1b796c66264b7101c8cc"
+  },
+  "elapsed_seconds": 15.795731199905276
+}

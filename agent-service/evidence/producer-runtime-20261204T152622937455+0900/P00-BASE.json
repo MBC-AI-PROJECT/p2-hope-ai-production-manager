@@ -1,0 +1,517 @@
+{
+  "status": "PASS",
+  "output": {
+    "result_version": "0.1",
+    "project_id": "PRJ-001",
+    "project_revision": 1,
+    "snapshot_id": "MOCK-SNAPSHOT-P00-BASE",
+    "production_purpose": {
+      "value": null,
+      "state": "unknown",
+      "source_refs": [],
+      "note": "미확인"
+    },
+    "production_summary": "Offline validation stopped: missing_information",
+    "options": [],
+    "missing_information": [
+      {
+        "field": "purpose",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "subject",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "activity",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "style",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "reference",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "concept",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "distribution_platform",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      },
+      {
+        "field": "post_scope",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      }
+    ],
+    "clarification_questions": [
+      {
+        "question_id": "Q-1",
+        "field": "purpose",
+        "text": "purpose 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-2",
+        "field": "subject",
+        "text": "subject 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-3",
+        "field": "activity",
+        "text": "activity 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-4",
+        "field": "style",
+        "text": "style 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-5",
+        "field": "reference",
+        "text": "reference 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-6",
+        "field": "concept",
+        "text": "concept 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-7",
+        "field": "distribution_platform",
+        "text": "distribution_platform 정보를 확인해주세요.",
+        "blocking": true
+      },
+      {
+        "question_id": "Q-8",
+        "field": "post_scope",
+        "text": "post_scope 정보를 확인해주세요.",
+        "blocking": true
+      }
+    ],
+    "conflicts": [],
+    "global_risks": [],
+    "contingency": {
+      "intent": "include",
+      "suggested_bps": 1000,
+      "approved_bps": null,
+      "basis": null,
+      "amount_krw": null,
+      "policy_status": "pending_review"
+    },
+    "producer_fee": {
+      "intent": "separate_item",
+      "amount_krw": null,
+      "pricing_basis": null,
+      "policy_status": "pending_review",
+      "duplicate_check": "pending_review"
+    },
+    "decision": "REVIEW",
+    "decision_reason": "missing_information",
+    "handoff": {
+      "status": "blocked",
+      "option_ids": [],
+      "can_submit_estimate": false,
+      "blockers": [
+        "missing_information",
+        "mock_evidence_not_live",
+        "policy_pending"
+      ],
+      "required_next_action": "사람 검토 및 입력 보완"
+    },
+    "proposed_next_step": "ask_clarification",
+    "stop_reason": "missing_information",
+    "source_refs": [
+      "REF-PROJECT",
+      "REF-EMAIL"
+    ],
+    "evidence_ids": [],
+    "rate_refs": []
+  },
+  "save_request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "PRJ-001",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P00-BASE",
+      "production_purpose": {
+        "value": null,
+        "state": "unknown",
+        "source_refs": [],
+        "note": "미확인"
+      },
+      "production_summary": "Offline validation stopped: missing_information",
+      "options": [],
+      "missing_information": [
+        {
+          "field": "purpose",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "subject",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "activity",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "style",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "reference",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "concept",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "distribution_platform",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "post_scope",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "question_id": "Q-1",
+          "field": "purpose",
+          "text": "purpose 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-2",
+          "field": "subject",
+          "text": "subject 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-3",
+          "field": "activity",
+          "text": "activity 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-4",
+          "field": "style",
+          "text": "style 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-5",
+          "field": "reference",
+          "text": "reference 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-6",
+          "field": "concept",
+          "text": "concept 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-7",
+          "field": "distribution_platform",
+          "text": "distribution_platform 정보를 확인해주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-8",
+          "field": "post_scope",
+          "text": "post_scope 정보를 확인해주세요.",
+          "blocking": true
+        }
+      ],
+      "conflicts": [],
+      "global_risks": [],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "REVIEW",
+      "decision_reason": "missing_information",
+      "handoff": {
+        "status": "blocked",
+        "option_ids": [],
+        "can_submit_estimate": false,
+        "blockers": [
+          "missing_information",
+          "mock_evidence_not_live",
+          "policy_pending"
+        ],
+        "required_next_action": "사람 검토 및 입력 보완"
+      },
+      "proposed_next_step": "ask_clarification",
+      "stop_reason": "missing_information",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL"
+      ],
+      "evidence_ids": [],
+      "rate_refs": []
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "PRJ-001",
+        "chunk_id": null,
+        "project_id": "PRJ-001",
+        "scope": "project",
+        "origin": "recorded_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "EML-001",
+        "chunk_id": null,
+        "project_id": "PRJ-001",
+        "scope": "project",
+        "origin": "recorded_mock",
+        "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P00-BASE"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "DETERMINISTIC_STOP",
+  "live_generation": "NOT_TESTED",
+  "events": [
+    {
+      "stage": "Brief & Scope Analysis",
+      "skills": [
+        "PS-01",
+        "PS-02"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Risk & Validation",
+      "skills": [
+        "PS-08"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Estimator Handoff",
+      "skills": [
+        "PS-09"
+      ],
+      "status": "ENTER"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001",
+      "transport": "memory_mock",
+      "response_digest": "5d455a5a41646a7fe49c18c47e6ac5c9d755ec6581afdd4ead0654b127183a59",
+      "backend_request_id": "MOCK-B04-P00-BASE",
+      "elapsed_seconds": 0.0779999999795109
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001/emails",
+      "transport": "memory_mock",
+      "response_digest": "c986465e38899f696a655b3a8600d847cb96d2e0ed0c25349a74f06b602e5516",
+      "backend_request_id": "MOCK-B06-P00-BASE",
+      "elapsed_seconds": 0.07899999991059303
+    }
+  ],
+  "model_calls": 0,
+  "tool_audit": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001",
+      "transport": "memory_mock",
+      "response_digest": "5d455a5a41646a7fe49c18c47e6ac5c9d755ec6581afdd4ead0654b127183a59",
+      "backend_request_id": "MOCK-B04-P00-BASE",
+      "elapsed_seconds": 0.0779999999795109
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001/emails",
+      "transport": "memory_mock",
+      "response_digest": "c986465e38899f696a655b3a8600d847cb96d2e0ed0c25349a74f06b602e5516",
+      "backend_request_id": "MOCK-B06-P00-BASE",
+      "elapsed_seconds": 0.07899999991059303
+    }
+  ],
+  "tool_counts": {
+    "requested": 2,
+    "allowed": 2,
+    "dispatched": 2,
+    "blocked": 0
+  },
+  "forbidden_calls": {
+    "save": 0,
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "elapsed_seconds": 0.4850000001024455
+}

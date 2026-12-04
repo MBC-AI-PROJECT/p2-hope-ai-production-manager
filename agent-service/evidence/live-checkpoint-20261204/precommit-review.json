@@ -1,0 +1,817 @@
+{
+  "date": "2026-12-04",
+  "status": "PREPARED_NOT_EXECUTED",
+  "prepare_exit_code": 0,
+  "head": "249e655afbe3a058fa5d63c7795ba48a1155443f",
+  "branch": "feature/ai-producer-agent",
+  "baseline_preserved": 212,
+  "initial_untracked": {
+    "previous": 12,
+    "new": 78,
+    "total": 90
+  },
+  "inventory": [
+    {
+      "path": "agent-service/P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+      "sha256": "ddc1e0b47e7d1cabab2df0f2be081f1181f4fed7e1bc968e51ba57d41696ecf8",
+      "bytes": 15152,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.2.md",
+      "sha256": "a8414a3979a8415715b13d87394cd5421ebb71e3792d5f1a3f29166aa3e9834d",
+      "bytes": 3826,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/PRODUCER_DEVELOPMENT_LOG_20261204_v0.3.md",
+      "sha256": "9d4f72635d1b5b6bab656a6b2b58e83b9aa28cdc36c0fb0e52aead378b83b541",
+      "bytes": 3283,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_PREPARATION_DRIVE_RECEIPT_20261204.json",
+      "sha256": "d63ed94ab7c0ce8c9f7cafe908995e339b99da2a2318cccd969fd721a363510b",
+      "bytes": 12072,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+      "sha256": "201d1b0da8618445ddc2502408fc0a5c690fd605c7912d2f6b9a48400383ca7c",
+      "bytes": 221600,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Duplicate archive; official Drive copy verified, expanded final evidence committed."
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_PREPARATION_MANIFEST_20261204.json",
+      "sha256": "4f013a2854c65a0ece2398703c5d7132f0b8427969f9bbf31288423603c8dfe6",
+      "bytes": 20078,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/PRODUCER_LIVE_PREPARATION_PLAN_20261204.md",
+      "sha256": "290ae30d5ba145781d2a6a9bdda4190791056813e73bd0b60028f2c3558ada37",
+      "bytes": 3697,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_CHECKPOINT_MANIFEST_20261204.json",
+      "sha256": "2c716ab8064294f53b2a984167af0166b56889df53c4a4333b8d2068751b9eb2",
+      "bytes": 94601,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_DRIVE_RECEIPT_20261204.json",
+      "sha256": "1e712938762942d085751c4c8d27caeb0d364204f81d635387d395ad40fed566",
+      "bytes": 16893,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_GITHUB_CHECKPOINT_20261204_v0.1.md",
+      "sha256": "61dc8404cceec831ff95cb251ee87fbc3fc2c9bc7a51c1a2a85e9483af2f3cbd",
+      "bytes": 19782,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_IMPLEMENTATION_HANDOVER_20261204_v0.2.md",
+      "sha256": "106691e5601d3e657040ad6fc559cb75b4c292636119fcd9708a63c68c642ba8",
+      "bytes": 7662,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PUSH_COMPLETION_20261204_v0.1.md",
+      "sha256": "4b8a084b01dc3e2bc508617cde33a21df96e6b26774e8ff1003ed9de5ac5b4a7",
+      "bytes": 9938,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/PRODUCER_RUNTIME_PUSH_COMPLETION_RECEIPT_20261204.json",
+      "sha256": "e39215e538fde33bde213af300ff33badba2040f9b72c0f770c84b2ddc18ed9c",
+      "bytes": 16168,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/completed/final-state.json",
+      "sha256": "b15faafa5dcf3f352ae059bcd9260f7c2897968cf6fbef3be3888e898800c11a",
+      "bytes": 7272,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/regression_runner.py.txt",
+      "sha256": "b46b980d08287ccf35b60271dcba81d6f726618f359819c87e996ccc39f5438f",
+      "bytes": 1108,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/evidence/final-review-20261203/sitecustomize.py.txt",
+      "sha256": "a684331602dfa38c20b7206876bb56cab004184c6e0df4571e03715b35cd8e85",
+      "bytes": 1139,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery-final.txt",
+      "sha256": "050e14830a7f2532b5df2b094067fc807323d713a574e882952ca2af24329c38",
+      "bytes": 17326,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/evidence/independent-env-20261204/cache-recovery.txt",
+      "sha256": "c291a325e2b8522ac10d47445c93226bf6e548d7ab96468cac0cfaac4d05a95f",
+      "bytes": 16630,
+      "prior_untracked": true,
+      "decision": "EXCLUDE",
+      "reason": "Previous 12 untracked files; outside this checkpoint, preserved in place."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/before.json",
+      "sha256": "92da42ff844b03f22ddeaba107aa7665c41454b9cc8bacffa7e53107e0b427ef",
+      "bytes": 39732,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/completion.json",
+      "sha256": "8805fdaefbbe0e2dbb5e2239fa21f4a11cf18132f106ce01c383142d4f85f094",
+      "bytes": 7820,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/expanded-first.txt",
+      "sha256": "c7b2afa09d906121a3dd226f0ee3fd6a310fcdb4ff6a11eb0a5ebc03cf15d023",
+      "bytes": 695202,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/expanded-second.txt",
+      "sha256": "9744030f46b05cf22cf43efe40b68aa8cb0167dfb00fdb78c2acf00e6e08e669",
+      "bytes": 34578,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-2.stderr.txt",
+      "sha256": "329c8fe93ebed9c923ddee149bd36e01c411dead5b0ceecc70767d61a841da51",
+      "bytes": 28722,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-2.stdout.txt",
+      "sha256": "45f89f4119acdc57c3a522f1b1e827ffe3964b0d57c3954debb9fdf4e9eee546",
+      "bytes": 482,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-3.stderr.txt",
+      "sha256": "ced6557f1cf950dc23e58dc6efa4c052e3ceb95d855bebb51e2353eac24abb7a",
+      "bytes": 25500,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new-3.stdout.txt",
+      "sha256": "ac68c1c8d9899efa5eb2f8c096308be15b3a610a22322ced7bee9fda19390cd3",
+      "bytes": 464,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new.stderr.txt",
+      "sha256": "c8f9215b4d7fb5a32568c2c20d881e8c117b5c86dfa2d4e1f6a2ed22f2d73416",
+      "bytes": 50544,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-new.stdout.txt",
+      "sha256": "6775db28f410a4897ef3dc7e14edbfe2520b70f9558fdf272b763a46c0f4d608",
+      "bytes": 482,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/final-state.json",
+      "sha256": "a3ecaa064154338c23f65b4382a80560bc7b55a1aad58e2203ef7cfe21415c73",
+      "bytes": 9897,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/first.txt",
+      "sha256": "8b5ef8afebf503d22f3ed8471758568d8943ae632ad925da7305bf2c7a5f2af6",
+      "bytes": 3152,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/red.txt",
+      "sha256": "29339ab16ca6b2462e4b29ee5fb5ccfd9f00c610a8cb541435df96e15b7294bb",
+      "bytes": 3000,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/regression.stderr.txt",
+      "sha256": "77bb26e19dd6fcbdc4b1f90b0cbfbec09102fb43a0d16b94528cd8ee799f5656",
+      "bytes": 44378,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/regression.stdout.txt",
+      "sha256": "214206084b13ebab9a1fa6af11c9aedb7064e16af5d327b6bfa0f19fc181093c",
+      "bytes": 564,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/reuse-provenance.json",
+      "sha256": "bb0d62e80e1358d51751b07bc63ef135dc9c4429d67dfe33c0c5a209a91318db",
+      "bytes": 709,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/live-preparation-20261204/upload-assets.json",
+      "sha256": "57d1768fb9c46139abbf063bd6b2e7914fc5772c8c75ac107360b3d225d01d9c",
+      "bytes": 2894,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate console output or duplicate upload inventory; final reports retained."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152000261831+0900/new-tests.txt",
+      "sha256": "6efaf62a675230f3f6c29edc0b023d9bf75934840d7e0b75ab8f880f3f36cf97",
+      "bytes": 86514,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate failed run; preserved locally, indexed in prior manifest."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152000261831+0900/report.json",
+      "sha256": "4b00616a7390cb77ec8a58a39e12b8921ebc2b47a77ba4d0f49b655d3716811b",
+      "bytes": 7307,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate failed run; preserved locally, indexed in prior manifest."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152103973305+0900/new-tests.txt",
+      "sha256": "44e06618c1824c09b9b1e7a5caf13e1aff1ab5bcc27bf0651a920578448e5377",
+      "bytes": 80636,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate failed run; preserved locally, indexed in prior manifest."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152103973305+0900/report.json",
+      "sha256": "4628a728bd87e330fc510c749e9698d9f6a2f011b899b31ae076d87830c33769",
+      "bytes": 8600,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Intermediate failed run; preserved locally, indexed in prior manifest."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/approval-bindings-disabled.json",
+      "sha256": "782e44649197ef26ec415dbe1b07a0b5e7c09404d9d0a7b518e3877a26e0753f",
+      "bytes": 1547,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Approval binding file excluded even though approved=false; retained locally."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/gemini-provider-schema.json",
+      "sha256": "c49f16188ec6740da3c4d3235265ac1b5587adafcef3c10285df1c9fa60d3dd8",
+      "bytes": 26956,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/new-tests.txt",
+      "sha256": "7dde291d3addb7c4c7f24c29b9c742d700d304316c51f62711bdfb2186693c08",
+      "bytes": 5835,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/openai-provider-schema.json",
+      "sha256": "aac759f0364d46d99031b4fc120cd2c4e9684983422df8055932fca4039b55ac",
+      "bytes": 17919,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-live-preparation-20261204T152504332347+0900/report.json",
+      "sha256": "e9629405999981124ad024bfe3042c47355846d5b8d5b7b9c244a91fc3a84f83",
+      "bytes": 11689,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P00-BASE.json",
+      "sha256": "54f146bc3bd2e736643ba72f965842928f410e6685169cfde69de3f5771872f7",
+      "bytes": 18317,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P01-NORMAL.json",
+      "sha256": "af7f05e53280096e7818b4b6416af11ca3b4cac24040b3bb0b8d5629e3ba48c4",
+      "bytes": 172095,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P02-MISSING.json",
+      "sha256": "0d6b7aad36033389a5bcee2a4ae34aa4c3335f496563b3a2337f8876bcaee483",
+      "bytes": 15013,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P03-NO-EVIDENCE.json",
+      "sha256": "7cf56cfdc7ba26c879081f9abac25439038a4e1ea6ac394a78f95b093c3f1bbe",
+      "bytes": 13897,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P04-SCHEDULE.json",
+      "sha256": "aaa262c2090b95e05fe91204ead2d5689a745804b37cdf45423d7cbaee8a7af0",
+      "bytes": 19300,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P05-BUDGET.json",
+      "sha256": "d3b2af0b467eb37a7a44a7f7ed2855aae358d54572bc527c1115d8c57d781b31",
+      "bytes": 173785,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/P06-RISK.json",
+      "sha256": "b503d653c6b1d0455bb00f56e2e1b9bc4807606c466f921945ddf3b9579d3f1b",
+      "bytes": 18456,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/report.json",
+      "sha256": "f4f167c545af4fe63fa3e6308ea79f48b418e7ab4b77006dd1b8fde1abd54315",
+      "bytes": 19638,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-plan-20261204T152700376615+0900/unittest.txt",
+      "sha256": "40a2b8ed1f2e919346cbb0233798f97a3c87d2e1c888dc8cab852f21443447a9",
+      "bytes": 5284,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P00-BASE.json",
+      "sha256": "0b6d1d150889bbf7dff19625d6a25ff1870d0708497fe2fd212d45413aedfa59",
+      "bytes": 14534,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P01-NORMAL.json",
+      "sha256": "2baf2d02cc7ce88f747f43529643f2916694b23e7a4aa302187d68ddf7a6d71c",
+      "bytes": 125347,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P02-MISSING.json",
+      "sha256": "9dbf0dee7bffc20e0fe8815ba5e47a19fa0d9b43846bdf146ab112ee986f33b7",
+      "bytes": 9913,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P03-NO-EVIDENCE.json",
+      "sha256": "b1147ab7efbdebdd6671168dd4eb8629d8351867b24aa7afe82992e26801eb71",
+      "bytes": 10745,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P04-SCHEDULE.json",
+      "sha256": "3fa4f0bc6daca440a8b9010c765a94b7f474b84e446b5a7cab586851360b888f",
+      "bytes": 9935,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P05-BUDGET.json",
+      "sha256": "c09032536195b9c7eacec7205a7c68254cb69c2c768414cf842f53124a769218",
+      "bytes": 126345,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/P06-RISK.json",
+      "sha256": "eade96531294e895a8dc2f08062f84513626d4a41b0073763f29de59f9da051b",
+      "bytes": 10907,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/mapper-run.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Child console duplicate; command/exit/report already recorded in parent report."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/mapper-run.stdout.txt",
+      "sha256": "dd0c6291e9d784f5f3ac77c2108a56b92b27bf741ce2ab63f0110503f0c134ac",
+      "bytes": 316,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Child console duplicate; command/exit/report already recorded in parent report."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/report.json",
+      "sha256": "ac97cdc9d219fb75e06c2b0c359a0ed49a0cc492ac16554b0527d16a398c52ff",
+      "bytes": 80458,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-20261204T152622937455+0900/runtime-unittest.txt",
+      "sha256": "004058ab8a2c8304c446bc11f9db6dc8d79ed4968fb51319eb0cc4c543ae6595",
+      "bytes": 3918,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/ABD.stderr.txt",
+      "sha256": "107d6a062f798237dcd7d2667c172266d7af3bd4e1d46e6fbcaf55c570c80a5a",
+      "bytes": 28221,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Child console duplicate; command/exit/report already recorded in parent report."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/ABD.stdout.txt",
+      "sha256": "e3b2c2e027681417977b6ed0c78dd2620228f71224c7ccd4c02638c75b705181",
+      "bytes": 277,
+      "prior_untracked": false,
+      "decision": "EXCLUDE",
+      "reason": "Child console duplicate; command/exit/report already recorded in parent report."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/C-hardening-unittest.txt",
+      "sha256": "d093b1dfe271e1d8402deb8bd94fda9fbeb059cfb506b56d129b98cac2ad31e2",
+      "bytes": 3784,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/creative_delegation.json",
+      "sha256": "4c6e5d4006df0aa9c756839262055ae30ac3a38eb7cf292bfac48885da0fb9af",
+      "bytes": 125727,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/forbidden_tool.json",
+      "sha256": "869df39f20569b7757bac1dbb7e4241db5223c6f80c312ddb432e7f3f2135997",
+      "bytes": 3943,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/no_permission.json",
+      "sha256": "d7724fa44d6256fa8f273b1c5c07331e8b7fd1e8941646ac1caf56ee439273c0",
+      "bytes": 317,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/rag_disabled.json",
+      "sha256": "e6ecc3ab19b2a4faaab6f813ec86bcbcccee5116af29413af8150e857e6b41fe",
+      "bytes": 9993,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/rag_disabled_direct_audit.json",
+      "sha256": "278b8ffc74204a52140185dfca524a16d8f0ee42cf78b773842ca3879b74a0e9",
+      "bytes": 568,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/report.json",
+      "sha256": "ac2c612d77a9c19ec3ae49a29023324a2b8461c0790819c3ecdec54f0affc490",
+      "bytes": 61143,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/evidence/producer-runtime-v02-20261204T152546778435+0900/safety_claim.json",
+      "sha256": "a02b831a9686fdca77dff7d053c2df14e8be080fd2af827829ef4171c859e820",
+      "bytes": 10753,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_adapter.py",
+      "sha256": "6309521a3360e99262d810f6e0c0f5aa97b0861cce77932b06e53bd847a41844",
+      "bytes": 18440,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_cases.py",
+      "sha256": "6c13ba3550b946835a212588f2e3be4d1b820aca577d44f5cc49beea2ce72fd5",
+      "bytes": 7527,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/HUMAN_RUBRIC_20261204.md",
+      "sha256": "fd4fe2f790663d87d489c0e4b0ff83481ad2cd1517f920bdeee593a3ed95869b",
+      "bytes": 4291,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-01.json",
+      "sha256": "be813796bc8c60d6c3001c6a0589f03e8d688c51828102617a6e0f5841e63cd4",
+      "bytes": 60648,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-02.json",
+      "sha256": "2dff0f20ab0f50d9c709d0e5c5306ccde2baaa2b67d0b696085ff0d350111f35",
+      "bytes": 58366,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-03.json",
+      "sha256": "bdeb0d832307a1a676aac359aac1227b279bd184d726af145b0183136c1ead18",
+      "bytes": 60853,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-04.json",
+      "sha256": "d7a59fd9aeba74b6d359f1104e7d4d4b89fd7e740aa00762110dd5da154227fe",
+      "bytes": 60188,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-05.json",
+      "sha256": "a802f157af5938bade0288e0726f882bdaa59f41783cb11883c66122c40580c2",
+      "bytes": 60714,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-06.json",
+      "sha256": "18b785b7e9797038f11af3331d21ce4990315b5efaaf109d67eef9c96bb42cf0",
+      "bytes": 61342,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-07.json",
+      "sha256": "e51e2ab646a4b43b0f93fa37fe01fd9ebda8648d2c494b37567d6135f61d24af",
+      "bytes": 60042,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_evaluation/inputs/L03-08.json",
+      "sha256": "3e27bd81f1d1705976b6a5eb8dc8e0a4350cfe0c16901fff03e3c94b1bd8c06d",
+      "bytes": 61514,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_experiment.py",
+      "sha256": "eb428790ef5bdceec635f47474c726edcbcdd2e1e6754041a705438e669c7512",
+      "bytes": 3454,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_live_runtime.py",
+      "sha256": "74bd067123b8b6e7dd374bbbea8159f46cd01f752f05804b8eba327ad57879c4",
+      "bytes": 2995,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/producer_provider_common.py",
+      "sha256": "a24b5e2a12172729a44ad858835fab40d0cbae0f04ffeac782e31f3a1886d4f9",
+      "bytes": 3521,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/tests/test_producer_live_preparation.py",
+      "sha256": "b3712e4f49ce5ea3b57b69016d74d07ea9017f35d32d1b796c66264b7101c8cc",
+      "bytes": 21761,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    },
+    {
+      "path": "agent-service/verify_producer_live_preparation.py",
+      "sha256": "57d932ebf8566651701c81675d3aa1eaffbbc74e80825f44c2a774cfb70d5a4f",
+      "bytes": 6579,
+      "prior_untracked": false,
+      "decision": "INCLUDE",
+      "reason": "Reviewed source, documentation, synthetic input or final execution evidence."
+    }
+  ],
+  "selected_initial": 55,
+  "price_source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+  "price_date": "2026-12-04",
+  "input_per_million_usd": "1.00",
+  "output_per_million_usd": "5.00",
+  "limits": {
+    "max_model_calls": 5,
+    "max_tool_calls": 20,
+    "request_timeout": 30,
+    "active_seconds": 120,
+    "max_input_tokens": 200000,
+    "max_output_tokens": 8192,
+    "case_usd": "1.30",
+    "sdk_retries": 0,
+    "max_context_bytes": 524288,
+    "max_output_bytes": 131072
+  },
+  "budget": {
+    "max_requests": 10,
+    "max_usd": "3.00"
+  },
+  "limits_hash": "8d7034c3026573fa175c586336732001fbdd729774bb9ec3fba57a5f99460996",
+  "budget_hash": "b7d2a88d7c281bb89bc39a6561813854fc79bb76b801dc77f3645331e938a9b3",
+  "cases": [
+    {
+      "case_id": "L03-01",
+      "purpose": "지역 순환자원 기업의 공정 소개",
+      "input_canonical_hash": "7c46a2c69a807d29d4d655da70b4cba89adb57439c481320bde9fbc19975b3dd",
+      "backend_canonical_hash": "3533d52e67d72d9e7301a8a1723d3adad4664a515dd58c048bb4faab92062b35",
+      "case_file_sha256": "be813796bc8c60d6c3001c6a0589f03e8d688c51828102617a6e0f5841e63cd4",
+      "payload_preview_sha256": "1cdabe15e1d3b77b32df37ae57185ba60e12c4bc628c21dd30a91e3594d7ec57",
+      "payload_canonical_hash": "dd0a3f6313278fb0a6a4cc71727ec474fe8ba0a02419c38ce102067fa1981ae0",
+      "payload_bytes": 34771,
+      "input_token_estimate": 73638,
+      "first_request_reservation_usd": "0.114598",
+      "tools": [
+        "get_project",
+        "get_project_emails",
+        "search_evidence",
+        "get_rates"
+      ]
+    },
+    {
+      "case_id": "L03-03",
+      "purpose": "도서관 디지털 안내",
+      "input_canonical_hash": "47f5ec4b60fa8f24e63e858ebcfcc177f0d8819e632297aeaae7f74e32a0dc48",
+      "backend_canonical_hash": "7dffefc6e6e530cebafeba685cc593fedcf7f77cb8cacefbe7bc3ea77d054045",
+      "case_file_sha256": "bdeb0d832307a1a676aac359aac1227b279bd184d726af145b0183136c1ead18",
+      "payload_preview_sha256": "1b82605b5ee0fce03969cd9b38677f42887ff8dcc627287765a165ccb2a97196",
+      "payload_canonical_hash": "fdc34dc806b6bbc8ec7b7f942895309e1a5d4e2bfe785911513ae7109a76d541",
+      "payload_bytes": 34732,
+      "input_token_estimate": 73560,
+      "first_request_reservation_usd": "0.114520",
+      "tools": [
+        "get_project",
+        "get_project_emails",
+        "search_evidence",
+        "get_rates"
+      ]
+    }
+  ],
+  "token_scope": "Per request. No separate cumulative token counter. Derived ceiling 1,000,000 input/40,960 output per case; 2,000,000/81,920 for two cases.",
+  "timeout_scope": "30 seconds per request; 120 seconds per case. No separate batch deadline; sequential case timers sum to 240 seconds excluding overhead.",
+  "approval_replay": "Same runtime/adapter reuse blocked; no durable consumed-approval ledger across processes. Unexpired approval may be reused in a new process.",
+  "cost_scope": "Reservation based on 2*UTF8 payload bytes+4096 plus max output; usage estimate separately accumulated; no refunds; single-process ledger.",
+  "approval_scope": "Input/model/provider/limits/budget/price date/expiry/operator reference only; no binding to full code or backend fixture hash.",
+  "external_requests": 0,
+  "real_model_quality": "NOT_TESTED",
+  "account_access": "NOT_VERIFIED",
+  "tests_rerun": false,
+  "offline_evidence": {
+    "total": 49,
+    "passed": 49,
+    "exit_code": 0,
+    "elapsed_seconds": 15.795731199905276,
+    "report": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-live-preparation-20261204T152504332347+0900\\report.json",
+    "command": [
+      "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+      "-B",
+      "verify_producer_live_preparation.py"
+    ]
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "PRJ-001",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P00-BASE",
+      "production_purpose": {
+        "value": null,
+        "state": "unknown",
+        "source_refs": [],
+        "note": "미확인"
+      },
+      "production_summary": "공개 6개 필드는 모두 있지만 제작 상세 조건 부족",
+      "options": [],
+      "missing_information": [
+        {
+          "field": "purpose",
+          "reason": "원본 이메일에 상세 내용 없음",
+          "blocking": true,
+          "source_refs": [
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "subject",
+          "reason": "원본 이메일에 상세 내용 없음",
+          "blocking": true,
+          "source_refs": [
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "concept",
+          "reason": "원본 이메일에 상세 내용 없음",
+          "blocking": true,
+          "source_refs": [
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "distribution_platform",
+          "reason": "원본 이메일에 상세 내용 없음",
+          "blocking": true,
+          "source_refs": [
+            "REF-EMAIL"
+          ]
+        },
+        {
+          "field": "interview",
+          "reason": "원본 이메일에 상세 내용 없음",
+          "blocking": true,
+          "source_refs": [
+            "REF-EMAIL"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "question_id": "Q-purpose",
+          "field": "purpose",
+          "text": "구체적인 홍보 목적은 무엇인가요?",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-subject",
+          "field": "subject",
+          "text": "누구 또는 무엇을 촬영하나요?",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-concept",
+          "field": "concept",
+          "text": "원하시는 콘셉트, 스타일 또는 레퍼런스가 있나요?",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-distribution_platform",
+          "field": "distribution_platform",
+          "text": "공개 채널과 예정일을 알려주세요.",
+          "blocking": true
+        },
+        {
+          "question_id": "Q-interview",
+          "field": "interview",
+          "text": "인터뷰 또는 현장 음향이 필요한가요?",
+          "blocking": true
+        }
+      ],
+      "conflicts": [],
+      "global_risks": [],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "REVIEW",
+      "decision_reason": "공개 6개 필드는 모두 있지만 제작 상세 조건 부족",
+      "handoff": {
+        "status": "blocked",
+        "option_ids": [],
+        "can_submit_estimate": false,
+        "blockers": [
+          "contingency_policy_pending",
+          "producer_fee_policy_pending",
+          "option_storage_pending",
+          "budget_calculation_not_run",
+          "human_availability_review",
+          "mock_evidence_not_live",
+          "production_brief_missing"
+        ],
+        "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+      },
+      "proposed_next_step": "ask_clarification",
+      "stop_reason": "missing_information",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL"
+      ],
+      "evidence_ids": [],
+      "rate_refs": []
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "PRJ-001",
+        "chunk_id": null,
+        "project_id": "PRJ-001",
+        "scope": "project",
+        "origin": "recorded_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "EML-001",
+        "chunk_id": null,
+        "project_id": "PRJ-001",
+        "scope": "project",
+        "origin": "recorded_mock",
+        "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P00-BASE"
+  },
+  "case_id": "P00-BASE",
+  "producer_decision": "REVIEW",
+  "schema": "PASS",
+  "expected_request_match": true,
+  "status": "PASS",
+  "saved": {
+    "data": {
+      "plan_id": "MOCK-PLAN-d07ad69102a7d054",
+      "plan_version_id": "MOCK-PLANV-d07ad69102a7d054",
+      "version": 1,
+      "content_hash": "d07ad69102a7d0549af715cacf4893f64ba66c2fdca0281939281297f8b86410"
+    },
+    "meta": {
+      "request_id": "mock_req_save",
+      "schema_version": "1.1"
+    }
+  },
+  "detail": {
+    "data": {
+      "plan_id": "MOCK-PLAN-d07ad69102a7d054",
+      "plan_version_id": "MOCK-PLANV-d07ad69102a7d054",
+      "version": 1,
+      "content_hash": "d07ad69102a7d0549af715cacf4893f64ba66c2fdca0281939281297f8b86410",
+      "project_id": "PRJ-001",
+      "synthetic": true,
+      "input_project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P00-BASE",
+      "producer_result": {
+        "result_version": "0.1",
+        "project_id": "PRJ-001",
+        "project_revision": 1,
+        "snapshot_id": "MOCK-SNAPSHOT-P00-BASE",
+        "production_purpose": {
+          "value": null,
+          "state": "unknown",
+          "source_refs": [],
+          "note": "미확인"
+        },
+        "production_summary": "공개 6개 필드는 모두 있지만 제작 상세 조건 부족",
+        "options": [],
+        "missing_information": [
+          {
+            "field": "purpose",
+            "reason": "원본 이메일에 상세 내용 없음",
+            "blocking": true,
+            "source_refs": [
+              "REF-EMAIL"
+            ]
+          },
+          {
+            "field": "subject",
+            "reason": "원본 이메일에 상세 내용 없음",
+            "blocking": true,
+            "source_refs": [
+              "REF-EMAIL"
+            ]
+          },
+          {
+            "field": "concept",
+            "reason": "원본 이메일에 상세 내용 없음",
+            "blocking": true,
+            "source_refs": [
+              "REF-EMAIL"
+            ]
+          },
+          {
+            "field": "distribution_platform",
+            "reason": "원본 이메일에 상세 내용 없음",
+            "blocking": true,
+            "source_refs": [
+              "REF-EMAIL"
+            ]
+          },
+          {
+            "field": "interview",
+            "reason": "원본 이메일에 상세 내용 없음",
+            "blocking": true,
+            "source_refs": [
+              "REF-EMAIL"
+            ]
+          }
+        ],
+        "clarification_questions": [
+          {
+            "question_id": "Q-purpose",
+            "field": "purpose",
+            "text": "구체적인 홍보 목적은 무엇인가요?",
+            "blocking": true
+          },
+          {
+            "question_id": "Q-subject",
+            "field": "subject",
+            "text": "누구 또는 무엇을 촬영하나요?",
+            "blocking": true
+          },
+          {
+            "question_id": "Q-concept",
+            "field": "concept",
+            "text": "원하시는 콘셉트, 스타일 또는 레퍼런스가 있나요?",
+            "blocking": true
+          },
+          {
+            "question_id": "Q-distribution_platform",
+            "field": "distribution_platform",
+            "text": "공개 채널과 예정일을 알려주세요.",
+            "blocking": true
+          },
+          {
+            "question_id": "Q-interview",
+            "field": "interview",
+            "text": "인터뷰 또는 현장 음향이 필요한가요?",
+            "blocking": true
+          }
+        ],
+        "conflicts": [],
+        "global_risks": [],
+        "contingency": {
+          "intent": "include",
+          "suggested_bps": 1000,
+          "approved_bps": null,
+          "basis": null,
+          "amount_krw": null,
+          "policy_status": "pending_review"
+        },
+        "producer_fee": {
+          "intent": "separate_item",
+          "amount_krw": null,
+          "pricing_basis": null,
+          "policy_status": "pending_review",
+          "duplicate_check": "pending_review"
+        },
+        "decision": "REVIEW",
+        "decision_reason": "공개 6개 필드는 모두 있지만 제작 상세 조건 부족",
+        "handoff": {
+          "status": "blocked",
+          "option_ids": [],
+          "can_submit_estimate": false,
+          "blockers": [
+            "contingency_policy_pending",
+            "producer_fee_policy_pending",
+            "option_storage_pending",
+            "budget_calculation_not_run",
+            "human_availability_review",
+            "mock_evidence_not_live",
+            "production_brief_missing"
+          ],
+          "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+        },
+        "proposed_next_step": "ask_clarification",
+        "stop_reason": "missing_information",
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ],
+        "evidence_ids": [],
+        "rate_refs": []
+      },
+      "source_refs": [],
+      "review": null,
+      "input_current": true,
+      "producer_diagnostics": null,
+      "source_registry": [
+        {
+          "ref_id": "REF-PROJECT",
+          "kind": "project",
+          "source_id": "PRJ-001",
+          "chunk_id": null,
+          "project_id": "PRJ-001",
+          "scope": "project",
+          "origin": "recorded_mock",
+          "excerpt": "B04 project snapshot: 1",
+          "version": "0.1",
+          "review_status": "mock_only",
+          "source_hash": null,
+          "chunk_hash": null,
+          "uri": null,
+          "as_of": null
+        },
+        {
+          "ref_id": "REF-EMAIL",
+          "kind": "email",
+          "source_id": "EML-001",
+          "chunk_id": null,
+          "project_id": "PRJ-001",
+          "scope": "project",
+          "origin": "recorded_mock",
+          "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+          "version": "0.1",
+          "review_status": "mock_only",
+          "source_hash": null,
+          "chunk_hash": null,
+          "uri": null,
+          "as_of": null
+        }
+      ]
+    },
+    "meta": {
+      "request_id": "mock_req_detail",
+      "schema_version": "1.1"
+    }
+  },
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-001/production-plans",
+      "body": {
+        "expected_project_revision": 1,
+        "expected_plan_version": 0,
+        "producer_result": {
+          "result_version": "0.1",
+          "project_id": "PRJ-001",
+          "project_revision": 1,
+          "snapshot_id": "MOCK-SNAPSHOT-P00-BASE",
+          "production_purpose": {
+            "value": null,
+            "state": "unknown",
+            "source_refs": [],
+            "note": "미확인"
+          },
+          "production_summary": "공개 6개 필드는 모두 있지만 제작 상세 조건 부족",
+          "options": [],
+          "missing_information": [
+            {
+              "field": "purpose",
+              "reason": "원본 이메일에 상세 내용 없음",
+              "blocking": true,
+              "source_refs": [
+                "REF-EMAIL"
+              ]
+            },
+            {
+              "field": "subject",
+              "reason": "원본 이메일에 상세 내용 없음",
+              "blocking": true,
+              "source_refs": [
+                "REF-EMAIL"
+              ]
+            },
+            {
+              "field": "concept",
+              "reason": "원본 이메일에 상세 내용 없음",
+              "blocking": true,
+              "source_refs": [
+                "REF-EMAIL"
+              ]
+            },
+            {
+              "field": "distribution_platform",
+              "reason": "원본 이메일에 상세 내용 없음",
+              "blocking": true,
+              "source_refs": [
+                "REF-EMAIL"
+              ]
+            },
+            {
+              "field": "interview",
+              "reason": "원본 이메일에 상세 내용 없음",
+              "blocking": true,
+              "source_refs": [
+                "REF-EMAIL"
+              ]
+            }
+          ],
+          "clarification_questions": [
+            {
+              "question_id": "Q-purpose",
+              "field": "purpose",
+              "text": "구체적인 홍보 목적은 무엇인가요?",
+              "blocking": true
+            },
+            {
+              "question_id": "Q-subject",
+              "field": "subject",
+              "text": "누구 또는 무엇을 촬영하나요?",
+              "blocking": true
+            },
+            {
+              "question_id": "Q-concept",
+              "field": "concept",
+              "text": "원하시는 콘셉트, 스타일 또는 레퍼런스가 있나요?",
+              "blocking": true
+            },
+            {
+              "question_id": "Q-distribution_platform",
+              "field": "distribution_platform",
+              "text": "공개 채널과 예정일을 알려주세요.",
+              "blocking": true
+            },
+            {
+              "question_id": "Q-interview",
+              "field": "interview",
+              "text": "인터뷰 또는 현장 음향이 필요한가요?",
+              "blocking": true
+            }
+          ],
+          "conflicts": [],
+          "global_risks": [],
+          "contingency": {
+            "intent": "include",
+            "suggested_bps": 1000,
+            "approved_bps": null,
+            "basis": null,
+            "amount_krw": null,
+            "policy_status": "pending_review"
+          },
+          "producer_fee": {
+            "intent": "separate_item",
+            "amount_krw": null,
+            "pricing_basis": null,
+            "policy_status": "pending_review",
+            "duplicate_check": "pending_review"
+          },
+          "decision": "REVIEW",
+          "decision_reason": "공개 6개 필드는 모두 있지만 제작 상세 조건 부족",
+          "handoff": {
+            "status": "blocked",
+            "option_ids": [],
+            "can_submit_estimate": false,
+            "blockers": [
+              "contingency_policy_pending",
+              "producer_fee_policy_pending",
+              "option_storage_pending",
+              "budget_calculation_not_run",
+              "human_availability_review",
+              "mock_evidence_not_live",
+              "production_brief_missing"
+            ],
+            "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+          },
+          "proposed_next_step": "ask_clarification",
+          "stop_reason": "missing_information",
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ],
+          "evidence_ids": [],
+          "rate_refs": []
+        },
+        "source_refs": [],
+        "source_registry": [
+          {
+            "ref_id": "REF-PROJECT",
+            "kind": "project",
+            "source_id": "PRJ-001",
+            "chunk_id": null,
+            "project_id": "PRJ-001",
+            "scope": "project",
+            "origin": "recorded_mock",
+            "excerpt": "B04 project snapshot: 1",
+            "version": "0.1",
+            "review_status": "mock_only",
+            "source_hash": null,
+            "chunk_hash": null,
+            "uri": null,
+            "as_of": null
+          },
+          {
+            "ref_id": "REF-EMAIL",
+            "kind": "email",
+            "source_id": "EML-001",
+            "chunk_id": null,
+            "project_id": "PRJ-001",
+            "scope": "project",
+            "origin": "recorded_mock",
+            "excerpt": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+            "version": "0.1",
+            "review_status": "mock_only",
+            "source_hash": null,
+            "chunk_hash": null,
+            "uri": null,
+            "as_of": null
+          }
+        ],
+        "source_email_ids": [],
+        "snapshot_id": "MOCK-SNAPSHOT-P00-BASE"
+      },
+      "transport": "mock_http"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/production-plans/MOCK-PLANV-d07ad69102a7d054",
+      "body": null,
+      "transport": "mock_http"
+    }
+  ],
+  "forbidden_calls": {
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "LOCAL_SYNTHETIC_TEST_DOUBLE",
+  "hash_kind": "local_request_fingerprint_not_backend_hash"
+}

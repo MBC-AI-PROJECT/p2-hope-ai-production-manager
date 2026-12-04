@@ -1,0 +1,35 @@
+feat(producer): prepare live model adapters and offline evaluation
+
+CHANGES:
+- Added OpenAI and Gemini Producer model adapters.
+- Reused pinned Communication model interfaces and schema helpers.
+- Added provider-specific Structured Output schemas.
+- Added explicit live execution approval gates.
+- Added request, token, timeout and estimated cost controls.
+- Preserved mock-only backend execution boundaries.
+- Prepared eight independent synthetic evaluation cases.
+- Added eleven-criterion human evaluation rubric.
+- Added offline verification and preflight evidence.
+- Preserved existing implementation, schemas and fixtures.
+- Documented implementation and Drive handover.
+
+TEST RESULTS:
+- New Live Preparation tests: 49 PASS
+- Existing Runtime regression: 41 PASS
+- Existing Mapper regression: 42 PASS
+- Existing Hardening regression: 33 PASS
+- Total: 165 PASS (STEP06 evidence; not rerun for this checkpoint)
+- Existing file integrity: 212 files unchanged
+- Live preflight: PREPARED_NOT_EXECUTED
+- Paid model requests: 0
+
+LIMITATIONS:
+- Live LLM execution: NOT_TESTED
+- Provider API acceptance: NOT_TESTED
+- Account model availability: NOT_VERIFIED
+- Human evaluation: NOT_TESTED
+- Actual Backend, RAG and database integration: NOT_TESTED
+- Persistent cross-process approval consumption is not implemented.
+- Local estimated cost limits do not guarantee billing limits.
+- No separate batch timeout or cumulative token counter.
+- Shared team integration: REVIEW_REQUIRED

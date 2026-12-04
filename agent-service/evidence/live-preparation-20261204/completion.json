@@ -1,0 +1,265 @@
+{
+  "status": "OFFLINE_PREPARATION_PASS",
+  "date": "2026-12-04",
+  "branch": "feature/ai-producer-agent",
+  "head": "249e655afbe3a058fa5d63c7795ba48a1155443f",
+  "new_tests": {
+    "total": 49,
+    "passed": 49,
+    "exit_code": 0,
+    "elapsed_seconds": 15.795731199905276,
+    "report": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-live-preparation-20261204T152504332347+0900\\report.json",
+    "command": [
+      "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+      "-B",
+      "verify_producer_live_preparation.py"
+    ]
+  },
+  "regression": {
+    "total": 116,
+    "passed": 116,
+    "counts": {
+      "runtime": 41,
+      "mapper": 42,
+      "hardening": 33
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 79.79352770000696,
+    "report": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-runtime-v02-20261204T152546778435+0900\\report.json",
+    "command": [
+      "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\.venv\\Scripts\\python.exe",
+      "-B",
+      "verify_producer_runtime_v02.py"
+    ]
+  },
+  "historical_communication_211": "NOT_RERUN; pinned 1b6b6a7 result only",
+  "native_cases": [
+    {
+      "case_id": "P00-BASE",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.4850000001024455
+    },
+    {
+      "case_id": "P01-NORMAL",
+      "status": "PASS",
+      "decision": "GO",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "FIXTURE_REPLAY",
+      "model_calls": 3,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 2.0310000001918525
+    },
+    {
+      "case_id": "P02-MISSING",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.5470000000204891
+    },
+    {
+      "case_id": "P03-NO-EVIDENCE",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 1,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.5630000000819564
+    },
+    {
+      "case_id": "P04-SCHEDULE",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.5469999997876585
+    },
+    {
+      "case_id": "P05-BUDGET",
+      "status": "PASS",
+      "decision": "REVIEW",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "FIXTURE_REPLAY",
+      "model_calls": 3,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 1.922000000020489
+    },
+    {
+      "case_id": "P06-RISK",
+      "status": "PASS",
+      "decision": "NO-GO",
+      "disposition": "REVIEW_REQUIRED",
+      "can_submit_estimate": false,
+      "mapper_match": true,
+      "response_origin": "DETERMINISTIC_STOP",
+      "model_calls": 0,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "forbidden_calls": {
+        "save": 0,
+        "B29": 0,
+        "B14": 0,
+        "human_review": 0
+      },
+      "elapsed_seconds": 0.7660000000614673
+    }
+  ],
+  "preservation": {
+    "files": 212,
+    "previous_untracked": 12,
+    "mismatches": []
+  },
+  "source_hashes": {
+    "producer_provider_common.py": "a24b5e2a12172729a44ad858835fab40d0cbae0f04ffeac782e31f3a1886d4f9",
+    "producer_live_adapter.py": "6309521a3360e99262d810f6e0c0f5aa97b0861cce77932b06e53bd847a41844",
+    "producer_live_runtime.py": "74bd067123b8b6e7dd374bbbea8159f46cd01f752f05804b8eba327ad57879c4",
+    "producer_live_cases.py": "6c13ba3550b946835a212588f2e3be4d1b820aca577d44f5cc49beea2ce72fd5",
+    "producer_live_experiment.py": "eb428790ef5bdceec635f47474c726edcbcdd2e1e6754041a705438e669c7512",
+    "verify_producer_live_preparation.py": "57d932ebf8566651701c81675d3aa1eaffbbc74e80825f44c2a774cfb70d5a4f",
+    "tests\\test_producer_live_preparation.py": "b3712e4f49ce5ea3b57b69016d74d07ea9017f35d32d1b796c66264b7101c8cc"
+  },
+  "reused_ast_symbols_verified": [
+    "OpenAIError",
+    "strict_schema",
+    "parse_arguments",
+    "GeminiError",
+    "provider_schema"
+  ],
+  "provider_schema": {
+    "openai": {
+      "bytes": 9845,
+      "keywords": {
+        "required": 23,
+        "additionalProperties": 20,
+        "$defs": 1,
+        "enum": 38,
+        "$ref": 17,
+        "anyOf": 4,
+        "items": 34,
+        "null": 4
+      },
+      "expanded_properties": 145,
+      "object_depth": 4
+    },
+    "gemini": {
+      "bytes": 11507,
+      "keywords": {
+        "required": 23,
+        "additionalProperties": 20,
+        "enum": 38,
+        "anyOf": 4,
+        "items": 34,
+        "null": 4
+      },
+      "expanded_properties": 145,
+      "object_depth": 4
+    }
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "dependencies": {
+    "jsonschema": "4.25.1",
+    "referencing": "0.37.0",
+    "httpx2": "2.17.0"
+  },
+  "paid_llm_requests": 0,
+  "real_backend_requests": 0,
+  "real_b12_requests": 0,
+  "db_calls": 0,
+  "blocked_network_attempts": 0,
+  "live_judgment": "NOT_TESTED",
+  "api_acceptance": "NOT_TESTED",
+  "account_availability": "NOT_VERIFIED",
+  "human_scores": null,
+  "team_integration": "REVIEW_REQUIRED",
+  "git_mutations": [],
+  "documentation": "P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+  "drive_receipt": "PRODUCER_LIVE_PREPARATION_DRIVE_RECEIPT_20261204.json",
+  "notes": [
+    "New49 and regression116 are separate.",
+    "Prior failures preserved; final report selects the successful run.",
+    "Real human/business approval not created."
+  ]
+}

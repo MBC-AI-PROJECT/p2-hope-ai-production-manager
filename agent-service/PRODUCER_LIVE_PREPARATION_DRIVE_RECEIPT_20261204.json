@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-04",
+  "status": "SAVED_AND_VERIFIED",
+  "files_count": 7,
+  "checks": [
+    "name",
+    "parent",
+    "size",
+    "md5",
+    "sha256"
+  ],
+  "files": [
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+      "name": "P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+      "bytes": 15152,
+      "sha256": "ddc1e0b47e7d1cabab2df0f2be081f1181f4fed7e1bc968e51ba57d41696ecf8",
+      "md5": "a29210232cbfb6b6cc1ea6c41a562e45",
+      "folder": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "uploadName": "P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+      "id": "1jMuIPy9M2KXPtvS_TnFkpFMxXHnuzf8y",
+      "url": "https://docs.google.com/document/d/1jMuIPy9M2KXPtvS_TnFkpFMxXHnuzf8y/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "remote": {
+        "id": "1jMuIPy9M2KXPtvS_TnFkpFMxXHnuzf8y",
+        "title": "P2_AI_Producer_Live_LLM_Preparation_김형석_20261204_v0.1.md",
+        "mime_type": "text/markdown",
+        "size": "15152",
+        "url": "https://docs.google.com/document/d/1jMuIPy9M2KXPtvS_TnFkpFMxXHnuzf8y/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "a29210232cbfb6b6cc1ea6c41a562e45",
+        "sha256_checksum": "ddc1e0b47e7d1cabab2df0f2be081f1181f4fed7e1bc968e51ba57d41696ecf8"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\PRODUCER_DEVELOPMENT_LOG_20261204_v0.3.md",
+      "name": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.3.md",
+      "bytes": 3283,
+      "sha256": "9d4f72635d1b5b6bab656a6b2b58e83b9aa28cdc36c0fb0e52aead378b83b541",
+      "md5": "626f116f63aac163ae59692230d9ef34",
+      "folder": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+      "uploadName": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.3.md",
+      "id": "1c8sunrnQ5gO5WLsfOmHqWwdsYphKO71o",
+      "url": "https://docs.google.com/document/d/1c8sunrnQ5gO5WLsfOmHqWwdsYphKO71o/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "remote": {
+        "id": "1c8sunrnQ5gO5WLsfOmHqWwdsYphKO71o",
+        "title": "PRODUCER_DEVELOPMENT_LOG_20261204_v0.3.md",
+        "mime_type": "text/markdown",
+        "size": "3283",
+        "url": "https://docs.google.com/document/d/1c8sunrnQ5gO5WLsfOmHqWwdsYphKO71o/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "626f116f63aac163ae59692230d9ef34",
+        "sha256_checksum": "9d4f72635d1b5b6bab656a6b2b58e83b9aa28cdc36c0fb0e52aead378b83b541"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\live-preparation-20261204\\completion.json",
+      "name": "completion.json",
+      "bytes": 7820,
+      "sha256": "8805fdaefbbe0e2dbb5e2239fa21f4a11cf18132f106ce01c383142d4f85f094",
+      "md5": "227c86643d472ae45d37fbdc430cb6dc",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_PREPARATION_COMPLETION_20261204.json",
+      "id": "1c97BxEic0EzZj9OWeQFGTuuAKx5h25ER",
+      "url": "https://drive.google.com/file/d/1c97BxEic0EzZj9OWeQFGTuuAKx5h25ER/view?usp=drivesdk",
+      "remote": {
+        "id": "1c97BxEic0EzZj9OWeQFGTuuAKx5h25ER",
+        "title": "PRODUCER_LIVE_PREPARATION_COMPLETION_20261204.json",
+        "mime_type": "application/json",
+        "size": "7820",
+        "url": "https://drive.google.com/file/d/1c97BxEic0EzZj9OWeQFGTuuAKx5h25ER/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/1c97BxEic0EzZj9OWeQFGTuuAKx5h25ER/view?usp=drivesdk",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "227c86643d472ae45d37fbdc430cb6dc",
+        "sha256_checksum": "8805fdaefbbe0e2dbb5e2239fa21f4a11cf18132f106ce01c383142d4f85f094"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\PRODUCER_LIVE_PREPARATION_MANIFEST_20261204.json",
+      "name": "PRODUCER_LIVE_PREPARATION_MANIFEST_20261204.json",
+      "bytes": 20078,
+      "sha256": "4f013a2854c65a0ece2398703c5d7132f0b8427969f9bbf31288423603c8dfe6",
+      "md5": "5e49d6abee77841e9ce35c266801bdb9",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_PREPARATION_MANIFEST_20261204.json",
+      "id": "13f7P1gHcYfFCF5rBS4YxGGvluUFVeBwa",
+      "url": "https://drive.google.com/file/d/13f7P1gHcYfFCF5rBS4YxGGvluUFVeBwa/view?usp=drivesdk",
+      "remote": {
+        "id": "13f7P1gHcYfFCF5rBS4YxGGvluUFVeBwa",
+        "title": "PRODUCER_LIVE_PREPARATION_MANIFEST_20261204.json",
+        "mime_type": "application/json",
+        "size": "20078",
+        "url": "https://drive.google.com/file/d/13f7P1gHcYfFCF5rBS4YxGGvluUFVeBwa/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/13f7P1gHcYfFCF5rBS4YxGGvluUFVeBwa/view?usp=drivesdk",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "5e49d6abee77841e9ce35c266801bdb9",
+        "sha256_checksum": "4f013a2854c65a0ece2398703c5d7132f0b8427969f9bbf31288423603c8dfe6"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+      "name": "PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+      "bytes": 221600,
+      "sha256": "201d1b0da8618445ddc2502408fc0a5c690fd605c7912d2f6b9a48400383ca7c",
+      "md5": "d227d8306f619d924e856200a504f86c",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+      "id": "1PRkV6BsBa71cKSsv63kaEYe2Sg5sR-Fw",
+      "url": "https://drive.google.com/file/d/1PRkV6BsBa71cKSsv63kaEYe2Sg5sR-Fw/view?usp=drivesdk",
+      "remote": {
+        "id": "1PRkV6BsBa71cKSsv63kaEYe2Sg5sR-Fw",
+        "title": "PRODUCER_LIVE_PREPARATION_EVIDENCE_20261204.zip",
+        "mime_type": "application/zip",
+        "size": "221600",
+        "url": "https://drive.google.com/file/d/1PRkV6BsBa71cKSsv63kaEYe2Sg5sR-Fw/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/1PRkV6BsBa71cKSsv63kaEYe2Sg5sR-Fw/view?usp=drivesdk",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "d227d8306f619d924e856200a504f86c",
+        "sha256_checksum": "201d1b0da8618445ddc2502408fc0a5c690fd605c7912d2f6b9a48400383ca7c"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\producer_live_evaluation\\HUMAN_RUBRIC_20261204.md",
+      "name": "HUMAN_RUBRIC_20261204.md",
+      "bytes": 4291,
+      "sha256": "fd4fe2f790663d87d489c0e4b0ff83481ad2cd1517f920bdeee593a3ed95869b",
+      "md5": "c23080c7f450d2d3ec8aa4cc54b22995",
+      "folder": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "uploadName": "HUMAN_RUBRIC_20261204.md",
+      "id": "1_uVEeIhSQp0GDYKIEKfH4TS6VlgDx0X8",
+      "url": "https://docs.google.com/document/d/1_uVEeIhSQp0GDYKIEKfH4TS6VlgDx0X8/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "remote": {
+        "id": "1_uVEeIhSQp0GDYKIEKfH4TS6VlgDx0X8",
+        "title": "HUMAN_RUBRIC_20261204.md",
+        "mime_type": "text/markdown",
+        "size": "4291",
+        "url": "https://docs.google.com/document/d/1_uVEeIhSQp0GDYKIEKfH4TS6VlgDx0X8/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "c23080c7f450d2d3ec8aa4cc54b22995",
+        "sha256_checksum": "fd4fe2f790663d87d489c0e4b0ff83481ad2cd1517f920bdeee593a3ed95869b"
+      },
+      "verification": "PASS"
+    },
+    {
+      "path": "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\06_PRODUCER_AGENT\\agent-service\\evidence\\producer-live-preparation-20261204T152504332347+0900\\report.json",
+      "name": "report.json",
+      "bytes": 11689,
+      "sha256": "e9629405999981124ad024bfe3042c47355846d5b8d5b7b9c244a91fc3a84f83",
+      "md5": "a8734cd671553d6016983b0b4c30c878",
+      "folder": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "uploadName": "PRODUCER_LIVE_PREPARATION_REPORT_20261204.json",
+      "id": "19bMyJ0BSvwTTvAtkQMMRjAZoOT3WI6jj",
+      "url": "https://drive.google.com/file/d/19bMyJ0BSvwTTvAtkQMMRjAZoOT3WI6jj/view?usp=drivesdk",
+      "remote": {
+        "id": "19bMyJ0BSvwTTvAtkQMMRjAZoOT3WI6jj",
+        "title": "PRODUCER_LIVE_PREPARATION_REPORT_20261204.json",
+        "mime_type": "application/json",
+        "size": "11689",
+        "url": "https://drive.google.com/file/d/19bMyJ0BSvwTTvAtkQMMRjAZoOT3WI6jj/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/19bMyJ0BSvwTTvAtkQMMRjAZoOT3WI6jj/view?usp=drivesdk",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "md5_checksum": "a8734cd671553d6016983b0b4c30c878",
+        "sha256_checksum": "e9629405999981124ad024bfe3042c47355846d5b8d5b7b9c244a91fc3a84f83"
+      },
+      "verification": "PASS"
+    }
+  ],
+  "live_llm": "NOT_TESTED",
+  "git_mutations": [],
+  "sharing_changed": false
+}
