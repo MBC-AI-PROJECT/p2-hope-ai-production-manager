@@ -1,5 +1,15 @@
 # DAY03 — AI-03 PHASE04 첫 LIVE 실험 준비
 
+## 후속 기록 — TEST Backend 연동
+
+기존 아래 기록은 보존한다. 새 TEST 정책/Adapter/Service/로컬 runner와 안전성20개 테스트를 추가했다.
+최종 기존211+신규20 = **231 PASS**,45.615초,exit0. 기존CLI6/Fake5/ASGI2/준비·미승인LLM 차단/pip check도PASS.
+Backend 공식준비5 PASS(12.09초), 직접HTTP1 PASS(11.39초)는 별도 독립PostgreSQL17 클러스터에서 검증했다.
+실제 사용자 TEST public의 Agent 경유 결과는 비공개 입력 대기이므로NOT_TESTED.
+[후속 일지](DAY03_TEST_BACKEND_LOG_2026-12-03.md), [연동보고서](COMMUNICATION_REAL_TEST_BACKEND_2026-12-03.md),
+[최종 전체회귀](evidence/agent-service-offline-20261203T173114655874+0900/report.json).
+신규commit/push/merge/PR 및 유료LLM 호출 없음. 공식Drive는 연결 오류로NOT_UPLOADED.
+
 2026-12-03 (Asia/Seoul). 유료 API 호출은 아직 승인되지 않았으므로 실행하지 않는다.
 목표: 기존 구현을 보존하고 PRJ-001 / EML-001 합성 정상 문의 한 건의 실행 준비·명령·증거 구조를 확인한다.
 

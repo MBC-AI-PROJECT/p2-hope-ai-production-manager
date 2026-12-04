@@ -1,4 +1,4 @@
-"""B04/B06/B07/B08/B09 client. Real reads opt in; writes are MockTransport only.
+"""B04/B06/B07/B08/B09 client. Writes require MockTransport or a verified TEST host.
 
 Wire shapes follow Backend 9d59533 and the existing v0.2 handover subset.
 Neither credentials nor environment files are loaded by this module.
@@ -56,7 +56,7 @@ def _reject_number(value):
 class BackendAdapter:
     def __init__(self, *, base_url, read_token, write_token=None, project_ids, transport=None,
                  allow_network=False, allow_writes=False, principal_id='local-agent', timeout=10,
-                 max_pages=10, max_emails=200):
+                 max_pages=10, max_emails=200, test_write_policy=None):
         # Explicit configuration is injected by the host; no .env or os.environ access.
         if type(allow_network) is not bool or type(allow_writes) is not bool:
             raise BackendError('INVALID_CONFIGURATION')
@@ -93,7 +93,21 @@ class BackendAdapter:
         if not self.is_mock and not allow_network:
             raise BackendError('NETWORK_NOT_APPROVED')
         self.transport_kind = 'mock_http' if self.is_mock else 'http'
+        self.test_write_policy = test_write_policy
+        self._origin = parsed.scheme + '://' + parsed.netloc
+        if test_write_policy is not None:
+            from test_backend_policy import TestBackendPolicy, TestBackendPolicyError
+            if (type(test_write_policy) is not TestBackendPolicy or self.is_mock or transport is not None or
+                    not allow_network or not allow_writes or write_token is None or
+                    min(len(read_token), len(write_token)) < 32):
+                raise BackendError('INVALID_CONFIGURATION')
+            try:
+                test_write_policy.check(self._origin, self.principal_id, self.project_ids)
+            except TestBackendPolicyError:
+                raise BackendError('TEST_BACKEND_NOT_VERIFIED') from None
         self.writes_enabled = self.is_mock and allow_writes and write_token is not None
+        self.test_writes_enabled = test_write_policy is not None
+        self.writes_enabled = self.writes_enabled or self.test_writes_enabled
         self._read_token, self._write_token = read_token, write_token
         self._schemas = load_package()['schemas']['backend_openapi_subset']
         self._operations = {}
@@ -145,6 +159,17 @@ class BackendAdapter:
     async def _request(self, operation, method, path, *, schema, expected_status=200, params=None,
                        payload=None, idempotency_key=None):
         writing = method != 'GET'
+        if self.test_write_policy is not None:
+            from test_backend_policy import TestBackendPolicyError
+            try:
+                self.test_write_policy.check(self._origin, self.principal_id, self.project_ids)
+            except TestBackendPolicyError:
+                raise BackendError('TEST_BACKEND_NOT_VERIFIED') from None
+        if writing:
+            allowed = ((operation, method, path) == ('B07', 'PATCH', '/api/v1/projects/PRJ-001/requirements') or
+                       (operation, method, path) == ('B08', 'POST', '/api/v1/email-drafts'))
+            if not self.writes_enabled or (self.test_writes_enabled and not allowed):
+                raise BackendError('WRITE_NOT_APPROVED')
         headers = {'Accept': 'application/json', 'Authorization': 'Bearer ' + (
             self._write_token if writing else self._read_token)}
         if writing:
@@ -182,7 +207,7 @@ class BackendAdapter:
             raise BackendError('BACKEND_RESPONSE_INVALID', http_status=response.status_code,
                                uncertain_write=writing) from None
         req = result['meta']['request_id']
-        event.update(result='success', request_id=req if isinstance(req, str) and REQUEST_ID.fullmatch(req) else None)
+        event.update(result='response_validated' if writing else 'success', request_id=req if isinstance(req, str) and REQUEST_ID.fullmatch(req) else None)
         return result
 
     async def get_project(self, project_id):
@@ -257,6 +282,7 @@ class BackendAdapter:
                 raise BackendError('BACKEND_RESPONSE_INVALID')
         except BackendError as exc:
             raise BackendError(exc.code, uncertain_write=True) from None
+        self.events[-1]['result'] = 'success'
         return result
 
     async def create_draft(self, payload, *, idempotency_key):
@@ -283,6 +309,7 @@ class BackendAdapter:
                 raise BackendError('BACKEND_RESPONSE_INVALID')
         except BackendError:
             raise BackendError('BACKEND_RESPONSE_INVALID', uncertain_write=True) from None
+        self.events[-1]['result'] = 'success'
         return result
 
     async def get_draft(self, document_version_id, *, project_id):

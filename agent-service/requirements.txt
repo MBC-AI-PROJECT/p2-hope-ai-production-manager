@@ -3,3 +3,4 @@ google-genai==3.6.1
 openai==3.62.2
 httpx2==2.17.0
 uvicorn==0.55.0
+tzdata==2026.6; sys_platform == "win32"

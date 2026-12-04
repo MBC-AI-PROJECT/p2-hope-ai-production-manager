@@ -1,0 +1,29 @@
+{
+  "record_type": "Summary of observed tool executions; not raw subprocess output",
+  "agent_head": "9f082822bbcdd71665c4f7ede1c9c06d4cbe0fa4",
+  "backend_head": "6e2a09206e52d644e94633bf7590661cc103851e",
+  "database": "p2_production_manager_test",
+  "public_existing_database": "NOT_TESTED",
+  "backend_prepare_postgresql18": {
+    "command": ".venv/Scripts/python.exe -B -m pytest -p no:cacheprovider --tb=short -q tests/test_prepare_test.py",
+    "result": "FAIL", "passed": 4, "errors": 1, "exit_code": 1, "seconds": 2.43,
+    "observation": "initdb exit 1; PostgreSQL18 share/postgres.bki absent; version 18.6 executable exists"
+  },
+  "backend_prepare_postgresql17": {
+    "command": ".venv/Scripts/python.exe -B -m pytest -p no:cacheprovider --tb=short -q tests/test_prepare_test.py",
+    "result": "PASS", "passed": 5, "failed": 0, "skipped": 0, "warnings": 3, "exit_code": 0,
+    "seconds": 12.09, "isolation": "Official fixture's fresh PostgreSQL17.11 cluster on ephemeral loopback port"
+  },
+  "A_backend_direct_http": {
+    "command": ".venv/Scripts/python.exe -B -m pytest -p no:cacheprovider --tb=short -q ../p2-hope-ai-production-manager/agent-service/verify_backend_handoff_isolated.py",
+    "result": "PASS", "passed": 1, "failed": 0, "skipped": 0, "warnings": 2, "exit_code": 0,
+    "seconds": 11.39,
+    "isolation": "Official handoff test, official temporary schema fixture, owned temporary PostgreSQL17 cluster",
+    "checks": ["B41 200", "B04/B06 200", "missing/invalid token 401", "read token write 403", "B07 200 revision 1->2", "B07 409 STALE_VERSION", "B08 201 twice with identical response", "B09 200", "audit actor DEMO-AGENT", "one draft", "zero approvals", "zero sends"],
+    "request_ids_and_schema_name": "NOT_CAPTURED_BY_ORIGINAL_TEST"
+  },
+  "B_agent_synthetic_http": {"result": "PASS", "database": "none; synthetic MockBackend behind loopback HTTP"},
+  "C_agent_real_test_backend": {"result": "NOT_TESTED", "reason": "Awaiting local private credential input"},
+  "D_paid_llm": {"result": "NOT_TESTED", "calls": 0},
+  "drive": {"status": "NOT_UPLOADED", "reason": "fetch and get_document return Unknown tool"}
+}

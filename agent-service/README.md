@@ -2,13 +2,32 @@
 
 AI-03 / AI-06 · 2026-12-03 · 공동 계약 상태: **REVIEW_REQUIRED**
 
+## Communication Agent 실제 TEST 실행 · 2026-12-04
+
+기본 서버는 Fake+Mock을 유지한다. TEST 실제 쓰기는 별도 로컬 실행 도구와 검증된 호스트 정책이 필요하다.
+저장소 루트에서 아래 첫 명령으로 실행기를 점검한다. 두 번째 명령은 지정된 TEST DB에 쓸 때 사용한다. DB 비밀번호는 숨김 입력하고 조회·쓰기 토큰은 실행기가 로컬에서 생성한다.
+
+```powershell
+& '.\backend-validation\Start-CommunicationTest.ps1' -Check
+& '.\backend-validation\Start-CommunicationTest.ps1'
+```
+
+공식 dry-run/apply와 런처, 서버 PID/실제DB 연결 검증 뒤 AgentService를 실행한다.
+B08 응답 유실을 한 번 주입하고 기존 checkpoint로 동일 본문·키 재전송을 검증한다.
+기존8000 서버가 있거나 초기DB가 예상과 다르면 중단한다. 변경 없는B07은 skipped를 유지한다.
+검증 뒤 자신이 시작한 서버만 정리한다. 중단 후 무조건 재실행하지 말고 evidence를 먼저 검토한다.
+
+[전체 절차·한계](COMMUNICATION_TEST_HANDOVER_2026-12-03.md), [연동 결과](COMMUNICATION_REAL_TEST_BACKEND_2026-12-03.md).
+12월 4일 로컬 TEST에서 B08 초안 저장·동일 요청 재시도와 B09 재조회를 확인했다. B07은 확정 변경이 없어 실행을 건너뛰었다. 전체 워크플로는 `WORKFLOW_REVIEW_REQUIRED`다. [변경 기록과 실행 근거](CHANGES.md)
+
 ## Agent 개발 Checkpoint Commit 기록 규칙
 
 2026-12-03 사용자 지시로 AI 담당 영역에 적용한다. 공통 AGENTS.md를 변경한 팀 규칙이 아니다.
 Commit/Push는 매번 확인된 명시적 승인 범위 안에서만 수행한다. 기준점 저장은 전체 DONE 선언이 아니다.
-앞으로 Agent 개발 Commit은 한 줄 제목과 빈 줄 뒤에 다음 여섯 항목을 포함하는 multi-line message를 사용한다.
+앞으로 Agent 개발 Commit은 한 줄 제목과 빈 줄 뒤에 다음 항목을 포함하는 multi-line message를 사용한다.
 
 - **PROJECT**: 프로젝트·팀·담당 작업과 브랜치.
+- **CHANGES** — 이번 커밋에서 달라진 동작과 영향을 요약하고 [변경 기록](CHANGES.md)에도 남긴다.
 - **DEVELOPMENT**: 실제 구현·재사용·주요 동작 경계.
 - **VERIFICATION**: 실제 명령/증거, PASS·FAIL·REVIEW_REQUIRED·NOT_TESTED 구분. Fixture/Fake/LIVE를 구분한다.
 - **DOCUMENTATION**: README·기술 문서·개발일지·인계 자료 및 증거 위치.
@@ -21,7 +40,7 @@ Commit/Push는 매번 확인된 명시적 승인 범위 안에서만 수행한�
 이번 전문: [CHECKPOINT_COMMIT_MESSAGE_2026-12-03.txt](CHECKPOINT_COMMIT_MESSAGE_2026-12-03.txt).
 main 직접 Push, force Push, Merge, PR 생성은 이번 승인에 포함되지 않는다.
 
-**최신 검증: 자동 테스트 211 PASS / 0 FAIL, Fixture CLI6 PASS, Fake Harness5 PASS, ASGI2 PASS, 실제 localhost HTTP2 PASS.**
+**12월 3일 이전 체크포인트 검증: 자동 테스트 211 PASS / 0 FAIL, Fixture CLI6 PASS, Fake Harness5 PASS, ASGI2 PASS, 실제 localhost HTTP2 PASS.**
 [최종 전체 회귀 증거](evidence/agent-service-offline-20261203T153648889887+0900/report.json).
 기존193개에 Producer 재사용7개와 서버11개를 추가했다. 전체unit45.736초, exit0.
 독립 검토에서 발견한 worker 종료/G03 경합을503으로 차단하고 최종 회귀에 포함했다.
