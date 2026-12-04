@@ -1,0 +1,18 @@
+test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) ... 
+  test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='master-plan.md') ... FAIL
+
+======================================================================
+FAIL: test_reference_manifest_integrity (test_estimator.EstimatorTests.test_reference_manifest_integrity) (file='master-plan.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\07_ESTIMATOR_AGENT\local-estimator-private\case-step03\agent-service\tests\test_estimator.py", line 348, in test_reference_manifest_integrity
+    self.assertEqual(entry['sha256'],sha256((ROOT/'references'/entry['file']).read_bytes()).hexdigest())
+AssertionError: '9f2b1f6ecc7136d46dfee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552' != '06d02a917dc1c81c55666266f47737cb6f11e95579c9ef757c9bb84eac6b27bb'
+- 9f2b1f6ecc7136d46dfee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552
++ 06d02a917dc1c81c55666266f47737cb6f11e95579c9ef757c9bb84eac6b27bb
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)

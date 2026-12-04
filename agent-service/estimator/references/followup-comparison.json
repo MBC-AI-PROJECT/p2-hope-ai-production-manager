@@ -1,0 +1,72 @@
+{
+  "v07": "0.7-candidate",
+  "v08": "0.8-candidate",
+  "requestSchemasEqual": {
+    "CreateEstimate": true,
+    "ReviseEstimate": true,
+    "EstimateItemInput": true,
+    "EstimateCreated": true,
+    "Success_EstimateCreated_": true
+  },
+  "pathsV07": 21,
+  "pathsV08": 24,
+  "previewKeys": [
+    "evidence",
+    "upstream_sha256",
+    "cases"
+  ],
+  "v08_sha256": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380",
+  "preview_sha256": "6023450b48f8ff1c84dfb61260e2fa045e70d3fad60367475fac706237a460cf",
+  "adopted": false,
+  "productionPlanExpected": {
+    "url": "https://drive.google.com/file/d/1qzwo8GiUL90QmITORmFrMyKIg5or2Ux7/view",
+    "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+    "topLevelKeys": [
+      "evidence",
+      "synthetic",
+      "save",
+      "review",
+      "detail",
+      "transition_request",
+      "errors"
+    ],
+    "usedForImplementation": false
+  },
+  "v08_url": "https://drive.google.com/file/d/1156971cAmQMu_ve0sFIT1vYU25HV3hgq/view",
+  "preview_url": "https://drive.google.com/file/d/1V1iz4hyagwLD63IIRpd7f3fIn4zEq4Vi/view",
+  "previewDispositions": [
+    {
+      "case_id": "P00-BASE",
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "case_id": "P01-NORMAL",
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "case_id": "P02-MISSING",
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "case_id": "P03-NO-EVIDENCE",
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "case_id": "P04-SCHEDULE",
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "case_id": "P05-BUDGET",
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "case_id": "P06-RISK",
+      "expected_disposition": "REVIEW_REQUIRED"
+    }
+  ],
+  "newPaths": [
+    "/api/v1/projects/{id}/production-plans",
+    "/api/v1/production-plans/{id}",
+    "/api/v1/production-plans/{id}/reviews"
+  ]
+}

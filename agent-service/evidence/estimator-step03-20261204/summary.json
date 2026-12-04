@@ -1,0 +1,170 @@
+{
+  "snapshot_kind": "Commit file allowlist copy; not a Git clone",
+  "events": [
+    {
+      "case": "A-product",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "product"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "scope": "product",
+      "verdict": "PASS",
+      "collected": 51,
+      "passed": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reference_integrity": "NOT_TESTED",
+      "demo_verdict": "PASS"
+    },
+    {
+      "case": "A-cli",
+      "args": [
+        "-m",
+        "estimator.demo",
+        "--output",
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\07_ESTIMATOR_AGENT\\local-estimator-private\\step03-raw-evidence\\A-cli.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "case": "C-missing-full",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "full"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "scope": "full",
+      "verdict": "FAIL",
+      "collected": 52,
+      "passed": 51,
+      "failures": 0,
+      "errors": 2,
+      "skipped": 0,
+      "reference_integrity": "FAIL",
+      "demo_verdict": "PASS"
+    },
+    {
+      "case": "C-missing-references",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "references"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "scope": "references",
+      "verdict": "FAIL",
+      "collected": 1,
+      "passed": 0,
+      "failures": 0,
+      "errors": 2,
+      "skipped": 0,
+      "reference_integrity": "FAIL",
+      "demo_verdict": "NOT_TESTED"
+    },
+    {
+      "case": "B-supply",
+      "args": [
+        "supply_estimator_references.py",
+        "--raw-dir",
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\07_ESTIMATOR_AGENT\\local-estimator-private\\raw"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "case": "B-full",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "full"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "scope": "full",
+      "verdict": "PASS",
+      "collected": 52,
+      "passed": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reference_integrity": "PASS",
+      "demo_verdict": "PASS"
+    },
+    {
+      "case": "B-references",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "references"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "scope": "references",
+      "verdict": "PASS",
+      "collected": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reference_integrity": "PASS",
+      "demo_verdict": "NOT_TESTED"
+    },
+    {
+      "case": "B-cli",
+      "args": [
+        "-m",
+        "estimator.demo",
+        "--output",
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\07_ESTIMATOR_AGENT\\local-estimator-private\\step03-raw-evidence\\B-cli.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "case": "C-corrupt-full",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "full"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "scope": "full",
+      "verdict": "FAIL",
+      "collected": 52,
+      "passed": 51,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "reference_integrity": "FAIL",
+      "demo_verdict": "PASS"
+    },
+    {
+      "case": "C-corrupt-references",
+      "args": [
+        "verify_estimator.py",
+        "--scope",
+        "references"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "scope": "references",
+      "verdict": "FAIL",
+      "collected": 1,
+      "passed": 0,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "reference_integrity": "FAIL",
+      "demo_verdict": "NOT_TESTED"
+    }
+  ]
+}

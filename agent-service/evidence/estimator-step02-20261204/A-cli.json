@@ -1,0 +1,1363 @@
+{
+  "mode": "MOCK / SYNTHETIC",
+  "model_execution": "NOT_TESTED",
+  "live_backend": "NOT_TESTED",
+  "verdict": "PASS",
+  "scenarios": [
+    {
+      "name": "INITIAL_ESTIMATE",
+      "mode": "MOCK / SYNTHETIC",
+      "result": {
+        "mode": "MOCK / SYNTHETIC",
+        "status": "MOCK_DRAFT_READY",
+        "can_submit_estimate": false,
+        "reason_code": null,
+        "reason": null,
+        "next_action": "합성 Mock 초안입니다. 실제 제출·승인·통합은 별도 사람 검토가 필요합니다.",
+        "request": {
+          "items": [
+            {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 1
+            },
+            {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 1
+            }
+          ],
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "evidence_ids": [
+            "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          ]
+        },
+        "response": {
+          "data": {
+            "document_version_id": "DOC-EST-EXAMPLE-1",
+            "project_id": "PRJ-003",
+            "target_type": "ESTIMATE",
+            "target_id": "EST-EXAMPLE",
+            "target_version": 1,
+            "content_hash": "886fcc03d0cdbb12136df2c36adda260ba0af5e946d45dada2f2e81d2094d830",
+            "status": "draft",
+            "materialization_status": "ready",
+            "pricing_date": "2026-12-02",
+            "currency": "KRW",
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "subtotal_krw": 1600000,
+            "fee_krw": 160000,
+            "taxable_krw": 1760000,
+            "tax_krw": 176000,
+            "total_krw": 1936000
+          },
+          "meta": {
+            "request_id": "req_example",
+            "schema_version": "1.1"
+          }
+        },
+        "error_envelope": null,
+        "missing_item_refs": [],
+        "clarification_questions": [],
+        "prompt_version": "estimator-v0.1",
+        "model_version": null,
+        "execution": [
+          "PLAN_REVIEW_MATCHED_SYNTHETIC",
+          "B14_MOCK_201"
+        ]
+      },
+      "call_counts": {
+        "B13": 1,
+        "B14": 1,
+        "B15": 0,
+        "B29": 0,
+        "APPROVAL": 0
+      },
+      "calls": [
+        {
+          "operation": "B13",
+          "method": "GET",
+          "path": "/api/v1/rates",
+          "query": {
+            "as_of": "2026-12-02"
+          },
+          "status": 200,
+          "response": {
+            "data": {
+              "items": [
+                {
+                  "rate_id": "RATE-P-01",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 800000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-02",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "프로듀서",
+                  "unit": "person/day",
+                  "unit_price_krw": 600000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-03",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "촬영감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 600000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-04",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "촬영 보조",
+                  "unit": "person/day",
+                  "unit_price_krw": 300000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-05",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "조명감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 500000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-06",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "조명 보조",
+                  "unit": "person/day",
+                  "unit_price_krw": 250000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-07",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "동시녹음",
+                  "unit": "person/day",
+                  "unit_price_krw": 400000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-08",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "편집자",
+                  "unit": "person/day",
+                  "unit_price_krw": 400000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-09",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "색보정 담당",
+                  "unit": "person/day",
+                  "unit_price_krw": 450000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-10",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "모션그래픽 담당",
+                  "unit": "person/day",
+                  "unit_price_krw": 500000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-01",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "카메라",
+                  "unit": "device/day",
+                  "unit_price_krw": 200000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-02",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "렌즈 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 100000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-03",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "삼각대",
+                  "unit": "device/day",
+                  "unit_price_krw": 30000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-04",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "짐벌",
+                  "unit": "device/day",
+                  "unit_price_krw": 80000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-05",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "드론",
+                  "unit": "device/day",
+                  "unit_price_krw": 150000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-06",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "조명 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 150000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-07",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "무선 마이크 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 50000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-08",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "오디오 레코더",
+                  "unit": "device/day",
+                  "unit_price_krw": 50000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-09",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "모니터",
+                  "unit": "device/day",
+                  "unit_price_krw": 40000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-10",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "그립 장비 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 100000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                }
+              ]
+            },
+            "meta": {
+              "schema_version": "1.1",
+              "request_id": "mock_B13"
+            }
+          },
+          "transport": "MOCK"
+        },
+        {
+          "operation": "B14",
+          "method": "POST",
+          "path": "/api/v1/projects/PRJ-003/estimates",
+          "request": {
+            "items": [
+              {
+                "rate_id": "RATE-P-03",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 1
+              },
+              {
+                "rate_id": "RATE-E-01",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 1
+              }
+            ],
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "evidence_ids": [
+              "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+            ]
+          },
+          "idempotency_key": "mock-demo-INITIAL_ESTIMATE",
+          "mock_auth_checked": true,
+          "transport": "MOCK",
+          "status": 201,
+          "response": {
+            "data": {
+              "document_version_id": "DOC-EST-EXAMPLE-1",
+              "project_id": "PRJ-003",
+              "target_type": "ESTIMATE",
+              "target_id": "EST-EXAMPLE",
+              "target_version": 1,
+              "content_hash": "886fcc03d0cdbb12136df2c36adda260ba0af5e946d45dada2f2e81d2094d830",
+              "status": "draft",
+              "materialization_status": "ready",
+              "pricing_date": "2026-12-02",
+              "currency": "KRW",
+              "fee_bps": 1000,
+              "tax_bps": 1000,
+              "subtotal_krw": 1600000,
+              "fee_krw": 160000,
+              "taxable_krw": 1760000,
+              "tax_krw": 176000,
+              "total_krw": 1936000
+            },
+            "meta": {
+              "request_id": "req_example",
+              "schema_version": "1.1"
+            }
+          }
+        }
+      ],
+      "created_count": 1,
+      "previous_estimate_unchanged": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "OFFICIAL_B15_REGRESSION",
+      "mode": "MOCK / SYNTHETIC",
+      "result": {
+        "mode": "MOCK / SYNTHETIC",
+        "status": "MOCK_DRAFT_READY",
+        "request": {
+          "items": [
+            {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 1
+            },
+            {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 1
+            }
+          ],
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "evidence_ids": [
+            "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          ],
+          "expected_target_version": 1,
+          "change_reason": "Synthetic example revision"
+        },
+        "response": {
+          "data": {
+            "document_version_id": "DOC-EST-EXAMPLE-2",
+            "project_id": "PRJ-003",
+            "target_type": "ESTIMATE",
+            "target_id": "EST-EXAMPLE",
+            "target_version": 2,
+            "content_hash": "7b218037ad0c4ef6e620f8fbb33204dd7d91e95ee1327cadac7420f5ba2be010",
+            "status": "draft",
+            "materialization_status": "ready",
+            "pricing_date": "2026-12-02",
+            "currency": "KRW",
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "subtotal_krw": 1600000,
+            "fee_krw": 160000,
+            "taxable_krw": 1760000,
+            "tax_krw": 176000,
+            "total_krw": 1936000
+          },
+          "meta": {
+            "request_id": "req_example",
+            "schema_version": "1.1"
+          }
+        },
+        "note": "계약 단위 회귀 전용. Workflow 검토 Gate 우회 권한이 아님.",
+        "can_submit_estimate": false
+      },
+      "call_counts": {
+        "B13": 0,
+        "B14": 0,
+        "B15": 1,
+        "B29": 0,
+        "APPROVAL": 0
+      },
+      "calls": [
+        {
+          "operation": "B15",
+          "method": "POST",
+          "path": "/api/v1/estimates/DOC-EST-EXAMPLE-1/versions",
+          "request": {
+            "items": [
+              {
+                "rate_id": "RATE-P-03",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 1
+              },
+              {
+                "rate_id": "RATE-E-01",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 1
+              }
+            ],
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "evidence_ids": [
+              "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+            ],
+            "expected_target_version": 1,
+            "change_reason": "Synthetic example revision"
+          },
+          "idempotency_key": "mock-contract-b15",
+          "mock_auth_checked": true,
+          "transport": "MOCK",
+          "status": 201,
+          "response": {
+            "data": {
+              "document_version_id": "DOC-EST-EXAMPLE-2",
+              "project_id": "PRJ-003",
+              "target_type": "ESTIMATE",
+              "target_id": "EST-EXAMPLE",
+              "target_version": 2,
+              "content_hash": "7b218037ad0c4ef6e620f8fbb33204dd7d91e95ee1327cadac7420f5ba2be010",
+              "status": "draft",
+              "materialization_status": "ready",
+              "pricing_date": "2026-12-02",
+              "currency": "KRW",
+              "fee_bps": 1000,
+              "tax_bps": 1000,
+              "subtotal_krw": 1600000,
+              "fee_krw": 160000,
+              "taxable_krw": 1760000,
+              "tax_krw": 176000,
+              "total_krw": 1936000
+            },
+            "meta": {
+              "request_id": "req_example",
+              "schema_version": "1.1"
+            }
+          }
+        }
+      ],
+      "created_count": 1,
+      "previous_estimate_unchanged": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "REVISED_ESTIMATE",
+      "mode": "MOCK / SYNTHETIC",
+      "result": {
+        "mode": "MOCK / SYNTHETIC",
+        "status": "MOCK_DRAFT_READY",
+        "can_submit_estimate": false,
+        "reason_code": null,
+        "reason": null,
+        "next_action": "합성 Mock 초안입니다. 실제 제출·승인·통합은 별도 사람 검토가 필요합니다.",
+        "request": {
+          "items": [
+            {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 2
+            }
+          ],
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "evidence_ids": [
+            "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          ],
+          "expected_target_version": 1,
+          "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed."
+        },
+        "response": {
+          "data": {
+            "document_version_id": "DOC-EST-MOCK-REVISED-2",
+            "project_id": "PRJ-003",
+            "target_type": "ESTIMATE",
+            "target_id": "EST-EXAMPLE",
+            "target_version": 2,
+            "content_hash": "f79d0835de7c6d64f21dd4300d014cfd2dbf428569b9280f5a463d437c8b3112",
+            "status": "draft",
+            "materialization_status": "ready",
+            "pricing_date": "2026-12-02",
+            "currency": "KRW",
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "subtotal_krw": 3200000,
+            "fee_krw": 320000,
+            "taxable_krw": 3520000,
+            "tax_krw": 352000,
+            "total_krw": 3872000
+          },
+          "meta": {
+            "request_id": "mock_revised",
+            "schema_version": "1.1"
+          }
+        },
+        "error_envelope": null,
+        "missing_item_refs": [],
+        "clarification_questions": [],
+        "prompt_version": "estimator-v0.1",
+        "model_version": null,
+        "execution": [
+          "PLAN_REVIEW_MATCHED_SYNTHETIC",
+          "B15_MOCK_201"
+        ]
+      },
+      "call_counts": {
+        "B13": 1,
+        "B14": 0,
+        "B15": 1,
+        "B29": 0,
+        "APPROVAL": 0
+      },
+      "calls": [
+        {
+          "operation": "B13",
+          "method": "GET",
+          "path": "/api/v1/rates",
+          "query": {
+            "as_of": "2026-12-02"
+          },
+          "status": 200,
+          "response": {
+            "data": {
+              "items": [
+                {
+                  "rate_id": "RATE-P-01",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 800000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-02",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "프로듀서",
+                  "unit": "person/day",
+                  "unit_price_krw": 600000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-03",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "촬영감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 600000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-04",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "촬영 보조",
+                  "unit": "person/day",
+                  "unit_price_krw": 300000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-05",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "조명감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 500000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-06",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "조명 보조",
+                  "unit": "person/day",
+                  "unit_price_krw": 250000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-07",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "동시녹음",
+                  "unit": "person/day",
+                  "unit_price_krw": 400000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-08",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "편집자",
+                  "unit": "person/day",
+                  "unit_price_krw": 400000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-09",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "색보정 담당",
+                  "unit": "person/day",
+                  "unit_price_krw": 450000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-10",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "모션그래픽 담당",
+                  "unit": "person/day",
+                  "unit_price_krw": 500000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-01",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "카메라",
+                  "unit": "device/day",
+                  "unit_price_krw": 200000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-02",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "렌즈 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 100000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-03",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "삼각대",
+                  "unit": "device/day",
+                  "unit_price_krw": 30000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-04",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "짐벌",
+                  "unit": "device/day",
+                  "unit_price_krw": 80000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-05",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "드론",
+                  "unit": "device/day",
+                  "unit_price_krw": 150000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-06",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "조명 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 150000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-07",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "무선 마이크 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 50000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-08",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "오디오 레코더",
+                  "unit": "device/day",
+                  "unit_price_krw": 50000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-09",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "모니터",
+                  "unit": "device/day",
+                  "unit_price_krw": 40000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-10",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "그립 장비 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 100000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                }
+              ]
+            },
+            "meta": {
+              "schema_version": "1.1",
+              "request_id": "mock_B13"
+            }
+          },
+          "transport": "MOCK"
+        },
+        {
+          "operation": "B15",
+          "method": "POST",
+          "path": "/api/v1/estimates/DOC-EST-EXAMPLE-1/versions",
+          "request": {
+            "items": [
+              {
+                "rate_id": "RATE-P-03",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 2
+              },
+              {
+                "rate_id": "RATE-E-01",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 2
+              }
+            ],
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "evidence_ids": [
+              "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+            ],
+            "expected_target_version": 1,
+            "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed."
+          },
+          "idempotency_key": "mock-demo-REVISED_ESTIMATE",
+          "mock_auth_checked": true,
+          "transport": "MOCK",
+          "status": 201,
+          "response": {
+            "data": {
+              "document_version_id": "DOC-EST-MOCK-REVISED-2",
+              "project_id": "PRJ-003",
+              "target_type": "ESTIMATE",
+              "target_id": "EST-EXAMPLE",
+              "target_version": 2,
+              "content_hash": "f79d0835de7c6d64f21dd4300d014cfd2dbf428569b9280f5a463d437c8b3112",
+              "status": "draft",
+              "materialization_status": "ready",
+              "pricing_date": "2026-12-02",
+              "currency": "KRW",
+              "fee_bps": 1000,
+              "tax_bps": 1000,
+              "subtotal_krw": 3200000,
+              "fee_krw": 320000,
+              "taxable_krw": 3520000,
+              "tax_krw": 352000,
+              "total_krw": 3872000
+            },
+            "meta": {
+              "request_id": "mock_revised",
+              "schema_version": "1.1"
+            }
+          }
+        }
+      ],
+      "created_count": 1,
+      "previous_estimate_unchanged": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "PLAN_REVIEW_REQUIRED",
+      "mode": "MOCK / SYNTHETIC",
+      "result": {
+        "mode": "MOCK / SYNTHETIC",
+        "status": "REVIEW_REQUIRED",
+        "can_submit_estimate": false,
+        "reason_code": "PRODUCTION_PLAN_REVIEW_REQUIRED",
+        "reason": "기존 제작계획 검토가 현재 계획·옵션·요구사항·이메일을 포함하지 않습니다. 촬영일 또는 인력·장비·납품 범위가 변경된 계획은 사람의 재검토가 필요합니다.",
+        "next_action": "Producer 계획을 갱신하고 사람의 재검토를 요청하세요.",
+        "request": null,
+        "response": null,
+        "error_envelope": null,
+        "missing_item_refs": [],
+        "clarification_questions": [],
+        "prompt_version": "estimator-v0.1",
+        "model_version": null,
+        "execution": [
+          "STOPPED:PRODUCTION_PLAN_REVIEW_REQUIRED"
+        ]
+      },
+      "call_counts": {
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B29": 0,
+        "APPROVAL": 0
+      },
+      "calls": [],
+      "created_count": 0,
+      "previous_estimate_unchanged": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "EQUIPMENT_CLARIFICATION",
+      "mode": "MOCK / SYNTHETIC",
+      "result": {
+        "mode": "MOCK / SYNTHETIC",
+        "status": "REVIEW_REQUIRED",
+        "can_submit_estimate": false,
+        "reason_code": "EQUIPMENT_REVIEW_REQUIRED",
+        "reason": "추가 촬영일의 장비 사용 조건과 대여 연장 여부를 확인해야 합니다.",
+        "next_action": "Producer 계획을 갱신하고 사람의 재검토를 요청하세요.",
+        "request": null,
+        "response": null,
+        "error_envelope": null,
+        "missing_item_refs": [
+          "A-CAMERA"
+        ],
+        "clarification_questions": [
+          "추가 촬영일에도 기존 장비를 사용할 예정인가요? 기존 대여 계약에 추가 촬영일이 포함되어 있나요, 아니면 별도의 대여 연장이 필요한가요?"
+        ],
+        "prompt_version": "estimator-v0.1",
+        "model_version": null,
+        "execution": [
+          "PLAN_REVIEW_MATCHED_SYNTHETIC",
+          "STOPPED:EQUIPMENT_REVIEW_REQUIRED"
+        ]
+      },
+      "call_counts": {
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B29": 0,
+        "APPROVAL": 0
+      },
+      "calls": [],
+      "created_count": 0,
+      "previous_estimate_unchanged": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "STALE_VERSION",
+      "mode": "MOCK / SYNTHETIC",
+      "result": {
+        "mode": "MOCK / SYNTHETIC",
+        "status": "REVIEW_REQUIRED",
+        "can_submit_estimate": false,
+        "reason_code": "STALE_VERSION",
+        "reason": "Mock Backend 오류로 중단했습니다. 자동 재시도나 대체 견적 생성은 하지 않습니다.",
+        "next_action": "사람이 최신 견적 버전을 확인해야 합니다. B16/B17 재조회는 향후 연동이며 이번에는 호출하지 않습니다.",
+        "request": {
+          "items": [
+            {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "quantity": 2,
+              "days": 2
+            }
+          ],
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "evidence_ids": [
+            "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          ],
+          "expected_target_version": 1,
+          "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed."
+        },
+        "response": null,
+        "error_envelope": {
+          "error": {
+            "code": "STALE_VERSION",
+            "message": "The current revision differs from the expected revision.",
+            "details": {}
+          },
+          "request_id": "req_example"
+        },
+        "missing_item_refs": [],
+        "clarification_questions": [],
+        "prompt_version": "estimator-v0.1",
+        "model_version": null,
+        "execution": [
+          "PLAN_REVIEW_MATCHED_SYNTHETIC",
+          "B15_MOCK_409",
+          "STOPPED:STALE_VERSION"
+        ]
+      },
+      "call_counts": {
+        "B13": 1,
+        "B14": 0,
+        "B15": 1,
+        "B29": 0,
+        "APPROVAL": 0
+      },
+      "calls": [
+        {
+          "operation": "B13",
+          "method": "GET",
+          "path": "/api/v1/rates",
+          "query": {
+            "as_of": "2026-12-02"
+          },
+          "status": 200,
+          "response": {
+            "data": {
+              "items": [
+                {
+                  "rate_id": "RATE-P-01",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 800000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-02",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "프로듀서",
+                  "unit": "person/day",
+                  "unit_price_krw": 600000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-03",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "촬영감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 600000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-04",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "촬영 보조",
+                  "unit": "person/day",
+                  "unit_price_krw": 300000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-05",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "조명감독",
+                  "unit": "person/day",
+                  "unit_price_krw": 500000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-06",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "조명 보조",
+                  "unit": "person/day",
+                  "unit_price_krw": 250000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-07",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "동시녹음",
+                  "unit": "person/day",
+                  "unit_price_krw": 400000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-08",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "편집자",
+                  "unit": "person/day",
+                  "unit_price_krw": 400000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-09",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "색보정 담당",
+                  "unit": "person/day",
+                  "unit_price_krw": 450000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-P-10",
+                  "rate_version": 1,
+                  "kind": "crew",
+                  "name": "모션그래픽 담당",
+                  "unit": "person/day",
+                  "unit_price_krw": 500000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-01",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "카메라",
+                  "unit": "device/day",
+                  "unit_price_krw": 200000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-02",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "렌즈 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 100000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-03",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "삼각대",
+                  "unit": "device/day",
+                  "unit_price_krw": 30000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-04",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "짐벌",
+                  "unit": "device/day",
+                  "unit_price_krw": 80000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-05",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "드론",
+                  "unit": "device/day",
+                  "unit_price_krw": 150000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-06",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "조명 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 150000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-07",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "무선 마이크 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 50000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-08",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "오디오 레코더",
+                  "unit": "device/day",
+                  "unit_price_krw": 50000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-09",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "모니터",
+                  "unit": "device/day",
+                  "unit_price_krw": 40000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                },
+                {
+                  "rate_id": "RATE-E-10",
+                  "rate_version": 1,
+                  "kind": "equipment",
+                  "name": "그립 장비 세트",
+                  "unit": "set/day",
+                  "unit_price_krw": 100000,
+                  "valid_from": "2026-12-01",
+                  "valid_until": "2026-12-31",
+                  "currency": "KRW",
+                  "synthetic": true
+                }
+              ]
+            },
+            "meta": {
+              "schema_version": "1.1",
+              "request_id": "mock_B13"
+            }
+          },
+          "transport": "MOCK"
+        },
+        {
+          "operation": "B15",
+          "method": "POST",
+          "path": "/api/v1/estimates/DOC-EST-EXAMPLE-1/versions",
+          "request": {
+            "items": [
+              {
+                "rate_id": "RATE-P-03",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 2
+              },
+              {
+                "rate_id": "RATE-E-01",
+                "rate_version": 1,
+                "quantity": 2,
+                "days": 2
+              }
+            ],
+            "fee_bps": 1000,
+            "tax_bps": 1000,
+            "evidence_ids": [
+              "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+            ],
+            "expected_target_version": 1,
+            "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed."
+          },
+          "idempotency_key": "mock-demo-STALE_VERSION",
+          "mock_auth_checked": true,
+          "transport": "MOCK",
+          "status": 409,
+          "response": {
+            "error": {
+              "code": "STALE_VERSION",
+              "message": "The current revision differs from the expected revision.",
+              "details": {}
+            },
+            "request_id": "req_example"
+          }
+        }
+      ],
+      "created_count": 0,
+      "previous_estimate_unchanged": true,
+      "verdict": "PASS"
+    }
+  ]
+}

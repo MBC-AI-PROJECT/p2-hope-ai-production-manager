@@ -1,0 +1,7 @@
+# Estimator manifests refer to exact bytes, including line endings.
+/.gitattributes -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/estimator-* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/P2_AI_Estimator_Agent_* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Historical reports retain their original EOF layout and provenance hashes.
+/P2_AI_Estimator_Agent_개발일지_김형석_20261204_v0.1.md whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+/P2_AI_Estimator_Agent_최종오프라인QA_김형석_20261203_v0.1.md whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

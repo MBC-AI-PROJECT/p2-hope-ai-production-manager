@@ -1,0 +1,191 @@
+{
+  "source_kind": "synthetic_raw_fixture",
+  "synthetic": true,
+  "plan_id": "MOCK-RAW-PLAN",
+  "plan_version": 2,
+  "plan": {
+    "result_version": "estimator-raw-fixture-0.1",
+    "project_id": "PRJ-003",
+    "project_revision": 1,
+    "snapshot_id": "MOCK-RAW-SNAPSHOT-2",
+    "options": [
+      {
+        "option_id": "A",
+        "title": "합성 공연 RAW",
+        "production_scope": "2일 촬영",
+        "post_production_scope": "없음",
+        "deliverable_spec": "RAW 파일",
+        "tradeoff": "후반 작업 제외를 명시한 독립 테스트",
+        "source_refs": [
+          "REF-SYNTH-REQUEST"
+        ],
+        "crew": [
+          {
+            "item_ref": "A-DOP",
+            "name": "촬영감독",
+            "phase": "production",
+            "quantity": 2,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 RAW 촬영 계약 테스트 항목",
+            "source_refs": [
+              "REF-SYNTH-REQUEST"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "as_of": "2026-12-02",
+              "unit": "person/day"
+            },
+            "availability": "unverified"
+          }
+        ],
+        "equipment": [
+          {
+            "item_ref": "A-CAMERA",
+            "name": "카메라",
+            "phase": "production",
+            "quantity": 2,
+            "days": 2,
+            "work_dates": [
+              "2026-12-06",
+              "2026-12-07"
+            ],
+            "required": true,
+            "reason": "합성 RAW 촬영 계약 테스트 항목",
+            "source_refs": [
+              "REF-SYNTH-REQUEST"
+            ],
+            "rate_ref": {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "as_of": "2026-12-02",
+              "unit": "device/day"
+            },
+            "availability": "unverified"
+          }
+        ],
+        "schedule": [
+          {
+            "phase_id": "A-SHOOT",
+            "phase": "production",
+            "task": "합성 공연 RAW 촬영",
+            "start_date": "2026-12-06",
+            "end_date": "2026-12-07",
+            "depends_on": [],
+            "state": "proposed",
+            "source_refs": [
+              "REF-SYNTH-REQUEST"
+            ]
+          }
+        ],
+        "post_production": [],
+        "cost_items": [
+          {
+            "cost_ref": "A-DOP-COST",
+            "kind": "crew",
+            "phase": "production",
+            "description": "촬영감독",
+            "item_refs": [
+              "A-DOP"
+            ],
+            "source_refs": [
+              "REF-SYNTH-REQUEST"
+            ],
+            "pricing_status": "rate_candidate"
+          },
+          {
+            "cost_ref": "A-CAMERA-COST",
+            "kind": "equipment",
+            "phase": "production",
+            "description": "카메라",
+            "item_refs": [
+              "A-CAMERA"
+            ],
+            "source_refs": [
+              "REF-SYNTH-REQUEST"
+            ],
+            "pricing_status": "rate_candidate"
+          }
+        ],
+        "risks": [],
+        "assumptions": [
+          "SYNTHETIC 계약 테스트 전용, 가용성 및 운영 승인 아님"
+        ],
+        "budget_fit": "unknown"
+      }
+    ],
+    "missing_information": [],
+    "clarification_questions": [],
+    "conflicts": [],
+    "decision": "GO",
+    "handoff": {
+      "status": "preview_only",
+      "can_submit_estimate": false
+    },
+    "evidence_ids": [
+      "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+    ]
+  },
+  "selected_option_id": "A",
+  "requirements": {
+    "shoot_days": 2,
+    "deliverable_spec": "RAW 파일",
+    "post_production": false
+  },
+  "email_snapshot": [
+    {
+      "email_id": "MOCK-EMAIL-2",
+      "body": "합성: 하루 추가 촬영 요청"
+    }
+  ],
+  "equipment_confirmations": {},
+  "pricing_date": "2026-12-02",
+  "fee_bps": 1000,
+  "tax_bps": 1000,
+  "evidence_ids": [
+    "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+  ],
+  "previous_estimate": {
+    "data": {
+      "document_version_id": "DOC-EST-EXAMPLE-1",
+      "project_id": "PRJ-003",
+      "target_type": "ESTIMATE",
+      "target_id": "EST-EXAMPLE",
+      "target_version": 1,
+      "content_hash": "886fcc03d0cdbb12136df2c36adda260ba0af5e946d45dada2f2e81d2094d830",
+      "status": "draft",
+      "materialization_status": "ready",
+      "pricing_date": "2026-12-02",
+      "currency": "KRW",
+      "fee_bps": 1000,
+      "tax_bps": 1000,
+      "subtotal_krw": 1600000,
+      "fee_krw": 160000,
+      "taxable_krw": 1760000,
+      "tax_krw": 176000,
+      "total_krw": 1936000
+    },
+    "meta": {
+      "request_id": "req_example",
+      "schema_version": "1.1"
+    }
+  },
+  "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed.",
+  "review": {
+    "review_id": "MOCK-HUMAN-REVIEW-UNKNOWN-RENTAL",
+    "synthetic": true,
+    "actor_kind": "human_fixture",
+    "reviewed_by": "SYNTHETIC-TEST-AUTHOR",
+    "decision": "accepted",
+    "project_id": "PRJ-003",
+    "plan_id": "MOCK-RAW-PLAN",
+    "plan_version": 2,
+    "option_id": "A",
+    "content_hash": "32a951d69a343a93a89ba85a79859fc2a40242760d5bbb40056c05c7cf4792b6"
+  }
+}

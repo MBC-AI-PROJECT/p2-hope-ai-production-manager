@@ -1,0 +1,44 @@
+﻿{
+    "changed_existing_untracked_files":  [
+                                             "agent-service/estimator/README.md",
+                                             "agent-service/estimator/demo.py",
+                                             "agent-service/estimator/mock_backend.py",
+                                             "agent-service/estimator/workflow.py",
+                                             "agent-service/verify_estimator.py",
+                                             "docs/P2_AI_Estimator_Agent_개발일지_김형석_20261203_v0.1.md",
+                                             "docs/P2_AI_Estimator_Agent_기술설계및개발_김형석_20261203_v0.1.md"
+                                         ],
+    "reference_bytes_unchanged":  true,
+    "secret_pattern_hits":  [
+
+                            ],
+    "non_reserved_email_metadata":  {
+                                        "agent-service/estimator/references/automation-plan.md":  {
+                                                                                                      "count":  1,
+                                                                                                      "domains":  [
+                                                                                                                      "gmail.com"
+                                                                                                                  ]
+                                                                                                  },
+                                        "agent-service/estimator/references/master-plan.md":  {
+                                                                                                  "count":  1,
+                                                                                                  "domains":  [
+                                                                                                                  "gmail.com"
+                                                                                                              ]
+                                                                                              }
+                                    },
+    "other_worktree_checks":  {
+                                  "p2-hope-ai-production-manager":  {
+                                                                        "head_unchanged":  true,
+                                                                        "status_unchanged":  true
+                                                                    },
+                                  "06_PRODUCER_AGENT":  {
+                                                            "head_unchanged":  true,
+                                                            "status_unchanged":  false
+                                                        },
+                                  "08_PM_ORCHESTRATOR":  {
+                                                             "head_unchanged":  true,
+                                                             "status_unchanged":  false
+                                                         }
+                              },
+    "scan_limit":  "Pattern scan plus manual source review; not proof of absence of every possible secret or personal datum."
+}

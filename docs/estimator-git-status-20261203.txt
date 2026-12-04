@@ -1,0 +1,14 @@
+git status --short
+?? agent-service/estimator/
+?? agent-service/evidence/
+?? agent-service/requirements-estimator.txt
+?? agent-service/tests/
+?? agent-service/verify_estimator.py
+?? docs/P2_AI_Estimator_Agent_개발일지_김형석_20261203_v0.1.md
+?? docs/P2_AI_Estimator_Agent_기술설계및개발_김형석_20261203_v0.1.md
+?? docs/estimator-changed-files-20261203.json
+?? docs/estimator-git-status-20261203.txt
+?? docs/estimator-implementation-plan-20261203.md
+
+git diff --stat
+(empty: all changes are untracked new files)

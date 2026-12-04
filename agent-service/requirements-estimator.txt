@@ -1,0 +1,2 @@
+# Existing environment version; no live SDK or HTTP dependency.
+jsonschema==4.25.1

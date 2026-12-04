@@ -1,0 +1,29 @@
+{
+  "kind": "SHARED DERIVATIVES",
+  "rule": "Windows user-home prefix only replaced with <USER_HOME>",
+  "source_evidence_unchanged": true,
+  "synthetic_checks_passed": 4,
+  "files": [
+    {
+      "shared_path": "agent-service/evidence/estimator-step02-20261204/C-missing-full/unittest.txt",
+      "private_original": "local-estimator-private/step03-originals/agent-service/evidence/estimator-step02-20261204/C-missing-full/unittest.txt",
+      "original_sha256": "8e468c921a7d2de244af34b0ffa3e3738aef2d236694f95c81c1134d47da1efa",
+      "shared_sha256": "58bb5e0ddc2cbf660b4b8e8a58ea50d6764bdeb9b36478dcced04e801df9a072",
+      "replacements": 4
+    },
+    {
+      "shared_path": "agent-service/evidence/estimator-step02-20261204/C-missing-references/unittest.txt",
+      "private_original": "local-estimator-private/step03-originals/agent-service/evidence/estimator-step02-20261204/C-missing-references/unittest.txt",
+      "original_sha256": "b9402c2c2a69370c5d1b5286c3d850122267224c1ce11952e2123bafac32cbd0",
+      "shared_sha256": "51bf5c6d915c6aa6f4540e1a1b3b20eca514b6acfb1624340aa57a8139bf370e",
+      "replacements": 4
+    },
+    {
+      "shared_path": "docs/P2_AI_Estimator_Agent_개발일지_김형석_20261204_v0.1.md",
+      "private_original": "local-estimator-private/step03-originals/docs/P2_AI_Estimator_Agent_개발일지_김형석_20261204_v0.1.md",
+      "original_sha256": "edc6d7535ddf961ec8144bedb15ee534f4e9b627ff6103f0888eef53aead4d8d",
+      "shared_sha256": "a4bf6933037ae6d174db528493c1b5982c55cf9554e0e4d6ebc36ac5335e412e",
+      "replacements": 1
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"verdict": "FAIL", "collected": 1, "passed": 0, "failures": 0, "errors": 2, "skipped": 0, "elapsed_seconds": 0.008001, "demo_verdict": "NOT_TESTED"}
+C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\07_ESTIMATOR_AGENT\local-estimator-private\case-step03\agent-service\evidence\estimator-20261204T123203439115+0900

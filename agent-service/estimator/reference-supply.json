@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "recipe": "UTF-8 strict decode; replace CRLF with LF; append exactly one LF; UTF-8 encode without BOM",
+  "verified_date_kst": "2026-12-04",
+  "files": [
+    {"file": "master-plan.md", "drive_id": "133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup", "url": "https://drive.google.com/file/d/133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup/view", "download_name": "P2_MASTER_PLAN_20261201_v0.3.md", "raw_sha256": "a2db527e1ce8062d92459378e3ca193f1f129c4414e0b1c98c2fb7a1696417ef", "raw_bytes": 111789},
+    {"file": "automation-plan.md", "drive_id": "12GpPJpiP6QEeyMLp1EBSkT0KYqqpG2Sw", "url": "https://drive.google.com/file/d/12GpPJpiP6QEeyMLp1EBSkT0KYqqpG2Sw/view", "download_name": "P2_AI_AGENT_AUTOMATION_PLAN_김형석_20261201_v0.1.md", "raw_sha256": "ff14631b2bd6906b5fba2f19d9ffe4ade1210d26a29448799335d663ee676f68", "raw_bytes": 39692}
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "date_kst": "2026-12-04",
+  "readiness": "READY_FOR_SELECTIVE_COMMIT",
+  "counts": {
+    "include": 159,
+    "untracked_excluded": 4,
+    "ignored": 319,
+    "untracked": 163
+  },
+  "head_before_commit": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "files": [
+    {
+      "path": "agent-service/.gitattributes",
+      "sha256": "e3a9e13771251b65101ac5d39c6c91195a0898320bada07185ffddb7f02558f9"
+    },
+    {
+      "path": "agent-service/.gitignore",
+      "sha256": "8723d6ee92d80fc6a076f132c80abf5e6f8c2cf1cce9d812d6e8429d0d1198bb"
+    },
+    {
+      "path": "agent-service/estimator/CHANGES.md",
+      "sha256": "ebab39f52a675c7f4a30dbbae169b433aad5dde498853f166b1cc9c18eed87e5"
+    },
+    {
+      "path": "agent-service/estimator/README.md",
+      "sha256": "c031f035b80a26de3b74f417a1f975c54b1cbef6c3d3f4478b63fa344d427fa4"
+    },
+    {
+      "path": "agent-service/estimator/__init__.py",
+      "sha256": "86d54adeb9cbef089c84613510b0dc550851fde74b5c556f1136e05537d4542a"
+    },
+    {
+      "path": "agent-service/estimator/contracts.py",
+      "sha256": "33f6aa2fe1f5f5e7dd7a3a88318300047dec91464f90ef3a33c75417be80081c"
+    },
+    {
+      "path": "agent-service/estimator/demo.py",
+      "sha256": "e4ca90dce82a06f32dda9407d7450c725fb4478e9f088bad4de890f68f679f13"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/covered.json",
+      "sha256": "37cacfd16e9431965f3e0f6e18681742189d797a6a24d8a818517ddd3fb50107"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/derived-responses.json",
+      "sha256": "6c305cb6116ca4587b40d4c33351ee88fddb364fb9bd945d1bf7f9723628c3ce"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/initial.json",
+      "sha256": "5f05fb77f8d6943c873412b3fa214dba75a26384e06aedde3a142b0e03be3269"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/revised.json",
+      "sha256": "8d50b58c46e748c00f25134219d65802c82fa55aed0ded6b1b0e6fd84edaebb5"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/unknown-equipment.json",
+      "sha256": "a3d0625a03ee996bec7f3d192379e8d91134b3ce88eb9c8f267e74f0863a3eed"
+    },
+    {
+      "path": "agent-service/estimator/mock_backend.py",
+      "sha256": "0903148e6ab4b0b29c50cad9966f2200933555c996265cfa774556db8c7223af"
+    },
+    {
+      "path": "agent-service/estimator/prompts/estimator_v0.1.md",
+      "sha256": "de91b8e2e1e41991e60d1b43906f223200e6925de6ecc4f1d86434daf396879c"
+    },
+    {
+      "path": "agent-service/estimator/reference-supply.json",
+      "sha256": "4cbb9b813343758667ffb8bf8475bf53b97ab940349af0b59d66afb7e573f3df"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-01.md",
+      "sha256": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-02.md",
+      "sha256": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-03.md",
+      "sha256": "2b40746634829be47bd66c2467742c7ce3a62f33cad9406d4d7a7d649d91b0fc"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-04.md",
+      "sha256": "c5db015fc992c874d9fe3b7a36d9e93ba9542898660e07032fbce5c16dd023ad"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-05.md",
+      "sha256": "a2c0f8e1e24df127767d3b465eb8b065bf481c77744119375e56e6d8b85b1cb2"
+    },
+    {
+      "path": "agent-service/estimator/references/estimate-source.json",
+      "sha256": "237f683efad5031dac0fb7d9f1f957743d75c5ae31fbf319f6c23f574845215a"
+    },
+    {
+      "path": "agent-service/estimator/references/estimate-write-source.txt",
+      "sha256": "85ed359facc057bad6215631a38aa3b5c2e4dc3ea8d20a1bad5b19157475f396"
+    },
+    {
+      "path": "agent-service/estimator/references/followup-comparison.json",
+      "sha256": "fbdfa581e0bd8a20762deb2aeba4e07b2e69dcc3d8675061dcf7e74e44039b67"
+    },
+    {
+      "path": "agent-service/estimator/references/kb-compatibility.md",
+      "sha256": "b12e723811d34732ff498d282794ab1ba59ed3fa69fd50a6a2db8bddd971375e"
+    },
+    {
+      "path": "agent-service/estimator/references/manifest.json",
+      "sha256": "1d9214ae68823c568f58ed779de24aef3a536c7346b281bfb733efc146367f9e"
+    },
+    {
+      "path": "agent-service/estimator/references/openapi-v0.7.json",
+      "sha256": "f4169f047a52e8bca108850a414b7ccbf0d161be8f527f11689d55d8c9a15878"
+    },
+    {
+      "path": "agent-service/estimator/references/policy-loader-source.txt",
+      "sha256": "ed6cc4dfa337bab107387d124d72bca51d2a86d82e8ffbddf130a2e481ad3e74"
+    },
+    {
+      "path": "agent-service/estimator/references/producer-context.md",
+      "sha256": "fd55e6d7f3a7fa153c271f78e0f9f0e2b5c79080853eddadf2092ff4929e3011"
+    },
+    {
+      "path": "agent-service/estimator/references/producer-source.json",
+      "sha256": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04"
+    },
+    {
+      "path": "agent-service/estimator/references/production-plan-proposal.md",
+      "sha256": "6be8d2467d7f5125cc76069f65af5bdafadef876afef3d7a57c8f9dfcd989c5f"
+    },
+    {
+      "path": "agent-service/estimator/references/rate-seed-source.txt",
+      "sha256": "2d9fd97ca7fb6d487399bc7f4b78bb909c647ea197f716626a2f0d580862b0a5"
+    },
+    {
+      "path": "agent-service/estimator/references/rates-source.csv",
+      "sha256": "3f1933098abd93e0049ba25d67794e673fdbdee2dbae989a60b07dadcc2414fc"
+    },
+    {
+      "path": "agent-service/estimator/schemas/context.json",
+      "sha256": "2c542c82fcfd82902baa6bd920ec79b29eae6a7adf18bdc19f1aa45634f71fe5"
+    },
+    {
+      "path": "agent-service/estimator/schemas/raw-plan.json",
+      "sha256": "a3d6fe42d63e6032676ec127448f9e87228139e5f0535ba55190869225b12736"
+    },
+    {
+      "path": "agent-service/estimator/schemas/result.json",
+      "sha256": "939804796c2f97d667850612059ae4f2ae3e098e5162c49b54966a1f11d0fc2d"
+    },
+    {
+      "path": "agent-service/estimator/workflow.py",
+      "sha256": "7947b093d76ce69827774c18f725d57522c1708eedd91c142f5f11e07c84d0ce"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T171936184071+0900/cli-demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T171936184071+0900/demo.json",
+      "sha256": "d3e7819dffef54bdab1652e5904307781df18d2705d75e97c89bcfe2f85fb801"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T171936184071+0900/report.json",
+      "sha256": "bfe8738b78a1e6d5ca3a8051916a42b14f132b9de1205cf57cf8c5e41d1d6b2a"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T171936184071+0900/unittest.txt",
+      "sha256": "b13b1e2d68001c2437a88525b4d3ca9421fe5f732477e291fe5fda195e8bb195"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T172124606209+0900/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T172124606209+0900/report.json",
+      "sha256": "77d8fdc8d93d9ff35e11f6422f145b943bca0a08068ea7643f785eea9e86bb0e"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T172124606209+0900/unittest.txt",
+      "sha256": "947e13942410aa650a7d57bfedd88a680b8d763910871e7b823d3eafb37216bb"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T173336964088+0900/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T173336964088+0900/report.json",
+      "sha256": "1697051f249dbd9917b1b94536eb5ce20b0827090fb13f94ce6a937688fc98da"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T173336964088+0900/unittest.txt",
+      "sha256": "4056edc2cb2f1bf60b7869e8e59e7852e4ed8c53324aaf24bd35b1ccbb552ff4"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T174119421018+0900/cli-demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T174119421018+0900/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T174119421018+0900/report.json",
+      "sha256": "f7d48cd6a8ed6c4ccfb48b3f02459d3a2720e2323a14b3a4a05063ba30e77cd2"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261203T174119421018+0900/unittest.txt",
+      "sha256": "22735792b922a1f169461b7869aa7159d5f9eff80fe305c3e5a88e2021849159"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T091632442397+0900/cli-demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T091632442397+0900/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T091632442397+0900/report.json",
+      "sha256": "bd184d521a678842d664e71f9aa57ca79b3714ee0099e0c2c78599ea06ef7c3c"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T091632442397+0900/unittest.txt",
+      "sha256": "8283a54b4126754f129e56879376740805e3d12cdc2077a46e565bde6aad8b35"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T094907161130+0900/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T094907161130+0900/report.json",
+      "sha256": "6a4e55499f3d200ea29bd3e98b6bf9a2e0852f8b0e327a366a6dc4491f07902c"
+    },
+    {
+      "path": "agent-service/evidence/estimator-20261204T094907161130+0900/unittest.txt",
+      "sha256": "cbb823d8936954e37222ac9a122ed1c99c8891b57c3741c85b95172549d2ed80"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/A-cli.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/A-cli.txt",
+      "sha256": "7f20f9edd788dd2d826b12575265d528c3378d17933b8675ea16af8339e7c6ee"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/A-product.txt",
+      "sha256": "ad999de4160594494c2bb9aaf6fb70ad2244709a2903dadd417c0d8ba55fa1f2"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/A-product/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/A-product/report.json",
+      "sha256": "d970b9127689a9caf04fc6cfe217794341e19465debcfe2800b90dfe1d5bed6c"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/A-product/unittest.txt",
+      "sha256": "03124904050cee6d4543bd65d62c3eaa6dc649faec4148b5db694cb16d27b593"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-cli.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-cli.txt",
+      "sha256": "7f20f9edd788dd2d826b12575265d528c3378d17933b8675ea16af8339e7c6ee"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-full.txt",
+      "sha256": "e9f3a1e3283dcbaef4393a7d9e845bc1543969af429a6fe44b6c52ee9914906e"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-full/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-full/report.json",
+      "sha256": "ee1a956be38380b7d89b3317f87c9c7abf8a7057a4086bc1b11449d1045e54d9"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-full/unittest.txt",
+      "sha256": "5f351fb7a8e3e7626c54e5fecabec8a17eea64b7e6d1c774a68f6e6c1beb08ef"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-references.txt",
+      "sha256": "171a80a92a5747f822cdd1a308217b6cd1491662b758252244453ed50bacdd7e"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-references/demo.json",
+      "sha256": "b29fb71c0932d33c06b5022dd24e50403d2e2000d7fd29602488a2c5e50e36af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-references/report.json",
+      "sha256": "31a22f4684ce9e685db850ce38aef654594de528a57dfa3dbffd6791e3e6f7ce"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-references/unittest.txt",
+      "sha256": "d85a793da2cacbcabad7327f55edd747aee00bd419d9ab8ef105852cf2021364"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/B-supply.txt",
+      "sha256": "777aef2dcfefcbd9b1c4327f10da4fa15b425ec6a1fd7c295f465d3a75309dec"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-full.txt",
+      "sha256": "d1bf507953e3b891dfbeff7f50cfe1ea33d5cbd3463e4cb2311fa05a0d666d4b"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-full/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-full/report.json",
+      "sha256": "cb38c5750b853b4f73bd41f376c00548eebe842b57c1a85cfce519c232c557b8"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-full/unittest.txt",
+      "sha256": "0c3b1d9c73775c1ebd75f1cb785b9b13fba5e412b2ee8e60d78487e37cd5c8cd"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-references.txt",
+      "sha256": "b609d40e52206eb6cb324c650803bbcbf72e597a7a51835953746d9aee6b9278"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-references/demo.json",
+      "sha256": "b29fb71c0932d33c06b5022dd24e50403d2e2000d7fd29602488a2c5e50e36af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-references/report.json",
+      "sha256": "5fb8b4f5310d7ac3d7eb00050879711fa6f970e408b9c642cee8892e1a623a6e"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-corrupt-references/unittest.txt",
+      "sha256": "acbb300954d0fef5d1dab35e907c57cd6cc0036aa17d46d27aa8024c057666e1"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-full.txt",
+      "sha256": "86f36b7344e28e10a9eb5b9da427d8ca34bbd01c36e37efecf765ed5c7d37640"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-full/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-full/report.json",
+      "sha256": "839ab37a756d7acd7c7dbe8a646dfe61bdc25e3a3b0053711c917d57951e7273"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-full/unittest.txt",
+      "sha256": "58bb5e0ddc2cbf660b4b8e8a58ea50d6764bdeb9b36478dcced04e801df9a072"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-references.txt",
+      "sha256": "8024419528f4d8ac6492f2fc0b0710c8ae0819332c885bddda905573c4cc7cef"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-references/demo.json",
+      "sha256": "b29fb71c0932d33c06b5022dd24e50403d2e2000d7fd29602488a2c5e50e36af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-references/report.json",
+      "sha256": "709a2354bc89420dc30ed23b5b120c169932b2dc327cd4cf9843c1079b7efa99"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/C-missing-references/unittest.txt",
+      "sha256": "51bf5c6d915c6aa6f4540e1a1b3b20eca514b6acfb1624340aa57a8139bf370e"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/snapshot-inputs.json",
+      "sha256": "6d0d9ee98397cff9593d2fae11771d462dc399ecabe1cd9663be1b6a9f805fa0"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step02-20261204/summary.json",
+      "sha256": "a682c61e27a292757eb283c0ecf308f4ba0e9cb60c1c68dc6fa8ab747f0d6328"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/A-cli.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/A-cli.txt",
+      "sha256": "7f20f9edd788dd2d826b12575265d528c3378d17933b8675ea16af8339e7c6ee"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/A-product.txt",
+      "sha256": "652efd744110856372296cde794406c45928ffc4b47db6eb565912677204d136"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/A-product/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/A-product/report.json",
+      "sha256": "631da54e39b6b92617d31ecbe1e7fdcc31956c4542a2019d76191f3bfbad8b1a"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/A-product/unittest.txt",
+      "sha256": "b82101b998e311d268e6b0f421cd3f3dfc8c61a96611135c7ba922139ab5ddaa"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-cli.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-cli.txt",
+      "sha256": "7f20f9edd788dd2d826b12575265d528c3378d17933b8675ea16af8339e7c6ee"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-full.txt",
+      "sha256": "a7c97286433ee878198da121310b8eccf66a0adf93322e7179186c680f02aea7"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-full/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-full/report.json",
+      "sha256": "ed6a5b62069a924480bbb2a410c10727da27c4e528196a7869637ab134b5e129"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-full/unittest.txt",
+      "sha256": "2c9cc303187569e433eb49fdbfb7666d42f16fca165defd4f5d0954f793976ed"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-references.txt",
+      "sha256": "a5b17f68936d62d34200122cfc004e63eace8c6a45aae246eabedc790ee1c80e"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-references/demo.json",
+      "sha256": "b29fb71c0932d33c06b5022dd24e50403d2e2000d7fd29602488a2c5e50e36af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-references/report.json",
+      "sha256": "accbb73547c9febfd445f37b7e35e057d7af435f962fdd64561d928d8c0df680"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-references/unittest.txt",
+      "sha256": "82595425e7f18ab631727f045030f17ab2cb433323a783e51522f97820894241"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/B-supply.txt",
+      "sha256": "777aef2dcfefcbd9b1c4327f10da4fa15b425ec6a1fd7c295f465d3a75309dec"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-full.txt",
+      "sha256": "4f8df84a016db8e873e792efbe0bcd689a0e30d91d9fadea886d835b6b443a1f"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-full/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-full/report.json",
+      "sha256": "58614ef5d29f5baaf4a0e32b87fef15dbc64f00070282ef4aa0b2b4f38950600"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-full/unittest.txt",
+      "sha256": "608ddb1c9a7247ce46b5f21890fef9227473bf3ab1a01c143d7595cbf06ac128"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-references.txt",
+      "sha256": "9aa4133335068cc3bd24e0b8f3b9e4019fdd4677ef2af6be5f1583b39d533fa3"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-references/demo.json",
+      "sha256": "b29fb71c0932d33c06b5022dd24e50403d2e2000d7fd29602488a2c5e50e36af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-references/report.json",
+      "sha256": "ca4263d034de073e0bde2d258fad87a11fa63cae1ceecb6faf3b339888bd6809"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-corrupt-references/unittest.txt",
+      "sha256": "23f852585ad00aaecb83eaf0b68c7ad695e8c3b68faab5c49578bdc103681fe8"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-full.txt",
+      "sha256": "3988e043c814cdd59e22b6e0af602096a60963f2ad23a1fb96566d68cca00d93"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-full/demo.json",
+      "sha256": "66bdf1f87db7168a05b2e12481f8e5addac7187f44c91c8b94931e3442a3a067"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-full/report.json",
+      "sha256": "220caf8647577eabb23a6729b8bc846d8b1f8db5cb38b468392942c5418a1e5f"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-full/unittest.txt",
+      "sha256": "2f2d60f5493277d059d3a846625774df91f542193faca374d823955f643379f9"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-references.txt",
+      "sha256": "1532c628664cfb4d69966a7dd2eb9f358c14aabb1d01763eb9835e837ac7ebd8"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-references/demo.json",
+      "sha256": "b29fb71c0932d33c06b5022dd24e50403d2e2000d7fd29602488a2c5e50e36af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-references/report.json",
+      "sha256": "e1a028731a6eeb13e6fe1c26e76c633b9d0be716731cc60c3aa2cf08e7cab013"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/C-missing-references/unittest.txt",
+      "sha256": "353f5f4b15a166d2ea9137e99400168c8ed8ec6a2e684ca5c7f0352dfacb269d"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/SHARED_EVIDENCE_MANIFEST.json",
+      "sha256": "734c21f59a0ecf6bd82e47f0747b0aba363f24f51905d47c062e98a2cd11db62"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/snapshot-inputs.json",
+      "sha256": "646739c9c9f5dc6ee2a31d00cd05f132033c88aa492625e6224dc8738cb9e8af"
+    },
+    {
+      "path": "agent-service/evidence/estimator-step03-20261204/summary.json",
+      "sha256": "2ebea989803408b2fa85791f59223cbe479293008efe0c74d414429b168f56db"
+    },
+    {
+      "path": "agent-service/requirements-estimator.txt",
+      "sha256": "58a12832e1de240d69575a29f4ed798234179548e6c7948769dc62020395bd89"
+    },
+    {
+      "path": "agent-service/share_estimator_evidence.py",
+      "sha256": "cd61ac780abda05af1840437ebbd9bb23627b880ef57112e657a2df37408bab0"
+    },
+    {
+      "path": "agent-service/supply_estimator_references.py",
+      "sha256": "6638b66dad091cd3a843ca94c097e0b08e1990bc334f69263b0f69d590a53bc1"
+    },
+    {
+      "path": "agent-service/tests/test_estimator.py",
+      "sha256": "e07139854f72bcaef3432cf092b3e4e1ec03a9f57939b23c1ae685e348f6d49c"
+    },
+    {
+      "path": "agent-service/tests/test_estimator_qa.py",
+      "sha256": "516d3698734333cc677ed4405fc8826edc303ef8e8532fe144dc782e060caca4"
+    },
+    {
+      "path": "agent-service/tests/test_estimator_supply.py",
+      "sha256": "36254a72d8c98ead824393a6a07aa89f2e8a0559875f1645fc2b4c021b374c9b"
+    },
+    {
+      "path": "agent-service/verify_estimator.py",
+      "sha256": "e39dd04cfd4793b0ec8fc30295a62182a8a29f9d6d79dee295af5e90331127b4"
+    },
+    {
+      "path": "docs/.gitattributes",
+      "sha256": "2df63ef5d5a25d5a9a3d81dec525ecae179e3d49155a1dca7abdf9010940e2b0"
+    },
+    {
+      "path": "docs/P2_AI_Estimator_Agent_Commit인계_김형석_20261204_v0.1.md",
+      "sha256": "2aed43be9beee18a4831f713f55b094fd6413728325391900b8a947f9d3a77f1"
+    },
+    {
+      "path": "docs/P2_AI_Estimator_Agent_Commit준비및문서인계_김형석_20261204_v0.1.md",
+      "sha256": "f325521004976a59c27923975ca8d714fab33e7a9a29a22b2afb34659f5eaecb"
+    },
+    {
+      "path": "docs/P2_AI_Estimator_Agent_개발일지_김형석_20261203_v0.1.md",
+      "sha256": "16bef51d4c1c404b9b45af6266c8bd10f30fbd9901d39c9a437ad31f70f66af1"
+    },
+    {
+      "path": "docs/P2_AI_Estimator_Agent_개발일지_김형석_20261204_v0.1.md",
+      "sha256": "a4bf6933037ae6d174db528493c1b5982c55cf9554e0e4d6ebc36ac5335e412e"
+    },
+    {
+      "path": "docs/P2_AI_Estimator_Agent_기술설계및개발_김형석_20261203_v0.1.md",
+      "sha256": "9a34f077a4308d31a3267c7be5aaf4978eea3f000443f75528caf9630a6aac97"
+    },
+    {
+      "path": "docs/P2_AI_Estimator_Agent_최종오프라인QA_김형석_20261203_v0.1.md",
+      "sha256": "bb478002abde09c0dce3e15c599ebac3c4ea16ff38056e5f9e4923ef98f737fb"
+    },
+    {
+      "path": "docs/estimator-changed-files-20261203.json",
+      "sha256": "e67abafbf2741803dcf296a86ff37e423cef2b10c819c1c20d8a7daef0a9feba"
+    },
+    {
+      "path": "docs/estimator-final-commit-files-20261204.csv",
+      "sha256": "aba6ab677f3b6729c152f3f82ce1f152315aa4b7c436e16d6ac74db96dac14e6"
+    },
+    {
+      "path": "docs/estimator-git-status-20261203.txt",
+      "sha256": "ed612376633f536b5eba1926683e9aec8899f39503d9e95c93985dfae92301d3"
+    },
+    {
+      "path": "docs/estimator-handover-manifest-20261204.json",
+      "sha256": "6ae559e0adb61f7625d9c57c3cf2f83cc6da65692d091807c8a9b0d1f53dd3cb"
+    },
+    {
+      "path": "docs/estimator-implementation-plan-20261203.md",
+      "sha256": "e6a1693f1456a76384a5dffba2288bb67a745341761c431abf811223c35d9216"
+    },
+    {
+      "path": "docs/estimator-precommit-files-20261203.csv",
+      "sha256": "bc9a9b10e8f19ed5a6aee32b2472dd0660b69aa4dda95d00d90a60e16455bcfe"
+    },
+    {
+      "path": "docs/estimator-precommit-git-status-20261203.txt",
+      "sha256": "aeea29df49e31e89919cdd12e03fdc42abbe0b7813ee49ce8cf75d20bcba2c61"
+    },
+    {
+      "path": "docs/estimator-precommit-safety-20261203.json",
+      "sha256": "9015e183d8d26cc7d714325918c351a00fd3d7adf7346a4922054dfb29d44374"
+    },
+    {
+      "path": "docs/estimator-reference-reproduction-20261204.md",
+      "sha256": "8a7ecd90705ec8c1a77e3b3d3eb866c735c3753e8fc1bb9e4b2654e182c2afc4"
+    },
+    {
+      "path": "docs/estimator-step02-commit-files-20261204.csv",
+      "sha256": "2e128db4d6608f099eb7e92af1c77dfc8d1ef8bde7fc5fcebda29c855114d2fd"
+    },
+    {
+      "path": "docs/estimator-step02-manifest-20261204.json",
+      "sha256": "bf2030255d4e1bb6d4902a403a8968d76c44af4cf478a87c2ba9cda7648e33aa"
+    },
+    {
+      "path": "docs/estimator-step03-commit-files-20261204.csv",
+      "sha256": "6ad40ee66a40add11843c5bea18b3b1053f3284c7597f19cda01231af834dad2"
+    },
+    {
+      "path": "docs/estimator-step03-precommit-review-20261204.md",
+      "sha256": "11df5044de30e7cf5cf7a241b2051867e8dd9c6ee87a7eb2739163e82ac07cb6"
+    },
+    {
+      "path": "docs/estimator-step03-sanitization-20261204.json",
+      "sha256": "10f71912de95544f1e1414c38e386c06d46523bc8076b95f5f85f622e5cfb60c"
+    },
+    {
+      "path": "local-estimator-private/.gitattributes",
+      "sha256": "447f1cff054409ae65aac0f1e97a74f9626701bc8b7c52024490e6c72d82e516"
+    },
+    {
+      "path": "local-estimator-private/.gitignore",
+      "sha256": "19577f457f9707714ca93851b5db769b294fd1528ff4ad50757b510c5ff055bd"
+    }
+  ],
+  "self_hash": "Omitted to avoid recursion",
+  "scan": {
+    "included_files": 159,
+    "user_home_paths": 0,
+    "non_synthetic_emails": 0,
+    "secret_patterns": 0
+  },
+  "residual_metadata": "Responsible authors, official source identifiers and educational workspace paths retained for provenance",
+  "original_reference_manifest_unchanged": true,
+  "original_reference_hashes_verified": 17,
+  "historical_hash_notice": "STEP02 manifests retain original pre-sanitization hashes; STEP03 sanitization manifest maps the three shared derivatives to preserved private originals",
+  "original_and_derivative_hashes": "docs/estimator-step03-sanitization-20261204.json",
+  "fresh_shared_evidence": "agent-service/evidence/estimator-step03-20261204/SHARED_EVIDENCE_MANIFEST.json",
+  "tests": {
+    "product": 51,
+    "full": 52,
+    "reference_entries": 17,
+    "cli": 6,
+    "missing_and_corrupt_reference_exit": 1
+  }
+}

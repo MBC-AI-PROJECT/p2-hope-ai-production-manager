@@ -1,0 +1,87 @@
+﻿Worktree: C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\07_ESTIMATOR_AGENT
+Branch: feature/ai-estimator-agent
+HEAD/Base: 290525d572d3b1d772cf35f416984629aa52fec4
+git status --short:
+?? agent-service/estimator/
+?? agent-service/evidence/
+?? agent-service/requirements-estimator.txt
+?? agent-service/tests/
+?? agent-service/verify_estimator.py
+?? docs/P2_AI_Estimator_Agent_개발일지_김형석_20261203_v0.1.md
+?? docs/P2_AI_Estimator_Agent_기술설계및개발_김형석_20261203_v0.1.md
+?? docs/P2_AI_Estimator_Agent_최종오프라인QA_김형석_20261203_v0.1.md
+?? docs/estimator-changed-files-20261203.json
+?? docs/estimator-git-status-20261203.txt
+?? docs/estimator-implementation-plan-20261203.md
+?? docs/estimator-precommit-baseline-20261203.json
+?? docs/estimator-precommit-files-20261203.csv
+?? docs/estimator-precommit-git-status-20261203.txt
+?? docs/estimator-precommit-safety-20261203.json
+git diff --stat: (empty if no following entries)
+git diff --cached --stat: (empty if no following entries)
+Full untracked list:
+agent-service/estimator/README.md
+agent-service/estimator/__init__.py
+agent-service/estimator/contracts.py
+agent-service/estimator/demo.py
+agent-service/estimator/fixtures/covered.json
+agent-service/estimator/fixtures/derived-responses.json
+agent-service/estimator/fixtures/initial.json
+agent-service/estimator/fixtures/revised.json
+agent-service/estimator/fixtures/unknown-equipment.json
+agent-service/estimator/mock_backend.py
+agent-service/estimator/prompts/estimator_v0.1.md
+agent-service/estimator/references/POL-01.md
+agent-service/estimator/references/POL-02.md
+agent-service/estimator/references/POL-03.md
+agent-service/estimator/references/POL-04.md
+agent-service/estimator/references/POL-05.md
+agent-service/estimator/references/automation-plan.md
+agent-service/estimator/references/estimate-source.json
+agent-service/estimator/references/estimate-write-source.txt
+agent-service/estimator/references/followup-comparison.json
+agent-service/estimator/references/kb-compatibility.md
+agent-service/estimator/references/manifest.json
+agent-service/estimator/references/master-plan.md
+agent-service/estimator/references/openapi-v0.7.json
+agent-service/estimator/references/policy-loader-source.txt
+agent-service/estimator/references/producer-context.md
+agent-service/estimator/references/producer-source.json
+agent-service/estimator/references/production-plan-proposal.md
+agent-service/estimator/references/rate-seed-source.txt
+agent-service/estimator/references/rates-source.csv
+agent-service/estimator/schemas/context.json
+agent-service/estimator/schemas/raw-plan.json
+agent-service/estimator/schemas/result.json
+agent-service/estimator/workflow.py
+agent-service/evidence/estimator-20261203T171936184071+0900/cli-demo.json
+agent-service/evidence/estimator-20261203T171936184071+0900/demo.json
+agent-service/evidence/estimator-20261203T171936184071+0900/report.json
+agent-service/evidence/estimator-20261203T171936184071+0900/unittest.txt
+agent-service/evidence/estimator-20261203T172124606209+0900/demo.json
+agent-service/evidence/estimator-20261203T172124606209+0900/report.json
+agent-service/evidence/estimator-20261203T172124606209+0900/unittest.txt
+agent-service/evidence/estimator-20261203T173336964088+0900/demo.json
+agent-service/evidence/estimator-20261203T173336964088+0900/report.json
+agent-service/evidence/estimator-20261203T173336964088+0900/unittest.txt
+agent-service/evidence/estimator-20261203T173953470060+0900/demo.json
+agent-service/evidence/estimator-20261203T173953470060+0900/report.json
+agent-service/evidence/estimator-20261203T173953470060+0900/unittest.txt
+agent-service/evidence/estimator-20261203T174119421018+0900/cli-demo.json
+agent-service/evidence/estimator-20261203T174119421018+0900/demo.json
+agent-service/evidence/estimator-20261203T174119421018+0900/report.json
+agent-service/evidence/estimator-20261203T174119421018+0900/unittest.txt
+agent-service/requirements-estimator.txt
+agent-service/tests/test_estimator.py
+agent-service/tests/test_estimator_qa.py
+agent-service/verify_estimator.py
+docs/P2_AI_Estimator_Agent_개발일지_김형석_20261203_v0.1.md
+docs/P2_AI_Estimator_Agent_기술설계및개발_김형석_20261203_v0.1.md
+docs/P2_AI_Estimator_Agent_최종오프라인QA_김형석_20261203_v0.1.md
+docs/estimator-changed-files-20261203.json
+docs/estimator-git-status-20261203.txt
+docs/estimator-implementation-plan-20261203.md
+docs/estimator-precommit-baseline-20261203.json
+docs/estimator-precommit-files-20261203.csv
+docs/estimator-precommit-git-status-20261203.txt
+docs/estimator-precommit-safety-20261203.json
