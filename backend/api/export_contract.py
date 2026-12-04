@@ -18,6 +18,12 @@ class DraftIdentity(TypedDict):
     target_version: Literal[1]
 
 
+class BalanceFields(TypedDict):
+    confirmed_deposit_krw: int
+    confirmed_paid_krw: int
+    remaining_balance_krw: int
+
+
 class DocumentCommon(TypedDict):
     project_id: str
     target_version: int
@@ -299,11 +305,12 @@ def email_workflow_examples():
 
     revise = ReviseEmailDraft(expected_target_version=1, recipients=["client@example.invalid"],
                              subject="Synthetic revision", body="Updated synthetic draft.")
-    identity = dict(project_id="PRJ-001", target_type="EMAIL", target_id="DRAFT-EXAMPLE", target_version=2)
+    target_id = "DRAFT-EXAMPLE"
+    identity = dict(project_id="PRJ-001", target_type="EMAIL", target_id=target_id, target_version=2)
     payload = revise.model_dump(mode="json", exclude={"expected_target_version"})
     digest = content_hash(dict(identity, payload=dict(payload, project_id=identity["project_id"])))
     version = EmailVersionCreated(document_version_id="DOC-EMAIL-EXAMPLE-2", target_type="EMAIL",
-                                  target_id=identity["target_id"], target_version=2,
+                                  target_id=target_id, target_version=2,
                                   content_hash=digest, status="draft")
     simulate = SimulateEmailSend(approval_id="APR-EMAIL-EXAMPLE-2", expected_target_version=2,
                                  content_hash=digest)
@@ -436,10 +443,11 @@ def fulfillment_examples():
     recorded = f.RecordPayment(reference="SYNTH-DEPOSIT-1", kind="deposit", amount_krw=500000,
                                currency="KRW", paid_at=at, evidence_id="SRC-DEPOSIT-EXAMPLE")
     check_payment = f.ConfirmPayment(expected_revision=1, decision="confirmed", comment="Synthetic receipt verified")
-    paid = dict(confirmed_deposit_krw=500000, confirmed_paid_krw=500000, remaining_balance_krw=1436000)
-    payment = f.PaymentConfirmed(**recorded.model_dump(), **paid, payment_id="PAY-EXAMPLE",
+    paid: BalanceFields = {"confirmed_deposit_krw": 500000, "confirmed_paid_krw": 500000,
+                           "remaining_balance_krw": 1436000}
+    payment = f.PaymentConfirmed.model_validate(dict(**recorded.model_dump(), **paid, payment_id="PAY-EXAMPLE",
         contract_id="CONTRACT-EXAMPLE", confirmation_status="confirmed", confirmed_by="OPERATOR-EXAMPLE",
-        confirmed_at=at, revision=2)
+        confirmed_at=at, revision=2))
     summary = f.ContractDetail(**paid, contract_id="CONTRACT-EXAMPLE", project_id="PRJ-003",
         estimate_document_id="DOC-EST-EXAMPLE", status="active", currency="KRW", total_krw=1936000,
         deposit_due_krw=500000, payment_terms=terms, delivery=None)
@@ -495,23 +503,26 @@ def invoice_examples():
     from backend.api import invoice_schemas as invoices, invoice_service
 
     at = datetime(2026, 12, 4, 4, tzinfo=UTC)
-    contract = dict(id="CONTRACT-EXAMPLE", currency="KRW", total_krw=1936000)
-    deposit = dict(payment_id="PAY-DEPOSIT-EXAMPLE", amount_krw=500000, currency="KRW", kind="deposit",
+    contract_id = "CONTRACT-EXAMPLE"
+    deposit_id = "PAY-DEPOSIT-EXAMPLE"
+    contract = dict(id=contract_id, currency="KRW", total_krw=1936000)
+    deposit = dict(payment_id=deposit_id, amount_krw=500000, currency="KRW", kind="deposit",
         reference="SYNTH-DEPOSIT", evidence_id="SRC-DEPOSIT", revision=2, confirmed_by="OPERATOR-EXAMPLE",
         confirmed_at=at.isoformat())
     extra = dict(deposit, payment_id="PAY-PARTIAL-EXAMPLE", amount_krw=100000,
                  kind="balance", reference="SYNTH-PARTIAL", evidence_id="SRC-PARTIAL")
-    create = invoices.CreateInvoice(contract_id=contract["id"], kind="final")
+    create = invoices.CreateInvoice(contract_id=contract_id, kind="final")
     revise = invoices.ReviseInvoice(expected_target_version=1, reason="A new partial payment was confirmed")
-    allocation = invoices.AllocatePayment(payment_id=deposit["payment_id"], amount_krw=500000)
+    allocation = invoices.AllocatePayment(payment_id=deposit_id, amount_krw=500000)
     meta = read.Meta(request_id="req_example")
     examples = {}
     for op, path, body, version, snapshot in (
         ("B30", "/invoices", create, 1, [deposit]),
         ("B33", "/invoices/DOC-INVOICE-1/versions", revise, 2, [deposit, extra]),
     ):
-        identity = dict(project_id="PRJ-003", target_type="INVOICE", target_id="INVOICE-EXAMPLE",
-                        target_version=version)
+        identity: invoice_service.InvoiceIdentity = {
+            "project_id": "PRJ-003", "target_type": "INVOICE", "target_id": "INVOICE-EXAMPLE",
+            "target_version": version}
         fields = invoice_service.invoice_payload(contract, snapshot)
         data = invoices.InvoiceCreated(document_version_id=f"DOC-INVOICE-{version}", status="draft",
             materialization_status="ready", created_at=at, content_hash=invoice_service.invoice_hash(identity, fields),

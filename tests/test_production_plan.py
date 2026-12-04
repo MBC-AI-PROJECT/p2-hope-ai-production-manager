@@ -7,6 +7,7 @@ import secrets
 import json
 from pathlib import Path
 from threading import Barrier
+from typing import TypedDict
 
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
@@ -18,7 +19,7 @@ from backend.api import estimate_write
 from backend.db import models as m, plan_tables as t
 from backend.main import create_app
 from test_be03_write_api import credentials, database, headers
-from test_be05_estimate_api import B14, BODY, POL, b15, expect, revise
+from test_be05_estimate_api import B14, BODY, POL, EstimateItemBody, b15, expect, revise
 
 PID = "PRJ-003"
 BASE = "/api/v1"
@@ -29,16 +30,50 @@ REQUIREMENTS = {"video_type": "Synthetic video", "budget_krw": 2000000,
                 "location_label": "Synthetic studio", "deliverable_spec": "Synthetic clip", "missing_fields": []}
 
 
-def plan_body():
-    alternatives = [dict(option_id=name, items=deepcopy(BODY["items"]), producer_fee="not_required",
-                         contingency="not_required") for name in ("A", "B")]
+class PlanOptionBody(TypedDict):
+    option_id: str
+    items: list[EstimateItemBody]
+    producer_fee: str
+    contingency: str
+
+
+class PlanReferenceBody(TypedDict):
+    ref_id: str
+    claim_path: str
+    kind: str
+    target_id: str
+
+
+class PlanProducerBody(TypedDict):
+    schema_version: str
+    decision: str
+    can_submit_estimate: bool
+    blockers: list[str]
+    source_refs: list[str]
+    options: list[PlanOptionBody]
+
+
+class PlanBody(TypedDict):
+    expected_project_revision: int
+    expected_plan_version: int
+    snapshot_id: str
+    source_email_ids: list[str]
+    source_refs: list[PlanReferenceBody]
+    producer_result: PlanProducerBody
+
+
+def plan_body() -> PlanBody:
+    alternatives: list[PlanOptionBody] = [
+        {"option_id": name, "items": deepcopy(BODY["items"]), "producer_fee": "not_required",
+         "contingency": "not_required"} for name in ("A", "B")]
     alternatives[1]["items"][0]["quantity"] = 1
-    refs = [dict(ref_id=f"REF-{i}-{j}", claim_path=f"/options/{i}/items/{j}", kind="project", target_id=PID)
-            for i in range(2) for j in range(2)]
-    return dict(expected_project_revision=1, expected_plan_version=0, snapshot_id="SYNTH-SNAPSHOT-1",
-                source_email_ids=[], source_refs=refs, producer_result=dict(
-                    schema_version="p0-synthetic-candidate", decision="GO", can_submit_estimate=False,
-                    blockers=[], source_refs=[ref["ref_id"] for ref in refs], options=alternatives))
+    refs: list[PlanReferenceBody] = [
+        {"ref_id": f"REF-{i}-{j}", "claim_path": f"/options/{i}/items/{j}", "kind": "project", "target_id": PID}
+        for i in range(2) for j in range(2)]
+    return {"expected_project_revision": 1, "expected_plan_version": 0, "snapshot_id": "SYNTH-SNAPSHOT-1",
+            "source_email_ids": [], "source_refs": refs, "producer_result": {
+                "schema_version": "p0-synthetic-candidate", "decision": "GO", "can_submit_estimate": False,
+                "blockers": [], "source_refs": [ref["ref_id"] for ref in refs], "options": alternatives}}
 
 
 def setup_plan_project(engine, credentials, monkeypatch):
@@ -83,10 +118,12 @@ def enter_estimating(client, auth, saved, review):
 
 
 def test_candidate_contract_and_invalid_inputs(credentials):
-    from backend.api.plan_schemas import SavePlan
+    from backend.api.plan_schemas import ProducerResult, SavePlan
     from pydantic import ValidationError
 
-    assert SavePlan.model_validate(plan_body()).producer_result.can_submit_estimate is False
+    result = SavePlan.model_validate(plan_body()).producer_result
+    assert isinstance(result, ProducerResult)
+    assert result.can_submit_estimate is False
     for key, value in (("expected_project_revision", True), ("expected_plan_version", "0"), ("actor", "APPROVER")):
         with pytest.raises(ValidationError):
             SavePlan.model_validate(dict(plan_body(), **{key: value}))
@@ -118,8 +155,8 @@ def test_postgres_plan_review_transition_and_estimate(plan_db, credentials):
     with engine.begin() as db:
         db.execute(m.project.update().where(m.project.c.id == PID).values(status="planning"))
     payload = plan_body()
-    payload["source_refs"][0].update(kind="email", target_id="EML-003")
-    payload["source_refs"][1].update(kind="rag", target_id=POL)
+    payload["source_refs"][0].update({"kind": "email", "target_id": "EML-003"})
+    payload["source_refs"][1].update({"kind": "rag", "target_id": POL})
     payload["source_email_ids"] = ["EML-003"]
     auth = headers(credentials, "AGENT", key="plan-once")
     saved = expect(client.post(PLANS, json=payload, headers=auth), 201)
@@ -189,7 +226,7 @@ def test_postgres_refs_and_save_race(plan_db, credentials):
     _, client = plan_db
     for kind, value in (("project", "PRJ-002"), ("email", "UNKNOWN"), ("rag", "UNKNOWN")):
         invalid = plan_body()
-        invalid["source_refs"][0].update(kind=kind, target_id=value)
+        invalid["source_refs"][0].update({"kind": kind, "target_id": value})
         expect(client.post(PLANS, json=invalid, headers=headers(credentials)), 422, "VALIDATION_FAILED")
     gate = Barrier(2)
     def submit(_):

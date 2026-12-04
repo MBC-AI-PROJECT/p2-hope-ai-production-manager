@@ -1,5 +1,6 @@
 """Final invoice snapshots, allocation and settlement gates for the demo ledger."""
 from datetime import UTC
+from typing import Literal, TypedDict
 from uuid import uuid4
 
 from sqlalchemy import func, or_, select
@@ -18,8 +19,23 @@ IDENTITY = m.final_invoice_identity
 SETTLEMENT_EDGES = (("delivered", "invoicing"), ("invoicing", "awaiting_payment"),
                     ("awaiting_payment", "closed"))
 SNAPSHOT_ACTIONS = ("invoice.create", "invoice.revise")
-INVOICE_FIELDS = ("contract_id", "kind", "currency", "contract_total_krw",
-                  "credited_paid_snapshot_krw", "amount_due_krw", "payment_snapshot_hash")
+
+
+class InvoicePayload(TypedDict):
+    contract_id: str
+    kind: Literal["final"]
+    currency: Literal["KRW"]
+    contract_total_krw: int
+    credited_paid_snapshot_krw: int
+    amount_due_krw: int
+    payment_snapshot_hash: str
+
+
+class InvoiceIdentity(TypedDict):
+    project_id: str
+    target_type: Literal["INVOICE"]
+    target_id: str
+    target_version: int
 
 
 def billing_conditions(db, contract):
@@ -57,12 +73,12 @@ def payment_snapshot(db, contract_id, ids=None):
             for row in db.execute(query.order_by(P.c.id)).mappings()]
 
 
-def invoice_payload(contract, snapshot):
+def invoice_payload(contract, snapshot) -> InvoicePayload:
     paid = sum(row["amount_krw"] for row in snapshot)
-    return dict(contract_id=contract["id"], kind="final", currency=contract["currency"],
-        contract_total_krw=contract["total_krw"], credited_paid_snapshot_krw=paid,
-        amount_due_krw=contract["total_krw"] - paid,
-        payment_snapshot_hash=content_hash(dict(contract_id=contract["id"], payments=snapshot)))
+    return {"contract_id": contract["id"], "kind": "final", "currency": contract["currency"],
+            "contract_total_krw": contract["total_krw"], "credited_paid_snapshot_krw": paid,
+            "amount_due_krw": contract["total_krw"] - paid,
+            "payment_snapshot_hash": content_hash(dict(contract_id=contract["id"], payments=snapshot))}
 
 
 def invoice_hash(document, payload):
@@ -72,8 +88,8 @@ def invoice_hash(document, payload):
 
 def write_invoice(db, actor, trace, contract, snapshot, target_id, version, previous=None, reason=None):
     key = "DOC-" + uuid4().hex
-    identity = dict(project_id=contract["project_id"], target_type="INVOICE",
-                    target_id=target_id, target_version=version)
+    identity: InvoiceIdentity = {"project_id": contract["project_id"], "target_type": "INVOICE",
+                                 "target_id": target_id, "target_version": version}
     fields = invoice_payload(contract, snapshot)
     digest = invoice_hash(identity, fields)
     created = db.scalar(D.insert().values(id=key, status="draft", materialization_status="assembling",
@@ -147,7 +163,7 @@ def invoice_snapshot_issue(db, document, row, contract, *, current):
     if snapshot != stored:
         return "invoice_payment_snapshot_mismatch"
     expected = invoice_payload(contract, stored)
-    if expected["amount_due_krw"] < 0 or any(row[field] != expected[field] for field in INVOICE_FIELDS):
+    if expected["amount_due_krw"] < 0 or any(row[field] != value for field, value in expected.items()):
         return "invoice_amount_or_snapshot_hash_mismatch"
     if invoice_hash(document, expected) != document["content_hash"] or logs[0].get("content_hash") != document["content_hash"]:
         return "invoice_content_hash_mismatch"

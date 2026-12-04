@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from threading import Barrier
+from typing import TypedDict
 
 import pytest
 from fastapi.testclient import TestClient
@@ -21,8 +22,22 @@ from test_be03_write_api import credentials, database, headers
 POL = load_policies()["POL-01"].chunk_id
 MISC = load_policies()["POL-03"].chunk_id
 
+class EstimateItemBody(TypedDict):
+    rate_id: str
+    rate_version: int
+    quantity: int
+    days: int
+
+
+class EstimateBody(TypedDict):
+    items: list[EstimateItemBody]
+    fee_bps: int
+    tax_bps: int
+    evidence_ids: list[str]
+
+
 B14 = "/api/v1/projects/PRJ-003/estimates"
-BODY = {"items": [
+BODY: EstimateBody = {"items": [
     {"rate_id": "RATE-P-03", "rate_version": 1, "quantity": 2, "days": 1},
     {"rate_id": "RATE-E-01", "rate_version": 1, "quantity": 2, "days": 1}],
     "fee_bps": 1000, "tax_bps": 1000, "evidence_ids": [POL]}

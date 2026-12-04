@@ -63,8 +63,9 @@ def references(db, project_id, requirements, mailbox, refs):
         found = {}
     output = []
     for ref in sorted(refs, key=lambda r: (r.claim_path, r.ref_id)):
-        fields = dict(**ref.model_dump(), email_id=None, chunk_id=None, source_id=None,
-                      chunk_text_hash=None)
+        fields: dict[str, str | None] = dict(
+            ref_id=ref.ref_id, claim_path=ref.claim_path, kind=ref.kind, target_id=ref.target_id,
+            email_id=None, chunk_id=None, source_id=None, chunk_text_hash=None)
         if ref.kind == "project":
             if ref.target_id != project_id:
                 raise invalid("invalid_plan_project_reference")
