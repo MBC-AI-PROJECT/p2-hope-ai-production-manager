@@ -40,7 +40,7 @@ def run_write(request, actor, key, body_hash, status, operation, payload, projec
         with state.engine.begin() as db:
             db.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL READ COMMITTED, READ WRITE")
             try:
-                verify_target(db, state.config.database)
+                verify_target(db, state.config.database, hosted=bool(state.config.database_url))
             except RuntimeError:
                 raise ApiError(503) from None
             principal = m.principal

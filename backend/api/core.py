@@ -64,14 +64,16 @@ class Config:
     database: str | None
     read_token: str | None = field(repr=False)
 
+    database_url: str | None = field(default=None, repr=False)
+
     @classmethod
     def from_environment(cls):
         return cls(os.getenv("APP_MODE", "demo"), os.getenv("P2_API_DATABASE"),
-                   os.getenv("P2_DEMO_READ_TOKEN"))
+                   os.getenv("P2_DEMO_READ_TOKEN"), os.getenv("DATABASE_URL") or None)
 
     @property
     def valid(self):
-        return self.mode == "demo" and self.database in (DEV, TEST)
+        return self.mode == "demo" and (bool(self.database_url) or self.database in (DEV, TEST))
 
 
 def authorize(config, credentials):
@@ -96,7 +98,7 @@ def read_transaction(state):
         with state.engine.connect() as current, current.begin():
             current.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             try:
-                verify_target(current, state.config.database)
+                verify_target(current, state.config.database, hosted=bool(state.config.database_url))
             except RuntimeError:
                 raise ApiError(503) from None
             yield current
