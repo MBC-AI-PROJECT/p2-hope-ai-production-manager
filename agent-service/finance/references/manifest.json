@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07",
+  "contract_status": "candidate",
+  "backend_reference_commit": "b4fa5561f9816471defd9bb931d4b9ff0586d211",
+  "historical_register": "https://drive.google.com/file/d/1l0rs8dft5tgSUKk4IgVzF0ABbYvXKU9z/view",
+  "files": [
+    {
+      "name": "P2_BE_OpenAPI_20261204_v0.14-candidate.json",
+      "bytes": 332786,
+      "sha256": "b36d4c26c9ceb114c58d84c567874668a314f32b9e02144cebce0ff3b6f30710",
+      "mime": "application/json",
+      "parent": "1AK3MpPwfRCxVeTDyYA8SXRj6PEN_HTHz",
+      "url": "https://drive.google.com/file/d/1kxwhH6qyS6G8qZUvpTXzc--CsNLQe1Zx/view",
+      "historical_hash_match": true,
+      "observed_evidence": "EXPECTED_OR_OPENAPI_NOT_LIVE_EXECUTION"
+    },
+    {
+      "name": "P2_BE_OpenAPI_20261204_v0.13-candidate.json",
+      "bytes": 298705,
+      "sha256": "2db4eac67e0f6f72320b038ee2802e4896099a7df26d3fa883246bab94fe6573",
+      "mime": "application/json",
+      "parent": "1AK3MpPwfRCxVeTDyYA8SXRj6PEN_HTHz",
+      "url": "https://drive.google.com/file/d/151I5AbbBcBlvEG2GDxSrRCV6uJymmNQf/view",
+      "historical_hash_match": true,
+      "observed_evidence": "EXPECTED_OR_OPENAPI_NOT_LIVE_EXECUTION"
+    },
+    {
+      "name": "P2_BE_Fulfillment_EXPECTED_20261204_v0.1.json",
+      "bytes": 7295,
+      "sha256": "d1a788f8f29ebc368d81692bb57d366932fc6999d183599ba536dff760b1e5f8",
+      "mime": "application/json",
+      "parent": "1AK3MpPwfRCxVeTDyYA8SXRj6PEN_HTHz",
+      "url": "https://drive.google.com/file/d/1zoPN5D490sdzgTYEUqfOyYAd1npgcoGD/view",
+      "historical_hash_match": true,
+      "observed_evidence": "EXPECTED_OR_OPENAPI_NOT_LIVE_EXECUTION"
+    },
+    {
+      "name": "P2_BE_Invoice_EXPECTED_20261204_v0.1.json",
+      "bytes": 6066,
+      "sha256": "cd21a1c286a685ce3a70da3d0e90039c7dfdf090c3395c21ffc9ad73cd6a80fe",
+      "mime": "application/json",
+      "parent": "1AK3MpPwfRCxVeTDyYA8SXRj6PEN_HTHz",
+      "url": "https://drive.google.com/file/d/1F7XwU_-2pen7bIXRaSzDsykv8Oh-6o3F/view",
+      "historical_hash_match": true,
+      "observed_evidence": "EXPECTED_OR_OPENAPI_NOT_LIVE_EXECUTION"
+    },
+    {
+      "name": "P2_BE_AgentRun_EXPECTED_20261204_v0.1.json",
+      "bytes": 7986,
+      "sha256": "72709bc0783ea9dd955a03839df0d35eaadac62ec6006808a971c2cb54b72e75",
+      "mime": "application/json",
+      "parent": "1AK3MpPwfRCxVeTDyYA8SXRj6PEN_HTHz",
+      "url": "https://drive.google.com/file/d/1FSBBrdXtKsYy61pXt1vopUSOxPFUBFwk/view",
+      "historical_hash_match": true,
+      "observed_evidence": "EXPECTED_OR_OPENAPI_NOT_LIVE_EXECUTION"
+    }
+  ]
+}

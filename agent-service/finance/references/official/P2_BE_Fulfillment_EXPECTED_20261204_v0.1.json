@@ -1,0 +1,259 @@
+{
+  "evidence": "EXPECTED",
+  "contract_status": "candidate",
+  "examples": {
+    "B24": {
+      "method": "GET",
+      "path": "/api/v1/contracts/CONTRACT-EXAMPLE",
+      "status": 200,
+      "response": {
+        "data": {
+          "confirmed_deposit_krw": 500000,
+          "confirmed_paid_krw": 500000,
+          "remaining_balance_krw": 1436000,
+          "contract_id": "CONTRACT-EXAMPLE",
+          "project_id": "PRJ-003",
+          "estimate_document_id": "DOC-EST-EXAMPLE",
+          "status": "active",
+          "currency": "KRW",
+          "total_krw": 1936000,
+          "deposit_due_krw": 500000,
+          "payment_terms": {
+            "currency": "KRW",
+            "deposit_due_krw": 500000,
+            "deposit_required_before_start": true,
+            "final_trigger": "delivery_accepted"
+          },
+          "delivery": null
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B25": {
+      "method": "POST",
+      "path": "/api/v1/contracts/CONTRACT-EXAMPLE/payments",
+      "status": 201,
+      "response": {
+        "data": {
+          "payment_id": "PAY-EXAMPLE",
+          "contract_id": "CONTRACT-EXAMPLE",
+          "confirmation_status": "pending",
+          "revision": 1,
+          "confirmed_paid_krw": 0,
+          "remaining_balance_krw": 1936000
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      },
+      "request": {
+        "reference": "SYNTH-DEPOSIT-1",
+        "kind": "deposit",
+        "amount_krw": 500000,
+        "currency": "KRW",
+        "paid_at": "2026-12-04T01:00:00Z",
+        "evidence_id": "SRC-DEPOSIT-EXAMPLE"
+      }
+    },
+    "B26": {
+      "method": "POST",
+      "path": "/api/v1/payments/PAY-EXAMPLE/confirm",
+      "status": 200,
+      "response": {
+        "data": {
+          "confirmed_deposit_krw": 500000,
+          "confirmed_paid_krw": 500000,
+          "remaining_balance_krw": 1436000,
+          "payment_id": "PAY-EXAMPLE",
+          "contract_id": "CONTRACT-EXAMPLE",
+          "reference": "SYNTH-DEPOSIT-1",
+          "kind": "deposit",
+          "amount_krw": 500000,
+          "currency": "KRW",
+          "paid_at": "2026-12-04T01:00:00Z",
+          "confirmation_status": "confirmed",
+          "evidence_id": "SRC-DEPOSIT-EXAMPLE",
+          "confirmed_by": "OPERATOR-EXAMPLE",
+          "confirmed_at": "2026-12-04T01:00:00Z",
+          "revision": 2
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      },
+      "request": {
+        "expected_revision": 1,
+        "decision": "confirmed",
+        "comment": "Synthetic receipt verified"
+      }
+    },
+    "B27": {
+      "method": "GET",
+      "path": "/api/v1/contracts/CONTRACT-EXAMPLE/payments",
+      "status": 200,
+      "response": {
+        "data": {
+          "items": [
+            {
+              "payment_id": "PAY-EXAMPLE",
+              "contract_id": "CONTRACT-EXAMPLE",
+              "reference": "SYNTH-DEPOSIT-1",
+              "kind": "deposit",
+              "amount_krw": 500000,
+              "currency": "KRW",
+              "paid_at": "2026-12-04T01:00:00Z",
+              "confirmation_status": "confirmed",
+              "evidence_id": "SRC-DEPOSIT-EXAMPLE",
+              "confirmed_by": "OPERATOR-EXAMPLE",
+              "confirmed_at": "2026-12-04T01:00:00Z",
+              "revision": 2
+            }
+          ],
+          "next_cursor": null
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B28": {
+      "method": "POST",
+      "path": "/api/v1/contracts/CONTRACT-EXAMPLE/deliveries",
+      "status": 201,
+      "response": {
+        "data": {
+          "delivery_id": "DELIVERY-EXAMPLE",
+          "status": "pending"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      },
+      "request": {
+        "status": "pending",
+        "delivered_at": null,
+        "evidence_id": null
+      }
+    }
+  },
+  "errors": {
+    "duplicate_payment": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "DUPLICATE_PAYMENT",
+          "message": "This payment reference is already registered.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "stale_revision": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "The current revision differs from the expected revision.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "overpayment": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "OVERPAYMENT",
+          "message": "Confirming this payment would exceed the contract total.",
+          "details": {
+            "reason": "payment_exceeds_contract_balance"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "payment_rejection": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "The stored data requires review.",
+          "details": {
+            "reason": "payment_rejection_requires_schema_review"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "deposit_gate": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {
+            "reason": "required_deposit_not_confirmed"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "delivery_gate": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {
+            "reason": "accepted_delivery_required"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "invalid_evidence": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "invalid_fulfillment_evidence"
+          }
+        },
+        "request_id": "req_example"
+      }
+    }
+  },
+  "delivery_events": [
+    {
+      "status": "delivered",
+      "delivered_at": "2026-12-04T01:00:00Z",
+      "evidence_id": "SRC-DELIVERY-EXAMPLE"
+    },
+    {
+      "status": "accepted",
+      "delivered_at": "2026-12-04T01:00:00Z",
+      "evidence_id": "SRC-DELIVERY-EXAMPLE"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "confirmed",
+      "to": "in_production",
+      "requires": "active contract and required confirmed deposit"
+    },
+    {
+      "from": "in_production",
+      "to": "delivered",
+      "requires": "accepted delivery with human and evidence record"
+    }
+  ]
+}
