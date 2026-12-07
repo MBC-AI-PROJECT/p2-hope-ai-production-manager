@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-07",
+  "producer_sha": "1910eaba505746a5de6357465ccecb1387feaee8",
+  "main_sha": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "branches": {
+    "feature/backend-data": {
+      "sha": "b4fa5561f9816471defd9bb931d4b9ff0586d211",
+      "message": "feat(backend): select database target via environment"
+    },
+    "feature/ai-pm-orchestrator": {
+      "sha": "f830739abb072372c2f8d428c4f1888434114115",
+      "message": "feat(pm): add deterministic offline orchestration with validated resume and B29 gates\n\nCHANGES:\n- Implement deterministic PM orchestration and offline mock adapters\n- Add Communication, Producer and Estimator task dispatch\n- Enforce human review and Backend B29 transition gates\n- Validate clarification and B29 result references\n- Prevent duplicate task assignments and late-event state regression\n- Handle invalid inputs safely\n- Verify 67 PM tests, 35 scenarios and 85 Communication regression tests\n- Preserve official fixtures and document integration limitations\n- Add development, verification and reproduction documentation"
+    },
+    "feature/ai-estimator-agent": {
+      "sha": "c0ea9513fcde28296fc6b835f532456aa137b0a9",
+      "message": "feat(agent): implement estimator v0.1 offline workflow and review gates\n\n- Implement B14 and B15 offline estimate workflows\n- Add production plan review and validation gates\n- Block stale plans, missing rates and unresolved rental days\n- Preserve official OpenAPI and Backend fixtures\n- Add privacy-safe reference provisioning\n- Verify 52 offline tests and 6 CLI demo scenarios\n- Document implementation, QA and reproduction procedures"
+    }
+  },
+  "api_source": "https://drive.google.com/file/d/1kxwhH6qyS6G8qZUvpTXzc--CsNLQe1Zx/view",
+  "api_delta_13_to_14": {
+    "addedPaths": [
+      "/api/v1/agent-runs",
+      "/api/v1/agent-runs/{id}",
+      "/api/v1/agent-runs/{id}/events"
+    ],
+    "changedPaths": [],
+    "changedSchemas": [
+      "CreateRun",
+      "EventView",
+      "OutputReference",
+      "Page_RunView_",
+      "RecordRunEvent",
+      "RunCreated",
+      "RunDetail",
+      "RunEventCreated",
+      "RunView",
+      "Success_Page_RunView__",
+      "Success_RunCreated_",
+      "Success_RunDetail_",
+      "Success_RunEventCreated_",
+      "Success_RunView_",
+      "UpdateRun"
+    ]
+  },
+  "prepare": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "approved": false,
+    "case_approvals": false,
+    "scope_hash": "285a1da92df6b0a7f8b933c89bbc4902ff1185c6c3158420ea2d61141aa28ed0",
+    "experiment_id": "7d3f6770-b311-4983-ad40-3475e1024f2e",
+    "runtime_version": "0.4",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "exit_code": 0
+  },
+  "pip_check": "No broken requirements found.",
+  "private_storage": "PRIVATE_STORAGE_PASS",
+  "parser_errors": 0,
+  "paid_calls": 0,
+  "approval_files_created": 0,
+  "product_tests_rerun": 0,
+  "limitations": [
+    "Git CLI remote read failed/stalled; stopped; actual remote confirmed via GitHub connector.",
+    "Sandbox Python failed to access base interpreter; same existing venv succeeded under reviewed execution permission.",
+    "Private approval/guard/ledger contents not read; duplicate guard state not independently verified.",
+    "API candidate approval and shared integration not verified."
+  ]
+}

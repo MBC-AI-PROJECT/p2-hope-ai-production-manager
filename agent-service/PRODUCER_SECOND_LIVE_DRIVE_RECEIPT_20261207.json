@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-07",
+  "status": "ALL_SIX_VERIFIED",
+  "verification": "Drive metadata readback name,parent,size,SHA256 matched local reviewed content bytes.",
+  "files": [
+    {
+      "name": "P2_AI_Producer_Second_Live_Experiment_김형석_20261207_v0.1.md",
+      "id": "1A-r8O9vUJ5AaZaHYAD4jSk7LPan0oSVo",
+      "url": "https://docs.google.com/document/d/1A-r8O9vUJ5AaZaHYAD4jSk7LPan0oSVo/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "expected_parent": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "metadata": {
+        "id": "1A-r8O9vUJ5AaZaHYAD4jSk7LPan0oSVo",
+        "title": "P2_AI_Producer_Second_Live_Experiment_김형석_20261207_v0.1.md",
+        "mime_type": "text/markdown",
+        "size": "12297",
+        "url": "https://docs.google.com/document/d/1A-r8O9vUJ5AaZaHYAD4jSk7LPan0oSVo/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "46a95c6a44824e7ddd164ea4fde01c44f3f6d21a145d610fd55f36d6f77443d2"
+      },
+      "verified": true,
+      "local_sha256": "46a95c6a44824e7ddd164ea4fde01c44f3f6d21a145d610fd55f36d6f77443d2",
+      "local_bytes": 12297
+    },
+    {
+      "name": "PRODUCER_LIVE_V03_V04_COMPARISON_20261207.md",
+      "id": "1oaTfkdmo6YdGv9S94iIL5u95gFmGmuw0",
+      "url": "https://docs.google.com/document/d/1oaTfkdmo6YdGv9S94iIL5u95gFmGmuw0/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "expected_parent": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "metadata": {
+        "id": "1oaTfkdmo6YdGv9S94iIL5u95gFmGmuw0",
+        "title": "PRODUCER_LIVE_V03_V04_COMPARISON_20261207.md",
+        "mime_type": "text/markdown",
+        "size": "2268",
+        "url": "https://docs.google.com/document/d/1oaTfkdmo6YdGv9S94iIL5u95gFmGmuw0/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "b0b032527bfedf073947801ae55e658651ac84e28a70b9f01740cc4329d90f1f"
+      },
+      "verified": true,
+      "local_sha256": "b0b032527bfedf073947801ae55e658651ac84e28a70b9f01740cc4329d90f1f",
+      "local_bytes": 2268
+    },
+    {
+      "name": "PRODUCER_SECOND_LIVE_HUMAN_REVIEW_20261207.md",
+      "id": "1I4Enl-ZitdwDWexQAXNPID2vShyUQKUR",
+      "url": "https://docs.google.com/document/d/1I4Enl-ZitdwDWexQAXNPID2vShyUQKUR/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "expected_parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "metadata": {
+        "id": "1I4Enl-ZitdwDWexQAXNPID2vShyUQKUR",
+        "title": "PRODUCER_SECOND_LIVE_HUMAN_REVIEW_20261207.md",
+        "mime_type": "text/markdown",
+        "size": "3762",
+        "url": "https://docs.google.com/document/d/1I4Enl-ZitdwDWexQAXNPID2vShyUQKUR/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "d80915c18bd131e512582f14724984e0e4ce942507e5536ac345b55674b9801f"
+      },
+      "verified": true,
+      "local_sha256": "d80915c18bd131e512582f14724984e0e4ce942507e5536ac345b55674b9801f",
+      "local_bytes": 3762
+    },
+    {
+      "name": "PRODUCER_DEVELOPMENT_LOG_20261207_STEP04.md",
+      "id": "1JaUCHz3Q_CNviDIKp57CvWm58BJLhB2F",
+      "url": "https://docs.google.com/document/d/1JaUCHz3Q_CNviDIKp57CvWm58BJLhB2F/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "expected_parent": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+      "metadata": {
+        "id": "1JaUCHz3Q_CNviDIKp57CvWm58BJLhB2F",
+        "title": "PRODUCER_DEVELOPMENT_LOG_20261207_STEP04.md",
+        "mime_type": "text/markdown",
+        "size": "2927",
+        "url": "https://docs.google.com/document/d/1JaUCHz3Q_CNviDIKp57CvWm58BJLhB2F/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "9f3ba3b201518cb73c68d3c7bf1117ac3429f78207760102999cdf53e0cf678b"
+      },
+      "verified": true,
+      "local_sha256": "9f3ba3b201518cb73c68d3c7bf1117ac3429f78207760102999cdf53e0cf678b",
+      "local_bytes": 2927
+    },
+    {
+      "name": "PRODUCER_SECOND_LIVE_BRAINSTORM_20261207.md",
+      "id": "1OGNQgACKowNL9Wszl1g4dBd9xqlOvYfV",
+      "url": "https://docs.google.com/document/d/1OGNQgACKowNL9Wszl1g4dBd9xqlOvYfV/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "expected_parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "metadata": {
+        "id": "1OGNQgACKowNL9Wszl1g4dBd9xqlOvYfV",
+        "title": "PRODUCER_SECOND_LIVE_BRAINSTORM_20261207.md",
+        "mime_type": "text/markdown",
+        "size": "2086",
+        "url": "https://docs.google.com/document/d/1OGNQgACKowNL9Wszl1g4dBd9xqlOvYfV/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "07b107d2ce1a8af0a5dffdf42f8accd3287a0598d8b73334efa1a3bdc583582d"
+      },
+      "verified": true,
+      "local_sha256": "07b107d2ce1a8af0a5dffdf42f8accd3287a0598d8b73334efa1a3bdc583582d",
+      "local_bytes": 2086
+    },
+    {
+      "name": "PRODUCER_SECOND_LIVE_EVIDENCE_20261207.zip",
+      "id": "1V_dC3RC_s0l6cXj5mkyNLQhc2mKcUDjG",
+      "url": "https://drive.google.com/file/d/1V_dC3RC_s0l6cXj5mkyNLQhc2mKcUDjG/view?usp=drivesdk",
+      "expected_parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "metadata": {
+        "id": "1V_dC3RC_s0l6cXj5mkyNLQhc2mKcUDjG",
+        "title": "PRODUCER_SECOND_LIVE_EVIDENCE_20261207.zip",
+        "mime_type": "application/zip",
+        "size": "6141",
+        "url": "https://drive.google.com/file/d/1V_dC3RC_s0l6cXj5mkyNLQhc2mKcUDjG/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/1V_dC3RC_s0l6cXj5mkyNLQhc2mKcUDjG/view?usp=drivesdk",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "7742f58ac8ea09588847690214974a0798e1e08ed64129cf4ad2dc399eeaf46a"
+      },
+      "verified": true,
+      "local_sha256": "7742f58ac8ea09588847690214974a0798e1e08ed64129cf4ad2dc399eeaf46a",
+      "local_bytes": 6141
+    }
+  ]
+}

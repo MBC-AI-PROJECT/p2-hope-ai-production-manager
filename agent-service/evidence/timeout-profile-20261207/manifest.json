@@ -1,0 +1,207 @@
+﻿{
+    "date":  "2026-12-07",
+    "base_commit":  "1910eaba505746a5de6357465ccecb1387feaee8",
+    "scope_hash":  "033d2c9fb226c7661f31317a561958f5b50e15f65bac8aed58f934f3738b3d2f",
+    "new_tests":  20,
+    "existing_regression":  57,
+    "paid_calls":  0,
+    "real_approval_created":  false,
+    "private_store_access":  false,
+    "files":  [
+                  {
+                      "path":  "before-hashes.json",
+                      "bytes":  84508,
+                      "sha256":  "81040a7fbdb2abc9200eba7aaf2e8e6859670feb67350813ce94cbffdec997cf"
+                  },
+                  {
+                      "path":  "check_prepare.py",
+                      "bytes":  1919,
+                      "sha256":  "aa10a4fe2a4d0e644e133dc0835a262425d8539ef66d12f601f27d1e00fa0b6e"
+                  },
+                  {
+                      "path":  "cli-checks.json",
+                      "bytes":  2881,
+                      "sha256":  "d063d2f02c99370ff52ffe917f4cfc0f3713f4517a9ebaa3796c4c95fcc4b8b3"
+                  },
+                  {
+                      "path":  "execution-review-log.md",
+                      "bytes":  3255,
+                      "sha256":  "bad04807235ea34c60ed6a3fa7de1d23c2d52022a3001a77804b316ee2eecdf2"
+                  },
+                  {
+                      "path":  "final-new.json",
+                      "bytes":  3129,
+                      "sha256":  "4e87e7d0fe9fc8dea0c7910ed6c13baa867fdd434b218f69e0977f6cf6f7795b"
+                  },
+                  {
+                      "path":  "final-new.txt",
+                      "bytes":  3018,
+                      "sha256":  "5e4b7d16597cd52829b9b7eb3e71bf9b82d3840b84f841b75a3a63dd6abc04ed"
+                  },
+                  {
+                      "path":  "final-regression-v04.json",
+                      "bytes":  5623,
+                      "sha256":  "5e02a7de5e3eed74cb5b64f156a20b74ddc9b39aad45809eef362cf5e3328778"
+                  },
+                  {
+                      "path":  "final-regression-v04.txt",
+                      "bytes":  4812,
+                      "sha256":  "311a667a7349cd89b4f8aca358e184e89635b9cd2bff303c76c90a98d6c90b9c"
+                  },
+                  {
+                      "path":  "final-targeted.json",
+                      "bytes":  2211,
+                      "sha256":  "04bcaf10c81fc0410830baafd1b9f7ab33be8517ce38a8555aca3333d62ebd7e"
+                  },
+                  {
+                      "path":  "final-targeted.txt",
+                      "bytes":  1908,
+                      "sha256":  "9d3046a4bbd6f492eb33fdbc68ddb8a821f018c61a09284088fec46dda33a819"
+                  },
+                  {
+                      "path":  "green-cli.json",
+                      "bytes":  2970,
+                      "sha256":  "47a5450d78e86a7ddf47dd073f2654b862a829ac3db6ae607b96f450dd64ba01"
+                  },
+                  {
+                      "path":  "green-cli.txt",
+                      "bytes":  2852,
+                      "sha256":  "5f9537b3202cf483d54c771e16e40ff7691a370172910912b6f8898e8827d918"
+                  },
+                  {
+                      "path":  "green.json",
+                      "bytes":  2649,
+                      "sha256":  "173ad109bd3dfd4c0b0e3a8fd25d46393d977201a8995293c1c53ee0a1bb6e17"
+                  },
+                  {
+                      "path":  "green.txt",
+                      "bytes":  2520,
+                      "sha256":  "fa48ed75792cb77a85fc574cb473b6f034873d45ef9fe2f00a2bbd70ad77705c"
+                  },
+                  {
+                      "path":  "implementation.diff",
+                      "bytes":  6433,
+                      "sha256":  "44bdde23b33793c8c3bcfe4aa7bd674730aa379f41fa972c50ead0832fcc4a29"
+                  },
+                  {
+                      "path":  "prepare-profile.stderr.txt",
+                      "bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "prepare-profile.stdout.json",
+                      "bytes":  2906,
+                      "sha256":  "acda2e5d56200b7434ce6e5511fc543dacc0eda19ea62fb8af25a36308dc88ee"
+                  },
+                  {
+                      "path":  "prepare-v03.stderr.txt",
+                      "bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "prepare-v03.stdout.json",
+                      "bytes":  3246,
+                      "sha256":  "868217518197efb235d2ec98443e88f216f4abd50f65aeae705c6f1a53fb94e7"
+                  },
+                  {
+                      "path":  "prepare-v04.stderr.txt",
+                      "bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "prepare-v04.stdout.json",
+                      "bytes":  3467,
+                      "sha256":  "36446b4c9fc1e3ed150e3ab8b3fa77df7d5219034343b18ea7eafa04f0263e26"
+                  },
+                  {
+                      "path":  "preservation.json",
+                      "bytes":  444,
+                      "sha256":  "86fc7e8a1a3503176fc6c20cfe428a2571b8c9992cd401f230644258f5540b22"
+                  },
+                  {
+                      "path":  "red-feature.json",
+                      "bytes":  2357,
+                      "sha256":  "065c70732ad93b842c325749afd381a62b874f6ba6f00a807abf94055da190c2"
+                  },
+                  {
+                      "path":  "red-feature.txt",
+                      "bytes":  42370,
+                      "sha256":  "09bdcc366778fdc52cc42cab290dc811c00c6bd85c8180a4f374cc9604af5f37"
+                  },
+                  {
+                      "path":  "red.json",
+                      "bytes":  2668,
+                      "sha256":  "a5f90246d8f820d11ef286f046e91a811618faec61c74535c1dd8b77cbc2391b"
+                  },
+                  {
+                      "path":  "red.txt",
+                      "bytes":  38867,
+                      "sha256":  "6ede830253ce14d506a1c30a64c2836f4da3fc28286c96d791a18224c6a69e96"
+                  },
+                  {
+                      "path":  "regression-v04.json",
+                      "bytes":  5623,
+                      "sha256":  "b8b76b2124e5a1acea874dfb97a7f1b4ab6fe24a8f37be199e8e8ff0da0564ba"
+                  },
+                  {
+                      "path":  "regression-v04.txt",
+                      "bytes":  4812,
+                      "sha256":  "ce1f1715439bffac38bde04f1e7cfe921fb162d2db8d716a1aa0a1c93d2fcb5c"
+                  },
+                  {
+                      "path":  "reject-multi-case.stderr.txt",
+                      "bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "reject-multi-case.stdout.json",
+                      "bytes":  62,
+                      "sha256":  "490c34937b4adb649c82155b4731faaa81e66a09d81b50c61ed3585116ca593f"
+                  },
+                  {
+                      "path":  "reject-profile-name.stderr.txt",
+                      "bytes":  612,
+                      "sha256":  "bc72783f326700ee230bff8693f8667038d9c8e92b25c6f9d50f6725d9282672"
+                  },
+                  {
+                      "path":  "reject-profile-name.stdout.json",
+                      "bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                      "path":  "review-red.json",
+                      "bytes":  129,
+                      "sha256":  "99bdd1f25d59ce60e9cd15a640e2df84f9f1f17c6169a891477ef26160b8022d"
+                  },
+                  {
+                      "path":  "review-red.txt",
+                      "bytes":  8055,
+                      "sha256":  "120afa078feeba537eac62a8c6cb3003e74be8adb01e9590852c5f8ec565bcb5"
+                  },
+                  {
+                      "path":  "run_focused.py",
+                      "bytes":  2120,
+                      "sha256":  "d1d9bbfb166f05bffa8c8becf54388fa237fecf4a332fa2c975156eb54175552"
+                  },
+                  {
+                      "path":  "source-snapshot\\producer_live_experiment.py",
+                      "bytes":  7389,
+                      "sha256":  "c3be893cbb37752c2e7d667d7949dbfb4824f17e92e223942e80ff1290b8951d"
+                  },
+                  {
+                      "path":  "source-snapshot\\producer_optimization_v04.py",
+                      "bytes":  11466,
+                      "sha256":  "58d887525e260ab28d15ae2382ce993eda98b1c01ec598e66930e15bf06670af"
+                  },
+                  {
+                      "path":  "source-snapshot\\PRODUCER_TIMEOUT_PROFILE_PLAN_20261207.md",
+                      "bytes":  2641,
+                      "sha256":  "4255f24dcaafb699249c270887beea72ff7de4b5ffb6dd34601812ff19191e9e"
+                  },
+                  {
+                      "path":  "source-snapshot\\test_producer_timeout_profile.py",
+                      "bytes":  15443,
+                      "sha256":  "1414597d8e420a6987458db35a43363d236b16e68ac4a11a8ec9009ebd79c97f"
+                  }
+              ]
+}

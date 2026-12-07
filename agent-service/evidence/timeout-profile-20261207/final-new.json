@@ -1,0 +1,89 @@
+{
+  "total": 20,
+  "passed": 20,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 2.566239600069821,
+  "records": [
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_above_60_and_nonfinite_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_adapter_explicit_60_and_default_ceiling",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_adapter_unknown_profile_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_cli_profile_timeout_keeps_synthetic_persistent_reservation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_deadline_minimum_request_case_batch",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_default_v03_v04_remain_30",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_direct_adapter_rejects_gate_profile_scope_drift",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_explicit_profile_prepare_exact_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_old_case_approval_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_old_experiment_approval_rejected_without_files",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_profile_cannot_change_other_limits",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_profile_full_output_mapper_and_multiple_tools",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_profile_gate_without_marker_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_profile_host_duplicate_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_profile_mock_subclass_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_profile_without_approval_no_private_access",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_scope_and_limits_binding_change",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_timeout_retains_reservation_and_blocks_followup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_unknown_profile_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_timeout_profile.TimeoutProfileTests.test_wrong_version_provider_case_batch_rejected",
+      "status": "PASS"
+    }
+  ]
+}

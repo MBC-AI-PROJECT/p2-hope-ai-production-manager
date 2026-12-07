@@ -5,7 +5,7 @@ No approval files containing approved=true are distributed by this project.
 """
 import argparse
 import asyncio
-from dataclasses import asdict
+from dataclasses import asdict,replace
 import json
 import uuid
 import hashlib
@@ -27,11 +27,19 @@ def binding(case,provider,limits,budget):
 
 
 async def main_async(args):
-    limits=LiveLimits();budget=Budget(max_requests=10,max_usd='3.00');cases=[make_case(n) for n in args.cases]
+    profile=getattr(args,'timeout_profile','default')
+    need(profile in ('default','request-60-v041'),'TIMEOUT_PROFILE_INVALID')
     seconds=getattr(args,'batch_seconds',240)
+    optimized=getattr(args,'runtime_version','0.3')=='0.4'
+    if profile=='request-60-v041':
+        need(optimized and args.provider=='openai' and args.cases==[1] and seconds==240,
+             'TIMEOUT_PROFILE_SCOPE_INVALID')
+    limits=LiveLimits()
+    if profile=='request-60-v041':limits=replace(limits,request_timeout=60)
+    budget=Budget(max_requests=10,max_usd='3.00');cases=[make_case(n) for n in args.cases]
     need(len(cases)<=2 and len({c['case_id'] for c in cases})==len(cases) and 0<seconds<=240,'SAFETY_CONFIG_INVALID')
     scope=experiment_scope(args.provider,MODELS[args.provider],limits,budget,cases,seconds,PRICE_DATE)
-    optimized=getattr(args,'runtime_version','0.3')=='0.4'
+    if profile!='default':scope['timeout_profile']=profile
     if optimized:
         need(args.provider=='openai','V04_PROVIDER_NOT_SUPPORTED')
         scope['runtime_version']='0.4'
@@ -54,7 +62,7 @@ async def main_async(args):
         approval=Approval(**approvals['cases'].get(c['case_id'],{}));approval.check(args.provider,c['input'],limits,budget)
         if optimized:
             from producer_optimization_v04 import OptimizedAdapter
-            models.append(OptimizedAdapter(case_id=c['case_id'],provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
+            models.append(OptimizedAdapter(case_id=c['case_id'],timeout_profile=profile,provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
         else:models.append(ProducerModelAdapter(provider=args.provider,transport=HTTPTransport(),limits=limits,budget=budget,approval=approval,safety_gate=gate))
     try:
         async with asyncio.timeout(gate.remaining()):
@@ -94,6 +102,7 @@ def main():
     parser.add_argument('--provider',choices=list(MODELS),default='openai');parser.add_argument('--cases',nargs='+',type=int,default=[1,3]);parser.add_argument('--approval-file')
     parser.add_argument('--batch-seconds',type=float,default=240)
     parser.add_argument('--runtime-version',choices=['0.3','0.4'],default='0.3')
+    parser.add_argument('--timeout-profile',choices=['default','request-60-v041'],default='default')
     args=parser.parse_args()
     try:
         result=asyncio.run(main_async(args))
