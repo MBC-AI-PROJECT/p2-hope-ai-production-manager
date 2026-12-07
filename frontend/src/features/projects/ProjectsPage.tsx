@@ -18,6 +18,7 @@ import DemoBadge from '../../shared/ui/DemoBadge'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import FormField from '../../shared/ui/FormField'
 import StatePanel from '../../shared/ui/StatePanel'
+import { usesBackendProjectData } from './projectReadMode'
 import { useBackendProjectList } from './useProjectReadQueries'
 
 const mockColumns: DataTableColumn<DemoProject>[] = [
@@ -133,9 +134,7 @@ const backendStatuses: ProjectStatus[] = [
 
 function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const mode = projectReadEnabled && searchParams.get('source') === 'backend'
-    ? 'backend'
-    : 'mock'
+  const mode = usesBackendProjectData(searchParams) ? 'backend' : 'mock'
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const { health, projects } = useBackendProjectList(mode === 'backend')
@@ -295,7 +294,7 @@ function ProjectsPage() {
           errorPanel(healthError)
         ) : projects.isPending ? (
           <StatePanel state="loading" message="프로젝트 목록을 불러오는 중입니다." />
-        ) : projectsError ? (
+        ) : projectsError && !projects.data ? (
           errorPanel(projectsError)
         ) : (
           <>
@@ -304,8 +303,13 @@ function ProjectsPage() {
               columns={backendColumns}
               rows={backendRows}
               getRowKey={(project) => project.project_id}
-              emptyMessage="Backend 조회 결과가 없습니다."
+              emptyMessage={
+                projects.hasNextPage
+                  ? '현재 불러온 페이지에서 조건에 맞는 프로젝트가 없습니다.'
+                  : 'Backend 조회 결과가 없습니다.'
+              }
             />
+            {projects.isFetchNextPageError && errorPanel(projectsError)}
             {projects.hasNextPage && (
               <div className="mt-4 flex justify-center">
                 <Button
@@ -315,7 +319,7 @@ function ProjectsPage() {
                     void projects.fetchNextPage()
                   }}
                 >
-                  다음 프로젝트 불러오기
+                  {projects.isFetchNextPageError ? '다음 페이지 다시 시도' : '다음 프로젝트 불러오기'}
                 </Button>
               </div>
             )}

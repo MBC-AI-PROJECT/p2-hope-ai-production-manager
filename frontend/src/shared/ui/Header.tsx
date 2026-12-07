@@ -1,6 +1,7 @@
 import type { ReactNode, RefObject } from 'react'
 import { Menu } from 'lucide-react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useMatch } from 'react-router-dom'
+import { usesBackendProjectData } from '../../features/projects/projectReadMode'
 import ModeLabel from './ModeLabel'
 
 const pageTitles: Record<string, string> = {
@@ -36,7 +37,11 @@ function Header({
   menuButtonRef,
   actions,
 }: HeaderProps) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const projects = useMatch('/projects')
+  const project = useMatch('/projects/:projectKey')
+  const integrationDemo = (projects || project) &&
+    usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey)
   const title = getPageTitle(pathname)
 
   return (
@@ -63,7 +68,7 @@ function Header({
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        <ModeLabel />
+        <ModeLabel mode={integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />
         {actions}
       </div>
     </header>

@@ -108,12 +108,13 @@ function projectReadProxy(readToken: string | undefined): Plugin {
 export default defineConfig(({ command, isPreview }) => {
   const projectReadEnabled =
     command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
+  const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
 
   return {
     plugins: [
       react(),
       tailwindcss(),
-      projectReadEnabled && projectReadProxy(process.env.P2_DEMO_READ_TOKEN?.trim()),
+      projectReadEnabled && projectReadProxy(readToken?.trim()),
     ],
     define: {
       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
