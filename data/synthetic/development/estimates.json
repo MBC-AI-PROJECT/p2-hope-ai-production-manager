@@ -1,0 +1,590 @@
+[
+  {
+    "estimate_id": "EST-001",
+    "project_id": "PRJ-001",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 3800000,
+    "fee_krw": 380000,
+    "taxable_krw": 4180000,
+    "tax_krw": 418000,
+    "total_krw": 4598000,
+    "lines": [
+      {
+        "line_id": "LINE-001-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 2,
+        "line_amount_krw": 2400000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-001-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 2,
+        "line_amount_krw": 800000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-001-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 2,
+        "line_amount_krw": 200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-001-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-002",
+    "project_id": "PRJ-002",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 5500000,
+    "fee_krw": 550000,
+    "taxable_krw": 6050000,
+    "tax_krw": 605000,
+    "total_krw": 6655000,
+    "lines": [
+      {
+        "line_id": "LINE-002-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 3,
+        "line_amount_krw": 3600000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-002-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 3,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-002-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 3,
+        "line_amount_krw": 300000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-002-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-003",
+    "project_id": "PRJ-003",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 1600000,
+    "fee_krw": 160000,
+    "taxable_krw": 1760000,
+    "tax_krw": 176000,
+    "total_krw": 1936000,
+    "lines": [
+      {
+        "line_id": "LINE-003-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-003-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-004",
+    "project_id": "PRJ-004",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 2100000,
+    "fee_krw": 210000,
+    "taxable_krw": 2310000,
+    "tax_krw": 231000,
+    "total_krw": 2541000,
+    "lines": [
+      {
+        "line_id": "LINE-004-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-004-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-004-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 100000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-004-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-005",
+    "project_id": "PRJ-005",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 5500000,
+    "fee_krw": 550000,
+    "taxable_krw": 6050000,
+    "tax_krw": 605000,
+    "total_krw": 6655000,
+    "lines": [
+      {
+        "line_id": "LINE-005-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 3,
+        "line_amount_krw": 3600000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-005-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 3,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-005-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 3,
+        "line_amount_krw": 300000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-005-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-006",
+    "project_id": "PRJ-006",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 2100000,
+    "fee_krw": 210000,
+    "taxable_krw": 2310000,
+    "tax_krw": 231000,
+    "total_krw": 2541000,
+    "lines": [
+      {
+        "line_id": "LINE-006-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-006-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-006-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 100000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-006-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-007",
+    "project_id": "PRJ-007",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 8900000,
+    "fee_krw": 890000,
+    "taxable_krw": 9790000,
+    "tax_krw": 979000,
+    "total_krw": 10769000,
+    "lines": [
+      {
+        "line_id": "LINE-007-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 5,
+        "line_amount_krw": 6000000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-007-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 5,
+        "line_amount_krw": 2000000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-007-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 5,
+        "line_amount_krw": 500000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-007-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-008",
+    "project_id": "PRJ-008",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 5500000,
+    "fee_krw": 550000,
+    "taxable_krw": 6050000,
+    "tax_krw": 605000,
+    "total_krw": 6655000,
+    "lines": [
+      {
+        "line_id": "LINE-008-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 3,
+        "line_amount_krw": 3600000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-008-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 3,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-008-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 3,
+        "line_amount_krw": 300000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-008-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-009",
+    "project_id": "PRJ-009",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 2100000,
+    "fee_krw": 210000,
+    "taxable_krw": 2310000,
+    "tax_krw": 231000,
+    "total_krw": 2541000,
+    "lines": [
+      {
+        "line_id": "LINE-009-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 1200000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-009-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-009-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 100000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-009-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  },
+  {
+    "estimate_id": "EST-010",
+    "project_id": "PRJ-010",
+    "version": "v0.1",
+    "pricing_date": "2026-12-01",
+    "currency": "KRW",
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "subtotal_krw": 7200000,
+    "fee_krw": 720000,
+    "taxable_krw": 7920000,
+    "tax_krw": 792000,
+    "total_krw": 8712000,
+    "lines": [
+      {
+        "line_id": "LINE-010-01",
+        "rate_id": "RATE-P-03",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 600000,
+        "quantity": 2,
+        "days": 4,
+        "line_amount_krw": 4800000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-010-02",
+        "rate_id": "RATE-E-01",
+        "rate_version": "v0.1",
+        "unit": "device/day",
+        "unit_price_krw": 200000,
+        "quantity": 2,
+        "days": 4,
+        "line_amount_krw": 1600000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-010-03",
+        "rate_id": "RATE-E-02",
+        "rate_version": "v0.1",
+        "unit": "set/day",
+        "unit_price_krw": 100000,
+        "quantity": 1,
+        "days": 4,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      },
+      {
+        "line_id": "LINE-010-04",
+        "rate_id": "RATE-P-08",
+        "rate_version": "v0.1",
+        "unit": "person/day",
+        "unit_price_krw": 400000,
+        "quantity": 1,
+        "days": 1,
+        "line_amount_krw": 400000,
+        "synthetic": true
+      }
+    ],
+    "synthetic": true
+  }
+]

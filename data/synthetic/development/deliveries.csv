@@ -1,0 +1,2 @@
+﻿delivery_id,contract_id,delivered_at,deliverable,expected_status,evidence_id,synthetic
+DEL-003,CON-003,2026-12-07T02:00:00Z,FHD 유튜브 영상 8분 1편,completed,EV-DEL-003,true

@@ -1,0 +1,165 @@
+﻿entity,file,field,data_type,nullable,unit,meaning,key_or_reference,allowed_values,source_id,synthetic
+clients,synthetic/development/clients.csv,client_id,string,false,none,client id,PK,형식 및 문맥 규칙 적용,SRC-CLIENTS,true
+clients,synthetic/development/clients.csv,name,string,false,none,name,none,형식 및 문맥 규칙 적용,SRC-CLIENTS,true
+clients,synthetic/development/clients.csv,email,string,false,none,email,none,형식 및 문맥 규칙 적용,SRC-CLIENTS,true
+clients,synthetic/development/clients.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-CLIENTS,true
+projects,synthetic/development/projects.csv,project_id,string,false,none,project id,PK,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,client_id,string,false,none,client id,clients.client_id,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,project_family_id,string,false,none,개발·평가 간 중복을 금지하는 원본 및 변형 그룹 ID,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,project_type,string,false,none,project type,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,requested_budget_krw,integer,false,KRW,고객 희망 예산,none,1–1000000000000,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,shoot_days,integer,false,day,shoot days,none,1–1000000,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,shoot_start,date,false,none,shoot start,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,shoot_end,date,false,none,shoot end,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,delivery_due,date,false,none,delivery due,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,location_code,string,false,none,location code,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,deliverable,string,false,none,deliverable,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,included_revision_rounds,integer,false,none,included revision rounds,none,형식 및 문맥 규칙 적용,SRC-PROJECTS,true
+projects,synthetic/development/projects.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-PROJECTS,true
+emails,synthetic/development/emails.csv,email_id,string,false,none,email id,PK,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,source_message_id,string,false,none,source message id,none,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,project_id,string,false,none,project id,projects.project_id,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,sender,string,false,none,sender,none,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,received_at,UTC datetime,false,none,received at,none,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,subject,string,false,none,subject,none,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,body,string,false,none,body,none,형식 및 문맥 규칙 적용,SRC-EMAILS,true
+emails,synthetic/development/emails.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-EMAILS,true
+rates,synthetic/development/rates.csv,rate_id,string,false,none,rate id,PK,형식 및 문맥 규칙 적용,SRC-RATES,true
+rates,synthetic/development/rates.csv,version,string,false,none,version,PK,v0.1,SRC-RATES,true
+rates,synthetic/development/rates.csv,kind,string,false,none,kind,none,"rates: personnel/equipment, payments: deposit/balance",SRC-RATES,true
+rates,synthetic/development/rates.csv,name,string,false,none,name,none,형식 및 문맥 규칙 적용,SRC-RATES,true
+rates,synthetic/development/rates.csv,unit,string,false,none,unit,none,"rates/lines: person/day, device/day, set/day. sources/dictionary: descriptive",SRC-RATES,true
+rates,synthetic/development/rates.csv,unit_price_krw,integer,false,KRW,일 단가. 견적 행에는 복제한 스냅샷,none,1–1000000000000,SRC-RATES,true
+rates,synthetic/development/rates.csv,valid_from,date,false,none,valid from,none,형식 및 문맥 규칙 적용,SRC-RATES,true
+rates,synthetic/development/rates.csv,valid_until,date,false,none,valid until,none,형식 및 문맥 규칙 적용,SRC-RATES,true
+rates,synthetic/development/rates.csv,currency,string,false,none,currency,none,KRW,SRC-RATES,true
+rates,synthetic/development/rates.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-RATES,true
+estimates,synthetic/development/estimates.json,estimate_id,string,false,none,estimate id,PK,형식 및 문맥 규칙 적용,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,project_id,string,false,none,project id,projects.project_id,형식 및 문맥 규칙 적용,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,version,string,false,none,version,none,v0.1,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,pricing_date,date,false,none,pricing date,none,형식 및 문맥 규칙 적용,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,currency,string,false,none,currency,none,KRW,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,fee_bps,integer,false,bps,fee bps,none,0–10000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,tax_bps,integer,false,bps,tax bps,none,0–10000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,subtotal_krw,integer,false,KRW,subtotal krw,none,0–1000000000000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,fee_krw,integer,false,KRW,fee krw,none,0–1000000000000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,taxable_krw,integer,false,KRW,소계와 수수료의 합,none,0–1000000000000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,tax_krw,integer,false,KRW,tax krw,none,0–1000000000000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,total_krw,integer,false,KRW,견적 세금 포함 총액 또는 계약 확정 기준 총액,none,0–1000000000000,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,lines,array<object>,false,none,lines,none,형식 및 문맥 규칙 적용,SRC-ESTIMATES,true
+estimates,synthetic/development/estimates.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,line_id,string,false,none,line id,PK,형식 및 문맥 규칙 적용,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,rate_id,string,false,none,rate id,rates.rate_id (with rate_version),형식 및 문맥 규칙 적용,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,rate_version,string,false,none,rate version,rates.version (with rate_id),v0.1,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,unit,string,false,none,unit,none,"rates/lines: person/day, device/day, set/day. sources/dictionary: descriptive",SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,unit_price_krw,integer,false,KRW,일 단가. 견적 행에는 복제한 스냅샷,none,1–1000000000000,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,quantity,integer,false,none,quantity,none,1–1000000,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,days,integer,false,day,days,none,1–1000000,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,line_amount_krw,integer,false,KRW,line amount krw,none,1–1000000000000,SRC-ESTIMATES,true
+lines,synthetic/development/estimates.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-ESTIMATES,true
+contracts,synthetic/development/contracts.json,contract_id,string,false,none,contract id,PK,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,project_id,string,false,none,project id,projects.project_id,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,estimate_id,string,false,none,estimate id,estimates.estimate_id,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,estimate_version,string,false,none,estimate version,estimates.version,v0.1,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,currency,string,false,none,currency,none,KRW,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,total_krw,integer,false,KRW,견적 세금 포함 총액 또는 계약 확정 기준 총액,none,0–1000000000000,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,scheduled_deposit_krw,integer,false,KRW,예정 선금. 지급 원장 집계에 포함하지 않음,none,0–1000000000000,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,created_at,UTC datetime,false,none,created at,none,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,expected_final_state,string,false,none,expected final state,none,closed,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,approval_mode,string,false,none,승인 표기의 출처 구분,none,expected_fixture,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,events,array<object>,false,none,events,none,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+contracts,synthetic/development/contracts.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-CONTRACTS,true
+events,synthetic/development/contracts.json,event_id,string,false,none,event id,PK,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+events,synthetic/development/contracts.json,event_type,string,false,none,event type,none,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+events,synthetic/development/contracts.json,at,UTC datetime,false,none,at,none,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+events,synthetic/development/contracts.json,subject_id,string,false,none,subject id,"email, estimate, contract, payment, delivery or invoice ID",형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+events,synthetic/development/contracts.json,expected_state,string,false,none,합성 이벤트에서 기대하는 상태,none,형식 및 문맥 규칙 적용,SRC-CONTRACTS,true
+events,synthetic/development/contracts.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-CONTRACTS,true
+payments,synthetic/development/payments.csv,payment_id,string,false,none,payment id,PK,형식 및 문맥 규칙 적용,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,contract_id,string,false,none,contract id,contracts.contract_id,형식 및 문맥 규칙 적용,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,reference,string,false,none,reference,none,형식 및 문맥 규칙 적용,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,kind,string,false,none,kind,none,"rates: personnel/equipment, payments: deposit/balance",SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,currency,string,false,none,currency,none,KRW,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,amount_krw,integer,false,KRW,amount krw,none,1–1000000000000,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,status,string,false,none,status,none,pending or confirmed,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,recorded_at,UTC datetime,false,none,recorded at,none,형식 및 문맥 규칙 적용,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,confirmed_at,UTC datetime,true,none,confirmed at,none,형식 및 문맥 규칙 적용,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,evidence_id,string,false,none,evidence id,sources.source_id,형식 및 문맥 규칙 적용,SRC-PAYMENTS,true
+payments,synthetic/development/payments.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-PAYMENTS,true
+deliveries,synthetic/development/deliveries.csv,delivery_id,string,false,none,delivery id,PK,형식 및 문맥 규칙 적용,SRC-DELIVERIES,true
+deliveries,synthetic/development/deliveries.csv,contract_id,string,false,none,contract id,contracts.contract_id,형식 및 문맥 규칙 적용,SRC-DELIVERIES,true
+deliveries,synthetic/development/deliveries.csv,delivered_at,UTC datetime,false,none,delivered at,none,형식 및 문맥 규칙 적용,SRC-DELIVERIES,true
+deliveries,synthetic/development/deliveries.csv,deliverable,string,false,none,deliverable,none,형식 및 문맥 규칙 적용,SRC-DELIVERIES,true
+deliveries,synthetic/development/deliveries.csv,expected_status,string,false,none,expected status,none,"deliveries: completed, invoices: approved",SRC-DELIVERIES,true
+deliveries,synthetic/development/deliveries.csv,evidence_id,string,false,none,evidence id,sources.source_id,형식 및 문맥 규칙 적용,SRC-DELIVERIES,true
+deliveries,synthetic/development/deliveries.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-DELIVERIES,true
+invoices,synthetic/development/invoices.json,invoice_id,string,false,none,invoice id,PK,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,contract_id,string,false,none,contract id,contracts.contract_id,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,delivery_id,string,false,none,delivery id,deliveries.delivery_id,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,version,string,false,none,version,none,v0.1,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,currency,string,false,none,currency,none,KRW,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,created_at,UTC datetime,false,none,created at,none,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,approved_at,UTC datetime,false,none,approved at,none,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,expected_status,string,false,none,expected status,none,"deliveries: completed, invoices: approved",SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,approval_mode,string,false,none,승인 표기의 출처 구분,none,expected_fixture,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,contract_total_krw,integer,false,KRW,contract total krw,none,0–1000000000000,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,confirmed_paid_snapshot_krw,integer,false,KRW,인보이스 생성 시점의 확정 지급 합계,none,0–1000000000000,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,amount_due_krw,integer,false,KRW,인보이스 생성 시 계약 총액에서 확정 지급 합계를 차감한 금액,none,0–1000000000000,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,confirmed_payment_ids,array<string>,false,none,청구 시점에 확인된 지급 원장 ID 목록,payments.payment_id,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,allocations,array<object>,false,none,지급과 인보이스의 연결. 지급 원장 잔액을 추가 차감하지 않음,none,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+invoices,synthetic/development/invoices.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-INVOICES,true
+allocations,synthetic/development/invoices.json,allocation_id,string,false,none,allocation id,PK,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+allocations,synthetic/development/invoices.json,payment_id,string,false,none,payment id,payments.payment_id,형식 및 문맥 규칙 적용,SRC-INVOICES,true
+allocations,synthetic/development/invoices.json,amount_krw,integer,false,KRW,amount krw,none,1–1000000000000,SRC-INVOICES,true
+allocations,synthetic/development/invoices.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-INVOICES,true
+evaluation,synthetic/evaluation/evaluation_cases.json,case_id,string,false,none,case id,PK,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,category,string,false,none,category,none,"수치, 일정 및 범위, 근거, 승인, 중복 및 재무, 운영",SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,title,string,false,none,title,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,project_family_id,string,false,none,개발·평가 간 중복을 금지하는 원본 및 변형 그룹 ID,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,input_payload,object,false,none,평가용 원본 ID와 독립 입력. 의도적 결측·오류 포함 가능,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,expected_result,object,false,none,실행 전에 작성한 제품 QA 기대값,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,evidence_ids,array<string>,false,none,해당 사례 판정 기준인 합성 정책 ID 목록,sources.source_id,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,error_type,string,false,none,error type,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,observed_result,null,true,none,Backend 관측값. 미측정은 null,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,rule_result,string,false,none,rule result,none,NOT_TESTED,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,human_verdict,string,false,none,human verdict,none,REVIEW_REQUIRED,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,reviewer,null,true,none,reviewer,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,reviewed_at,null,true,none,reviewed at,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,correction,null,true,none,correction,none,형식 및 문맥 규칙 적용,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,retest_result,string,false,none,retest result,none,NOT_TESTED,SRC-EVALUATION,true
+evaluation,synthetic/evaluation/evaluation_cases.json,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-EVALUATION,true
+sources,metadata/source_registry.csv,source_id,string,false,none,source id,PK,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,title,string,false,none,title,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,origin,string,false,none,origin,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,local_path,string,true,none,local path,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,url,string,true,none,url,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,provider,string,false,none,provider,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,reference_date,date,false,none,reference date,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,collected_at,UTC datetime,true,none,collected at,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,unit,string,false,none,unit,none,"rates/lines: person/day, device/day, set/day. sources/dictionary: descriptive",SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,update_cycle,string,false,none,update cycle,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,usage_terms,string,true,none,usage terms,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,sha256,string,true,none,등록된 로컬 파일 바이트의 SHA-256,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,review_status,string,false,none,review status,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+sources,metadata/source_registry.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,entity,string,false,none,entity,PK,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,file,string,false,none,file,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,field,string,false,none,field,PK,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,data_type,string,false,none,data type,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,nullable,boolean,false,none,nullable,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,unit,string,false,none,unit,none,"rates/lines: person/day, device/day, set/day. sources/dictionary: descriptive",SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,meaning,string,false,none,meaning,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,key_or_reference,string,false,none,key or reference,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,allowed_values,string,false,none,allowed values,none,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,source_id,string,false,none,source id,sources.source_id,형식 및 문맥 규칙 적용,SRC-DICTIONARY,true
+dictionary,metadata/data_dictionary.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-DICTIONARY,true
+cleaning,metadata/cleaning_log.csv,log_id,string,false,none,log id,PK,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,source_id,string,false,none,source id,sources.source_id,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,input_ref,string,false,none,input ref,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,rule,string,false,none,rule,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,before,string,false,none,before,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,after,string,false,none,after,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,output_ref,string,false,none,output ref,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,action,string,false,none,action,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,applied_at,UTC datetime,false,none,applied at,none,형식 및 문맥 규칙 적용,SRC-CLEANING,true
+cleaning,metadata/cleaning_log.csv,synthetic,boolean,false,none,개발용 합성 자료 표시,none,true,SRC-CLEANING,true

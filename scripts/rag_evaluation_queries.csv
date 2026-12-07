@@ -1,0 +1,17 @@
+split,case_id,query,expected_sources
+development,D01,견적 수수료와 세금은 각각 얼마이며 어떻게 반올림하나요?,POL-01
+development,D02,촬영일과 납품 기한을 확정할 때 기록할 항목은?,POL-02
+development,D03,견적에 붙인 근거의 출처가 서로 충돌하면 어떻게 하나요?,POL-03
+development,D04,승인 이후 메일 수신자를 변경하면 재승인이 필요한가요?,POL-04
+development,D05,청구 잔액 계산에서 미확정 입금을 차감하나요?,POL-05
+development,D06,달 표면 중력은 지구의 몇 분의 일인가요?,
+development,D07,프로젝트 출장 시 킬로미터당 교통비 지급 기준은?,
+holdout,H01,견적 행에 남겨야 하는 카탈로그 가격 정보가 뭐예요?,POL-01
+holdout,H02,편집 결과물을 몇 편 어떤 형식으로 전달할지 사전에 기록하나요?,POL-02
+holdout,H03,인용 자료가 만료됐거나 프로젝트에서 열람 권한이 없다면?,POL-03
+holdout,H04,고객이 대답을 안 했는데 계약을 확정해도 되나요?,POL-04
+holdout,H05,최종 청구를 생성하는 시점에 어떤 입금 내역을 보존하나요?,POL-05
+holdout,H06,수수료 반올림과 확정 지급만 잔액에서 빼는 규칙을 알려 주세요.,POL-01|POL-05
+holdout,H07,고등어를 가장 맛있게 굽는 방법은?,
+holdout,H08,납품 영상의 필수 비트레이트를 Mbps로 정확히 알려 주세요.,
+holdout,H09,오늘 원달러 환율은 얼마예요?,
