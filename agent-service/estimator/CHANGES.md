@@ -1,5 +1,15 @@
 # Estimator Agent changes
 
+## 2026.12.07 — STEP 06 Experiment Support
+
+- 공식 참가자 카드 입력 대조 완료. 공동 인계 메모 대조는 CT의 확인 전달에 근거하며, 이 실행 세션에서 직접 재조회하지 않았다.
+- Reference 17개 SHA-256 및 Estimator 파일 34개 SHA-256 일치 확인. 두 집합은 중복되며 제품 테스트 건수가 아니다.
+- CARD A/B: UNSUPPORTED. CARD C: Static Fixture Match PASS / Runtime NOT_TESTED.
+- 공통 Python Launcher 및 기존 Virtual Environment 실행 문제 발견. 환경 문제의 근본 원인은 NOT_DETERMINED.
+- 기존 Estimator INDEPENDENT_COMPLETE 상태 유지. 실제 Backend 통합 및 Runtime 재검증 미실행.
+- 기존 제품 코드, Fixture 및 Reference 변경 없음. 이번 변경은 문서 기록만 포함한다.
+- 공유 가능한 개발일지 및 검증 요약: ../../docs/estimator-step06-review-20261207.md. 참가자 정답 및 민감한 로컬 실행 로그는 제외했다.
+
 ## V0.1 — 2026-12-04 (offline)
 
 Repository CONTRIBUTING.md and AGENTS.md require development records; the PR template has a CHANGES section. No existing CHANGELOG/CHANGES file was found. This component-local log avoids modifying shared team files.
