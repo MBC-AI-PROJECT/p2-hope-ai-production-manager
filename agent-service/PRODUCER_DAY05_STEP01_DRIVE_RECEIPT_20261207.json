@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "report": {
+    "id": "1d6pO-p5_oOeqQucF6pqqii3dWcyvSeJV",
+    "title": "PRODUCER_DAY05_STEP01_RESTART_20261207.md",
+    "mime_type": "text/markdown",
+    "size": "8480",
+    "url": "https://docs.google.com/document/d/1d6pO-p5_oOeqQucF6pqqii3dWcyvSeJV/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": null,
+    "parent_ids": [
+      "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "md5_checksum": "c30ee8b83ca6705798cfabfa5fecfaee",
+    "sha256_checksum": "b867c39fb64a48107eacf3844ce2589637484bf87163159c01b11d1149ffcc71"
+  },
+  "local_sha256": "b867c39fb64a48107eacf3844ce2589637484bf87163159c01b11d1149ffcc71",
+  "sha256_match": true,
+  "parent_match": true,
+  "existing_untracked_preserved": 91,
+  "tracked_changes": 0,
+  "staged_changes": 0,
+  "evidence_upload": "Local evidence only; report saved to official daily folder."
+}

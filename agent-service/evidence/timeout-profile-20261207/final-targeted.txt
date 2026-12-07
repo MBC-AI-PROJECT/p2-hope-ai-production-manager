@@ -1,0 +1,21 @@
+test_same_approval_reuse (test_producer_live_safety.SafetyTests.test_same_approval_reuse) ... ok
+test_changed_scope (test_producer_live_safety.SafetyTests.test_changed_scope) ... ok
+test_case_budget_exceeded (test_producer_live_safety.SafetyTests.test_case_budget_exceeded) ... ok
+test_changed_input_or_limits_blocks (test_producer_live_safety.SafetyTests.test_changed_input_or_limits_blocks) ... ok
+test_remaining_time_caps_stub_request (test_producer_live_safety.SafetyTests.test_remaining_time_caps_stub_request) ... ok
+test_request_timeout_retains_unknown_cost (test_producer_live_safety.SafetyTests.test_request_timeout_retains_unknown_cost) ... ok
+test_usage_separate_no_refund (test_producer_live_safety.SafetyTests.test_usage_separate_no_refund) ... ok
+test_cli_batch_timeout_stops_second_case (test_producer_live_safety.SafetyTests.test_cli_batch_timeout_stops_second_case) ... ok
+test_schema_original_unchanged (test_producer_live_preparation.PreparationTests.test_schema_original_unchanged) ... ok
+test_openai_full_roundtrip_mapper (test_producer_live_preparation.PreparationTests.test_openai_full_roundtrip_mapper) ... ok
+test_case_budget_limit (test_producer_live_preparation.PreparationTests.test_case_budget_limit) ... ok
+test_input_token_limit (test_producer_live_preparation.PreparationTests.test_input_token_limit) ... ok
+test_output_token_limit (test_producer_live_preparation.PreparationTests.test_output_token_limit) ... ok
+test_approval_scope_binding (test_producer_live_preparation.PreparationTests.test_approval_scope_binding) ... ok
+test_usage_missing_halts (test_producer_live_preparation.PreparationTests.test_usage_missing_halts) ... ok
+test_timeout_retains_reservation (test_producer_live_preparation.PreparationTests.test_timeout_retains_reservation) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.232s
+
+OK

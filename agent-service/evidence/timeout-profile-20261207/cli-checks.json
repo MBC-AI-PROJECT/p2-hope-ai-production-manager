@@ -1,0 +1,133 @@
+[
+  {
+    "label": "prepare-v03",
+    "exit_code": 0,
+    "scope_hash": "66c76c0468b459d4faec0803a7eb1d234e3303a45a803898119b54729879cb57",
+    "request_timeout": 30,
+    "status": "PREPARED_NOT_EXECUTED",
+    "error": null,
+    "approved": false,
+    "cases": [
+      "L03-01",
+      "L03-03"
+    ],
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "producer_live_experiment.py",
+      "--mode",
+      "prepare",
+      "--provider",
+      "openai",
+      "--batch-seconds",
+      "240"
+    ]
+  },
+  {
+    "label": "prepare-v04",
+    "exit_code": 0,
+    "scope_hash": "3db849b55868baac48b542674d456ebb90eddcd6228b5e3fba23db4fd9d3b2b7",
+    "request_timeout": 30,
+    "status": "PREPARED_NOT_EXECUTED",
+    "error": null,
+    "approved": false,
+    "cases": [
+      "L03-01",
+      "L03-03"
+    ],
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "producer_live_experiment.py",
+      "--mode",
+      "prepare",
+      "--provider",
+      "openai",
+      "--batch-seconds",
+      "240",
+      "--runtime-version",
+      "0.4"
+    ]
+  },
+  {
+    "label": "prepare-profile",
+    "exit_code": 0,
+    "scope_hash": "033d2c9fb226c7661f31317a561958f5b50e15f65bac8aed58f934f3738b3d2f",
+    "request_timeout": 60,
+    "status": "PREPARED_NOT_EXECUTED",
+    "error": null,
+    "approved": false,
+    "cases": [
+      "L03-01"
+    ],
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "producer_live_experiment.py",
+      "--mode",
+      "prepare",
+      "--provider",
+      "openai",
+      "--batch-seconds",
+      "240",
+      "--runtime-version",
+      "0.4",
+      "--cases",
+      "1",
+      "--timeout-profile",
+      "request-60-v041"
+    ]
+  },
+  {
+    "label": "reject-multi-case",
+    "exit_code": 1,
+    "scope_hash": null,
+    "request_timeout": null,
+    "status": "FAIL",
+    "error": "TIMEOUT_PROFILE_SCOPE_INVALID",
+    "approved": null,
+    "cases": [],
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "producer_live_experiment.py",
+      "--mode",
+      "prepare",
+      "--provider",
+      "openai",
+      "--batch-seconds",
+      "240",
+      "--runtime-version",
+      "0.4",
+      "--timeout-profile",
+      "request-60-v041"
+    ]
+  },
+  {
+    "label": "reject-profile-name",
+    "exit_code": 2,
+    "scope_hash": null,
+    "request_timeout": null,
+    "status": null,
+    "error": null,
+    "approved": null,
+    "cases": [],
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "producer_live_experiment.py",
+      "--mode",
+      "prepare",
+      "--provider",
+      "openai",
+      "--batch-seconds",
+      "240",
+      "--runtime-version",
+      "0.4",
+      "--cases",
+      "1",
+      "--timeout-profile",
+      "request-600"
+    ]
+  }
+]

@@ -7,7 +7,7 @@ import re
 import time
 
 from communication_agent import AgentError
-from producer_live_adapter import ProducerModelAdapter,HTTPTransport,require,encode
+from producer_live_adapter import ProducerModelAdapter,HTTPTransport,LiveLimits,require,encode
 from producer_live_runtime import ProducerPreparedRuntime
 from producer_runtime import ProducerRuntime,RuntimeLimits
 from producer_runtime_tools import ProducerMockTools
@@ -35,10 +35,23 @@ class Trace:
             usage_available=self.usage_available,tool_count=tool_count if type(tool_count) is int else 0))
 
 class OptimizedAdapter(ProducerModelAdapter):
-    def __init__(self,*,case_id='unknown',**kwargs):
+    def __init__(self,*,case_id='unknown',timeout_profile='default',**kwargs):
+        require(timeout_profile in ('default','request-60-v041'),'TIMEOUT_PROFILE_INVALID')
         super().__init__(**kwargs)
+        self.timeout_profile=timeout_profile
         require(self.provider=='openai','V04_PROVIDER_NOT_SUPPORTED')
-        require(self.limits.max_model_calls<=5 and self.limits.max_tool_calls<=20 and self.limits.request_timeout<=30 and
+        ceiling=30
+        if timeout_profile=='request-60-v041':
+            require(case_id=='L03-01' and self.limits==replace(LiveLimits(),request_timeout=60) and
+                    self.budget.max_requests==10 and self.budget.max_usd==3,'TIMEOUT_PROFILE_SCOPE_INVALID')
+            if self.safety_gate is not None:
+                scope=self.safety_gate.scope
+                require(scope.get('timeout_profile')==timeout_profile and scope.get('runtime_version')=='0.4' and
+                        scope.get('provider')==self.provider and scope.get('model')==self.model and
+                        scope.get('batch_seconds')==240 and
+                        [c.get('case_id') for c in scope.get('cases',[])]==['L03-01'],'APPROVAL_SCOPE_INVALID')
+            ceiling=60
+        require(self.limits.max_model_calls<=5 and self.limits.max_tool_calls<=20 and self.limits.request_timeout<=ceiling and
                 self.limits.active_seconds<=120 and self.limits.max_input_tokens<=200000 and self.limits.max_output_tokens<=8192 and
                 self.budget.max_requests<=10 and self.budget.max_usd<=3,'V04_LIMIT_INVALID')
         from decimal import Decimal
@@ -138,6 +151,7 @@ class OptimizedRuntime(ProducerRuntime):
             reserved_usd=str(self.model.reserved),elapsed_seconds=time.monotonic()-self.started,
             diagnostics=deepcopy(trace.rows),runtime_version='0.4',live_model_quality='NOT_TESTED',
             response_origin='STUB_TRANSPORT' if self.model.kind=='sdk_mock' else 'LIVE_LLM' if self.model.request_count else 'DETERMINISTIC_STOP')
+        if self.model.timeout_profile!='default':result['timeout_profile']=self.model.timeout_profile
         return result
     def halt(self):
         self.model.finished=True;self.model.budget.halted=True

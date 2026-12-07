@@ -1,0 +1,27 @@
+{
+  "source_files": [
+    {
+      "name": "stdout.json",
+      "bytes": 12157,
+      "sha256": "37b5fea9e9494e15292b3b6a7402a7a431a17ed3e4bf02d424d6138b3686ddb6"
+    },
+    {
+      "name": "stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "execution.json",
+      "bytes": 328,
+      "sha256": "a97d354bf833f6fd56d1d7c9efe81b900ce534ee1b5a3038acab115d0f17da46"
+    }
+  ],
+  "source_unchanged": true,
+  "read_scope": [
+    "stdout.json",
+    "stderr.txt",
+    "execution.json"
+  ],
+  "sensitive_pattern_hits": 0,
+  "scan_limit": "Pattern scan plus manual content review; not an absolute absence guarantee."
+}

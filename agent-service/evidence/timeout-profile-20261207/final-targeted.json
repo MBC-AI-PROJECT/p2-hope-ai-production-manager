@@ -1,0 +1,73 @@
+{
+  "total": 16,
+  "passed": 16,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 4.2320971000008285,
+  "records": [
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_same_approval_reuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_changed_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_case_budget_exceeded",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_changed_input_or_limits_blocks",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_remaining_time_caps_stub_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_request_timeout_retains_unknown_cost",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_usage_separate_no_refund",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_safety.SafetyTests.test_cli_batch_timeout_stops_second_case",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_schema_original_unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_openai_full_roundtrip_mapper",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_case_budget_limit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_input_token_limit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_output_token_limit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_approval_scope_binding",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_usage_missing_halts",
+      "status": "PASS"
+    },
+    {
+      "test": "test_producer_live_preparation.PreparationTests.test_timeout_retains_reservation",
+      "status": "PASS"
+    }
+  ]
+}
