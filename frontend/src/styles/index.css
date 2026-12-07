@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1d4ed8;
+  --color-navigation: #0f172a;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-muted-text: #475569;
+
+  --spacing: 0.25rem;
+  --spacing-sidebar: 15rem;
+  --spacing-header: 4rem;
+  --spacing-evidence: 23.75rem;
+
+  --radius-card: 0.5rem;
+  --radius-input: 0.375rem;
+  --radius-modal: 0.75rem;
+}
+
+:root {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", ui-sans-serif, system-ui,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+#root {
+  min-height: 100vh;
+}

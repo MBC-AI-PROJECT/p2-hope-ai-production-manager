@@ -1,0 +1,69 @@
+import { useEffect, useRef, useState } from 'react'
+import { Outlet } from 'react-router-dom'
+import { BookOpenText } from 'lucide-react'
+import EvidencePanel from '../../features/evidence/EvidencePanel'
+import Button from './Button'
+import Header from './Header'
+import Sidebar from './Sidebar'
+
+function AppShell() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [evidenceOpen, setEvidenceOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const evidenceButtonRef = useRef<HTMLButtonElement>(null)
+  const evidenceHeadingRef = useRef<HTMLHeadingElement>(null)
+  const evidenceCloseButtonRef = useRef<HTMLButtonElement>(null)
+  const wasEvidenceOpenRef = useRef(false)
+
+  useEffect(() => {
+    if (evidenceOpen) {
+      evidenceHeadingRef.current?.focus()
+    } else if (wasEvidenceOpenRef.current) {
+      evidenceButtonRef.current?.focus()
+    }
+    wasEvidenceOpenRef.current = evidenceOpen
+  }, [evidenceOpen])
+
+  return (
+    <div className="flex min-h-screen bg-background">
+      <Sidebar
+        mobileOpen={mobileMenuOpen}
+        onMobileClose={() => setMobileMenuOpen(false)}
+      />
+      <div className="flex min-w-0 flex-1">
+        <div className="min-w-0 flex-1">
+          <Header
+            menuOpen={mobileMenuOpen}
+            onMenuClick={() => setMobileMenuOpen(true)}
+            menuButtonRef={menuButtonRef}
+            actions={
+              <Button
+                ref={evidenceButtonRef}
+                type="button"
+                aria-controls="evidence-panel"
+                aria-expanded={evidenceOpen}
+                onClick={() => setEvidenceOpen((open) => !open)}
+                className="hidden !bg-slate-100 !text-navigation hover:!bg-slate-200 xl:inline-flex"
+              >
+                <BookOpenText aria-hidden="true" className="size-4" />
+                Evidence
+              </Button>
+            }
+          />
+          <main id="main-content" className="min-w-0">
+            <Outlet />
+          </main>
+        </div>
+        {evidenceOpen && (
+          <EvidencePanel
+            headingRef={evidenceHeadingRef}
+            closeButtonRef={evidenceCloseButtonRef}
+            onClose={() => setEvidenceOpen(false)}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default AppShell
