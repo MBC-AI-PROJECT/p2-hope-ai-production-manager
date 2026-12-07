@@ -30,6 +30,7 @@ coverage/
 *.tsbuildinfo
 
 # LOCAL DATABASE
+data/imports/
 *.db
 *.sqlite
 *.sqlite3
