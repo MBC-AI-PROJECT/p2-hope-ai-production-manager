@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "methods": 125,
+  "passed_methods": 125,
+  "subtests": 103,
+  "subtest_failures": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scenario_count": 73,
+  "scenario_pass": 73,
+  "qa_seconds": 8.647152199875563,
+  "runtime_import_seconds": 0.19313880009576678,
+  "monitored_external_events": 0,
+  "scope": "STEP05_FINAL_OFFLINE_QA",
+  "demo_pass": 8,
+  "demo_subcase_pass": 3,
+  "demo_first_mutations": 4,
+  "demo_repeat_mutations": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference": {
+    "files": 5,
+    "operations": 46,
+    "schemas": 150,
+    "changed_existing_operations": 0,
+    "changed_existing_schemas": 0
+  },
+  "pip_check_exit": 0
+}

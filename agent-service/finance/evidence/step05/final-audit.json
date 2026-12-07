@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-07",
+  "verdict": "PASS_OFFLINE_SCOPE",
+  "final_run": "final-03",
+  "final_runner_exit": 0,
+  "methods": 125,
+  "subtests": 103,
+  "qa": 73,
+  "demo": 8,
+  "subcases": 3,
+  "branch": "feature/ai-finance-agent",
+  "head": "290525d572d3b1d772cf35f416984629aa52fec4",
+  "official_origin_match": true,
+  "git_status_kind": "UNTRACKED_ONLY",
+  "changed_files": 80,
+  "tracked_changes": 0,
+  "git_diff_check_exit": 0,
+  "allowlist_missing": [],
+  "allowlist_extra": [],
+  "allowlist_duplicates": 0,
+  "allowlist": [
+    [
+      "agent-service/finance/ARCHITECTURE.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/CHANGES.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/CONTRACT_BOUNDARIES.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/DAILY_LOG.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/DEMO_GUIDE.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/DEVELOPMENT_REPORT.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/DRIVE_HANDOVER.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/FINAL_DEVELOPMENT_REPORT.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/FINAL_QA_REPORT.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/FUNCTIONAL_SPECIFICATION.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/GIT_PREPARATION.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/HANDOFF.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/PERFORMANCE_BASELINE.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/QA_MATRIX.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/README.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/SECURITY_REVIEW.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/SOURCE_REGISTER.md",
+      "C"
+    ],
+    [
+      "agent-service/finance/__init__.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/__main__.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/context_reader.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/evidence/cli-development-20261207.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/development-regression-20261207-v2.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/development-regression-20261207-v3.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/development-regression-20261207.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/environment-20261207.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/preservation-20261207.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-01/demo.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-01/performance.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-01/qa-73.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-01/regression.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-01/summary.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-02/demo.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-02/performance.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-02/qa-73.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-02/regression.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-02/summary.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-03/demo.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-03/performance.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-03/qa-73.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-03/regression.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-03/summary.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/evidence/step05/final-audit.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/evidence/step05/first-regression.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/freeze.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/evidence/step05/preflight.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence/step05/preservation-security.json",
+      "E"
+    ],
+    [
+      "agent-service/finance/evidence_validator.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/fixtures/allocation.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/fixtures/draft.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/fixtures/manifest.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/fixtures/revision.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/fixtures/settled.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/handoff.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/journal.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/mock_adapter.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/output_mapper.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/permission_gate.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/reference_integrity.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/references/design-manifest.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/references/manifest.json",
+      "D"
+    ],
+    [
+      "agent-service/finance/references/official/P2_BE_AgentRun_EXPECTED_20261204_v0.1.json",
+      "F"
+    ],
+    [
+      "agent-service/finance/references/official/P2_BE_Fulfillment_EXPECTED_20261204_v0.1.json",
+      "F"
+    ],
+    [
+      "agent-service/finance/references/official/P2_BE_Invoice_EXPECTED_20261204_v0.1.json",
+      "F"
+    ],
+    [
+      "agent-service/finance/references/official/P2_BE_OpenAPI_20261204_v0.13-candidate.json",
+      "F"
+    ],
+    [
+      "agent-service/finance/references/official/P2_BE_OpenAPI_20261204_v0.14-candidate.json",
+      "F"
+    ],
+    [
+      "agent-service/finance/schema_guard.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/schemas/input.json",
+      "B"
+    ],
+    [
+      "agent-service/finance/schemas/output.json",
+      "B"
+    ],
+    [
+      "agent-service/finance/synthetic.py",
+      "A"
+    ],
+    [
+      "agent-service/finance/tests/__init__.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/final_cases.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/final_demo.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/final_support.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/qa_requirements.json",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/restart_probe.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/run_final.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/run_regression.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/test_final_matrix.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/tests/test_runtime.py",
+      "B"
+    ],
+    [
+      "agent-service/finance/workflow_engine.py",
+      "A"
+    ]
+  ],
+  "drive_manifest_matches": 16,
+  "drive_publication": "NOT_UPLOADED",
+  "freeze_files": 37,
+  "freeze_mismatches": [],
+  "environment_files": 132,
+  "environment_mismatches": [],
+  "design_files": 6,
+  "design_mismatches": [],
+  "old_execution_evidence_files": 6,
+  "old_evidence_mismatches": [],
+  "reference": {
+    "files": 5,
+    "operations": 46,
+    "schemas": 150,
+    "changed_existing_operations": 0,
+    "changed_existing_schemas": 0
+  },
+  "registered_worktrees": 9,
+  "venv_ignored": true,
+  "venv_tracked_files": 0,
+  "secret_pattern_hits": [],
+  "product_network_db_llm_imports": [],
+  "broken_local_links": [],
+  "trailing_whitespace": [],
+  "utf8_errors": [],
+  "git_stage": 0,
+  "git_commit": 0,
+  "git_push": 0,
+  "actual_business_api_db_llm_calls": 0,
+  "limits": [
+    "자동 패턴 검사와 AST import 검사는 완전한 보안 증명이 아니다.",
+    "OS 전체 네트워크 차단을 검증하지 않았다.",
+    "기존 모든 Worktree Status 시작 snapshot이 없어 완전한 전후 비교는 NOT_TESTED.",
+    "공식 Reference 외부 공개·재배포 조건은 REVIEW_REQUIRED."
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "id": "fixture.allocation",
+  "namespace": "isolated.synthetic.allocation",
+  "synthetic": true,
+  "project_id": "PRJ-003",
+  "contract_id": "CONTRACT-EXAMPLE",
+  "epoch": "epoch.allocation",
+  "snapshot_ref": "snapshot-current.allocation",
+  "source_references": [],
+  "human_actors": [
+    "HUMAN-OPERATOR",
+    "HUMAN-APPROVER"
+  ],
+  "evidence": {
+    "DOC-ESTIMATE-SYNTHETIC": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation"
+    },
+    "EV-DELIVERY": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "actor": "HUMAN-OPERATOR",
+      "delivery_id": "DELIVERY-SYNTHETIC"
+    },
+    "EV-PAY-DEPOSIT": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "actor": "HUMAN-OPERATOR",
+      "payment_id": "PAY-DEPOSIT",
+      "revision": 1
+    },
+    "EV-PAY-BALANCE": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "actor": "HUMAN-OPERATOR",
+      "payment_id": "PAY-BALANCE",
+      "revision": 1
+    },
+    "snapshot.DOC-INVOICE-1": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "document_reference": {
+        "document_version_id": "DOC-INVOICE-1",
+        "target_id": "INVOICE-EXAMPLE",
+        "target_version": 1,
+        "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+        "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+      },
+      "current_snapshot_ref": "snapshot-current.allocation",
+      "changed": true,
+      "current_confirmed_paid_krw": 1936000,
+      "credited_paid_snapshot_krw": 500000
+    },
+    "snapshot.DOC-INVOICE-2": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "document_reference": {
+        "document_version_id": "DOC-INVOICE-2",
+        "target_id": "INVOICE-EXAMPLE",
+        "target_version": 2,
+        "content_hash": "1545fd251304257b0b421649b85217dc6c27d0add0b0410ec6123ee5c01e3039",
+        "payment_snapshot_hash": "f232659fb5830f19f90f1182b496f515805db22cacb2733e9d1742d27a93a553"
+      },
+      "current_snapshot_ref": "snapshot-current.allocation",
+      "changed": true,
+      "current_confirmed_paid_krw": 1936000,
+      "credited_paid_snapshot_krw": 600000
+    },
+    "EV-VALIDATION": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "document_reference": {
+        "document_version_id": "DOC-INVOICE-1",
+        "target_id": "INVOICE-EXAMPLE",
+        "target_version": 1,
+        "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+        "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+      }
+    },
+    "APPROVAL-SYNTHETIC": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "actor": "HUMAN-APPROVER",
+      "document_reference": {
+        "document_version_id": "DOC-INVOICE-1",
+        "target_id": "INVOICE-EXAMPLE",
+        "target_version": 1,
+        "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+        "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+      }
+    },
+    "unresolved": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "complete": true,
+      "clear": true
+    },
+    "allocation": {
+      "project_id": "PRJ-003",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "epoch": "epoch.allocation",
+      "document_reference": {
+        "document_version_id": "DOC-INVOICE-1",
+        "target_id": "INVOICE-EXAMPLE",
+        "target_version": 1,
+        "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+        "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+      },
+      "invoice_document_id": "DOC-INVOICE-1",
+      "payment_id": "PAY-DEPOSIT",
+      "complete": true,
+      "available_krw": 500000,
+      "existing_pair": false
+    }
+  },
+  "project": {
+    "project_id": "PRJ-003",
+    "client_id": "CLIENT-SYNTHETIC",
+    "project_family_id": "FAMILY-SYNTHETIC",
+    "title": "\ud569\uc131 Finance \uac80\ud1a0",
+    "status": "awaiting_payment",
+    "revision": 1,
+    "synthetic": true,
+    "contract_id": "CONTRACT-EXAMPLE",
+    "contract": {
+      "contract_id": "CONTRACT-EXAMPLE",
+      "status": "active",
+      "currency": "KRW",
+      "total_krw": 1936000,
+      "confirmed_paid_krw": 1936000,
+      "outstanding_krw": 0
+    },
+    "requirements": {
+      "video_type": null,
+      "budget_krw": null,
+      "shoot_date": null,
+      "location_label": null,
+      "delivery_date": null,
+      "deliverable_spec": null,
+      "missing_fields": []
+    }
+  },
+  "contract": {
+    "project_id": "PRJ-003",
+    "contract_id": "CONTRACT-EXAMPLE",
+    "estimate_document_id": "DOC-ESTIMATE-SYNTHETIC",
+    "status": "active",
+    "currency": "KRW",
+    "total_krw": 1936000,
+    "deposit_due_krw": 500000,
+    "confirmed_deposit_krw": 500000,
+    "confirmed_paid_krw": 1936000,
+    "remaining_balance_krw": 0,
+    "payment_terms": {
+      "currency": "KRW",
+      "deposit_due_krw": 500000,
+      "deposit_required_before_start": true,
+      "final_trigger": "delivery_accepted"
+    },
+    "delivery": {
+      "delivery_id": "DELIVERY-SYNTHETIC",
+      "status": "accepted",
+      "delivered_at": "2026-12-04T03:00:00Z",
+      "evidence_id": "EV-DELIVERY",
+      "confirmed_by": "HUMAN-OPERATOR"
+    }
+  },
+  "pages": {
+    "B27": {
+      "FIRST": {
+        "epoch": "epoch.allocation",
+        "data": {
+          "items": [
+            {
+              "payment_id": "PAY-DEPOSIT",
+              "contract_id": "CONTRACT-EXAMPLE",
+              "reference": "PAY-DEPOSIT",
+              "kind": "deposit",
+              "amount_krw": 500000,
+              "currency": "KRW",
+              "paid_at": "2026-12-04T03:00:00Z",
+              "confirmation_status": "confirmed",
+              "evidence_id": "EV-PAY-DEPOSIT",
+              "confirmed_by": "HUMAN-OPERATOR",
+              "confirmed_at": "2026-12-04T03:01:00Z",
+              "revision": 1
+            },
+            {
+              "payment_id": "PAY-BALANCE",
+              "contract_id": "CONTRACT-EXAMPLE",
+              "reference": "PAY-BALANCE",
+              "kind": "balance",
+              "amount_krw": 1436000,
+              "currency": "KRW",
+              "paid_at": "2026-12-04T03:00:00Z",
+              "confirmation_status": "confirmed",
+              "evidence_id": "EV-PAY-BALANCE",
+              "confirmed_by": "HUMAN-OPERATOR",
+              "confirmed_at": "2026-12-04T03:01:00Z",
+              "revision": 1
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    "B31": {
+      "FIRST": {
+        "epoch": "epoch.allocation",
+        "data": {
+          "items": [
+            {
+              "document_version_id": "DOC-INVOICE-1",
+              "project_id": "PRJ-003",
+              "target_type": "INVOICE",
+              "target_id": "INVOICE-EXAMPLE",
+              "target_version": 1,
+              "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+              "status": "approved",
+              "materialization_status": "ready",
+              "created_at": "2026-12-04T04:00:00Z",
+              "contract_id": "CONTRACT-EXAMPLE",
+              "kind": "final",
+              "currency": "KRW",
+              "contract_total_krw": 1936000,
+              "credited_paid_snapshot_krw": 500000,
+              "amount_due_krw": 1436000,
+              "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    "B21": {
+      "FIRST": {
+        "epoch": "epoch.allocation",
+        "data": {
+          "items": [
+            {
+              "approval_id": "APPROVAL-SYNTHETIC",
+              "project_id": "PRJ-003",
+              "target_type": "INVOICE",
+              "validation_id": "VAL-SYNTHETIC",
+              "approval_status": "approved",
+              "requested_by": "FINANCE",
+              "approved_by": "HUMAN-APPROVER",
+              "approved_at": "2026-12-04T04:01:00Z",
+              "decided_by": "HUMAN-APPROVER",
+              "decided_at": "2026-12-04T04:01:00Z",
+              "comment": null,
+              "created_at": "2026-12-04T04:00:00Z",
+              "document_version_id": "DOC-INVOICE-1",
+              "target_id": "INVOICE-EXAMPLE",
+              "target_version": 1,
+              "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0"
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    }
+  },
+  "documents": {
+    "DOC-INVOICE-1": {
+      "document_version_id": "DOC-INVOICE-1",
+      "project_id": "PRJ-003",
+      "target_type": "INVOICE",
+      "target_id": "INVOICE-EXAMPLE",
+      "target_version": 1,
+      "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+      "status": "approved",
+      "materialization_status": "ready",
+      "created_at": "2026-12-04T04:00:00Z",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "kind": "final",
+      "currency": "KRW",
+      "contract_total_krw": 1936000,
+      "credited_paid_snapshot_krw": 500000,
+      "amount_due_krw": 1436000,
+      "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+    }
+  },
+  "mutations": {
+    "B30": {
+      "document_version_id": "DOC-INVOICE-1",
+      "project_id": "PRJ-003",
+      "target_type": "INVOICE",
+      "target_id": "INVOICE-EXAMPLE",
+      "target_version": 1,
+      "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+      "status": "draft",
+      "materialization_status": "ready",
+      "created_at": "2026-12-04T04:00:00Z",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "kind": "final",
+      "currency": "KRW",
+      "contract_total_krw": 1936000,
+      "credited_paid_snapshot_krw": 500000,
+      "amount_due_krw": 1436000,
+      "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+    },
+    "B33": {
+      "document_version_id": "DOC-INVOICE-2",
+      "project_id": "PRJ-003",
+      "target_type": "INVOICE",
+      "target_id": "INVOICE-EXAMPLE",
+      "target_version": 2,
+      "content_hash": "1545fd251304257b0b421649b85217dc6c27d0add0b0410ec6123ee5c01e3039",
+      "status": "draft",
+      "materialization_status": "ready",
+      "created_at": "2026-12-04T04:00:00Z",
+      "contract_id": "CONTRACT-EXAMPLE",
+      "kind": "final",
+      "currency": "KRW",
+      "contract_total_krw": 1936000,
+      "credited_paid_snapshot_krw": 600000,
+      "amount_due_krw": 1336000,
+      "payment_snapshot_hash": "f232659fb5830f19f90f1182b496f515805db22cacb2733e9d1742d27a93a553"
+    }
+  },
+  "validation": {
+    "validation_id": "VAL-SYNTHETIC",
+    "document_reference": {
+      "document_version_id": "DOC-INVOICE-1",
+      "target_id": "INVOICE-EXAMPLE",
+      "target_version": 1,
+      "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+      "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+    },
+    "result": "passed",
+    "source_ref": "EV-VALIDATION"
+  },
+  "faults": {}
+}
