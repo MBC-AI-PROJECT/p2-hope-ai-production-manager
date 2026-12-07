@@ -10,7 +10,8 @@ import pytest
 from sqlalchemy import func, select
 
 from backend.api import approval_service, document_checks, estimate_write, write_routes
-from backend.api.core import ApiError
+from backend.api.core import ApiError, Config
+from backend.api.run_schemas import safe_metadata
 from backend.db import models as m
 from backend.db.hashing import content_hash
 from backend.main import create_app
@@ -130,6 +131,50 @@ def test_email_original_canonical_payload():
 def register_approver(engine, *, active=True, role="approver", principal="APPROVER"):
     with engine.begin() as db:
         add(db, m.principal, id=principal, kind="human", role=role, active=active)
+
+
+def test_development_defaults_to_supabase(monkeypatch):
+    monkeypatch.delenv("APP_MODE", raising=False)
+    monkeypatch.delenv("P2_DB_TARGET")
+    config = Config.from_environment()
+    assert (config.mode, config.database_target, config.valid) == ("development", "supabase", False)
+    monkeypatch.setenv("DATABASE_URL", "configured-for-test")
+    assert Config.from_environment().valid
+    monkeypatch.setenv("APP_MODE", "demo")
+    assert Config.from_environment().database_url is None
+
+
+def test_postgres_development_estimate_and_approval(estimate_db, credentials, monkeypatch):
+    engine, _ = estimate_db
+    register_approver(engine, principal="DEV-APPROVER")
+    monkeypatch.setenv("APP_MODE", "development")
+    auth = {}
+    for role in ("READ", "AGENT", "OPERATOR", "APPROVER"):
+        token = secrets.token_hex(24)
+        monkeypatch.setenv(f"P2_{role}_TOKEN", token)
+        auth[role] = {"Authorization": f"Bearer {token}"}
+        with pytest.raises(ValueError, match="Sensitive"):
+            safe_metadata(token)
+
+    with TestClient(create_app()) as client:
+        check(client.get(BASE + "/health"), 200)
+        check(client.get(BASE + "/projects", headers=auth["READ"]), 200)
+        check(client.get(BASE + "/projects", headers=headers(credentials, "READ")), 401)
+        # A new token alone cannot inherit a principal from the legacy namespace.
+        check(post(client, auth["AGENT"], B14.removeprefix(BASE), BODY), 403)
+        monkeypatch.setenv("P2_AGENT_PRINCIPAL_ID", "AGENT")
+        monkeypatch.setenv("P2_OPERATOR_PRINCIPAL_ID", "OPERATOR")
+        monkeypatch.setenv("P2_APPROVER_PRINCIPAL_ID", "DEV-APPROVER")
+        check(post(client, headers(credentials, "AGENT"), B14.removeprefix(BASE), BODY), 401)
+        doc = check(post(client, auth["AGENT"], B14.removeprefix(BASE), BODY), 201)["data"]
+        assert doc["total_krw"] == 1936000
+        check(client.get(BASE + "/estimates/" + doc["document_version_id"], headers=auth["READ"]), 200)
+        result = validate(client, auth["OPERATOR"], doc)
+        assert result["result"] == "passed"
+        pending = check(request(client, auth["AGENT"], doc, result), 201)["data"]
+        check(decide(client, auth["AGENT"], doc, pending), 403)
+        approved = check(decide(client, auth["APPROVER"], doc, pending), 200)["data"]
+        assert approved["approved_by"] == "DEV-APPROVER"
 
 
 def test_postgres_email_approval_replay_and_binding(database, credentials, approver):

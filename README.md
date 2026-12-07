@@ -219,43 +219,134 @@ shared/와 fixtures/ 등 공통 영역은
 
 ## 10. DEVELOPMENT SETUP — 개발 환경
 
-Official Repository:
+### 10.1 저장소 및 Python 준비
 
-https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager
+팀 계정으로 [비공개 GitHub 저장소](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager)에 접근할 수 있어야 한다. Windows 11 PowerShell에서 각자의 작업 경로를 사용한다. 개인 절대 경로는 공통 코드에 넣지 않는다.
 
-Visibility: Private
+처음 설치할 때 실행한다.
 
-Default Branch: main
+```powershell
+git clone https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager.git
+Set-Location .\p2-hope-ai-production-manager
+```
 
-최초 설치가 필요한 팀원만 Repository를 Clone한다.
+이미 Clone했다면 저장소 루트에서 `git status --short --branch`로 작업 중인 파일을 확인한다. 변경 사항을 정리한 뒤 아래 명령으로 로컬 `main`을 갱신한다. 팀 작업 브랜치에 최신 `main`을 반영할 때는 팀의 PR 절차를 따른다.
 
-    git clone https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager.git
+```powershell
+git fetch origin
+git switch main
+git pull --ff-only origin main
+```
 
-이미 Clone한 팀원은 다시 Clone하지 않는다.
+Python 3.12.10 설치를 확인하고 저장소 루트에서 가상환경을 만든다. 이미 같은 버전의 가상환경이 있다면 생성 단계는 생략한다.
 
-김형석 Windows Workspace:
+```powershell
+py -3.12 --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python --version
+python -m pip install -r requirements.txt
+python -m pip check
+```
 
-    C:\WORKSPACE\MBC AI 데이터 저널리즘 PROJECTS\프로젝트. 2_AI_PRODUCTION_MANAGER\p2-hope-ai-production-manager
+PowerShell 정책 때문에 활성화가 차단되면 명령의 `python`을 `& .\.venv\Scripts\python.exe`로 바꿔 직접 실행한다.
 
-다른 팀원은 각자의 승인된 Workspace를 사용한다.
+### 10.2 DB 설정과 Backend 실행
 
-개인 절대 경로를 공통 코드에 하드코딩하지 않는다.
+`README.md`와 같은 저장소 루트에 `.env`를 둔다. 최초 한 번만 `.env.example`을 복사하고 필요한 항목을 채운다. 기존 `.env`는 재사용하고, 실제 DB URL·비밀번호·토큰은 Git이나 팀 채팅에 올리지 않는다.
 
-### Environment Variables
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+```
 
-공통 환경변수의 초기 양식은 .env.example을 참고한다.
+| 접속 대상 | `.env` 설정 | 준비 조건 |
+| --- | --- | --- |
+| 공동 Supabase (기본) | `APP_MODE=development`, `P2_DB_TARGET=supabase`, `DATABASE_URL=<팀에서 발급한 PostgreSQL 접속 URI>` | 승인된 DB 계정과 Session pooler(5432) 사용. URL에 TLS 설정을 포함한다. |
+| LOCAL PostgreSQL (격리 테스트) | `APP_MODE=development`, `P2_DB_TARGET=local`, `P2_API_DATABASE=p2_production_manager_test`, `P2_DB_PASSWORD=<로컬 p2_backend 비밀번호>` | PostgreSQL 서비스가 `localhost:5432`에서 실행 중이고 합성 TEST 데이터가 준비돼 있어야 한다. LOCAL은 `DATABASE_URL`을 사용하지 않는다. |
 
-실제 API Key와 Token은 보호된 로컬 환경에서 관리한다.
+Supabase URL의 비밀번호에 특수 문자가 있으면 URL 인코딩한다. 팀에서 CA 인증서를 받은 경우 `sslmode=verify-full`과 `sslrootcert`를 설정한다. 공동 DB에는 자료 조회부터 확인하고, 마이그레이션·seed·쓰기 시나리오는 합의된 환경에서만 실행한다. [Supabase PostgreSQL 연결 안내](https://supabase.com/docs/guides/database/connecting-to-postgres)
 
-실제 인증정보가 포함된 .env 파일을 Commit하지 않는다.
+가상환경을 활성화한 터미널에서 실행한다. 이전 실행에서 같은 이름으로 설정된 PowerShell 프로세스 환경변수는 `.env`보다 우선하므로 대상 전환 시 새 터미널에서 실행하는 편이 안전하다.
 
-### Application Installation and Execution
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --env-file .env
+```
 
-Frontend, Backend 및 Agent 서비스의 설치 방법,
-의존성 및 실행 명령어는 실제 구현 후 추가한다.
+다른 터미널에서 DB 연결을 확인한다. 성공하면 HTTP 200과 `data.status = "ok"`가 반환된다. Swagger는 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)에서 열고, 작업이 끝나면 서버 터미널에서 **Ctrl+C**를 누른다.
 
-현재 공통 SETUP 단계에서는 전체 애플리케이션의
-실행 가능 여부가 검증되지 않았다.
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
+```
+
+### 10.3 역할별 인증과 팀원 연결
+
+`APP_MODE`, `P2_DB_TARGET=supabase`, 유효한 `DATABASE_URL` 세 가지로 서버 시작, Swagger 열기, 인증이 없는 B41 Health 및 DB 연결 확인이 가능하다. 프로젝트 목록·상세 등 보호된 조회에는 Read 토큰이 필요하고, 쓰기에는 해당 역할의 토큰과 principal 설정이 필요하다.
+
+| 용도 | Backend 서버의 환경변수 | 호출 범위 |
+| --- | --- | --- |
+| Reader | `P2_READ_TOKEN` | 프로젝트 목록 B03, 상세 B04 등 보호된 GET |
+| Operator | `P2_OPERATOR_TOKEN`, `P2_OPERATOR_PRINCIPAL_ID` | 사람 Operator의 쓰기 및 상태 전이 B29 등 |
+| Agent | `P2_AGENT_TOKEN`, `P2_AGENT_PRINCIPAL_ID` | 허용된 쓰기. 이메일 초안 B08, 견적 생성 B14 등 |
+| Approver | `P2_APPROVER_TOKEN`, `P2_APPROVER_PRINCIPAL_ID` | 사람 Approver의 승인 결정 B20 등 |
+
+토큰은 역할마다 다른 값을 쓰고, 쓰기 principal ID는 대상 DB에 등록된 활성 계정의 종류·역할과 일치해야 한다. Swagger **Authorize**에 `DemoReadToken` 또는 `DemoWriteToken` 값을 입력한다. HTTP 요청에서는 `Authorization: Bearer <토큰>` 헤더를 사용한다. 쓰기 요청의 `Idempotency-Key`는 새 작업마다 새 값으로 지정하고, 동일 요청 재시도에는 기존 키와 동일한 본문을 사용한다.
+
+기존 설치는 `APP_MODE=demo`와 `P2_DEMO_*`로도 계속 실행된다. 전환할 때는 모드를 `development`로 지정하고 서버의 환경변수 이름을 표의 이름으로 바꾼다. 새 Reader 변수가 있으면 그 값이 우선한다. 쓰기 역할은 새 토큰 또는 새 principal 변수가 하나라도 있으면 새 변수에서 두 값을 함께 읽는다. 빈 값도 설정된 변수로 취급하므로 역할별 두 항목을 함께 옮긴다. Backend 모드 이름을 바꿔도 기존 Swagger 인증 이름, HTTP 헤더, Health·Agent Run·모의 발송의 API 필드는 유지된다.
+
+Operator와 Approver는 공동 DB 담당자가 승인된 사람별 ID를 `principal`에 등록한 뒤 연결한다. 각 행은 `kind=human`, `role=operator` 또는 `role=approver`, `active=true`여야 한다. 기존 행을 덮어쓰지 않고 ID·역할·활성 상태를 먼저 확인한다. 토큰은 DB에 저장하지 않고 Backend 실행 환경에만 설정한다.
+
+PowerShell에서 조회할 때는 Backend에 설정한 Read 토큰을 입력한다. 아래 명령은 토큰을 화면에 표시하지 않는다.
+
+```powershell
+$secret = Read-Host 'Backend Read 토큰' -AsSecureString
+try {
+    $token = [System.Net.NetworkCredential]::new('', $secret).Password
+    Invoke-RestMethod http://127.0.0.1:8000/api/v1/projects -Headers @{
+        Authorization = "Bearer $token"
+    }
+} finally {
+    Remove-Variable token -ErrorAction SilentlyContinue
+    $secret.Dispose()
+}
+```
+
+- **강신영 · Frontend** — 같은 PC의 Backend 주소는 `http://127.0.0.1:8000`이다. 연동 설정에 이 주소와 조회용 토큰을 사용해 `GET /api/v1/projects`의 `data.items`와 `GET /api/v1/projects/{id}`의 `data`를 매핑한다. 별도 포트에서 브라우저로 호출할 때는 Frontend 개발 서버의 프록시를 통해 `/api/v1`을 같은 출처로 전달하는 방식이 필요하다. 공통 템플릿의 `BACKEND_API_URL`은 주소 인계용이며 현재 UI 연결이나 `VITE_*` 변수 적용이 확정됐다는 의미는 아니다.
+- **김형석 · AI Agent** — Agent의 실제 HTTP 연동 설정에 Backend 주소를 지정하고, 조회에는 Read 토큰, 쓰기에는 Agent 토큰을 사용한다. Agent principal ID는 Backend 서버에 설정한다. Operator·Approver 토큰은 사람 업무용으로 관리한다. `BACKEND_SERVICE_TOKEN`은 현재 FastAPI 역할별 인증에 사용되지 않는다. Agent 실행 명령과 설정 키는 각 Agent 브랜치의 문서를 따른다.
+- 각자의 PC에서 위 방식으로 Backend를 띄우면 같은 공동 Supabase를 사용하면서도 API 주소는 각 PC의 `127.0.0.1:8000`이다. 다른 PC에서 이 주소에 직접 접속할 수 없다. Frontend나 Agent에서 PostgreSQL 자격 증명을 사용할 필요는 없다.
+
+### 10.4 RAG 준비 및 오프라인 Demo
+
+B12 검색이 필요한 PC에서만 인터넷 연결 중 CPU 의존성과 고정 버전 모델을 준비한다. 모델 캐시는 가상환경과 별개로 로컬에 저장된다. B12에는 등록된 합성 정책 코퍼스와 Operator 또는 Agent 인증도 필요하다.
+
+```powershell
+python -m pip install 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-rag.txt
+python -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-m3', revision='5617a9f61b028005a4858fdac845db406aefb181')"
+```
+
+오프라인에서는 준비된 LOCAL TEST PostgreSQL과 합성 데이터를 사용한다. 아직 준비되지 않은 TEST는 [TEST 도구 및 인계 문서](docs/P2_BE_STEP04-16-E_CommunicationAgent_TEST연동환경_이진욱_20261203_v0.2.md)를 참고한다. 아래 실행 스크립트는 루프백에서 실행되며 로컬 DB 암호와 서로 다른 32자 이상의 조회·Agent 토큰을 입력받는다. Agent 쓰기에는 `DEMO-AGENT`가 등록돼 있어야 한다.
+
+```powershell
+$env:P2_DB_TARGET = 'local'
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+.\scripts\run_test_backend.ps1
+```
+
+Health → 프로젝트 목록 → 상세 순서로 확인한다. 스크립트는 Operator·Approver 인증을 실행 중 제외하므로 사람이 가진 권한이 필요한 시연은 10.2의 LOCAL `.env` 방식으로 실행한다. Swagger 화면 리소스는 인터넷이 필요한 경우가 있어 오프라인에서는 PowerShell의 `Invoke-RestMethod` 등 HTTP 클라이언트를 사용한다. 전체 Frontend·Agent 오프라인 통합은 별도 검증 대상이다.
+
+### 10.5 주요 오류
+
+| 증상 | 확인 방법 |
+| --- | --- |
+| 포트 8000 사용 중 | 기존 서버를 종료하거나 `--port 8001`처럼 변경하고 호출 주소도 맞춘다. |
+| Health `503` | `APP_MODE`, DB 대상, LOCAL 서비스 또는 Supabase URL·TLS·계정, 이전 프로세스 환경변수를 확인한다. |
+| 보호된 조회 `503`인데 Health는 정상 | Backend 실행 환경의 `P2_READ_TOKEN`을 확인하고 서버를 재시작한다. |
+| `401` 또는 `403` | Bearer 헤더와 역할별 토큰, 쓰기 principal ID 및 DB의 활성 상태를 확인한다. 조회 토큰은 쓰기에 사용할 수 없다. |
+| 브라우저에서만 요청 실패 | Backend Health가 열리는지 확인한 뒤 Frontend 개발 프록시와 요청 주소를 확인한다. |
+| B12 검색 `503` 또는 검토 필요 응답 | 모델 캐시·고정 버전·로컬 코퍼스와 원문 정합성을 확인한다. |
 
 ## 11. GITHUB COLLABORATION — 공동 개발
 

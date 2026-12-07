@@ -3,10 +3,12 @@ param()
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $python = Join-Path $repo '.venv/Scripts/python.exe'
-$excludedNames = @('P2_DEMO_OPERATOR_TOKEN','P2_DEMO_OPERATOR_PRINCIPAL_ID',
+$excludedNames = @('P2_OPERATOR_TOKEN','P2_OPERATOR_PRINCIPAL_ID',
+                   'P2_APPROVER_TOKEN','P2_APPROVER_PRINCIPAL_ID',
+                   'P2_DEMO_OPERATOR_TOKEN','P2_DEMO_OPERATOR_PRINCIPAL_ID',
                    'P2_DEMO_APPROVER_TOKEN','P2_DEMO_APPROVER_PRINCIPAL_ID')
-$names = @('APP_MODE','P2_API_DATABASE','P2_DB_PASSWORD','P2_DEMO_READ_TOKEN',
-           'P2_DEMO_AGENT_TOKEN','P2_DEMO_AGENT_PRINCIPAL_ID') + $excludedNames
+$names = @('APP_MODE','P2_DB_TARGET','P2_API_DATABASE','P2_DB_PASSWORD','P2_READ_TOKEN',
+           'P2_AGENT_TOKEN','P2_AGENT_PRINCIPAL_ID') + $excludedNames
 $prior = @{}
 foreach ($name in $names) {
     $prior[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
@@ -16,15 +18,16 @@ try {
     $securePassword = Read-Host 'p2_backend password for TEST' -AsSecureString
     $secureReadToken = Read-Host 'TEST read token' -AsSecureString
     $secureAgentToken = Read-Host 'TEST Agent write token' -AsSecureString
-    $env:APP_MODE = 'demo'
+    $env:APP_MODE = 'development'
+    $env:P2_DB_TARGET = 'local'
     $env:P2_API_DATABASE = 'p2_production_manager_test'
     $env:P2_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $securePassword).Password
-    $env:P2_DEMO_READ_TOKEN = [System.Net.NetworkCredential]::new('', $secureReadToken).Password
-    $env:P2_DEMO_AGENT_TOKEN = [System.Net.NetworkCredential]::new('', $secureAgentToken).Password
-    $env:P2_DEMO_AGENT_PRINCIPAL_ID = 'DEMO-AGENT'
+    $env:P2_READ_TOKEN = [System.Net.NetworkCredential]::new('', $secureReadToken).Password
+    $env:P2_AGENT_TOKEN = [System.Net.NetworkCredential]::new('', $secureAgentToken).Password
+    $env:P2_AGENT_PRINCIPAL_ID = 'DEMO-AGENT'
 
-    if ($env:P2_DEMO_READ_TOKEN.Length -lt 32 -or $env:P2_DEMO_AGENT_TOKEN.Length -lt 32 -or
-        $env:P2_DEMO_READ_TOKEN -ceq $env:P2_DEMO_AGENT_TOKEN) {
+    if ($env:P2_READ_TOKEN.Length -lt 32 -or $env:P2_AGENT_TOKEN.Length -lt 32 -or
+        $env:P2_READ_TOKEN -ceq $env:P2_AGENT_TOKEN) {
         throw 'Use two different TEST tokens, each at least 32 characters.'
     }
     if (-not (Test-Path -LiteralPath $python)) { throw 'The project virtual environment is unavailable.' }
