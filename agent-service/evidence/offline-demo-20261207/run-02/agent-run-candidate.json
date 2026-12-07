@@ -1,0 +1,58 @@
+{
+  "note": "CANDIDATE ONLY. No B35-B39 call; no Backend run_id or receipts. Mock evidence IDs intentionally excluded.",
+  "create_run": {
+    "project_id": "MOCK-PRD-P01-NORMAL",
+    "workflow": "intake",
+    "mode": "demo",
+    "prompt_version": "producer-v0.1"
+  },
+  "run_id": null,
+  "record_events": [
+    {
+      "sequence": 1,
+      "stage": "BRIEF_SCOPE_ANALYSIS",
+      "event_type": "STAGE_ENTER",
+      "tool_name": null,
+      "result_code": "PASS",
+      "evidence_ids": []
+    },
+    {
+      "sequence": 2,
+      "stage": "PRODUCTION_PLANNING",
+      "event_type": "STAGE_ENTER",
+      "tool_name": null,
+      "result_code": "PASS",
+      "evidence_ids": []
+    },
+    {
+      "sequence": 3,
+      "stage": "RISK_VALIDATION",
+      "event_type": "STAGE_ENTER",
+      "tool_name": null,
+      "result_code": "PASS",
+      "evidence_ids": []
+    },
+    {
+      "sequence": 4,
+      "stage": "ESTIMATOR_HANDOFF_PREVIEW",
+      "event_type": "STAGE_ENTER",
+      "tool_name": null,
+      "result_code": "REVIEW_REQUIRED",
+      "evidence_ids": []
+    }
+  ],
+  "terminal_update_candidates": {
+    "normal_preview": {
+      "expected_revision": 2,
+      "status": "waiting_human",
+      "error_code": null
+    },
+    "live_failure_display_only": {
+      "expected_revision": 2,
+      "status": "failed",
+      "error_code": "MODEL_RESPONSE_OR_TRANSPORT_ERROR"
+    }
+  },
+  "output_refs": null,
+  "output_refs_status": "NOT_SAVED"
+}

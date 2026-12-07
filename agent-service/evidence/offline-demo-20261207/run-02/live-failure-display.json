@@ -1,0 +1,15 @@
+{
+  "mode": "historical_live_record",
+  "response_origin": "LIVE_LLM",
+  "display_only": true,
+  "reexecuted": false,
+  "fallback_to_demo": false,
+  "case_id": "L03-01",
+  "status": "FAIL",
+  "error": "MODEL_RESPONSE_OR_TRANSPORT_ERROR",
+  "disposition": "REVIEW_REQUIRED",
+  "can_submit_estimate": false,
+  "production_plan": null,
+  "source": "evidence/third-live-20261207/stdout.json",
+  "source_sha256": "ebea68416ee036bf10ecb71a5f25bdf75c854ce9eacca9b4ed40e0eb61a8c1fb"
+}

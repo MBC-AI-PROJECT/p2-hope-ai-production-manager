@@ -1,0 +1,39 @@
+{
+  "package_kind": "PRODUCER_PREVIEW_HANDOFF_CANDIDATE_NOT_ESTIMATOR_INPUT",
+  "mode": "demo",
+  "response_origin": "FIXTURE_REPLAY",
+  "project_id": "MOCK-PRD-P01-NORMAL",
+  "project_revision": 1,
+  "snapshot_id": "MOCK-SNAPSHOT-P01-NORMAL",
+  "expected_plan_version": 0,
+  "plan_id": null,
+  "plan_version_id": null,
+  "plan_version": null,
+  "content_hash": null,
+  "plan_review_id": null,
+  "selected_option_id": null,
+  "disposition": "REVIEW_REQUIRED",
+  "can_submit_estimate": false,
+  "handoff": {
+    "status": "preview_only",
+    "option_ids": [
+      "A",
+      "B"
+    ],
+    "can_submit_estimate": false,
+    "blockers": [
+      "contingency_policy_pending",
+      "producer_fee_policy_pending",
+      "option_storage_pending",
+      "budget_calculation_not_run",
+      "human_availability_review",
+      "mock_evidence_not_live",
+      "required_cost_mapping_missing"
+    ],
+    "required_next_action": "사람 검토 및 합의된 BE 계산/근거/정책 계약 확보"
+  },
+  "producer_output_file": "producer-output.json",
+  "save_plan_preview_file": "save-plan-preview.json",
+  "backend_saved": false,
+  "estimator_dispatched": false
+}

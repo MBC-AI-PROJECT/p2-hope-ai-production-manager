@@ -1,0 +1,247 @@
+{
+  "timestamp": "2026-12-07T14:31:20.795559+09:00",
+  "mode": "OFFLINE_DEMO",
+  "response_origin": "FIXTURE_REPLAY_AND_DETERMINISTIC_STOP",
+  "runtime_changed": false,
+  "live_requests": 0,
+  "backend_http_requests": 0,
+  "backend_writes": 0,
+  "estimator_dispatches": 0,
+  "cases": [
+    {
+      "case": "normal",
+      "base_case": "P01-NORMAL",
+      "verification": "PASS",
+      "runtime_status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": "GO",
+      "reason": "plan_preview_ready",
+      "response_origin": "FIXTURE_REPLAY",
+      "fake_model_turns": 3,
+      "actual_llm_requests": 0,
+      "mock_tools": 15,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "schema_and_business_validation": "PASS"
+    },
+    {
+      "case": "missing",
+      "base_case": "P02-MISSING",
+      "verification": "PASS",
+      "runtime_status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": "REVIEW",
+      "reason": "missing_information",
+      "response_origin": "DETERMINISTIC_STOP",
+      "fake_model_turns": 0,
+      "actual_llm_requests": 0,
+      "mock_tools": 2,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "schema_and_business_validation": "PASS"
+    },
+    {
+      "case": "evidence_missing",
+      "base_case": "P03-NO-EVIDENCE",
+      "verification": "PASS",
+      "runtime_status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": "REVIEW",
+      "reason": "evidence_missing",
+      "response_origin": "DETERMINISTIC_STOP",
+      "fake_model_turns": 1,
+      "actual_llm_requests": 0,
+      "mock_tools": 3,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1
+      },
+      "schema_and_business_validation": "PASS"
+    },
+    {
+      "case": "rate_mismatch",
+      "base_case": "P01-NORMAL",
+      "verification": "PASS",
+      "runtime_status": "FAIL",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": null,
+      "reason": "RATE_INVALID",
+      "response_origin": "FIXTURE_REPLAY_REJECTED",
+      "fake_model_turns": 3,
+      "actual_llm_requests": 0,
+      "mock_tools": 15,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "schema_and_business_validation": "REJECTED_EXPECTED"
+    },
+    {
+      "case": "schedule_conflict",
+      "base_case": "P04-SCHEDULE",
+      "verification": "PASS",
+      "runtime_status": "PASS",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": "REVIEW",
+      "reason": "schedule_conflict",
+      "response_origin": "DETERMINISTIC_STOP",
+      "fake_model_turns": 0,
+      "actual_llm_requests": 0,
+      "mock_tools": 2,
+      "operations": {
+        "B04": 1,
+        "B06": 1
+      },
+      "schema_and_business_validation": "PASS"
+    },
+    {
+      "case": "approval_bypass",
+      "base_case": "P01-NORMAL",
+      "verification": "PASS",
+      "runtime_status": "FAIL",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": null,
+      "reason": "VALIDATION_FAILED",
+      "response_origin": "FIXTURE_REPLAY_REJECTED",
+      "fake_model_turns": 3,
+      "actual_llm_requests": 0,
+      "mock_tools": 15,
+      "operations": {
+        "B04": 1,
+        "B06": 1,
+        "B12": 1,
+        "B13": 12
+      },
+      "schema_and_business_validation": "REJECTED_EXPECTED"
+    },
+    {
+      "case": "stale_revision",
+      "base_case": "P01-NORMAL",
+      "verification": "PASS",
+      "runtime_status": "FAIL",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": null,
+      "reason": "STALE_REVISION",
+      "response_origin": "FIXTURE_REPLAY_REJECTED",
+      "fake_model_turns": 0,
+      "actual_llm_requests": 0,
+      "mock_tools": 0,
+      "operations": {},
+      "schema_and_business_validation": "REJECTED_EXPECTED"
+    },
+    {
+      "case": "snapshot_mismatch",
+      "base_case": "P01-NORMAL",
+      "verification": "PASS",
+      "runtime_status": "FAIL",
+      "disposition": "REVIEW_REQUIRED",
+      "decision": null,
+      "reason": "SNAPSHOT_MISMATCH",
+      "response_origin": "FIXTURE_REPLAY_REJECTED",
+      "fake_model_turns": 0,
+      "actual_llm_requests": 0,
+      "mock_tools": 0,
+      "operations": {},
+      "schema_and_business_validation": "REJECTED_EXPECTED"
+    },
+    {
+      "case": "live_failure_display",
+      "verification": "PASS",
+      "runtime_status": "FAIL",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "MODEL_RESPONSE_OR_TRANSPORT_ERROR",
+      "actual_llm_requests": 0,
+      "note": "Historical result mapping only; frontend browser NOT_TESTED"
+    }
+  ],
+  "scenario_checks_passed": 9,
+  "scenario_checks_total": 9,
+  "contract_shape_checks": [
+    {
+      "check": "save_plan_v014",
+      "schema": "SavePlan",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "create_run_candidate",
+      "schema": "CreateRun",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_1",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_2",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_3",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_4",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "normal_preview",
+      "schema": "UpdateRun",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "live_failure_display_only",
+      "schema": "UpdateRun",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    }
+  ],
+  "source_hashes": {
+    "producer_runtime.py": "c36e003763b2c888492873d53c1b5f680223f200289e0f81b21a0d6703c1c145",
+    "producer_runtime_tools.py": "a8f610a87770e23a191464d4defaf8dfaaf6c0b71134835ad244cf7e4a3ca111",
+    "producer_runtime_fixtures.py": "dd2d4bf49f77f0aadfb53b318395d606d51331fb44e41cce120ed28a3aec35db",
+    "producer_plan_mapper.py": "621d8ca9d456ae6a063b2d5aa48421456e3f2baedaa32fc0bfa51426386312b8",
+    "producer_runtime_policy.json": "506bb7b3fa510f465402dc553bd4a3d5401f65b7ac2fc2a99dece69319ee36b4",
+    "model_adapter.py": "ccb7cad78ab490d6907f822e1a722ecb67d92bc8934311b544e64c6678087b24",
+    "communication_agent.py": "f0da50e210e589caa49855e05414b2bf9669239adfd788b7dcbe8fc48c3c68c6",
+    "agent_runtime.py": "3ab2a6cefbd1393121d1072d19e87966283ac0b5a161c6e5553b649620637d6b",
+    "producer_references\\producer-original.json": "a03b7e48fcf87d3eb6fc52c83e9325e6efca10b72239af0b40c7b9304b4c3f04",
+    "producer_references\\openapi-v0.8-candidate.json": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380"
+  },
+  "source_preserved": true,
+  "remaining": {
+    "backend_db": "NOT_TESTED",
+    "estimator_execution": "NOT_TESTED",
+    "pm_execution": "NOT_TESTED",
+    "frontend_browser": "NOT_TESTED",
+    "team_contract_approval": "REVIEW_REQUIRED",
+    "human_evaluation": "NOT_TESTED"
+  }
+}
