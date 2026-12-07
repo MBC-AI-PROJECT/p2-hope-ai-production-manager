@@ -1,0 +1,2 @@
+# Preserve the exact bytes used by the pinned Reference SHA-256 values.
+references/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

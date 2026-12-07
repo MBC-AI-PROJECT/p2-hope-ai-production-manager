@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-07",
+  "scope": "실제 게시 후보 사본; 원문 제외 및 Schema 테스트 경로 변경 후 재실행",
+  "regression": {
+    "foundation": {
+      "tests": 95,
+      "passed": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "engine": {
+      "tests": 32,
+      "passed": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "review_lifecycle": {
+      "tests": 40,
+      "passed": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "handoff_contract": {
+      "tests": 22,
+      "passed": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "workflow": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "boundaries": {
+      "tests": 11,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "review_findings": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "jcs": {
+      "tests": 19,
+      "passed": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "unique_regression_total": 239,
+  "additional_regression": {
+    "count": 4,
+    "source": "supplemental 신규 회귀 그룹 및 Discovery",
+    "status": "PASS"
+  },
+  "discovery": {
+    "tests": 220,
+    "passed": 220,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "business_qa": [
+    {
+      "test_id": "NEG-T01",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T02",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T03",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T04",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T05",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T06",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T07",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T08",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T09",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T10",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T11",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T12",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T13",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T14",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T15",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T16",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T17",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T18",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T19",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T20",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T21",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T22",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T23",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T24",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T25",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T26",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T27",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T28",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T29",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T30",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T31",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T32",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T33",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T34",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T35",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T36",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T37",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T38",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T39",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T40",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T41",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T42",
+      "status": "PASS"
+    }
+  ],
+  "supplemental_groups": [
+    {
+      "test_id": "NEG-T15",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T19",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T25",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T30",
+      "status": "PASS"
+    },
+    {
+      "test_id": "NEG-T39",
+      "status": "PASS"
+    },
+    {
+      "test_id": "안전성",
+      "status": "PASS"
+    },
+    {
+      "test_id": "신규 회귀",
+      "status": "PASS"
+    }
+  ],
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found.\n"
+  },
+  "demo": {
+    "exit_code": 0,
+    "mock": {
+      "mock_calls": 8,
+      "mock_receipts": 8
+    },
+    "external_calls": {
+      "network_attempts": 0,
+      "network_successes": 0,
+      "backend_attempts": 0,
+      "backend_successes": 0,
+      "agent_attempts": 0,
+      "agent_successes": 0,
+      "llm_attempts": 0,
+      "llm_successes": 0
+    }
+  },
+  "retry": {
+    "exit_code": 0,
+    "mock": {
+      "mock_calls": 16,
+      "mock_receipts": 8
+    },
+    "external_calls": {
+      "network_attempts": 0,
+      "network_successes": 0,
+      "backend_attempts": 0,
+      "backend_successes": 0,
+      "agent_attempts": 0,
+      "agent_successes": 0,
+      "llm_attempts": 0,
+      "llm_successes": 0
+    }
+  },
+  "reference_provenance": [
+    {
+      "local": "agent-service/negotiator/references/P2_BE_CustomerWorkflow_EXPECTED_20261203_v0.2.json",
+      "remote": "docs/customer-workflow-v0.2-expected.json",
+      "json_content_equal": true,
+      "local_sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b",
+      "remote_commit": "951f99c9b25037071dd03271fd039451639c2071"
+    },
+    {
+      "local": "agent-service/negotiator/references/P2_BE_EmailWorkflow_EXPECTED_20261203_v0.1.json",
+      "remote": "docs/email-workflow-expected.json",
+      "json_content_equal": true,
+      "local_sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce",
+      "remote_commit": "951f99c9b25037071dd03271fd039451639c2071"
+    },
+    {
+      "local": "agent-service/negotiator/references/P2_BE_OpenAPI_20261204_v0.12-candidate.json",
+      "remote": "docs/openapi-v0.12-candidate.json",
+      "json_content_equal": true,
+      "local_sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8",
+      "remote_commit": "951f99c9b25037071dd03271fd039451639c2071"
+    },
+    {
+      "local": "agent-service/negotiator/references/P2_BE_ProductionPlan_EXPECTED_20261203_v0.2.json",
+      "remote": "docs/production-plan-expected.json",
+      "json_content_equal": true,
+      "local_sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "remote_commit": "951f99c9b25037071dd03271fd039451639c2071"
+    }
+  ],
+  "source_hashes": {
+    "agent-service/negotiator/src/negotiator/canonical_hash.py": "6501e8361b34d1779d092f045c790bdd19225c105b9bac173d394a9bba3976f3",
+    "agent-service/negotiator/src/negotiator/change_analyzer.py": "84f810065b008bf8c5275da807d074406117a8b233e017ce6d630b651c09f29d",
+    "agent-service/negotiator/src/negotiator/classifier.py": "d8c9477eaa9f7687e549edc82a2f22aa538a25c5e147854d78dbdf3a367d0f9b",
+    "agent-service/negotiator/src/negotiator/context_validator.py": "5ed7045d7e629b070bbb99f8cc45452d87dfa00540d7d4cec623e593c98968f5",
+    "agent-service/negotiator/src/negotiator/foundation.py": "2f5ed7d133d97a00ce77d2d63db4f845b913fb657307963ea031f044e49954c9",
+    "agent-service/negotiator/src/negotiator/impact_analyzer.py": "c5d82f855d4c8f3da47728a76b1fa8699be6a797177025da69914276bf431da2",
+    "agent-service/negotiator/src/negotiator/journal.py": "ccea460a5774c89bb2275e14b7820faeab0b3373b3a0cc5c8e6b9513ae77e230",
+    "agent-service/negotiator/src/negotiator/negotiation_engine.py": "ff720b7c2ae5689cc0d7900174a011960425bece7d2c22fd2f18e497823f986b",
+    "agent-service/negotiator/src/negotiator/offline_guard.py": "0da4fa85713e7cf6ed5d0714f71bb48a089305e007693eed7bb3e32a573605f6",
+    "agent-service/negotiator/src/negotiator/proposal_builder.py": "f68c12c09f6182aa497cae55b89d015ab20fa1113f46da766361510f37a91b4f",
+    "agent-service/negotiator/src/negotiator/proposal_journal.py": "2da7097d1d07ee233da215b4fd9a89f058ba41669b2a35a37167c628c309476d",
+    "agent-service/negotiator/src/negotiator/references.py": "063220c4c280bbe4e706f03018e432cb26419eea7ef77f062b42e1e86f8bd1a5",
+    "agent-service/negotiator/src/negotiator/review_binding.py": "ab7dd93b888bc362bd983d9f863dc5ce497f20e13975d0e7ca7518dec0b37111",
+    "agent-service/negotiator/src/negotiator/review_journal.py": "b6fab69441333b44384887eb159cd363c7a2a9c93d609765b812b6472567f662",
+    "agent-service/negotiator/src/negotiator/schema_validation.py": "0fc1247aa0b22e7ae9f0a8751c932f55481200b5b3ffe3b3e482d4383cd24166",
+    "agent-service/negotiator/src/negotiator/strategy_engine.py": "446018826b7e911e7fa10b404c51d758edc7c6057a40faf27fb5507e6900f7e3",
+    "agent-service/negotiator/src/negotiator/workflow.py": "c62e22085f2b72029ee3910bbf61a6a4e75019b021463df29e7d32397ccea2d6",
+    "agent-service/negotiator/src/negotiator/__init__.py": "49a0c99612f8797e58e7a6954f9d8e8536212030403e9339a7187f2e5de10f67",
+    "agent-service/negotiator/tests/context_fixtures.py": "5fc366968dd0b4e8f5040a98f92d74860536346a39de8dce70f010f4cf38f996",
+    "agent-service/negotiator/tests/engine_fixtures.py": "4bf1727b76ccf3ca2c1cc6a1bc1315c38f1383a69302edf243206d79303b45a0",
+    "agent-service/negotiator/tests/test_c2_review_findings.py": "88d20894ee3956c581c52717512996bee9d597ef7dfb1ebbc4c058d5d9348a8f",
+    "agent-service/negotiator/tests/test_canonical.py": "ef8c3d16c573de24c60080207db49e53115f6cd5aa1bff3c929aa9dd65cf9d06",
+    "agent-service/negotiator/tests/test_context.py": "0910cbcb2baaa30d6d50b83c234a88b37beca7621d1829bbd0ec2b1ecd300624",
+    "agent-service/negotiator/tests/test_engine.py": "2da78d7f98493eb0501a1f4c5d8e2b42cc7a322bcc6c1188e9c4fa2b57037afd",
+    "agent-service/negotiator/tests/test_foundation.py": "1ff04ae47f0d9527fb11abd7094d40ee9b2a0c37fcf5a2aab067cbbe6e89ad3b",
+    "agent-service/negotiator/tests/test_journal.py": "114f5b73f3c62b455597e27048933d468d069c87185c403194b69726f6595a53",
+    "agent-service/negotiator/tests/test_proposal_lifecycle.py": "545da773c934a1d81974cf909d791699710124cded96ab4c3c8b3be8080b7c68",
+    "agent-service/negotiator/tests/test_references.py": "317a6a6fda761444977ce96cb7f58b1e499a7677acef92140be2125e0543795a",
+    "agent-service/negotiator/tests/test_review_lifecycle.py": "372825882b679e960937e7e9d55094bda1c5cde3bcc3c9f905cb5e71812b81c8",
+    "agent-service/negotiator/tests/test_schemas.py": "1a583917c3d4658a0a14ceea8b7274f92ca6a1993ee963a68406491ef765086d",
+    "agent-service/negotiator/tests/test_step03_business_regressions.py": "ec0a783dd559ec3ff17e1705dab8596b2f29ce43db9eb069c69bc19f880bd664",
+    "agent-service/negotiator/tests/test_workflow_boundaries.py": "38a7044dfd138ee08a34c862f9c529684dfca950e7453ea05f069dd71bd0f353",
+    "agent-service/negotiator/tests/test_workflow_cli.py": "aab19fca720e3989746e8f32ef830a3d4b983ddb2b460f7c80e3cd50cbf12d84",
+    "agent-service/negotiator/tools/check_step02c_preflight.py": "751cc17731549497479dcbf14c79a07dc5eb7e23dfdffaf7abd3a80d046e0767",
+    "agent-service/negotiator/tools/negotiator_cli.py": "dd20a7bce13d83523572ec60a7091621d61a7892dccb1c7dc25cf18a2c7a170f",
+    "agent-service/negotiator/tools/run_foundation_tests.py": "8c0c012ccc81bf03714fda62651fd9abc493d823bb0d075e9655cce43bc0b066",
+    "agent-service/negotiator/tools/run_step02c_tests.py": "0f61a22be34f82c23afec6cb1a46df139106f6642354b94e4da88984a63ce2f7",
+    "agent-service/negotiator/tools/run_step03_business_qa.py": "c5ee4b79315c44a853a883b1d035f17049c2fcb024a45ad21ac62a87db6281a6",
+    "agent-service/negotiator/tools/run_step03_supplemental.py": "323d930648cb64810dbfdf01bdf2086fdf824d6457497d56f8bd7b7e1c664594",
+    "agent-service/negotiator/schemas/context.schema.json": "7bb93d5c1523b4bdb3c7a5abda721fe294f69d759d31ac05f06b666d1e133e09",
+    "agent-service/negotiator/schemas/defs.schema.json": "6ade4baa54f6204d69bce25b0fb404ef78e65b67aeca23f144b7dc9bd29f951d",
+    "agent-service/negotiator/schemas/handoff.schema.json": "a31015ad407489fd2ec12e33e6b243d60a52a2cc35e8f448d797b6f27b6c6ebb",
+    "agent-service/negotiator/schemas/input.schema.json": "efc86d442dfa069ad4db3445ad1074cd01efed44b8734219622c4c47a05442ef",
+    "agent-service/negotiator/schemas/journal.schema.json": "1b6d5b81249fdb968053d621982ecf96adcb1a0c6e8ab1bf60674fb50c2f1850",
+    "agent-service/negotiator/schemas/manifest.schema.json": "fdfd6829fa50f2fe75afae5f1647376780ed8ab183b58a29161cbc6a60fff994",
+    "agent-service/negotiator/schemas/output.schema.json": "c89e83998242858b4f28b4a51ef2d5f2129c10fcba0335de2c3719c74cca3fef",
+    "agent-service/negotiator/schemas/review-binding.schema.json": "61bd8a30b2342ff4bc71d960fa80f6746508abf527a732a46c71b339d0fd1d19",
+    "agent-service/negotiator/schemas/review.schema.json": "43e3580408e67af592d3e6782dac2eb7f3fdd3de1cee77eaf77a96d4b678e5f0",
+    "agent-service/negotiator/schemas/run-context.schema.json": "60040714ac6f494f955ed6a530a8ac0021ccc3543c94231609d5c782ccd47e55",
+    "agent-service/negotiator/schemas/supporting-record.schema.json": "d5807459fa6a842c1f0dd6810f8ff77b3fe621a32d4a94a98810074aded7098d",
+    "agent-service/negotiator/schemas/trust-anchor.schema.json": "c348d6bd068294f1b164e3340a28f91de3b2510859fc30b03a6b0ca3701592e7",
+    "agent-service/negotiator/demo/A.input.json": "5a912f73661b37a15b6d020c282d6648b3943ae8b574a71c45dc9d2e475b825c",
+    "agent-service/negotiator/demo/A.review.json": "4a6b6885ac6735cce05f9a259ea590a233d7a8ced20406600c350b02693097fa",
+    "agent-service/negotiator/demo/B.input.json": "5b00c2de28e3c3115e5dbb85da52753abb6c3e0d86f7f2bfd5e6c1b78a92472e",
+    "agent-service/negotiator/demo/B.review.json": "78bff5706c5cc309fcbcb16d1770af78b06f719663265a22179e8f3fb110bfae",
+    "agent-service/negotiator/demo/C.input.json": "21952a7d13f91cb1f32c0ffa385e62f665ac86c374c1367b529e96c2ce909a36",
+    "agent-service/negotiator/demo/C.review.json": "e02c0b65d8f95e843120e8624409ee8c73f90219d4aa8d633f72d1ca6bdd3293",
+    "agent-service/negotiator/demo/config.json": "fe25201a7e36e946b856ec5e0147b2add1375e9d932c3c47424f4321ee909b06",
+    "agent-service/negotiator/demo/D1.input.json": "3abc35df055a75101b48d6445f68c5839a3184ac61b4f62df561c4d8e426f2f7",
+    "agent-service/negotiator/demo/D1.review.json": "6fb7f95168c1f257956c34eb63cb5d5d3646d2271d43e14c83bcb233f798bb01",
+    "agent-service/negotiator/demo/D2.input.json": "34e7a57992da78915573a5f80b1bcbfe9c4951eb24117a46d8bdc0c87e88f19e",
+    "agent-service/negotiator/demo/D2.review.json": "d2bd473eb6e1bfb3fb3462ac9bce6c2f523daaeebd0a48f7ad6fba226dca6d4d",
+    "agent-service/negotiator/demo/E.input.json": "bf3c70c79f4769823f200d5139d9d83fb26fa5a87003b4fc46cfb7c5dc84c0c9",
+    "agent-service/negotiator/demo/E.review.json": "7b22270c31e1d3a5b2b5fa4560052f41db36f5d5d44cebb2e1f49e823394fc23",
+    "agent-service/negotiator/demo/F.input.json": "f202ef1196f52dc3595dc14b313233ba5865fffd1aaef8a8aea84152183b7a1b",
+    "agent-service/negotiator/demo/F.review.json": "e7e5a8cf7532f838b1ece49030bfee0a31555962442852bf086cdd6dab11390e",
+    "agent-service/negotiator/demo/G.input.json": "840351e1633a7364363b30b663a9cc352009c52c979cf5bbcdba508e43d6443c",
+    "agent-service/negotiator/demo/G.review.json": "522b0604777d9d98ecd10a3b21dd5d0af59cd2d72ed17fd309cb9c60b7865b12",
+    "agent-service/negotiator/demo/H.input.json": "e0add3accf762ebc438335b3bab05b940964c28bc8934828d2db846a49057941"
+  },
+  "limitations": [
+    "OS 전체 네트워크 차단 NOT_TESTED",
+    "팀원 직접 재현 및 신규 환경 설치 NOT_TESTED",
+    "운영 TrustAnchor와 MASTER 감사 Hash REVIEW_REQUIRED",
+    "실제 Backend/제품 Agent 통합 NOT_TESTED",
+    "과거 원문 보존 감사와 보고서 생성 도구는 배포 재현 범위 밖"
+  ],
+  "initial_packaging_failure": "test_review_lifecycle의 check_step02c_preflight helper 누락으로 최초 실행 중단. 기존 helper를 수정 없이 포함한 뒤 전부 재실행 PASS.",
+  "staged_verification": {
+    "reference_schema_tests": 28,
+    "passed": true,
+    "staged_reference_raw_hash_match": 4,
+    "demo": [
+      {
+        "exit_code": 0,
+        "mock": {
+          "mock_calls": 8,
+          "mock_receipts": 8
+        },
+        "external_calls": {
+          "network_attempts": 0,
+          "network_successes": 0,
+          "backend_attempts": 0,
+          "backend_successes": 0,
+          "agent_attempts": 0,
+          "agent_successes": 0,
+          "llm_attempts": 0,
+          "llm_successes": 0
+        }
+      },
+      {
+        "exit_code": 0,
+        "mock": {
+          "mock_calls": 16,
+          "mock_receipts": 8
+        },
+        "external_calls": {
+          "network_attempts": 0,
+          "network_successes": 0,
+          "backend_attempts": 0,
+          "backend_successes": 0,
+          "agent_attempts": 0,
+          "agent_successes": 0,
+          "llm_attempts": 0,
+          "llm_successes": 0
+        }
+      }
+    ]
+  }
+}
