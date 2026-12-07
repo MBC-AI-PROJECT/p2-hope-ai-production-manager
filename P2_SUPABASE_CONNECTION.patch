@@ -1,0 +1,132 @@
+diff --git a/.env.example b/.env.example
+index 627af0b..39824f6 100644
+--- a/.env.example
++++ b/.env.example
+@@ -17,6 +17,8 @@ GEMINI_API_KEY=
+ OPENAI_API_KEY=
+ 
+ # DATABASE
++# Supabase: set the Session pooler PostgreSQL URI in .env (port 5432).
++# Blank uses the local PostgreSQL settings below.
+ DATABASE_URL=
+ 
+ # INTERNAL AUTHENTICATION
+diff --git a/backend/api/core.py b/backend/api/core.py
+index 2c37ac1..3f9b5ea 100644
+--- a/backend/api/core.py
++++ b/backend/api/core.py
+@@ -64,14 +64,16 @@ class Config:
+     database: str | None
+     read_token: str | None = field(repr=False)
+ 
++    database_url: str | None = field(default=None, repr=False)
++
+     @classmethod
+     def from_environment(cls):
+         return cls(os.getenv("APP_MODE", "demo"), os.getenv("P2_API_DATABASE"),
+-                   os.getenv("P2_DEMO_READ_TOKEN"))
++                   os.getenv("P2_DEMO_READ_TOKEN"), os.getenv("DATABASE_URL") or None)
+ 
+     @property
+     def valid(self):
+-        return self.mode == "demo" and self.database in (DEV, TEST)
++        return self.mode == "demo" and (bool(self.database_url) or self.database in (DEV, TEST))
+ 
+ 
+ def authorize(config, credentials):
+@@ -96,7 +98,7 @@ def read_transaction(state):
+         with state.engine.connect() as current, current.begin():
+             current.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+             try:
+-                verify_target(current, state.config.database)
++                verify_target(current, state.config.database, hosted=bool(state.config.database_url))
+             except RuntimeError:
+                 raise ApiError(503) from None
+             yield current
+diff --git a/backend/api/write_service.py b/backend/api/write_service.py
+index 61fb72d..e82075e 100644
+--- a/backend/api/write_service.py
++++ b/backend/api/write_service.py
+@@ -40,7 +40,7 @@ def run_write(request, actor, key, body_hash, status, operation, payload, projec
+         with state.engine.begin() as db:
+             db.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL READ COMMITTED, READ WRITE")
+             try:
+-                verify_target(db, state.config.database)
++                verify_target(db, state.config.database, hosted=bool(state.config.database_url))
+             except RuntimeError:
+                 raise ApiError(503) from None
+             principal = m.principal
+diff --git a/backend/db/connection.py b/backend/db/connection.py
+index 7d8f101..dff676b 100644
+--- a/backend/db/connection.py
++++ b/backend/db/connection.py
+@@ -3,7 +3,7 @@ import argparse
+ import getpass
+ import os
+ 
+-from sqlalchemy import URL, create_engine, text
++from sqlalchemy import URL, create_engine, make_url, text
+ 
+ DEV = "p2_production_manager"
+ TEST = "p2_production_manager_test"
+@@ -27,7 +27,31 @@ def engine_for(name, *, prompt=True):
+                          connect_args={"options": "-c timezone=UTC -c search_path=public", "connect_timeout": 5})
+ 
+ 
+-def verify_target(connection, name):
++def engine_for_url(database_url):
++    url = make_url(database_url)
++    if url.drivername not in ("postgresql", "postgresql+psycopg"):
++        raise ValueError("DATABASE_URL must use PostgreSQL")
++    if not all((url.host, url.database, url.username, url.password)):
++        raise ValueError("DATABASE_URL must include the PostgreSQL connection settings")
++    if url.query.get("sslmode", "require") not in ("require", "verify-ca", "verify-full"):
++        raise ValueError("DATABASE_URL requires TLS")
++    url = url.set(drivername="postgresql+psycopg")
++    return create_engine(
++        url,
++        pool_pre_ping=True,
++        connect_args={"options": "-c timezone=UTC -c search_path=public", "connect_timeout": 5,
++                      "sslmode": url.query.get("sslmode", "require")},
++    )
++
++
++def verify_target(connection, name, *, hosted=False):
++    expected_role = "p2_backend"
++    if hosted:
++        url = connection.engine.url
++        name = url.database
++        expected_role = url.username
++        if url.host.endswith(".pooler.supabase.com"):
++            expected_role = expected_role.rsplit(".", 1)[0]
+     found = connection.execute(text("select current_database(), current_user, current_setting('TimeZone'), current_setting('server_encoding')")).one()
+-    if tuple(found) != (name, "p2_backend", "UTC", "UTF8"):
++    if tuple(found) != (name, expected_role, "UTC", "UTF8"):
+         raise RuntimeError("Unexpected PostgreSQL database, user, time zone or encoding")
+diff --git a/backend/main.py b/backend/main.py
+index f09a731..6be5338 100644
+--- a/backend/main.py
++++ b/backend/main.py
+@@ -14,7 +14,7 @@ from backend.api import plan_schemas, plan_service, repository as repo, schemas
+ from backend.api import run_schemas as runs, run_service
+ from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
+ from backend.api.write_routes import router as writes
+-from backend.db.connection import engine_for
++from backend.db.connection import engine_for, engine_for_url
+ 
+ 
+ def create_app():
+@@ -25,8 +25,11 @@ def create_app():
+         state.engine = None
+         if state.config.valid:
+             try:
+-                state.engine = engine_for(state.config.database, prompt=False)
+-            except (RuntimeError, SQLAlchemyError):
++                if state.config.database_url:
++                    state.engine = engine_for_url(state.config.database_url)
++                else:
++                    state.engine = engine_for(state.config.database, prompt=False)
++            except (RuntimeError, ValueError, SQLAlchemyError):
+                 pass
+         try:
+             yield

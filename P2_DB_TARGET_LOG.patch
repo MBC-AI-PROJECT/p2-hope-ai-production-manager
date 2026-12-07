@@ -1,0 +1,40 @@
+diff --git a/backend/main.py b/backend/main.py
+index 6be5338..056bf26 100644
+--- a/backend/main.py
++++ b/backend/main.py
+@@ -1,6 +1,7 @@
+ """Run locally with uvicorn backend.main:app --host 127.0.0.1 --port 8000."""
+ from contextlib import asynccontextmanager
+ from datetime import date
++import logging
+ from typing import Annotated, Literal
+ 
+ from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, Security
+@@ -17,6 +18,18 @@ from backend.api.write_routes import router as writes
+ from backend.db.connection import engine_for, engine_for_url
+ 
+ 
++logger = logging.getLogger("uvicorn.error")
++
++
++def database_target_label(host: str | None) -> str:
++    hostname = (host or "").lower().rstrip(".")
++    if hostname in ("localhost", "127.0.0.1", "::1"):
++        return "LOCAL"
++    if hostname.endswith((".supabase.co", ".pooler.supabase.com")):
++        return "SUPABASE"
++    return "OTHER"
++
++
+ def create_app():
+     @asynccontextmanager
+     async def lifespan(application):
+@@ -63,6 +76,8 @@ ProjectId = Annotated[s.Identifier, Path()]
+ @router.get("/health", operation_id="B41", response_model=s.Success[s.Health])
+ def health(request: Request, db: DB):
+     db.scalar(select(1))
++    host = request.app.state.engine.url.host
++    logger.info("P2 DB health check passed | target=%s", database_target_label(host))
+     return success(request, s.Health())
+ 
+ 
