@@ -192,8 +192,8 @@ def import_batch(engine, batches, *, apply, port, data_directory):
         require(port != 5432 and port == actual_port and address == "127.0.0.1"
                 and schema == "public" and Path(directory).resolve() == data_directory.resolve(),
                 "Connection is not the specified isolated LOCAL TEST cluster")
-        require(db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalars().all()
-                == ["0003_production_plan"], "Unexpected TEST migration")
+        revisions = db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalars().all()
+        require(revisions in (["0003_production_plan"], ["0004_reference_items"]), "Unexpected TEST migration")
         if apply:
             db.exec_driver_sql("LOCK TABLE public.client, public.project, public.rate IN SHARE ROW EXCLUSIVE MODE")
         results, pending = {}, []
