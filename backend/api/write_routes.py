@@ -1,6 +1,5 @@
 """Write routes and local operator/Agent credential binding."""
 import json
-import os
 import secrets
 from typing import Annotated
 
@@ -17,7 +16,7 @@ from backend.api import estimate_schemas as estimates, estimate_write
 from backend.api import plan_schemas as plans, plan_service, rag_search, transition_service
 from backend.api import run_schemas as runs, run_service
 from backend.api import schemas as read, write_schemas as s, write_service as service
-from backend.api.core import ApiError, DEMO_WRITE_BINDINGS
+from backend.api.core import ApiError, WRITE_ROLES, write_binding
 from backend.db.hashing import content_hash
 
 write_bearer = HTTPBearer(auto_error=False, scheme_name="DemoWriteToken")
@@ -37,9 +36,11 @@ def authenticate(request: Request,
     token = credentials.credentials
     if matches(token, request.app.state.config.read_token):
         raise ApiError(403)
-    identities = [(os.getenv(f"P2_DEMO_{slot}_PRINCIPAL_ID"), kind, role)
-                  for slot, kind, role in DEMO_WRITE_BINDINGS
-                  if matches(token, os.getenv(f"P2_DEMO_{slot}_TOKEN"))]
+    identities = []
+    for slot, kind, role in WRITE_ROLES:
+        configured, principal = write_binding(slot)
+        if matches(token, configured):
+            identities.append((principal, kind, role))
     if not identities:
         raise ApiError(401, "invalid_token")
     if len(identities) != 1 or not identities[0][0]:

@@ -12,7 +12,14 @@ def protect_application_database(monkeypatch):
         raise RuntimeError("Tests must explicitly configure their disposable database")
 
     monkeypatch.delenv("P2_DB_PASSWORD", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("P2_DB_TARGET", "local")
+    monkeypatch.delenv("P2_READ_TOKEN", raising=False)
+    for slot in ("AGENT", "OPERATOR", "APPROVER"):
+        monkeypatch.delenv(f"P2_{slot}_TOKEN", raising=False)
+        monkeypatch.delenv(f"P2_{slot}_PRINCIPAL_ID", raising=False)
     monkeypatch.setattr("backend.main.engine_for", unavailable)
+    monkeypatch.setattr("backend.main.engine_for_url", unavailable)
 
 
 @pytest.fixture(scope="session")
