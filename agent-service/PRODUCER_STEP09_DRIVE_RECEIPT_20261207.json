@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-07",
+  "status": "VERIFIED",
+  "verification": "Name,parent,SHA256 verified against local bytes; Markdown fetched; ZIP local entry readback verified 85 entries",
+  "files": [
+    {
+      "name": "P2_AI_Producer_Offline_Demo_Handover_김형석_20261207_v0.1.md",
+      "parent": "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq",
+      "sha256": "4249548e6225b3b9970dd0e8baa91a5669a705a2a540b236ad3bf56d22ac854a",
+      "id": "1yeKE1pOe4TVWVsdownILWOQ2DQqOj9xY",
+      "url": "https://docs.google.com/document/d/1yeKE1pOe4TVWVsdownILWOQ2DQqOj9xY/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "metadata": {
+        "id": "1yeKE1pOe4TVWVsdownILWOQ2DQqOj9xY",
+        "title": "P2_AI_Producer_Offline_Demo_Handover_김형석_20261207_v0.1.md",
+        "mime_type": "text/markdown",
+        "size": "21220",
+        "url": "https://docs.google.com/document/d/1yeKE1pOe4TVWVsdownILWOQ2DQqOj9xY/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "4249548e6225b3b9970dd0e8baa91a5669a705a2a540b236ad3bf56d22ac854a"
+      },
+      "verified": true,
+      "content_readback": {
+        "fetched": true,
+        "contains_review_boundary": true,
+        "length": 14398
+      }
+    },
+    {
+      "name": "PRODUCER_STEP09_BRAINSTORM_20261207.md",
+      "parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "sha256": "387940b1bb1fc5d5c8aac49a5fa9b91441cf2da365e1d7a5c06d367ee7a62853",
+      "id": "1MM4aA7OKG6E8xp0D71YSQj7CeTm7gKUN",
+      "url": "https://docs.google.com/document/d/1MM4aA7OKG6E8xp0D71YSQj7CeTm7gKUN/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "metadata": {
+        "id": "1MM4aA7OKG6E8xp0D71YSQj7CeTm7gKUN",
+        "title": "PRODUCER_STEP09_BRAINSTORM_20261207.md",
+        "mime_type": "text/markdown",
+        "size": "2510",
+        "url": "https://docs.google.com/document/d/1MM4aA7OKG6E8xp0D71YSQj7CeTm7gKUN/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "387940b1bb1fc5d5c8aac49a5fa9b91441cf2da365e1d7a5c06d367ee7a62853"
+      },
+      "verified": true,
+      "content_readback": {
+        "fetched": true,
+        "contains_review_boundary": true,
+        "length": 1635
+      }
+    },
+    {
+      "name": "PRODUCER_DEVELOPMENT_LOG_20261207_STEP09.md",
+      "parent": "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se",
+      "sha256": "9f1f7e53146bd320b73231f25163f58e22dbb0fea64a9fa4cee7fb658bb77759",
+      "id": "1xr-pE6c11vIJ5O2gSElTA3FPah4Y5-Nm",
+      "url": "https://docs.google.com/document/d/1xr-pE6c11vIJ5O2gSElTA3FPah4Y5-Nm/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "metadata": {
+        "id": "1xr-pE6c11vIJ5O2gSElTA3FPah4Y5-Nm",
+        "title": "PRODUCER_DEVELOPMENT_LOG_20261207_STEP09.md",
+        "mime_type": "text/markdown",
+        "size": "2626",
+        "url": "https://docs.google.com/document/d/1xr-pE6c11vIJ5O2gSElTA3FPah4Y5-Nm/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "9f1f7e53146bd320b73231f25163f58e22dbb0fea64a9fa4cee7fb658bb77759"
+      },
+      "verified": true,
+      "content_readback": {
+        "fetched": true,
+        "contains_review_boundary": true,
+        "length": 1524
+      }
+    },
+    {
+      "name": "PRODUCER_STEP09_PLAN_PREVIEW_20261207.md",
+      "parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "sha256": "36e0c80403cc116af4602cf90b28c19abb951ed76f93b96f9be84d2949f4080b",
+      "id": "1eWIjrN44NdqaOpTiZAUeQVPJ9SMSzHhg",
+      "url": "https://docs.google.com/document/d/1eWIjrN44NdqaOpTiZAUeQVPJ9SMSzHhg/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "metadata": {
+        "id": "1eWIjrN44NdqaOpTiZAUeQVPJ9SMSzHhg",
+        "title": "PRODUCER_STEP09_PLAN_PREVIEW_20261207.md",
+        "mime_type": "text/markdown",
+        "size": "7687",
+        "url": "https://docs.google.com/document/d/1eWIjrN44NdqaOpTiZAUeQVPJ9SMSzHhg/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "36e0c80403cc116af4602cf90b28c19abb951ed76f93b96f9be84d2949f4080b"
+      },
+      "verified": true,
+      "content_readback": {
+        "fetched": true,
+        "contains_review_boundary": true,
+        "length": 6271
+      }
+    },
+    {
+      "name": "PRODUCER_OFFLINE_DEMO_HANDOVER_20261207.zip",
+      "parent": "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy",
+      "sha256": "ac8eb0408db132ca80782f2698a0484489d59e27650071e6276ef236d467a060",
+      "id": "1o5cQbOxMaX4g4LSCTU2MR6k0Fc8AcMf6",
+      "url": "https://drive.google.com/file/d/1o5cQbOxMaX4g4LSCTU2MR6k0Fc8AcMf6/view?usp=drivesdk",
+      "metadata": {
+        "id": "1o5cQbOxMaX4g4LSCTU2MR6k0Fc8AcMf6",
+        "title": "PRODUCER_OFFLINE_DEMO_HANDOVER_20261207.zip",
+        "mime_type": "application/zip",
+        "size": "397046",
+        "url": "https://drive.google.com/file/d/1o5cQbOxMaX4g4LSCTU2MR6k0Fc8AcMf6/view?usp=drivesdk",
+        "display_url": "https://drive.google.com/file/d/1o5cQbOxMaX4g4LSCTU2MR6k0Fc8AcMf6/view?usp=drivesdk",
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": null,
+        "parent_ids": [
+          "1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": null,
+        "permissions": null,
+        "source_visibility_status": "access_not_verified",
+        "sha256_checksum": "ac8eb0408db132ca80782f2698a0484489d59e27650071e6276ef236d467a060"
+      },
+      "verified": true,
+      "content_readback": null
+    }
+  ],
+  "execution": {
+    "scenario_checks": "9/9 PASS (8 Runtime + 1 historical LIVE display)",
+    "candidate_shape_checks": "8/8 PASS",
+    "source_files_preserved": 10,
+    "actual_llm_requests": 0,
+    "backend_http_requests": 0
+  },
+  "remaining": [
+    "Team contract approval",
+    "PM/Estimator/Frontend E2E",
+    "Backend DB persistence and validation",
+    "Team reproduction"
+  ]
+}

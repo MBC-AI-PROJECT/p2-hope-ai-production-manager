@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "check": "save_plan_v014",
+      "schema": "SavePlan",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "create_run_candidate",
+      "schema": "CreateRun",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_1",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_2",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_3",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "event_4",
+      "schema": "RecordRunEvent",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "normal_preview",
+      "schema": "UpdateRun",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    },
+    {
+      "check": "live_failure_display_only",
+      "schema": "UpdateRun",
+      "status": "PASS",
+      "errors": [],
+      "scope": "static candidate JSON shape only, not Backend authorization or persistence"
+    }
+  ],
+  "old_new_schema_comparison": [
+    {
+      "schema": "SavePlan",
+      "equal": true
+    },
+    {
+      "schema": "PlanReceipt",
+      "equal": true
+    },
+    {
+      "schema": "PlanDetail",
+      "equal": true
+    },
+    {
+      "schema": "ReviewPlan",
+      "equal": true
+    },
+    {
+      "schema": "ReviewReceipt",
+      "equal": true
+    },
+    {
+      "schema": "SearchRequest",
+      "equal": true
+    },
+    {
+      "schema": "SearchResponse",
+      "equal": true
+    },
+    {
+      "schema": "Rate",
+      "equal": true
+    }
+  ],
+  "previous_local_v014_semantically_equal": true,
+  "remote_v014_byte_hash": "b36d4c26c9ceb114c58d84c567874668a314f32b9e02144cebce0ff3b6f30710",
+  "readback_note": "Remote connector bytes parsed and reserialized; this file is not byte-identical remote original."
+}

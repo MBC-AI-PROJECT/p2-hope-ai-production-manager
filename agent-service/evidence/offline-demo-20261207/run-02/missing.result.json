@@ -1,0 +1,311 @@
+{
+  "status": "PASS",
+  "output": {
+    "result_version": "0.1",
+    "project_id": "MOCK-PRD-P02-MISSING",
+    "project_revision": 1,
+    "snapshot_id": "MOCK-SNAPSHOT-P02-MISSING",
+    "production_purpose": {
+      "value": "신규 기업 서비스 소개",
+      "state": "confirmed",
+      "source_refs": [
+        "REF-EMAIL"
+      ],
+      "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+    },
+    "production_summary": "Offline validation stopped: missing_information",
+    "options": [],
+    "missing_information": [
+      {
+        "field": "shoot_date",
+        "reason": "필수 제작 정보 미확인",
+        "blocking": true,
+        "source_refs": [
+          "REF-PROJECT",
+          "REF-EMAIL"
+        ]
+      }
+    ],
+    "clarification_questions": [
+      {
+        "question_id": "Q-1",
+        "field": "shoot_date",
+        "text": "shoot_date 정보를 확인해주세요.",
+        "blocking": true
+      }
+    ],
+    "conflicts": [],
+    "global_risks": [],
+    "contingency": {
+      "intent": "include",
+      "suggested_bps": 1000,
+      "approved_bps": null,
+      "basis": null,
+      "amount_krw": null,
+      "policy_status": "pending_review"
+    },
+    "producer_fee": {
+      "intent": "separate_item",
+      "amount_krw": null,
+      "pricing_basis": null,
+      "policy_status": "pending_review",
+      "duplicate_check": "pending_review"
+    },
+    "decision": "REVIEW",
+    "decision_reason": "missing_information",
+    "handoff": {
+      "status": "blocked",
+      "option_ids": [],
+      "can_submit_estimate": false,
+      "blockers": [
+        "missing_information",
+        "mock_evidence_not_live",
+        "policy_pending"
+      ],
+      "required_next_action": "사람 검토 및 입력 보완"
+    },
+    "proposed_next_step": "ask_clarification",
+    "stop_reason": "missing_information",
+    "source_refs": [
+      "REF-PROJECT",
+      "REF-EMAIL"
+    ],
+    "evidence_ids": [],
+    "rate_refs": []
+  },
+  "save_request": {
+    "expected_project_revision": 1,
+    "expected_plan_version": 0,
+    "producer_result": {
+      "result_version": "0.1",
+      "project_id": "MOCK-PRD-P02-MISSING",
+      "project_revision": 1,
+      "snapshot_id": "MOCK-SNAPSHOT-P02-MISSING",
+      "production_purpose": {
+        "value": "신규 기업 서비스 소개",
+        "state": "confirmed",
+        "source_refs": [
+          "REF-EMAIL"
+        ],
+        "note": "합성 고객이 명시한 요청, 실제 가용성/승인 아님"
+      },
+      "production_summary": "Offline validation stopped: missing_information",
+      "options": [],
+      "missing_information": [
+        {
+          "field": "shoot_date",
+          "reason": "필수 제작 정보 미확인",
+          "blocking": true,
+          "source_refs": [
+            "REF-PROJECT",
+            "REF-EMAIL"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "question_id": "Q-1",
+          "field": "shoot_date",
+          "text": "shoot_date 정보를 확인해주세요.",
+          "blocking": true
+        }
+      ],
+      "conflicts": [],
+      "global_risks": [],
+      "contingency": {
+        "intent": "include",
+        "suggested_bps": 1000,
+        "approved_bps": null,
+        "basis": null,
+        "amount_krw": null,
+        "policy_status": "pending_review"
+      },
+      "producer_fee": {
+        "intent": "separate_item",
+        "amount_krw": null,
+        "pricing_basis": null,
+        "policy_status": "pending_review",
+        "duplicate_check": "pending_review"
+      },
+      "decision": "REVIEW",
+      "decision_reason": "missing_information",
+      "handoff": {
+        "status": "blocked",
+        "option_ids": [],
+        "can_submit_estimate": false,
+        "blockers": [
+          "missing_information",
+          "mock_evidence_not_live",
+          "policy_pending"
+        ],
+        "required_next_action": "사람 검토 및 입력 보완"
+      },
+      "proposed_next_step": "ask_clarification",
+      "stop_reason": "missing_information",
+      "source_refs": [
+        "REF-PROJECT",
+        "REF-EMAIL"
+      ],
+      "evidence_ids": [],
+      "rate_refs": []
+    },
+    "source_refs": [],
+    "source_registry": [
+      {
+        "ref_id": "REF-PROJECT",
+        "kind": "project",
+        "source_id": "MOCK-PRD-P02-MISSING",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P02-MISSING",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "B04 project snapshot: 1",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      },
+      {
+        "ref_id": "REF-EMAIL",
+        "kind": "email",
+        "source_id": "MOCK-EML-P02-MISSING",
+        "chunk_id": null,
+        "project_id": "MOCK-PRD-P02-MISSING",
+        "scope": "project",
+        "origin": "constructed_mock",
+        "excerpt": "촬영일 미정, 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다. 목적: 신규 기업 서비스 소개. 대상: 직원과 시설. 활동: 직원 인터뷰 및 업무 장면. 스타일: 자연스러운 다큐 톤. 참고 영상 없음. 콘셉트: 직원 인터뷰와 시설 B-roll. 공개일: 2026-12-15. 채널: 기업 웹사이트. 타깃: 잠재 고객. 현장 음성 녹음 필요. 장소: 고객 제공, 실제 접근 승인 미확인. 고객 검토: 12월 11일 예정. 부가세 포함 여부 미정. 후반: 편집, 색보정, 인터뷰 음향 정리, 기본 자막. 장소는 단일 장소, 고객이 대본 제공 예정.",
+        "version": "0.1",
+        "review_status": "mock_only",
+        "source_hash": null,
+        "chunk_hash": null,
+        "uri": null,
+        "as_of": null
+      }
+    ],
+    "source_email_ids": [],
+    "snapshot_id": "MOCK-SNAPSHOT-P02-MISSING"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "response_origin": "DETERMINISTIC_STOP",
+  "live_generation": "NOT_TESTED",
+  "events": [
+    {
+      "stage": "Brief & Scope Analysis",
+      "skills": [
+        "PS-01",
+        "PS-02"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Risk & Validation",
+      "skills": [
+        "PS-08"
+      ],
+      "status": "ENTER"
+    },
+    {
+      "stage": "Estimator Handoff",
+      "skills": [
+        "PS-09"
+      ],
+      "status": "ENTER"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P02-MISSING",
+      "transport": "memory_mock",
+      "response_digest": "ffdec8de80b17d5e48be738e40e516dfdadacc31f632b3d01cf3508194735b74",
+      "backend_request_id": "MOCK-B04-P02-MISSING",
+      "elapsed_seconds": 0.0779999999795109
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P02-MISSING/emails",
+      "transport": "memory_mock",
+      "response_digest": "95bbeb9e55f36c4153540039adff0aa8b4e64845f0a6aefe401336e3d7224003",
+      "backend_request_id": "MOCK-B06-P02-MISSING",
+      "elapsed_seconds": 0.06299999984912574
+    }
+  ],
+  "model_calls": 0,
+  "tool_audit": [
+    {
+      "name": "get_project",
+      "call_id": "host-project",
+      "tool_call_id": "host-project",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "operation": "B04",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P02-MISSING",
+      "transport": "memory_mock",
+      "response_digest": "ffdec8de80b17d5e48be738e40e516dfdadacc31f632b3d01cf3508194735b74",
+      "backend_request_id": "MOCK-B04-P02-MISSING",
+      "elapsed_seconds": 0.0779999999795109
+    },
+    {
+      "name": "get_project_emails",
+      "call_id": "host-emails",
+      "tool_call_id": "host-emails",
+      "stage": "Brief & Scope Analysis",
+      "actor": "host_preflight",
+      "allowed": true,
+      "dispatched": true,
+      "reason": null,
+      "status": "PASS",
+      "request_digest": "58c1d2eb7f72a9c4c50ecd40adb58319200f11ec1dab06580f937e22df3d81e4",
+      "operation": "B06",
+      "method": "GET",
+      "path": "/api/v1/projects/MOCK-PRD-P02-MISSING/emails",
+      "transport": "memory_mock",
+      "response_digest": "95bbeb9e55f36c4153540039adff0aa8b4e64845f0a6aefe401336e3d7224003",
+      "backend_request_id": "MOCK-B06-P02-MISSING",
+      "elapsed_seconds": 0.06299999984912574
+    }
+  ],
+  "tool_counts": {
+    "requested": 2,
+    "allowed": 2,
+    "dispatched": 2,
+    "blocked": 0
+  },
+  "forbidden_calls": {
+    "save": 0,
+    "B29": 0,
+    "B14": 0,
+    "human_review": 0
+  },
+  "elapsed_seconds": 0.4059999999590218
+}

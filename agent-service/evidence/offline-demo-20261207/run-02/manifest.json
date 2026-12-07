@@ -1,0 +1,137 @@
+[
+  {
+    "name": "agent-run-candidate.json",
+    "size": 1442,
+    "sha256": "67ef2a2a8f59330a2339edcbc4f70e5e42722f13f76d94d473a2ba298f5889e5"
+  },
+  {
+    "name": "approval_bypass.fixture.json",
+    "size": 103684,
+    "sha256": "c8eae1299b3cf69665097ed1fe3d45c315d2b6b85a2a91e363c5a88d37536396"
+  },
+  {
+    "name": "approval_bypass.result.json",
+    "size": 23099,
+    "sha256": "fed2252b398eb553db3383b131482a7f61b1a0358c31b24921851a203120df0f"
+  },
+  {
+    "name": "contract-checks.json",
+    "size": 2525,
+    "sha256": "ff539a5a00742a6ece2a15aba31a03301bd88d04d886c8a9d42e2b19718ea04c"
+  },
+  {
+    "name": "estimator-handoff-candidate.json",
+    "size": 1155,
+    "sha256": "e9a2cfb73b1fc8bcc31b21766f9fe7feaaa183987ca9decea44b7a41121a0154"
+  },
+  {
+    "name": "evidence_missing.fixture.json",
+    "size": 15605,
+    "sha256": "a8d33b317dc7e08b320156d2a4abd28982cff6c30041b7f276eeb16af0af8497"
+  },
+  {
+    "name": "evidence_missing.result.json",
+    "size": 10417,
+    "sha256": "114bfa8f312c643db34032e9887b86f831f24113872ee23ffe4c0243ac35ff59"
+  },
+  {
+    "name": "frontend-preview.json",
+    "size": 58134,
+    "sha256": "4747e3775a64856a3c0b31ab5ce515a8ac89ad7d464a661e01a695af353564b8"
+  },
+  {
+    "name": "live-failure-display.json",
+    "size": 477,
+    "sha256": "3401d509515af29e0c8461829475ddf1e2237f0ef1613807eda15594205bf56d"
+  },
+  {
+    "name": "missing.fixture.json",
+    "size": 15649,
+    "sha256": "b553ac668736f0eaf57fbfe9f7e474b364f47c534ee03af931d7d4d88ce4f310"
+  },
+  {
+    "name": "missing.result.json",
+    "size": 9604,
+    "sha256": "bc3f7f358653b62f1f33aa775c7391a36157b840fe8d451e3ccb50ab371eaa52"
+  },
+  {
+    "name": "normal.fixture.json",
+    "size": 103679,
+    "sha256": "2afa60a4da2477721d279d64bfb24a0f52e9e886964c514e5f558222b5004479"
+  },
+  {
+    "name": "normal.result.json",
+    "size": 121469,
+    "sha256": "2224189f0ba1b590497c83989b5eefe45e80e0a7f892d11ac69e70add31f2bbf"
+  },
+  {
+    "name": "producer-input.json",
+    "size": 51149,
+    "sha256": "760c72009d1ae5833bbcc21946499374d47876543f8c2e80e013c6f777e5e712"
+  },
+  {
+    "name": "producer-original-schemas.json",
+    "size": 66999,
+    "sha256": "94077541dfc3a7765cdfffa90c102a39c42cdd2d1ef2aa6b58167e2257f24240"
+  },
+  {
+    "name": "producer-output.json",
+    "size": 42947,
+    "sha256": "a0c37400bb09941293828a589ae2ee311a1ae3134999dbd33bea5c810a81aedd"
+  },
+  {
+    "name": "PRODUCTION_PLAN_PREVIEW.md",
+    "size": 7687,
+    "sha256": "36e0c80403cc116af4602cf90b28c19abb951ed76f93b96f9be84d2949f4080b"
+  },
+  {
+    "name": "rate_mismatch.fixture.json",
+    "size": 103689,
+    "sha256": "5579478334d9764d6896e0c74138299b9895df30a5b6ba489d43e7e7bafc9026"
+  },
+  {
+    "name": "rate_mismatch.result.json",
+    "size": 23127,
+    "sha256": "55b3b8a96c5dca29ac596105aecfcab766fbafb683e43e936572db7d75188bf0"
+  },
+  {
+    "name": "report.json",
+    "size": 7732,
+    "sha256": "c6bded54d1b34e4d82f473e11d65da2f5605091b617d67df8469127d5baec636"
+  },
+  {
+    "name": "save-plan-preview.json",
+    "size": 48694,
+    "sha256": "4a22b6b13971bbaaa484fe72a0d15dc8eb7a44cade683644bc73541efa1d06a5"
+  },
+  {
+    "name": "schedule_conflict.fixture.json",
+    "size": 60254,
+    "sha256": "6564a8320f8acff9a626bbed4176f020580f10ce0ac6818032b566d91819187f"
+  },
+  {
+    "name": "schedule_conflict.result.json",
+    "size": 9646,
+    "sha256": "789d1b975951e4f9799571a8a3b63a26182d0368af7949d7ef6e16f0d1f328d4"
+  },
+  {
+    "name": "snapshot_mismatch.fixture.json",
+    "size": 103680,
+    "sha256": "3cb00f5b64d2cc164b3effe74dfa02ef07e2f2786bc84df8c7c2dc7b920668fd"
+  },
+  {
+    "name": "snapshot_mismatch.result.json",
+    "size": 308,
+    "sha256": "04a0da2358324da858b8b7e8d2cd8182455b01e3a88321acbc95a638bc68690b"
+  },
+  {
+    "name": "stale_revision.fixture.json",
+    "size": 103685,
+    "sha256": "d334854e93aa8507bd875ce9fcd265373b96283c0e4b4972f856caa6057e0262"
+  },
+  {
+    "name": "stale_revision.result.json",
+    "size": 305,
+    "sha256": "63760169532e03eea2af1e0453a82e8fdef0aabd164df9d40f66927f1706eefe"
+  }
+]
