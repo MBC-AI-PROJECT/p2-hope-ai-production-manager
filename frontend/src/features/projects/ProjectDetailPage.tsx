@@ -9,7 +9,6 @@ import {
 import { demoProjects } from '../../mocks/ui-demo/demoData'
 import {
   describeProjectReadError,
-  projectReadEnabled,
   type ProjectDetailDto,
 } from '../../shared/api/projectReadApi'
 import Button from '../../shared/ui/Button'
@@ -17,16 +16,14 @@ import Card from '../../shared/ui/Card'
 import DemoBadge from '../../shared/ui/DemoBadge'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import StatePanel from '../../shared/ui/StatePanel'
+import { usesBackendProjectData } from './projectReadMode'
 import { useBackendProject } from './useProjectReadQueries'
 
 function ProjectDetailPage() {
   const { projectKey } = useParams()
   const [searchParams] = useSearchParams()
   const mockProject = demoProjects.find((item) => item.key === projectKey)
-  const useBackend =
-    projectReadEnabled &&
-    Boolean(projectKey) &&
-    (searchParams.get('source') === 'backend' || !mockProject)
+  const useBackend = usesBackendProjectData(searchParams, projectKey)
   const { health, project: backendProject } = useBackendProject(
     projectKey,
     useBackend,
