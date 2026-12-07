@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 from datetime import date
 import logging
+import os
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, Security
@@ -12,6 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend.api import history_schemas as hs, history_service as history
 from backend.api import fulfillment_schemas as fs, fulfillment_service as fulfillment
 from backend.api import plan_schemas, plan_service, repository as repo, schemas as s, service
+from backend.api import reference_items as refs
 from backend.api import run_schemas as runs, run_service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
 from backend.api.write_routes import router as writes
@@ -30,7 +32,7 @@ def database_target_label(host: str | None) -> str:
     return "OTHER"
 
 
-def create_app():
+def create_app(*, reference_catalog: bool | None = None):
     @asynccontextmanager
     async def lifespan(application):
         state = application.state
@@ -53,6 +55,10 @@ def create_app():
     application = FastAPI(title="P2 AI Production Manager", version="0.3", lifespan=lifespan, debug=False)
     install_errors(application)
     application.include_router(router)
+    if reference_catalog is None:
+        reference_catalog = os.getenv("P2_REFERENCE_CATALOG") == "1"
+    if reference_catalog:
+        application.include_router(reference_router)
     return application
 
 
@@ -199,6 +205,26 @@ def production_plans(request: Request, id: ProjectId, db: DB, limit: Limit = 20,
                responses=error_models(404), response_model=s.Success[plan_schemas.PlanDetail])
 def production_plan(request: Request, id: ProjectId, db: DB):
     return success(request, plan_service.detail(db, id))
+
+
+reference_router = APIRouter(prefix="/api/v1", dependencies=[Depends(authenticate)],
+                             responses=error_models(401, 409, 422, 500, 503))
+
+
+@reference_router.get("/reference-items", operation_id="candidateReferenceItemList",
+               response_model=s.Success[s.Page[refs.ReferenceItem]],
+               openapi_extra={"x-contract-status": "candidate"})
+def reference_items(request: Request, db: DB, limit: Limit = 20, cursor: Cursor = None,
+                    category: refs.Category | None = None,
+                    q: Annotated[str | None, Query(min_length=1, max_length=100)] = None):
+    return success(request, refs.list_items(db, category, q, limit, cursor))
+
+
+@reference_router.get("/reference-items/{id}", operation_id="candidateReferenceItemDetail",
+               response_model=s.Success[refs.ReferenceItem], responses=error_models(404),
+               openapi_extra={"x-contract-status": "candidate"})
+def reference_item(request: Request, id: ProjectId, db: DB):
+    return success(request, refs.detail(db, id))
 
 
 router.include_router(protected)
