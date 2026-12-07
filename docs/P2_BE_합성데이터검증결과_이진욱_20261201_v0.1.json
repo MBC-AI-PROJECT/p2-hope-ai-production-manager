@@ -1,0 +1,73 @@
+{
+  "dataset_version": "v0.1",
+  "python_version": "3.12.10",
+  "counts": {
+    "clients": 10,
+    "projects": 10,
+    "emails": 10,
+    "rates": 20,
+    "estimates": 10,
+    "contracts": 1,
+    "payments": 2,
+    "deliveries": 1,
+    "invoices": 1,
+    "evaluation": 30,
+    "sources": 20,
+    "dictionary": 164,
+    "cleaning": 5,
+    "lines": 38,
+    "events": 17,
+    "allocations": 1,
+    "policies": 5
+  },
+  "results": [
+    {
+      "check": "직렬화·UTF-8 인코딩·CSV 수식 접두사",
+      "status": "PASS"
+    },
+    {
+      "check": "건수·기본 키·합성 표시·필수 필드·자료형·범위",
+      "status": "PASS"
+    },
+    {
+      "check": "참조 ID·출처 해시·개발 및 평가 원본 분리",
+      "status": "PASS"
+    },
+    {
+      "check": "단가 버전·유효기간·스냅샷·견적 금액",
+      "status": "PASS"
+    },
+    {
+      "check": "정상 흐름·확정 지급·청구 스냅샷·중복 배분 방지",
+      "status": "PASS"
+    },
+    {
+      "check": "MASTER PLAN 독립 고정 정답",
+      "status": "PASS"
+    },
+    {
+      "check": "정적 비밀 값 및 개인정보 패턴",
+      "status": "PASS"
+    },
+    {
+      "check": "독립 프로세스 2회 데이터 바이트 일치",
+      "status": "PASS"
+    },
+    {
+      "check": "Backend 업무 기능 및 제품 QA 30건",
+      "status": "NOT_TESTED",
+      "detail": "Backend 미구현. observed_result는 null"
+    },
+    {
+      "check": "사람 검토",
+      "status": "REVIEW_REQUIRED",
+      "detail": "문맥상 실제 개인정보 또는 비밀 여부, 교육용 대표성, 팀 규약 및 다른 PC 재현 확인"
+    }
+  ],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "NOT_TESTED": 1,
+    "REVIEW_REQUIRED": 1
+  }
+}

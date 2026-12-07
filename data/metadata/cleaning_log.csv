@@ -1,0 +1,6 @@
+﻿log_id,source_id,input_ref,rule,before,after,output_ref,action,applied_at,synthetic
+LOG-001,SRC-PROJECTS,요청의 프로젝트 조건 10종,금액과 일수 정규화,KRW 표기와 촬영 일수,정수 필드,PRJ-001~PRJ-010,normalized_at_generation,2026-12-01T00:00:00Z,true
+LOG-002,SRC-EMAILS,합성 고객 ID,메일 주소 템플릿,직접 생성한 고객 코드,example.invalid 주소,EML-001~EML-010,normalized_at_generation,2026-12-01T00:00:00Z,true
+LOG-003,SRC-RATES,요청의 가상 단가 목록,단가 메타데이터 부여,가상 금액과 항목명,일 단위·버전·유효기간·KRW,RATE-P-01~RATE-E-10,normalized_at_generation,2026-12-01T00:00:00Z,true
+LOG-004,SRC-ESTIMATES,합성 단가 및 제작 항목,단가 스냅샷 및 HALF_UP,수량·일수·단가,행 금액 및 계산 단계,EST-001~EST-010,normalized_at_generation,2026-12-01T00:00:00Z,true
+LOG-005,SRC-EVALUATION,MASTER PLAN 13.2 및 별도 작성 사례,평가 원본 분리,독립 입력 및 기대값,평가 family 및 미측정값 null,QA-001~QA-030,normalized_at_generation,2026-12-01T00:00:00Z,true

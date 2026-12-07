@@ -1,0 +1,147 @@
+{
+  "evidence": "EXPECTED",
+  "contract_status": "candidate",
+  "examples": {
+    "B10": {
+      "method": "POST",
+      "path": "/api/v1/email-drafts/DOC-EMAIL-EXAMPLE-1/versions",
+      "status": 201,
+      "request": {
+        "expected_target_version": 1,
+        "recipients": [
+          "client@example.invalid"
+        ],
+        "subject": "Synthetic revision",
+        "body": "Updated synthetic draft.",
+        "related_estimate_document_id": null
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-EMAIL-EXAMPLE-2",
+          "target_type": "EMAIL",
+          "target_id": "DRAFT-EXAMPLE",
+          "target_version": 2,
+          "content_hash": "a4b3ea148540f9f3c8a5630626d1a449c459b7fb46bbef4992f508d42a16a09b",
+          "status": "draft"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B11": {
+      "method": "POST",
+      "path": "/api/v1/email-drafts/DOC-EMAIL-EXAMPLE-2/simulate-send",
+      "status": 201,
+      "request": {
+        "expected_target_version": 2,
+        "content_hash": "a4b3ea148540f9f3c8a5630626d1a449c459b7fb46bbef4992f508d42a16a09b",
+        "approval_id": "APR-EMAIL-EXAMPLE-2"
+      },
+      "response": {
+        "data": {
+          "send_record_id": "SEND-EXAMPLE",
+          "mode": "demo",
+          "status": "simulated_sent"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  },
+  "errors": {
+    "UNAUTHENTICATED": {
+      "status": 401,
+      "response": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "A valid DEMO Bearer token is required.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "FORBIDDEN": {
+      "status": 403,
+      "response": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Access denied.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "NOT_FOUND": {
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Resource not found.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "STALE_VERSION": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "The current revision differs from the expected revision.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "APPROVAL_REQUIRED": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "APPROVAL_REQUIRED",
+          "message": "An approved decision for this email version is required.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "IDEMPOTENCY_CONFLICT": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "message": "This key was used with a different request.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "INVALID_INPUT": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request parameters.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "VALIDATION_FAILED": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "related_estimate_unavailable"
+          }
+        },
+        "request_id": "req_example"
+      }
+    }
+  }
+}

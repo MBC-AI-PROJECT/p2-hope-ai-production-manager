@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P2 HOPE | 백엔드 미리보기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101917; color: #edf5ee; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 62rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    header { border-bottom: 1px solid #344b40; padding-bottom: 1.75rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; margin: .35em 0; }
+    h2 { font-size: 1.25rem; margin-top: 2rem; }
+    p { color: #bfd0c6; }
+    a { color: #aaf0b8; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #aaf0b8; outline-offset: 4px; }
+    nav ul { display: flex; gap: .75rem; flex-wrap: wrap; list-style: none; padding: 0; }
+    nav a { display: block; padding: .65rem 1rem; border: 1px solid #52765f; border-radius: .5rem; }
+    nav li:first-child a { background: #aaf0b8; color: #102419; font-weight: 700; }
+    pre { overflow: auto; background: #1b2924; padding: 1rem; border-radius: .5rem; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+    dl div { border: 1px solid #344b40; border-radius: .5rem; padding: 1rem; }
+    dt { font-weight: 700; }
+    dd { margin: .35rem 0 0; color: #bfd0c6; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>TEAM HOPE · PROJECT 2</p>
+      <h1>AI Production Manager</h1>
+      <p>영상 제작 업무를 지원하는 백엔드의 API를 로컬 브라우저에서 확인합니다.</p>
+      <nav aria-label="로컬 API 도구">
+        <ul>
+          <li><a href="http://127.0.0.1:8000/docs">Swagger API 문서</a></li>
+          <li><a href="http://127.0.0.1:8000/api/v1/health">서버 및 DB 상태</a></li>
+          <li><a href="http://127.0.0.1:8000/openapi.json">OpenAPI JSON</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section aria-labelledby="run">
+      <h2 id="run">로컬에서 실행하기</h2>
+      <p>백엔드 의존성과 프로젝트 DB 설정을 준비한 뒤, 저장소 최상위 폴더의 PowerShell에서 실행합니다.</p>
+      <pre><code>python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000</code></pre>
+      <p>서버가 시작되면 위 링크를 엽니다. DB 연결이 정상이라면 상태 확인 요청이 HTTP 200을 반환합니다. 인증이 필요한 조회는 Swagger의 Authorize에 로컬 테스트 토큰을 입력해 확인합니다.</p>
+    </section>
+
+    <section aria-labelledby="endpoints">
+      <h2 id="endpoints">주요 조회 API</h2>
+      <dl>
+        <div><dt>프로젝트 목록</dt><dd><code>GET /api/v1/projects</code></dd></div>
+        <div><dt>대시보드 요약</dt><dd><code>GET /api/v1/dashboard/summary</code></dd></div>
+        <div><dt>프로젝트 견적 이력</dt><dd><code>GET /api/v1/projects/{id}/estimates</code></dd></div>
+        <div><dt>승인 목록</dt><dd><code>GET /api/v1/approvals</code></dd></div>
+        <div><dt>인보이스 목록</dt><dd><code>GET /api/v1/invoices</code></dd></div>
+        <div><dt>Agent 실행 이력</dt><dd><code>GET /api/v1/agent-runs</code> · 계약 후보</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
