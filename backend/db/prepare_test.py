@@ -118,7 +118,7 @@ def prepare(connection, *, apply=False):
     if revision == "0002_project_title":
         config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
         config.attributes["connection"] = connection
-        command.upgrade(config, "head")
+        command.upgrade(config, "0003_production_plan")
     try:
         seed_result = import_module("backend.db.seed").seed(connection)
         chunks = ingest(connection)
