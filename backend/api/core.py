@@ -17,8 +17,8 @@ from backend.api.schemas import ErrorDetail, Failure, Meta, Success
 from backend.db.connection import DEV, TEST, verify_target
 
 bearer = HTTPBearer(auto_error=False, scheme_name="DemoReadToken")
-DEMO_WRITE_BINDINGS = (("OPERATOR", "human", "operator"), ("AGENT", "agent", "agent"),
-                       ("APPROVER", "human", "approver"))
+WRITE_ROLES = (("OPERATOR", "human", "operator"), ("AGENT", "agent", "agent"),
+               ("APPROVER", "human", "approver"))
 ERRORS = {
     401: ("UNAUTHENTICATED", "A valid DEMO Bearer token is required."),
     403: ("FORBIDDEN", "Access denied."),
@@ -58,6 +58,14 @@ class ApiError(Exception):
         self.code = code
 
 
+def write_binding(slot: str) -> tuple[str | None, str | None]:
+    prefix = f"P2_{slot}"
+    # Select the token and principal together to avoid cross-binding an old credential.
+    if f"{prefix}_TOKEN" not in os.environ and f"{prefix}_PRINCIPAL_ID" not in os.environ:
+        prefix = f"P2_DEMO_{slot}"
+    return os.getenv(f"{prefix}_TOKEN"), os.getenv(f"{prefix}_PRINCIPAL_ID")
+
+
 @dataclass(frozen=True)
 class Config:
     mode: str
@@ -69,21 +77,23 @@ class Config:
 
     @classmethod
     def from_environment(cls):
-        database_target = os.getenv("P2_DB_TARGET", "local").strip().lower()
+        mode = os.getenv("APP_MODE", "development")
+        default_target = "local" if mode == "demo" else "supabase"
+        database_target = os.getenv("P2_DB_TARGET", default_target).strip().lower()
         database_url = None
         if database_target == "supabase":
             database_url = os.getenv("DATABASE_URL", "").strip() or None
         return cls(
-            mode=os.getenv("APP_MODE", "demo"),
+            mode=mode,
             database=os.getenv("P2_API_DATABASE"),
-            read_token=os.getenv("P2_DEMO_READ_TOKEN"),
+            read_token=os.getenv("P2_READ_TOKEN", os.getenv("P2_DEMO_READ_TOKEN")),
             database_url=database_url,
             database_target=database_target,
         )
 
     @property
     def valid(self):
-        if self.mode != "demo":
+        if self.mode not in ("development", "demo"):
             return False
 
         if self.database_target == "supabase":
@@ -101,8 +111,8 @@ def authorize(config, credentials):
                                    config.read_token.encode("utf-8")):
         raise ApiError(401, "invalid_token")
     token = config.read_token.encode("utf-8")
-    if any(secrets.compare_digest(token, os.getenv(f"P2_DEMO_{slot}_TOKEN", "").encode("utf-8"))
-           for slot, _, _ in DEMO_WRITE_BINDINGS):
+    if any(secrets.compare_digest(token, (write_binding(slot)[0] or "").encode("utf-8"))
+           for slot, _, _ in WRITE_ROLES):
         raise ApiError(403)
 
 

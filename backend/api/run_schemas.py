@@ -28,7 +28,8 @@ TOKEN = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,63}$")
 SECRET_MARKER = re.compile(r"(?:^|[.: _-])(?:sk[-_]|gh[pousr]_|github_pat_|xox[baprs]-|eyJ|bearer(?:$|[.: _-]))",
                            re.IGNORECASE)
 SECRET_NAMES = ("P2_DB_PASSWORD", "P2_DEMO_READ_TOKEN", "P2_DEMO_AGENT_TOKEN", "P2_DEMO_OPERATOR_TOKEN",
-                "P2_DEMO_APPROVER_TOKEN", "OPENAI_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY")
+                "P2_DEMO_APPROVER_TOKEN", "P2_READ_TOKEN", "P2_AGENT_TOKEN", "P2_OPERATOR_TOKEN",
+                "P2_APPROVER_TOKEN", "OPENAI_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY")
 
 
 def safe_metadata(value):
