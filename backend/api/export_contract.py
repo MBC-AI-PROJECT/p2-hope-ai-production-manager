@@ -610,10 +610,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--reference-catalog", action="store_true", help="Also export the reference API candidate")
+    parser.add_argument("--analytics-data", action="store_true", help="Also export the internal analytics API candidate")
     args = parser.parse_args()
     target = args.directory
     target.mkdir(parents=True, exist_ok=True)
-    openapi = create_app(reference_catalog=False).openapi()
+    openapi = create_app(reference_catalog=False, analytics_data=False).openapi()
     candidate = dict(openapi, **{"x-handoff-version": "0.14-candidate",
                                  "x-candidate-b29-offer-transitions": CANDIDATE_OFFER_TRANSITIONS,
                                  "x-candidate-b29-fulfillment-transitions": CANDIDATE_FULFILLMENT_TRANSITIONS,
@@ -639,10 +640,15 @@ def main():
                               ("agent-run-expected.json", agent_run_examples())):
         (target / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.reference_catalog:
-        reference = dict(candidate, **create_app(reference_catalog=True).openapi())
+        reference = dict(candidate, **create_app(reference_catalog=True, analytics_data=False).openapi())
         reference["x-handoff-version"] = "0.15-candidate"
         (target / "openapi-v0.15-candidate.json").write_text(
             json.dumps(reference, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.analytics_data:
+        analytics = dict(candidate, **create_app(reference_catalog=True, analytics_data=True).openapi())
+        analytics["x-handoff-version"] = "0.16-candidate"
+        (target / "openapi-v0.16-candidate.json").write_text(
+            json.dumps(analytics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

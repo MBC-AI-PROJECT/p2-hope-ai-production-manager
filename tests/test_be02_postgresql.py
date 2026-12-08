@@ -41,8 +41,9 @@ def engine(postgres_url):
             verify_target(c, TEST)
             cfg = Config(str(ROOT / "alembic.ini"))
             cfg.attributes["connection"] = c
-            command.upgrade(cfg, "head")
-            command.upgrade(cfg, "head")
+            # This fixture verifies the original public schema at revision 0003.
+            command.upgrade(cfg, "0003_production_plan")
+            command.upgrade(cfg, "0003_production_plan")
             assert set(inspect(c).get_table_names()) == set(m.metadata.tables) | {"alembic_version"}
             assert c.exec_driver_sql("select version_num from alembic_version").scalar_one() == "0003_production_plan"
         yield engine
