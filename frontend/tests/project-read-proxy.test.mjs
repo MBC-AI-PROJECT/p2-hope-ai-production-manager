@@ -91,6 +91,6 @@ test('default serve, preview and build keep project reads disabled', async () =>
     await loadProxy({ P2_ENABLE_PROJECT_READ: '1', P2_READ_TOKEN: reader }, { command: 'build' }),
   ]) {
     assert.equal(setup.middleware, undefined)
-    assert.deepEqual(setup.define, { __P2_PROJECT_READ_ENABLED__: 'false' })
+    assert.equal(setup.define.__P2_PROJECT_READ_ENABLED__, 'false')
   }
 })

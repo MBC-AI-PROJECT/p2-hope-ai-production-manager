@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "contract_status": "candidate",
+  "generator": "../synthetic.py",
+  "fixtures": [
+    {
+      "name": "draft.json",
+      "bytes": 7927,
+      "sha256": "296c89269dd337f971f8a7f060ec7620959bb73f2c116e097312673c9df3ee59",
+      "canonical_sha256": "0b1c83f5d173ca2306eebd1b385e6f04256eb85c601464183d76484582afd84f"
+    },
+    {
+      "name": "revision.json",
+      "bytes": 10292,
+      "sha256": "7d408e35d9e032bd7eb17ff3cf24a99ab102fdaa3210c9248fcfa75d73559e08",
+      "canonical_sha256": "0a91c78fc938613dea6e993d0e3145086d9ed315f0d7fc2a965fd337ff8b0aee"
+    },
+    {
+      "name": "settled.json",
+      "bytes": 11614,
+      "sha256": "38a36f72ea471435c9c8636ad9b289415bc85442a3c027fcced1f1c924f6c4b5",
+      "canonical_sha256": "f6deb7670f60df606009718780c7943069757cbc82a789e909b91f3106d7333e"
+    },
+    {
+      "name": "allocation.json",
+      "bytes": 11671,
+      "sha256": "21f8ace462b04465d6f2c09b37d5b0f0c15ac6c81117ec6b04678920f4440972",
+      "canonical_sha256": "746eea6cb7e7b53b9f6ca79c0c57c1994f36afaa0ef33606490ab19a221b3a98"
+    }
+  ]
+}

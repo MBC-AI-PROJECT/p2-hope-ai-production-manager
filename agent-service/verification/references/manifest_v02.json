@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+  "contract_status": "candidate_not_operationally_approved",
+  "files": [
+    {
+      "path": "fixtures/multi_target_v02.json",
+      "sha256": "7cea1f4af8fbbe4872e13c9301925da0fb53dc0770980711fb0a20a555a1a1f8",
+      "evidence": "SYNTHETIC",
+      "source": "STEP03 independently fixed examples"
+    },
+    {
+      "path": "references/diagnostic_reference_v02.json",
+      "sha256": "4fa2217efd49fc89bc3f29fa56226050006aed56f6c37783508e6fe4d7338621",
+      "evidence": "SYNTHETIC",
+      "source": "STEP03 independently fixed examples"
+    }
+  ]
+}

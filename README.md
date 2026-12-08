@@ -1,5 +1,27 @@
 # AI PRODUCTION MANAGER
 
+## V3.5 final verified presentation baseline
+
+Frontend 담당 협의 완료 후 준비된 최소패치 적용, Build 및 지정 화면 집중 브라우저 E2E PASS. 견적 4,912,600원/draft와 별도 Approval approved, 현재8010 읽기전용 Handoff를 확인했다. [최종 결과](docs/multi-agent-integration/evidence/v35-closing/FINAL_RESULT.md)와 [최종 게시 승인 범위](docs/multi-agent-integration/evidence/v34-closing/PUBLICATION_PLAN.md)를 따른다. 기존6캡처 보존·새보안4캡처 확보, 전체7-Agent Live E2E REVIEW_REQUIRED. 코드변경 종료, 15:00 개발동결, Stage·Commit·Push 승인대기. 아래 V3.4/V3.2 상태는 당시 이력이다.
+
+## V3.4 closing / 2026-12-08 — current status
+
+[최신 통합 마감·게시 준비](docs/multi-agent-integration/V34_CLOSING_REPORT_20261208.md)를 기준으로 아래 과거 기록을 해석한다. Backend V0.15 및 Integration f4f1d11 이후 로컬 변경을 유지한다. 견적 4,912,600원/draft와 별도 내부 Approval approved를 B21 GET으로 확인했다. 기존 전용 브라우저 조회는 부분 통과이며 캡처 6장을 보존한다.
+
+Frontend 강신영님 협의 전 제품 수정은 대기한다. Reader Preflight 제목 누락, B21 승인 표시, 현재 run Handoff projection은 전달용 최소 패치만 준비했다. 신규 후보 직렬화 검사 6개 그룹은 메모리 검증이며 live PM 실행이 아니다. 17번 QA·18번 발표 인계와 정확한 Git 후보/Commit Message는 마감 문서에 연결했다. 실제 공개 Handoff, 수정 후 브라우저 E2E·최종 캡처 및 Commit·Push는 미완료/승인 대기다. 기존 전체 QA를 반복하지 않았다.
+
+15:00 DEVELOPMENT FREEZE. Main V0.16은 정적 호환성만 확인했으며 Analytics 활성화·V0.16 실행 전환·DB 변경·merge/rebase/reset은 수행하지 않았다.
+
+## V3.2 current baseline / 2026-12-08
+
+- Published authorized 15-file commit: `f4f1d1108175e0438605cd47476539c2efd5c86f`, branch `feature/ai-multi-agent-integration`. User PowerShell Push completed; independent GitHub branch-ref query confirms Local/Remote SHA MATCH. Older unpublished/8bfb76d notes below are historical.
+- Actual human B20 approval, Estimate Version 1 / content hash / KRW 4,912,600 remain preserved. No actual customer acceptance, contract, payment, invoice or email delivery.
+- New local `integration/final_readonly_flow.py` reuses existing PM dispatch/state methods for Verification -> Negotiator -> Finance read-only handoffs. Input is a previously fetched actual snapshot, not fresh HTTP business execution. Communication/Producer/Estimator reuse historical actual receipts.
+- Three focused methods PASS: normal handoff, stale approval binding block, timeout stop. Result REVIEW_REQUIRED / PM waiting_review / business_api_calls=0. No additional whole-Test-ID PASS counted against the existing 88 designs.
+- 8010 remains Reader Preflight. Full PM live Executor, Negotiator/Finance Backend workflows and seven-agent live E2E remain incomplete. Frontend actual connection evidence will be reported separately.
+- V3.2 PM/Frontend changes and this documentation supplement are local after f4f1d11, NOT included in that published commit.
+
+
 ### Multi-Agent AI Production Management System
 
 MBC AI Data Journalism Project 2 | TEAM HOPE
@@ -647,3 +669,47 @@ Google Drive는 기획, 기술 문서, 테스트 증거,
 **DOCUMENTATION FIRST.**
 
 **NO DOCUMENTATION, NO COMPLETION.**
+
+## Integration DAY06 V2.9 — Frontend 인계
+
+**V3.1 최신 업무 상태:** 사람 B20 결과와 실제 재조회 일치. PRJ-001 estimating/revision4, EstimateVersion1 총4,912,600원, Approval `APR-58498eae90a5497ab43f51eef514670c` approved. 문서draft와 별도승인record를 구분한다. 실제 고객수락·계약·지급·청구는 없으며 Negotiator/Finance는 실제승인견적 기반 후속handoff와 기존offline 합성시험으로 연결한다. V3.x 신규코드·문서는 로컬미커밋이며 게시8bfb76d에 포함됐다고 주장하지 않는다.
+
+**최신 게시 상태:** 사용자가 일반 PowerShell에서 Push 완료. Branch `feature/ai-multi-agent-integration`, Local/Remote SHA 모두 `8bfb76d8df687af710c3175ff078745bfd09d06f`, 중앙 Chat GitHub 독립 대조 PASS(사용자 전달). 아래 미게시·인증차단 내용은 이전 기록이다. [원격 Branch](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/feature/ai-multi-agent-integration)에서 해당 commit을 checkout한다. 이 상태 갱신을 포함한 후속 문서는 로컬 미커밋으로 보존하며 재Commit/Push하지 않았다.
+
+강신영님 및 BRAINSTORM #06 전달 자료는 [Frontend 실행·API·게시 인계](docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md) 한 문서에 정리한다. [통합 보고서](docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md)는 실제 업무 증거와 승인 경계를 유지한다.
+
+- 로컬 branch `feature/ai-multi-agent-integration`, HEAD `31f0501d5ec910eb5283b518d8107d46458c52c9`. Agent 소스는 로컬에 있으나 대부분 untracked이며 이 HEAD에 포함되지 않는다. 중앙 확인상 원격 integration branch 미게시; 이번 직접 원격 조회는 인증 불가로 완료하지 못했다. 사용자 제공 최신 main은 `fb8a846ba473ba1e15b145883145fc4e97ffeb97`이다. 현재 HEAD만 checkout해서 동일 실행을 기대하면 안 된다.
+- 현재 장기 실행 가능한 8010 factory는 `integration.service_business_preflight:from_env`: 실제 Backend B04 Reader 연결만 수행한다. 전체 Producer–Estimator 업무 Executor 연결 완료가 아니다. G03는 차단되며 사람 승인 API가 아니다.
+- 저장소 루트의 `agent-service`를 Working Directory로 사용한다. 별도 승인 환경에 [고정 의존성](agent-service/integration/requirements-preflight.txt)을 준비하고 `python -B -m uvicorn integration.service_business_preflight:from_env --factory --host 127.0.0.1 --port 8010 --no-access-log`로 실행한다. 필수 process env와 frontend paired launch는 위 인계문서 참조. [.env.example](agent-service/integration/.env.example)은 비밀값 없는 템플릿이며 자동 로드되지 않는다.
+- RAG 복구와 POL-01/POL-02 실제 검색 검증 완료. PRJ-001 planning/revision3, Option A Plan Version1 실제 저장·재조회 완료, 사람 Plan Review 대기. 견적/최종승인 미실행. Frontend 패치 미적용, 5173 E2E NOT_TESTED. 통합 상태 REVIEW_REQUIRED.
+- 게시 승인 대상은 [정확한 stage 파일 목록](docs/multi-agent-integration/evidence/v29/frontend-stage-manifest.txt). DAY06 사용자 승인으로108경로를 확인했고 변경 없는 tracked OpenAPI1개를 제외한107개 파일을 Stage했다. 위 HEAD·untracked 설명은 게시 전 기준 기록이다. 게시 후 실행 기준은 이 문서를 포함한 Integration commit이며 최종 원격 SHA 대조 결과를 따른다. main으로 임의 rebase/merge하지 않는다.
+
+### V3.2 Frontend actual HTTP evidence
+
+Approved lock-only npm ci completed (180 packages); build PASS, no lock version changes. Existing frontend now exposes `/agent-log/reader-preflight`. Actual 5173 -> 8010 / 8000: B04 200, G01 202, G02 200, result 200, B17 200. Run `run_a133580cef45461c9817f055885bbe76` is process-local Reader preflight, not a business execution run. G02 status is `failed` with `WORKFLOW_REVIEW_REQUIRED`; result is a review boundary, NOT completed business work.
+
+B17 uses the document-version resource `DOC-35aeb5273f3b467a8ef678f3b37bfb10`, not the EST logical target. An initial EST-path 404 was corrected against the existing Backend adapter contract. Actual amount/version/hash match the preserved approved estimate. PRJ-001 remains estimating/revision4. Secrets stay server-process-only; new business writes=0.
+
+HTTP evidence: `docs/multi-agent-integration/evidence/v32-frontend/live-http-results.json`. Browser click/screenshot E2E is pending: browser host unavailable and unrelated existing Chrome window access rejected by automatic approval review. Requested a dedicated local Frontend window. Full Frontend E2E is NOT_TESTED. These frontend source changes remain local/unpublished after f4f1d11.
+
+## V3.2 final readonly service connection ? 2026-12-08
+
+Current 8010 explicitly selects `integration.service_final_readonly:from_env`; the original B04 Reader factory remains available unchanged. Current 5173 selects `P2_PREFLIGHT_SCOPE_MODE=final_readonly`. New scope is `PRJ-001-FINAL-READONLY-DIAGNOSTIC-NO-BUSINESS-EXECUTION`; input mode is `FRESH-GET-BASELINE-CHECK-THEN-LOCAL-SNAPSHOT-REPLAY`. No automatic fallback or full business execution claim.
+
+Actual TCP diagnostic and actual Backend B04/B17/B21/B16 GETs PASS: latest project/estimate/approval match the preserved baseline and estimate list. Existing PM dispatches local Verification, Negotiator and Finance handoff functions, returning REVIEW_REQUIRED. Historical Communication/Producer/Estimator receipts and Plan/policy/B18 evidence are reused, not freshly executed. Sequential reads are not an atomic snapshot.
+
+Actual 5173 -> 8010/8000 run `run_1d3d324173814f64bfd06406ac92aa86`: B04 200, G01 202, G02 200, result 200, B17 200. Project estimating/revision4, Estimate Version1/hash unchanged, total KRW4,912,600. Existing B20 record matches. Facade human_approval=false means this execution grants no approval; it does not negate the stored approved B20. Backend writes=0, paid calls=0, tokens persisted=false.
+
+New scoped tests: service factory 4 methods PASS (in-process transport, separate from real HTTP evidence); Frontend display 3 checks PASS; explicit mode 9 assertions PASS; final-mode build PASS. Do not add these counts to the original 88 whole cases or repeat prior suites. G02 failed/human_review_boundary and allowed error codes are now displayed with request/observed revision and bound document tuple. Browser click/render E2E remains NOT_TESTED pending the dedicated local window; no screenshot evidence is claimed.
+
+Evidence: `evidence/v32-flow/live-service-result.json`, `paired-final-http-results.json`; `evidence/v32-frontend/display-check-results.json`, `mode-check-results.json`, `build-final-mode.log`. These changes are local after published f4f1d11, with no additional Stage/Commit/Push. Full seven-agent live business E2E, durable Run/Event, original Negotiator/Finance live business adapters and actual customer/financial stages remain incomplete.
+
+
+## V3.6 최종 추가 — 2026-12-08
+
+목적: 승인된 FE-FIX-01~03 마감 및 공식 FE-R 매핑. 기존 6개 최소 패치와 미커밋 변경을 보존했고 추가 제품 수정은 없다. 원인/수정: Header route 매핑 누락, 문서/Approval 상태 혼용 및 run 응답 Projection 누락을 기존 패치로 해결했다. 실제 시험: 공식 FE-R PASS11, REVIEW_REQUIRED2(04/05 브라우저 오류 렌더링 미검증); 격리 proxy 오류2건 PASS, Lint exit0, 동일소스 Build PASS 재사용. 재현/Expected/Observed/Evidence는 FE_R01_13_FINAL.md에 기록했다. 기존 디자인·PRJ-001·견적v1/4,912,600원/hash/B20 및 기존6캡처 보존. 전체7-Agent live REVIEW_REQUIRED, 새 B18/업무 쓰기/유료LLM 없음. Runtime5173/8000/8010 유지. Stage/Commit/Push는 미실행, 별도 승인 대기.
+# Isolated release candidate — STEP02 (2026-12-08)
+
+Pinned Main `0d2fcdbce97a7cf49b9746dea494cdac114427c3` + Integration Freeze `244164a5665069cebaeb45ee238b8ab827ed07b7`. This working tree is an **uncommitted candidate**. PR #9 setup guidance and instructor tests below are preserved; they do not authorize shared DB changes or Analytics activation.
+
+See [single-repository reproduction](docs/multi-agent-integration/release/REPRODUCTION.md), [focused evidence](docs/multi-agent-integration/release/FOCUSED_RESULTS.json), and [closing report](docs/multi-agent-integration/V34_CLOSING_REPORT_20261208.md). Bundled Negotiator/Finance Mock execution and recorded Snapshot preparation are verified. V0.16 live Backend compatibility and full seven-agent business E2E remain unverified; no presentation service was replaced.

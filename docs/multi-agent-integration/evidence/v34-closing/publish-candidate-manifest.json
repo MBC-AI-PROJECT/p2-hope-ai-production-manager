@@ -1,0 +1,350 @@
+{
+  "state": "V37_AUTHORIZED_68_FILES_PRE_STAGE",
+  "branch": "feature/ai-multi-agent-integration",
+  "head": "f4f1d1108175e0438605cd47476539c2efd5c86f",
+  "publication_count": 68,
+  "commit_message": "COMMIT_MESSAGE_FINAL.txt",
+  "push_ref": "origin HEAD:refs/heads/feature/ai-multi-agent-integration",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "54fce33e79aa5e6c14c1340bfbeec999f01b7acddbd4e8b9d9952f44e78e45ae",
+      "self_manifest": false
+    },
+    {
+      "path": "agent-service/integration/CHANGES.md",
+      "sha256": "4c6b33aac3e3253a2a3b19f397a58833cd631920854070ec20a7b212676b8612",
+      "self_manifest": false
+    },
+    {
+      "path": "agent-service/integration/final_readonly_flow.py",
+      "sha256": "16609130c44e74a75a6c011f957d11dc3d2d547485be15f195ee602c40675666",
+      "self_manifest": false
+    },
+    {
+      "path": "agent-service/integration/service.py",
+      "sha256": "421fd31df6bb10d280d1a953577b3ec9fb873ed3a0e1614e1cad04fa4abbcabb",
+      "self_manifest": false
+    },
+    {
+      "path": "agent-service/integration/service_final_readonly.py",
+      "sha256": "b3f025b091a38422ad84c22f9b6c739f29d635d9e547208b564b6b7900e48c61",
+      "self_manifest": false
+    },
+    {
+      "path": "agent-service/tests/test_final_readonly_flow.py",
+      "sha256": "2b31924b7476a334b0653de7bbf225a2bfe10d7294949652269a8c2b57b80637",
+      "self_manifest": false
+    },
+    {
+      "path": "agent-service/tests/test_service_final_readonly.py",
+      "sha256": "982e6ba522f78af49e33bd22544a1fe49229000c09fbcfd90a1b0c597227d8c0",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md",
+      "sha256": "56664df423be437535a68024018ada0e4b6c460967ad3d3b97fa09595fe16aa6",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/V34_CLOSING_REPORT_20261208.md",
+      "sha256": "78341002ac13b79162ab5ab7cbf44de30281990221f87c59ac5ad03f3ab72714",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md",
+      "sha256": "060d452e5ae5dcc4ca3b010f0157a01b06adaf71380358cab20b6e5b6c27ffc7",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v27-handover/PRESENTATION_GUIDE.md",
+      "sha256": "73af8e6c6240189d6a313c6566999c6e7bccb07dab912ea22700210e772a0872",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/BROWSER_BASELINE.md",
+      "sha256": "4636e71177b3d91ac01f5f4b09f5f6aa1e9bab537ffd8b6d556ff11fac6b56e7",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/COMMIT_MESSAGE_A.txt",
+      "sha256": "97691fbb94f212fb4f24968f740ec73ad3b03f220b78cb767c38a3f5eac52012",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/COMMIT_MESSAGE_B_PENDING.txt",
+      "sha256": "40ca372d2ea6ca7a97140147cfac7e74320eb6f833566a4437ec6fa0c1d321be",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/COMMIT_MESSAGE_FINAL.txt",
+      "sha256": "2aca93266fb6f1757e798e704076cd3b9a6ad157c946695ed582a6d95d581b7f",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/FLOW_EVIDENCE_SUMMARY.md",
+      "sha256": "56008a08804cdc49e6e20af459d4346dbeea2ba9b4037f5098627a2e32d96395",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/HANDOVER.md",
+      "sha256": "93c2396bad28ffb761476be135fcd9b9793b6c334fccba89b70ebeb6a35f157f",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/PUBLICATION_PLAN.md",
+      "sha256": "a9fb0fbd150a11e20ec3458741dd0fa096deb79c54fca594dbcabf615283b1ba",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/agent-projection-review.patch",
+      "sha256": "65eb50156cbc67b42d8550c9f59c824cd2b5ab95c839a386abff96387e510be3",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/copy-provenance.json",
+      "sha256": "2b7ef62379958df17f6a2323f4f12c2d3041b1af03e432481c30820d0de31343",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/existing-8010-response-summary.json",
+      "sha256": "44f723fda1bf7b15563629bbbcb4901c85ab19956038afd47be4e53cea4976c0",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/final-preservation-check.json",
+      "sha256": "934a5600cb670b9e2283328c65922300715e1a25ddbf605b10556b88b0f62667",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/flow-evidence-summary.json",
+      "sha256": "81ff39af0ca707afe364456dbf926a064b92ffabb6e2c30c400ed791fd31ed59",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/focused-check-results.json",
+      "sha256": "946d4de25cc8c7948dd858ef880069a9fd28dae2ae17e2542c864b4f6a2ea12b",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/fresh-readonly-summary.json",
+      "sha256": "4c6fe47ea9b30291804e26fb9e9aa6adb535a6a26518c100f7453ddcc106af1c",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/frontend-review.patch",
+      "sha256": "e7e8c7cb1584d6218a64847a6447db527346e5ffc23137e5a8fb6c749b9aa9bb",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/package-link-check.json",
+      "sha256": "74aa958dfdb48fa2d02076798fe86bc8e8450e76345ddbedbac1cc55fef48acb",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/patch-base-sha256.json",
+      "sha256": "6a0fe5b1722d3189b437ff6c20a23db236a435934f281e8be062bb358b562956",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/presentation/V34_PRESENTATION_HANDOVER.md",
+      "sha256": "0d25b5dba410737dbb4bdfacb2ad51ddef2d0b4be518dcc23e37c3e6743cb00f",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/projection-check-results.json",
+      "sha256": "fd5de79ee83e3f01f1ecbb7c5041d5beb044c32a2f15823e2bc4829f3bd8f1f4",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/projection/MINIMUM_SCOPE_REVIEW.md",
+      "sha256": "34030a4a59fb3850bf4282784a92fbc43ac3329c2ed94863b111e60f28a1c7db",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/projection/serialization-results.json",
+      "sha256": "98bfdda55ad979b1e8927cb51506cd673aaa776903408cea707fc8742713154c",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/publication-delta.json",
+      "sha256": "38465d54b9d9984807e6af98e98320c90e239b224e16ee0548ffd3d77c05a469",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/publish-candidate-files.txt",
+      "sha256": "bf7d92f1a2900855e97618001650d2f72e421823ae2146fd564a646b87b3b3ea",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/publish-candidate-manifest.json",
+      "sha256": null,
+      "self_manifest": true
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/qa/P2_QA_V34_Latest_Summary_20261208.json",
+      "sha256": "cb76b4e640f34728e2008e37d4261474b425d8e92464e4f2604144e90f3a1484",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/qa/P2_QA_V34_Latest_Summary_20261208.md",
+      "sha256": "32412437f72cb1f8818b5516736b0529ffe58f50e2423fad45a5c35c4903a1cf",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/qa/QA_BASELINE_NOTE.md",
+      "sha256": "61026488835827c682953203f564d5ce85497acf1521faec86e45c39b227a498",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/selected-text-review.json",
+      "sha256": "47b49c2ab4c8473f782ca89dcceb205a66cc7b7c1436ffc0b1299bcdd0e0c25b",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/static-compatibility.json",
+      "sha256": "894aaaa3534990306da4b1f06fd2bfdfd7908652dcdfa64df332164e4def4c1f",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/DRIVE_AND_GITHUB_HANDOVER.md",
+      "sha256": "d0edf96c8b29ae84f020315433ee7f798ace08bb5af33e51c0a35e76423f53bb",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/FE_R01_13_FINAL.md",
+      "sha256": "907302041b40868be50a7bc27468e817cd1307a8c624d303805d9cf864dbba88",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/FINAL_RESULT.md",
+      "sha256": "e27b80c6a7c872773d6b9f6360a9871605c16fb1b471c1deb425ab3956371c70",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/PRESENTATION_FINAL_ADDENDUM.md",
+      "sha256": "3dd247aff63ab0d9bcca08fab4ab0ae0cb01173bc49cdac81240f029671dfd40",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/QA_FINAL_ADDENDUM.md",
+      "sha256": "f0af9493df6672902a2ada7f1580e0d91df88aeab32dad99de7601621bfa1d01",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/agent-applied.json",
+      "sha256": "e8ee26d823b0876eb5dfd131897fa2ba50d8541ca60fa6e20a1391dd7e033d8b",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/applied-factory-check.json",
+      "sha256": "8dd04e6f672f756c9398fda7da6d3b0460d079b518c2a2ddf7e28bdf8ead6e3f",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/browser-observation.json",
+      "sha256": "42f504d832028216d2741743239bd3abc4682729bd25422efd86373657e7ee7b",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/build-result.json",
+      "sha256": "90cb2da52c9adc09e4a9b2dc2535945092d683bd5cde8a18be61c5f3dfc42d1b",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/capture-manifest.json",
+      "sha256": "11ada3c9727d6337cefa6dc2d5caed2c54dec4758486effd44079821747d124b",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/01-reader-title-and-scope.png",
+      "sha256": "e38c8a9aed7841099393958a6d88a66ef3d94fa9b9c974ec09fe6135a1940f7a",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/02-actual-estimate-total.png",
+      "sha256": "292fd3217c324a75427d742cd7882fa5eeb04d8511796f82d9adacc5fdec9096",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/03-draft-approved-and-handoff.png",
+      "sha256": "af14f8302d56b2dbf49e367f32602626011ba804f4f3596f6f86aecc3fa4a08f",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/04-review-required-boundary.png",
+      "sha256": "54a41d4bac453e81f36810c9a27f64f55ec7f5bf1de1fb545ea19a74b67c6a5c",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/freeze-manifest.json",
+      "sha256": "c0397ffc1560f39ec63cd87e010b75415d9df7a27891c30d0840119e35c07873",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/frontend-applied.json",
+      "sha256": "2de6c81e96f2e3734117f7fdca0c268c34e5a57c1abbc9ae0cf1b5d3d340b009",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/isolated-errors.json",
+      "sha256": "9c97a5c6e7adaa7add5a6c35d70fd66408ecb583a8d8df3a9af3902da4d4ffd8",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/live-display-readback.json",
+      "sha256": "798a2f5329e5ddbd599bb502609e5e94ffbea4c01581ced57077272cdd8ebe9a",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/v36-lint.json",
+      "sha256": "04f03219f6cae5d801862e1ae5fb1bf8fc55f2f81c8c4989b8dacc1c1bf67334",
+      "self_manifest": false
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/v36-navigation.json",
+      "sha256": "ba883440b8fd2ef210d6dcf4a1fd639d6de9413f39ad86c95697e2608cd0ac85",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/agentPreflightProxy.ts",
+      "sha256": "31def1b475bc63fadc1499ede699e31ecc99d2b178b65a98af97ff67e02cba35",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/src/app/router.tsx",
+      "sha256": "292b00bc00adecf46327f94d3701733b8ec6285a8e2f78428a16212f5e56ab1f",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/src/features/agentLog/AgentLogPage.tsx",
+      "sha256": "0b5f3bd7f1e5904afefd14041c8a4b6933d81c43fc13bd9ddd04199f635c4aa5",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/src/features/agentLog/ReaderPreflightPage.tsx",
+      "sha256": "12b659f24b996b82318a3594444be360755158029a877c860510e073357745e2",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/src/shared/api/agentPreflightApi.ts",
+      "sha256": "0847c5bb827ac86ae7abeed04add8ae1907e6a7fb79a8ea5a69f904bb1f05898",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/src/shared/api/preflightScope.ts",
+      "sha256": "cd47471c16f79e386d80b6d273c543d26445aea43dd3b183092bdd09650ae659",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/src/shared/ui/Header.tsx",
+      "sha256": "9dc0aeb6e3bc356bc3f8c59be88c737b6641a7df51f90560effebaf3645d4a47",
+      "self_manifest": false
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "655557035d092b9acc56d108b1f90664bee846e02fc8f5dae4232ed44f353999",
+      "self_manifest": false
+    }
+  ]
+}

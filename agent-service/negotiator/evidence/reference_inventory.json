@@ -1,0 +1,113 @@
+{
+  "operational_trust": "REVIEW_REQUIRED",
+  "master_instruction_original_bytes": "NOT_TESTED",
+  "references": [
+    {
+      "path": "agent-service/negotiator/references/P2_BE_CustomerWorkflow_EXPECTED_20261203_v0.2.json",
+      "bytes": 9000,
+      "sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b",
+      "audit_sha256_verbatim": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b",
+      "audit_hash_length": 64,
+      "status": "PASS",
+      "authority_status": "REVIEW_REQUIRED",
+      "representation": "handover_raw_json"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_EmailWorkflow_EXPECTED_20261203_v0.1.json",
+      "bytes": 3896,
+      "sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce",
+      "audit_sha256_verbatim": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce",
+      "audit_hash_length": 64,
+      "status": "PASS",
+      "authority_status": "REVIEW_REQUIRED",
+      "representation": "handover_raw_json"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_OpenAPI_20261204_v0.12-candidate.json",
+      "bytes": 281628,
+      "sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8",
+      "audit_sha256_verbatim": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8",
+      "audit_hash_length": 64,
+      "status": "PASS",
+      "authority_status": "REVIEW_REQUIRED",
+      "representation": "handover_raw_json"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_ProductionPlan_EXPECTED_20261203_v0.2.json",
+      "bytes": 7819,
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "audit_sha256_verbatim": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+      "audit_hash_length": 64,
+      "status": "PASS",
+      "authority_status": "REVIEW_REQUIRED",
+      "representation": "handover_raw_json"
+    },
+    {
+      "path": "agent-service/negotiator/references/master-plan-v0.3.local-snapshot.md",
+      "bytes": 110331,
+      "sha256": "9f2b1f6ecc7136d46dfee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552",
+      "audit_sha256_verbatim": "9f2b1f6ecc7136d46dffee07fd3b5e253c292aa7541bbb0f60cfa5bbf90329552",
+      "audit_hash_length": 65,
+      "status": "REVIEW_REQUIRED",
+      "authority_status": "REVIEW_REQUIRED",
+      "representation": "local_snapshot"
+    },
+    {
+      "path": "agent-service/negotiator/references/master-plan-v0.4.local-snapshot.md",
+      "bytes": 137549,
+      "sha256": "aa28b0f3e1cb1a284ee000b22dc105d43d41f2720001d84bd7a319751d8c19f4",
+      "audit_sha256_verbatim": "aa28b0f3e1cb1a284ee000b22dc105d43d41f2720001d84bd7a319751d8c19f4",
+      "audit_hash_length": 64,
+      "status": "PASS",
+      "authority_status": "REVIEW_REQUIRED",
+      "representation": "local_snapshot"
+    }
+  ],
+  "handover_receipts": [
+    {
+      "path": "SOURCE_HANDOVER_20261204/00_README_PROVENANCE.md",
+      "bytes": 3715,
+      "sha256": "d1c3d62ce693d929ef7545d8d2946af0f6ef2634cb0f09ca9e7b1ac8972f02eb"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/01_NEGOTIATOR_DESIGN_V0.2.md",
+      "bytes": 66081,
+      "sha256": "500ce674d14a902b7c1ba45a87df86cb1e1c752d53cb7b8ccaafd95f840882e6"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/02_NEGOTIATOR_SOURCE_AUDIT.md",
+      "bytes": 39496,
+      "sha256": "ca2ae09b74a8fee69cc1ebfdcb5037f626a0fecd203eebec5756f6821d579c9a"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/03_NEGOTIATOR_MASTER_INSTRUCTIONS_V0.1_EXTRACTED.txt",
+      "bytes": 27279,
+      "sha256": "87c5f5c09bc5417664ab5cf43619e6d3945586971e91e1fc7c0efb4d1de8c7c8"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/04_NEGOTIATOR_DESIGN_V0.1.md",
+      "bytes": 65051,
+      "sha256": "b502024d94689b2f2e8d7056a292828d59bd6b066da067546c7dcf4b19c079b7"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/references/P2_BE_CustomerWorkflow_EXPECTED_20261203_v0.2.json",
+      "bytes": 9000,
+      "sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/references/P2_BE_EmailWorkflow_EXPECTED_20261203_v0.1.json",
+      "bytes": 3896,
+      "sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/references/P2_BE_OpenAPI_20261204_v0.12-candidate.json",
+      "bytes": 281628,
+      "sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8"
+    },
+    {
+      "path": "SOURCE_HANDOVER_20261204/references/P2_BE_ProductionPlan_EXPECTED_20261203_v0.2.json",
+      "bytes": 7819,
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037"
+    }
+  ]
+}

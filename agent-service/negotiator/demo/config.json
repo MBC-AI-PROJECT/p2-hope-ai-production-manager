@@ -1,0 +1,119 @@
+{
+  "mode": "synthetic_demo",
+  "manifest": {
+    "manifest_id": "SYNTH-ENGINE-M",
+    "schema_version": "negotiator.manifest.v0.2",
+    "entries": [
+      {
+        "reference_id": "SYNTH-REF-0",
+        "title": "합성 시험에서 고정한 Reference",
+        "version": "test",
+        "source_kind": "user_supplied",
+        "source_uri": "https://example.invalid/reference/0",
+        "authority_status": "candidate",
+        "approval_reference_id": null,
+        "raw_sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b",
+        "canonical_hash": null,
+        "byte_length": 9000,
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "local_relative_path": "P2_BE_CustomerWorkflow_EXPECTED_20261203_v0.2.json",
+        "status": "NOT_VERIFIED",
+        "required_for": [
+          "engine-test"
+        ]
+      },
+      {
+        "reference_id": "SYNTH-REF-1",
+        "title": "합성 시험에서 고정한 Reference",
+        "version": "test",
+        "source_kind": "user_supplied",
+        "source_uri": "https://example.invalid/reference/1",
+        "authority_status": "candidate",
+        "approval_reference_id": null,
+        "raw_sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce",
+        "canonical_hash": null,
+        "byte_length": 3896,
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "local_relative_path": "P2_BE_EmailWorkflow_EXPECTED_20261203_v0.1.json",
+        "status": "NOT_VERIFIED",
+        "required_for": [
+          "engine-test"
+        ]
+      },
+      {
+        "reference_id": "SYNTH-REF-2",
+        "title": "합성 시험에서 고정한 Reference",
+        "version": "test",
+        "source_kind": "user_supplied",
+        "source_uri": "https://example.invalid/reference/2",
+        "authority_status": "candidate",
+        "approval_reference_id": null,
+        "raw_sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8",
+        "canonical_hash": null,
+        "byte_length": 281628,
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "local_relative_path": "P2_BE_OpenAPI_20261204_v0.12-candidate.json",
+        "status": "NOT_VERIFIED",
+        "required_for": [
+          "engine-test"
+        ]
+      },
+      {
+        "reference_id": "SYNTH-REF-3",
+        "title": "합성 시험에서 고정한 Reference",
+        "version": "test",
+        "source_kind": "user_supplied",
+        "source_uri": "https://example.invalid/reference/3",
+        "authority_status": "candidate",
+        "approval_reference_id": null,
+        "raw_sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037",
+        "canonical_hash": null,
+        "byte_length": 7819,
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "local_relative_path": "P2_BE_ProductionPlan_EXPECTED_20261203_v0.2.json",
+        "status": "NOT_VERIFIED",
+        "required_for": [
+          "engine-test"
+        ]
+      }
+    ]
+  },
+  "anchor": {
+    "anchor_id": "SYNTH-ENGINE-A",
+    "approval_reference_id": "SYNTH-TEST-ONLY",
+    "approved_manifest_hash": "eef1bafef3509ad10683b82b25eec3f2211a55f07b1350cb738f54b84e7b1ad8",
+    "pinned_sources": [
+      {
+        "reference_id": "SYNTH-REF-0",
+        "source_uri": "https://example.invalid/reference/0",
+        "raw_sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b"
+      },
+      {
+        "reference_id": "SYNTH-REF-1",
+        "source_uri": "https://example.invalid/reference/1",
+        "raw_sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce"
+      },
+      {
+        "reference_id": "SYNTH-REF-2",
+        "source_uri": "https://example.invalid/reference/2",
+        "raw_sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8"
+      },
+      {
+        "reference_id": "SYNTH-REF-3",
+        "source_uri": "https://example.invalid/reference/3",
+        "raw_sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037"
+      }
+    ],
+    "canonicalization_version": "jcs-rfc8785.v1"
+  },
+  "synthetic_review_hashes": [
+    "07e9221dee0df541efbdd205508f82274c4108d192381960b20b9803f28aee90",
+    "bd34fcae30f5851472ea27151c34a7c5440f111ea30ff57f4beac94cca4c8c5a",
+    "d2662661728de8e59817a9e9cdbe0345163ce5fea1207543aa51a0cfe0fd2423",
+    "03337b02a966191dab90cf097898225dcdb2bd4f1e43f3deb3a95dfeed9729e6",
+    "eca071a665b90010a207ac28daca8dc7eadce5e3270d5908c41e3297bc9be3c2",
+    "6f6eedb47176107ec98b3d2af2af1495c6ba619a3280e9c9e69554bda0d03557",
+    "fa2ee2eb9a0af6a519d4d034c050f104ae9744ea073da0ab98c1709ce5361a7a",
+    "09dd346acf85b56c7efd69bb1f468537f85fb173b2a2e3185ed67b6c494853bd"
+  ]
+}

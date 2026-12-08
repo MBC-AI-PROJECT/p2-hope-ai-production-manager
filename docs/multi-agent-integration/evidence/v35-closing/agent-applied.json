@@ -1,0 +1,15 @@
+{
+  "scope": "PREPARED_MINIMUM_PATCH_ONLY",
+  "files": [
+    {
+      "path": "agent-service/integration/service.py",
+      "before_sha256": "2c2ff5cb9f54942a9a18c3e765fc6d43e5f0be6928b33f93e73661dfd5828953",
+      "after_sha256": "421fd31df6bb10d280d1a953577b3ec9fb873ed3a0e1614e1cad04fa4abbcabb"
+    },
+    {
+      "path": "agent-service/integration/service_final_readonly.py",
+      "before_sha256": "cca501882d697cead9c29ef6513995e97f714cfb7857d6dc1499e67a096d062c",
+      "after_sha256": "b3f025b091a38422ad84c22f9b6c739f29d635d9e547208b564b6b7900e48c61"
+    }
+  ]
+}

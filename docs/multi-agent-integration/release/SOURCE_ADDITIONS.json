@@ -1,0 +1,583 @@
+{
+  "main": "0d2fcdbce97a7cf49b9746dea494cdac114427c3",
+  "freeze": "244164a5665069cebaeb45ee238b8ab827ed07b7",
+  "scope": "PINNED_EXISTING_SOURCE_NO_NEW_BUSINESS_RUNTIME",
+  "files": [
+    {
+      "path": "agent-service/verification/fixtures/hardening_v03.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "028020729710084a70918c49d48f679a91ce2178",
+      "sha256": "47aba8a1d59b10050e752b7f81f3bb343295d00413c47387ca0274108fc91b1b"
+    },
+    {
+      "path": "agent-service/verification/fixtures/multi_target_v02.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "4431b40823e731ee28004dc93c3bcaa12c85788b",
+      "sha256": "7cea1f4af8fbbe4872e13c9301925da0fb53dc0770980711fb0a20a555a1a1f8"
+    },
+    {
+      "path": "agent-service/verification/fixtures/t18_closure.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "e035bd87a2a8ec0984d0f8de66ae01749dcd6662",
+      "sha256": "52b8a488f823904c6fcf5b94f3f90cd4673c826fac97fcba3875213283145460"
+    },
+    {
+      "path": "agent-service/verification/multi_target.py",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "a42648232d6db43b8b35e4e9f320fd192d12a0a2",
+      "sha256": "0d272ef754b50a866c3f5ea955db7a247dfe4bf20f768092ee21de8c01b47ab6"
+    },
+    {
+      "path": "agent-service/verification/pins_hardening.py",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "7f270e480b78637abfe6aa67468ca148453a59ed",
+      "sha256": "0058334f3f481ba20ee7ef3815864beb975bc057de7dfa81cbfdd003f2525b68"
+    },
+    {
+      "path": "agent-service/verification/pins_t18.py",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "8a18e1270864ea670073758d52ea4d5aa11c71e9",
+      "sha256": "7e51ec94aa930d38e7b5150f9911cf024316a913f1755e2ef3e0f5fd50c04787"
+    },
+    {
+      "path": "agent-service/verification/pins_v02.py",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "34cfa4ca52247f2174f7a23944dee1644b270540",
+      "sha256": "e3b05507992aa59b43f0d78e8f99d3f01f38ffa83a801ea39252345407f551fd"
+    },
+    {
+      "path": "agent-service/verification/references/diagnostic_reference_v02.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "c85d8ddf7519a8c44c6f44fc095ac5cec1d7c3da",
+      "sha256": "4fa2217efd49fc89bc3f29fa56226050006aed56f6c37783508e6fe4d7338621"
+    },
+    {
+      "path": "agent-service/verification/references/equipment_t18.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "c075d08b387e58cc25ef0445a0e00e0cf47f9f47",
+      "sha256": "8da2983bb576abedbe8a139f7519f515cf39edb04f1b4acf601641f85afdab9d"
+    },
+    {
+      "path": "agent-service/verification/references/manifest_t18.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "37daa86c2bb0b83e43f88f8c1bf80888208ab053",
+      "sha256": "53c50b0cac749b1e00e8e932c91dc2ad07dc4478b473c9efcb9a2c08e431dcfe"
+    },
+    {
+      "path": "agent-service/verification/references/manifest_v02.json",
+      "source_commit": "ba48acac88bf853d78a09bce9a9007869e083e73",
+      "source_blob": "c5f318e8e86fabfa8f3fadb086e96f560592a7e1",
+      "sha256": "e417e0b0aa5d6987752f66a4f3b0fd7d080f47d88e621ea44acf4324afa51f5f"
+    },
+    {
+      "path": "agent-service/negotiator/demo/A.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "21b307ddc0d5f4c4f8e8530d822c87347617d899",
+      "sha256": "727fd6d854e9c08bd799549b33b58553c88ad4dc55e5bfdf8cc5ff79a285f944"
+    },
+    {
+      "path": "agent-service/negotiator/demo/A.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "48a1953e31cf1f8e01760973da9215b2498c2a64",
+      "sha256": "264cec5ba569882a06d3e4c8a38fbbdf54ec54cbf8b043cf9353a8000ddaef9f"
+    },
+    {
+      "path": "agent-service/negotiator/demo/B.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "d250880eb0f3f8ac01fb26a8d6eaffceecd3003f",
+      "sha256": "d18f9c05431710f3c2fffc2d591718bd2259112a5f75c137b4d206b677f155ea"
+    },
+    {
+      "path": "agent-service/negotiator/demo/B.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "38c78ca4ace6b7a1b1bdac91832f236e4abde37d",
+      "sha256": "d8875f6f4ae61e27797f00f7bf4912985baaedddc0477b501b2672983a183fdf"
+    },
+    {
+      "path": "agent-service/negotiator/demo/C.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "e8525616e269db42c819623e9319296207f9fe48",
+      "sha256": "d4ab0a03de6f48ff7058794ea21026379f8166b240f3a0be31e94268082280e2"
+    },
+    {
+      "path": "agent-service/negotiator/demo/C.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "6b352c860c2585d00b031876a00c0645cf7858d3",
+      "sha256": "e8ca559c966f683772793dd9ef42d8d8aa1f6c4b1eaa1c9ed69c2869626979e8"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D1.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "edaaf5a8d0ff14df870720b85e6f83e329fe6864",
+      "sha256": "19622fd97a7206eb9325b02a9614be642f1ef086de7e5dcb5ffb6265ba6cfe26"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D1.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "3af1e763a68b4f57ae35ca3d95b33072622930c0",
+      "sha256": "1864f1ae8894b243e41bef872fd4aa3f24dccfa4a986c3bab6309da48936731c"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D2.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "d52d0d8248a47da1dfa5b521383cfd5fda49ac19",
+      "sha256": "48ea6a1596d3eb02534ed1c76f42c32bc5bb1a9e7b87d4f54e985e6b8294c6a7"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D2.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "5e24a92e7165bd251046a9dcfa49de590ca756fa",
+      "sha256": "b5e540730f70b18096f4f470f827c53a459a1663b36fb52f27763b5c7aeb4ed4"
+    },
+    {
+      "path": "agent-service/negotiator/demo/E.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "f1f8bdb05bb244f24afe236aaa330ff6c4f09d62",
+      "sha256": "7f5e94aa20601f28ad16cb18a4f7ff7db117769fde6e2bebe290bc7ec7396d51"
+    },
+    {
+      "path": "agent-service/negotiator/demo/E.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "7a0bae59dd2ed7ebfafffcbbb7bd184b1ca7a8e5",
+      "sha256": "fdaa437313cc0427b1b48b7842f310c1213e669bf9735ee90162bebb9a4b3ec4"
+    },
+    {
+      "path": "agent-service/negotiator/demo/F.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "f600f03f149b23e4f0a19b3d58fc493508b2666b",
+      "sha256": "757284b1830983c1b22676cab22c6bc7f064e838c4eb57e352773846306cd114"
+    },
+    {
+      "path": "agent-service/negotiator/demo/F.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "e774c1ce51796788bdd6f9120307d0953f46f457",
+      "sha256": "2aa5b18e70185c37943953a1b35f87689957c695aa6b923ad4245d49fab1c957"
+    },
+    {
+      "path": "agent-service/negotiator/demo/G.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "e8b8c141ff72a3fff9634d355f91be2ceb7011b8",
+      "sha256": "0e7295a5abf680bd2ae4ea907ee41618bd3b781e70cd9b8dff9117decc0a4c92"
+    },
+    {
+      "path": "agent-service/negotiator/demo/G.review.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "abde4c3fbc9207d84169376d709c4aa5d1410d43",
+      "sha256": "3cb9f217b5045e2614e67c1cd9278c8f8c1897a3e0adb7540582eed887ca571a"
+    },
+    {
+      "path": "agent-service/negotiator/demo/H.input.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "7efe4e5996133339fe1f7dfd4c0229fc7e98d6c5",
+      "sha256": "1d1da1827acb0eb65bc4669617e305a2afa319f6d29890ffb5301e981097fe7a"
+    },
+    {
+      "path": "agent-service/negotiator/demo/config.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "db5b5ceb03d93fa6d6b3b27ef211ee4213ee257d",
+      "sha256": "ea032deea05822a860bc365fbf254923e6a05fb6b196232d77d0936d656fba3b"
+    },
+    {
+      "path": "agent-service/negotiator/evidence/reference_inventory.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "8db6e0a404a6792231d0ca58b56c0f557ae63e1d",
+      "sha256": "c59ae55de3df4cfd84248670e5db2d93049c76beaed39860904fb2a2eba8e7b5"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_CustomerWorkflow_EXPECTED_20261203_v0.2.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "2099b528c280e0336950fc13ca7f52ba7d5d7cea",
+      "sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_EmailWorkflow_EXPECTED_20261203_v0.1.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "fb584ca7e791e7cd6fd5f1dbf01890beb9dfa704",
+      "sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_OpenAPI_20261204_v0.12-candidate.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "6840cdbd7909b56d506188b11a415bad6bf6bffe",
+      "sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_ProductionPlan_EXPECTED_20261203_v0.2.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "cbf36d7af90cfda15881234046c37127cc856cbc",
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/context.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "a565a8270a3a2b6d38ec8f984306882674df74d3",
+      "sha256": "f692bb8518d3eabed99d55302f20955f00068034f86e72d56228d4ad3578bacc"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/defs.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "661d751710dd5804f7b3c49958b8d4e7ac748104",
+      "sha256": "a9ef1e4e96ebbe1ea1e3894feed5181f3f742ec6321c6842ff2e3cb421a9ef08"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/handoff.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "835a49cf4caab1002ec20f79b7aeb2bbc4f3f885",
+      "sha256": "dea959b280392bb9846944f942f702710fd1b79ef47849ebb6908ff8fbe4a10d"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/input.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "eab1162783621e03316f457e783e21bdbcac4ff2",
+      "sha256": "26281e691e7f49ccf559c8737763b0ffb7a9c45fc3394691fa5352bcb71d2d9a"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/journal.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "e95c96f10ff937fcc376dce5f78b1434b5c9cdbb",
+      "sha256": "b0af26a0abaafffd4b4308f9f5a421d6e20f87a6318953dc0a4b936816dd3693"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/manifest.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "5a50932c36578992f7110880d08f2d164724e17a",
+      "sha256": "d849200a61f734892fd2689d56ea54976396423f1a9492e19c009f321c9ae25f"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/output.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "19949c3c0b23181a4cb5daa9a65f0c0f14afbc2b",
+      "sha256": "7044e995c48bc040185b74bc0b3d78e3282159ad3c99a5d82cb4155de81e77a7"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/review-binding.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "f6af54607bcc8f1f1168e0c51ad3a39ae5084093",
+      "sha256": "b20b51aec1cdff0f2a7f28105508aa5746c27804cf4a16e8b4e3b2f6d864e4dd"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/review.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "93ae28cd23fc3af61420be09f7ccf847a9323db2",
+      "sha256": "003a1fcc957f0a675844098bee727e6a5fe157465a77e6c727e77654195c163b"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/run-context.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "a235843aad69b29b03cae6ac40067609e418a8ac",
+      "sha256": "340152df82ce2439cb40fbd9a3fe66324bec582c6169cf6bae6faa3897dbdd73"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/supporting-record.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "2e6f06ba5cb98c66b96d92db2d938f0fa11532c3",
+      "sha256": "9ea2a21f045118513d6b340bd5c8d6e19c6095f90ee780242ae6e026ddf36b57"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/trust-anchor.schema.json",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "bb59d4f4c0a7c2eaf92b178ee3d7b8ddb68015b1",
+      "sha256": "6ecb5aa429d4b5dfcce232fa6379728adf2187ae3386bd75d4710555b97c5ed7"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/__init__.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "ac25b0a68df8aafb9aa03ff78c6733cc66ce9f83",
+      "sha256": "49a0c99612f8797e58e7a6954f9d8e8536212030403e9339a7187f2e5de10f67"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/canonical_hash.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "151be57d1897eb054b614ddd24ff2afb65e1a5ba",
+      "sha256": "6501e8361b34d1779d092f045c790bdd19225c105b9bac173d394a9bba3976f3"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/change_analyzer.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "b70d23730013941541d00b1ba504061b72d0fdde",
+      "sha256": "84f810065b008bf8c5275da807d074406117a8b233e017ce6d630b651c09f29d"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/classifier.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "ad655ea9b5264ebd1f481dd30aeae9c93b6f8232",
+      "sha256": "d8c9477eaa9f7687e549edc82a2f22aa538a25c5e147854d78dbdf3a367d0f9b"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/context_validator.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "ab269d37046879feafff4b261e35cd8c9dbf6c84",
+      "sha256": "5ed7045d7e629b070bbb99f8cc45452d87dfa00540d7d4cec623e593c98968f5"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/foundation.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "f424209991d9ff063c81cb587c6d57601513a31e",
+      "sha256": "2f5ed7d133d97a00ce77d2d63db4f845b913fb657307963ea031f044e49954c9"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/impact_analyzer.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "4fc3448834e972f1cbb2d7942414bc410f1eac3b",
+      "sha256": "c5d82f855d4c8f3da47728a76b1fa8699be6a797177025da69914276bf431da2"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/journal.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "f037b278982fdbb169fda748cff416af903af939",
+      "sha256": "ccea460a5774c89bb2275e14b7820faeab0b3373b3a0cc5c8e6b9513ae77e230"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/negotiation_engine.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "1a7b6f42fb005046d1db09b47077fca64dde43b7",
+      "sha256": "ff720b7c2ae5689cc0d7900174a011960425bece7d2c22fd2f18e497823f986b"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/offline_guard.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "49d11c3f0b9f93be99ebe11e6ff7f0d5824506cb",
+      "sha256": "0da4fa85713e7cf6ed5d0714f71bb48a089305e007693eed7bb3e32a573605f6"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/proposal_builder.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "37643a410974fadd4d18ae0a2f392aa603050e33",
+      "sha256": "f68c12c09f6182aa497cae55b89d015ab20fa1113f46da766361510f37a91b4f"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/proposal_journal.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "7d9202fba7fdf4bb0d56eb6d4f1a9f305dfdc894",
+      "sha256": "2da7097d1d07ee233da215b4fd9a89f058ba41669b2a35a37167c628c309476d"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/references.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "08da9a119f936d1d0fe0a6fcf5b8f297cd56cc61",
+      "sha256": "063220c4c280bbe4e706f03018e432cb26419eea7ef77f062b42e1e86f8bd1a5"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/review_binding.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "0b44bc34742f998cefb2b7a991f71fdf69e99671",
+      "sha256": "ab7dd93b888bc362bd983d9f863dc5ce497f20e13975d0e7ca7518dec0b37111"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/review_journal.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "af77cde1cf73a15d2e2394c3030c2746222a52e4",
+      "sha256": "b6fab69441333b44384887eb159cd363c7a2a9c93d609765b812b6472567f662"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/schema_validation.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "55264d09b3130a0f3944a81d7dd71e2261e5dbe3",
+      "sha256": "0d70a8c73f47e40c3775afab40b5b8adcee1f7a8a367c311cc218e3cff033a5c"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/strategy_engine.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "ed7d9897b05b14988d96fa1a68cba83216753269",
+      "sha256": "446018826b7e911e7fa10b404c51d758edc7c6057a40faf27fb5507e6900f7e3"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/workflow.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "79423cd579f10e7cb2bda22f45ff712a8f75d093",
+      "sha256": "c62e22085f2b72029ee3910bbf61a6a4e75019b021463df29e7d32397ccea2d6"
+    },
+    {
+      "path": "agent-service/negotiator/tests/context_fixtures.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "9d8abcd6b30d17f503edc63d866c64ea16da0ef5",
+      "sha256": "519ad4f6e30ac0bbd57afba5414e961685f30ee9b928ed2b70632498154ba208"
+    },
+    {
+      "path": "agent-service/negotiator/tests/engine_fixtures.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "e094b9ef2b73052a0e931e6a4f23f54a5a281f21",
+      "sha256": "4bf1727b76ccf3ca2c1cc6a1bc1315c38f1383a69302edf243206d79303b45a0"
+    },
+    {
+      "path": "agent-service/negotiator/tools/negotiator_cli.py",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "859169783c0e28ec3aabb33872d46e47418bfa37",
+      "sha256": "dd20a7bce13d83523572ec60a7091621d61a7892dccb1c7dc25cf18a2c7a170f"
+    },
+    {
+      "path": "agent-service/requirements-negotiator-step02a.txt",
+      "source_commit": "7c8380854dafb1fa92fbb06900572ea18e5b9d4d",
+      "source_blob": "0040b45a1c6b8aaf35083fc7d5113f89e0bce70b",
+      "sha256": "5d0c20d7d51a223dee572dc9a04b3ed576a1d74d841ec644f3b35dfb17bb58f1"
+    },
+    {
+      "path": "agent-service/finance/__init__.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "abefefb968de80ea41605005b06c94e4cfa3c477",
+      "sha256": "82866520615cb005cbe742741b8b9dc1eca701883c3bf4010ecb99f3bbb6fb9f"
+    },
+    {
+      "path": "agent-service/finance/__main__.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "2e5199f72f2299fc0ae136711b16548a1fae59fe",
+      "sha256": "8f393468fccbf8aae37f74f43b8fa3af35996a2cd7f0711dce0a46e8c0da0dfe"
+    },
+    {
+      "path": "agent-service/finance/context_reader.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "2217650ae499287ade1de5893b2275bbb698654b",
+      "sha256": "ea05015af7ba96602d46555058d0e15074809aa6150a56e9071d6436d4702091"
+    },
+    {
+      "path": "agent-service/finance/evidence_validator.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "3abdcae867ce4981c70ba41215bc646798178f09",
+      "sha256": "9913689c3664614a844f8be93fc0873bf9989f8db81b1d39c5e1bc7b643dcfbd"
+    },
+    {
+      "path": "agent-service/finance/fixtures/allocation.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "f279e730288995d79cb6feb7022989173f31e5b3",
+      "sha256": "21f8ace462b04465d6f2c09b37d5b0f0c15ac6c81117ec6b04678920f4440972"
+    },
+    {
+      "path": "agent-service/finance/fixtures/draft.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "4ddade655d8a4bc0e381a27f6bff8e69b6a3fc7d",
+      "sha256": "296c89269dd337f971f8a7f060ec7620959bb73f2c116e097312673c9df3ee59"
+    },
+    {
+      "path": "agent-service/finance/fixtures/manifest.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "aa484e3e2e06fe2f5b50e1e97246e0d99cda6a24",
+      "sha256": "89f11fc14b85baed4e3cd29e40728f3ffccb1981aef64be29ba9eb3d35afb219"
+    },
+    {
+      "path": "agent-service/finance/fixtures/revision.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "57242916bfe61367c16b295cb2da2d35b050322c",
+      "sha256": "7d408e35d9e032bd7eb17ff3cf24a99ab102fdaa3210c9248fcfa75d73559e08"
+    },
+    {
+      "path": "agent-service/finance/fixtures/settled.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "3f3c3d1f51c9adeb490700fbe1c7ba67c50d7bb4",
+      "sha256": "38a36f72ea471435c9c8636ad9b289415bc85442a3c027fcced1f1c924f6c4b5"
+    },
+    {
+      "path": "agent-service/finance/handoff.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "d5241d9baeb1b704fcb4600d220355a714752b88",
+      "sha256": "fb41763c73c69fdafc6de319c571919a1b486faab2312068299b8cf2c368f82c"
+    },
+    {
+      "path": "agent-service/finance/journal.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "886cf92215352844480716be82bf2d4cff95c470",
+      "sha256": "a5ec3bb1931bfbb50488563fc5bba8bb1797d2a72ff0a2c0699456ef51cf8791"
+    },
+    {
+      "path": "agent-service/finance/mock_adapter.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "051d4b5b84a6746c3b0d46849388001a1e0a078d",
+      "sha256": "b554fe8b7b15123dc2be572446f80ffdabe3b0e53598bf2112cdc9717b408340"
+    },
+    {
+      "path": "agent-service/finance/output_mapper.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "cad76f573bab029d5f3714bb4d1d46b941c754b6",
+      "sha256": "0d62217b0da00b18d4ab96962ce855dad21f70a7c01221d21a9fd8de5b3acf17"
+    },
+    {
+      "path": "agent-service/finance/permission_gate.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "280da50f1362f175dc60f97e987a3ddfbb16f810",
+      "sha256": "a6ea9910bc9b7c067cd08c7f0dd7a9d6733e496f98b7a9942ac70f713da7df95"
+    },
+    {
+      "path": "agent-service/finance/reference_integrity.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "5efacb79edb8f8a63d29a1415cf0e7a3edaf286d",
+      "sha256": "21b5c14d7d5f48f6545f757347728626d0d0d896792684ed450d97dd81060ada"
+    },
+    {
+      "path": "agent-service/finance/references/design-manifest.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "f2f56366866afaeab9aa6c32112ed35035ea6391",
+      "sha256": "603d39fde17ddf2cad953c755f6440472d49f8a1e168c92578e4ba28ba35be9a"
+    },
+    {
+      "path": "agent-service/finance/references/manifest.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "791ad40fda26a082d207fefb6b163845269d0e4d",
+      "sha256": "7727d6881fbcc07f92a3bbedc21bfd95a212c9a5defa82fe895865edd32d4ee3"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_AgentRun_EXPECTED_20261204_v0.1.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "6a14743e898960d4ffa103424d956121033d749b",
+      "sha256": "72709bc0783ea9dd955a03839df0d35eaadac62ec6006808a971c2cb54b72e75"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_Fulfillment_EXPECTED_20261204_v0.1.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "177fe5436a24bc2d594fbc050f30c4d9b4062a36",
+      "sha256": "d1a788f8f29ebc368d81692bb57d366932fc6999d183599ba536dff760b1e5f8"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_Invoice_EXPECTED_20261204_v0.1.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "74bc3fc874769753d0fb84ff8fee7b60eca3c1f9",
+      "sha256": "cd21a1c286a685ce3a70da3d0e90039c7dfdf090c3395c21ffc9ad73cd6a80fe"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_OpenAPI_20261204_v0.13-candidate.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "36fde2640ded826386c6849d522a9745fd6c7472",
+      "sha256": "2db4eac67e0f6f72320b038ee2802e4896099a7df26d3fa883246bab94fe6573"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_OpenAPI_20261204_v0.14-candidate.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "0caad8ca65e37deb47dddd11f10e1a14f5b63efc",
+      "sha256": "b36d4c26c9ceb114c58d84c567874668a314f32b9e02144cebce0ff3b6f30710"
+    },
+    {
+      "path": "agent-service/finance/requirements.txt",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "ebc1eb82745b1adb22cfac4ccecc790160a62d4d",
+      "sha256": "e102d491d462e547b4e88c402ee4f3b5857322f63d0f9c6fd1d07ebf36c5c07b"
+    },
+    {
+      "path": "agent-service/finance/schema_guard.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "323904b4bc483dfc78f185d9a6a05efd19b1205f",
+      "sha256": "406d2176fd48e2535d00e6dd28457c04065534fe29a1438fb7fddb8c9fe0db87"
+    },
+    {
+      "path": "agent-service/finance/schemas/input.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "573d0b60d3a4be61fe9530b9dae43709d568c8e7",
+      "sha256": "4fe5554524cd7d9a313ca46858e699a1cef57ce8be2a792ca907d518f4bae3b2"
+    },
+    {
+      "path": "agent-service/finance/schemas/output.json",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "a81608cebe91dc6a83df781740db7b6344cce319",
+      "sha256": "a208460def1b20266230004a641e512ca828e296187d658259e6ffe6c0b4ca40"
+    },
+    {
+      "path": "agent-service/finance/synthetic.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "3da04c7aadb20b143fbf0d3ad63d709eea646a88",
+      "sha256": "43b14afd82046abda2495617ed555b8795cb233d3e21105fcd9ab486adebc1a0"
+    },
+    {
+      "path": "agent-service/finance/workflow_engine.py",
+      "source_commit": "285e1edfb75a894744d179dffef8dcce17b77b23",
+      "source_blob": "67fa7f561111918126574ea89a1f5c6b59b75ac1",
+      "sha256": "0fbfb3393604cd6115708f9c5fee28b6b07103f6974dd35b11feee9b60489faa"
+    }
+  ]
+}

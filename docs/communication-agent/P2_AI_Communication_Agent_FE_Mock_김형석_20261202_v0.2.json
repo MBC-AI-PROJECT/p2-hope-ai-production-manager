@@ -1,0 +1,5878 @@
+{
+  "package_metadata": {
+    "name": "Communication Agent Frontend Handover Mock",
+    "version": "0.2",
+    "date": "2026-12-02",
+    "timezone": "Asia/Seoul",
+    "owner": "김형석",
+    "task_ids": [
+      "AI-03",
+      "AI-06"
+    ],
+    "contract_status": "REVIEW_REQUIRED",
+    "evidence_kind": "EXPECTED_MOCK",
+    "synthetic": true,
+    "backend_reference_commit": "a228b0ed62ff36cba5bac25258f1c8be9b93da3c",
+    "read_fixture_source_commit": "ceb8d0ae79aac319c5f22abe6981bc05bab20839",
+    "backend_openapi_file_version": "0.3",
+    "backend_api_info_version": "0.3",
+    "envelope_schema_version": "1.1",
+    "agent_contract_proposal_version": "0.2",
+    "implementation": {
+      "agent_api": "NOT_IMPLEMENTED",
+      "windows_agent_state": "NOT_VERIFIED",
+      "agent_api_basis": "Not implemented in verified main/Backend baselines; current Windows work after the supplied screenshots is not verified."
+    },
+    "execution": {
+      "frontend_ui": "NOT_TESTED",
+      "agent_mock_runtime": "NOT_TESTED",
+      "backend_integration": "NOT_TESTED",
+      "live_llm": "NOT_TESTED",
+      "human_approval": "NOT_TESTED",
+      "simulated_send": "NOT_TESTED"
+    },
+    "artifact_validation": {
+      "status": "PASS",
+      "scope": "Static artifact validation only; not Agent/FE runtime, real Backend, LLM, approval or send testing.",
+      "validator": "jsonschema Draft202012Validator with FormatChecker",
+      "checks": [
+        {
+          "check": "JSON_PARSE",
+          "status": "PASS",
+          "detail": "UTF-8 JSON parsed"
+        },
+        {
+          "check": "SCHEMA_DEFINITIONS",
+          "status": "PASS",
+          "detail": {
+            "agent_defs": 30,
+            "backend_defs": 24
+          }
+        },
+        {
+          "check": "BACKEND_SCHEMA_REUSE",
+          "status": "PASS",
+          "detail": "Copied component schemas are structurally identical to OpenAPI v0.3"
+        },
+        {
+          "check": "NEWER_V04_COMPATIBILITY",
+          "status": "PASS",
+          "detail": "Newer OpenAPI v0.4 preserves all 17 existing operations, 52 schemas and security definitions. Pinned v0.3 basis unchanged; new HEAD runtime not tested"
+        },
+        {
+          "check": "SCENARIO_SCHEMA_AND_REFERENCES",
+          "status": "PASS",
+          "detail": "Three scenario DTOs, ViewModels, IDs, revision, evidence excerpts and sequence are consistent"
+        },
+        {
+          "check": "MISSING_DATE_ISOLATION",
+          "status": "PASS",
+          "detail": "Only shoot_date is missing; delivery date, two shooting days and one revision round are preserved"
+        },
+        {
+          "check": "API_AND_ERROR_EXAMPLES",
+          "status": "PASS",
+          "detail": "Declared response and request shapes, top-level failure request_id, and original fixtures validated"
+        },
+        {
+          "check": "NEGATIVE_SCHEMA_CASES",
+          "status": "PASS",
+          "detail": "Malformed revisions, authority injection, recipients, fabricated preview persistence/approval, new run enum, missing approval reference, impossible date rejected; zero budget remains valid"
+        },
+        {
+          "check": "EVIDENCE_AND_ACTION_BOUNDARY",
+          "status": "PASS",
+          "detail": "No runtime PASS or live action enabled in the package"
+        },
+        {
+          "check": "COMPATIBILITY_AND_FIXTURE_PRESERVATION",
+          "status": "PASS",
+          "detail": "G01 exact four-field schema unchanged; original read/write and B09/B21 history examples preserved exactly"
+        },
+        {
+          "check": "SAVED_DRAFT_AND_FAILURE_SCENARIOS",
+          "status": "PASS",
+          "detail": "Synthetic B08/B09 references and disabled actions consistent; stored draft is not whole-intake success"
+        },
+        {
+          "check": "FUTURE_APPROVAL_REFERENCE_GUARDS",
+          "status": "PASS",
+          "detail": "One synthetic pending chain consistent; nine broken reference variants rejected by static consistency checks, not product gates"
+        },
+        {
+          "check": "RETRY_AND_PARTIAL_PATCH_EXAMPLES",
+          "status": "PASS",
+          "detail": "Run/project revision targets, exact replay requests, omitted-vs-null examples; Backend missing_fields schema unchanged"
+        },
+        {
+          "check": "ADDITIONAL_NEGATIVE_SCHEMA_CASES",
+          "status": "PASS",
+          "detail": "Ten invalid email selector/retry/receipt/human-wait inputs rejected, including pending/waiting with no saved document"
+        },
+        {
+          "check": "POLLING_PROPOSAL_BOUNDARY_ARITHMETIC",
+          "status": "PASS",
+          "detail": "Zero-latency ideal schedule: 150 GET starts at 0..298 sec; none at 300 sec. Policy arithmetic only, no timers/HTTP/UI tested"
+        },
+        {
+          "check": "VALIDATION_COUNTS",
+          "status": "PASS",
+          "detail": {
+            "backend_instances": 45,
+            "agent_instances": 22,
+            "rejected_invalid_instances": 20
+          }
+        }
+      ],
+      "counts": {
+        "backend_instances": 45,
+        "agent_instances": 22,
+        "rejected_invalid_instances": 20
+      },
+      "runtime_status": {
+        "frontend_ui": "NOT_TESTED",
+        "agent_runtime": "NOT_TESTED",
+        "backend_integration": "NOT_TESTED",
+        "live_llm": "NOT_TESTED"
+      }
+    },
+    "linked_files": {
+      "handover": "P2_AI_Communication_Agent_FE_Handover_김형석_20261202_v0.2.md",
+      "api_contract": "P2_AI_Communication_Agent_FE_API_Contract_김형석_20261202_v0.2.md"
+    },
+    "guard": "Select one scenario. Entire package, archives and future approval fixture must never be sent to a model or live write endpoint. Mock IDs/hashes/times are synthetic, never evidence of real persistence or approval.",
+    "previous_version": "0.1",
+    "previous_backend_reference_commit": "88adbad94070919df9fe28d1185af8c5e551f6fb",
+    "main_reference_commit": "290525d572d3b1d772cf35f416984629aa52fec4",
+    "baseline_note": "Remote code and official documents checked. No Windows branch update, merge, server, DB or LLM execution. API migration requires owner coordination.",
+    "newer_reference_observed": {
+      "openapi_file_version": "0.4",
+      "remote_backend_head": "525af7ab57351e971f481506c5114ea5bc21c2c1",
+      "pinned_basis_unchanged": "a228b0e / OpenAPI v0.3",
+      "comparison_scope": "OpenAPI structures only; not new HEAD product code or runtime verification.",
+      "existing_17_operations_unchanged": true,
+      "existing_52_schemas_unchanged": true,
+      "new_operations": [
+        "B14 POST /api/v1/projects/{id}/estimates",
+        "B15 POST /api/v1/estimates/{id}/versions"
+      ],
+      "current_communication_scope_unchanged": true,
+      "version_migration": "REVIEW_REQUIRED; no Windows or Git update performed."
+    }
+  },
+  "sources": [
+    {
+      "id": "MASTER_V03",
+      "title": "MASTER PLAN v0.3",
+      "url": "https://docs.google.com/document/d/133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup/edit",
+      "use": "기존 공통 계약·업무 경계"
+    },
+    {
+      "id": "MASTER_V04_REVIEW",
+      "title": "MASTER PLAN v0.4 공동 검토안",
+      "url": "https://docs.google.com/document/d/1fwUkHwWjefK6Mm3oGN1SGcgpA8-4uC8J/edit",
+      "use": "Agent 확장 참고. 공동 승인 완료로 간주하지 않음"
+    },
+    {
+      "id": "FE_MAPPING",
+      "title": "강신영 FE API 매핑 v0.1",
+      "url": "https://docs.google.com/document/d/1AucuhS7rqgVIO0Wdtyicd4bcItVyddRToB7jNNvvXsw/edit",
+      "use": "기존 B/G·UI 식별자와 /agent/v1/runs 경로 유지"
+    },
+    {
+      "id": "FE_ARCH",
+      "title": "강신영 FE Architecture v0.1",
+      "url": "https://docs.google.com/document/d/1rgLNsp03HE6xuF8vaYbEeZv1e1I8k692v-tNQc3fEkA/edit",
+      "use": "Mock/HTTP Adapter와 DTO/ViewModel 분리"
+    },
+    {
+      "id": "BE_OPENAPI_V02_PREVIOUS",
+      "title": "P2_BE_OpenAPI_20261202_v0.2.json",
+      "url": "https://drive.google.com/file/d/13PINu7Bc9UKPjYa5rc6zBhKtuZ2kKaCL/view",
+      "sha256": "70f097d478419229fa5303a0a850e1c448a0216525b96303295aae2b2277f653",
+      "bytes": 64101
+    },
+    {
+      "id": "BE_READ_FIXTURE",
+      "title": "P2_BE_ReadAPI_Fixtures_이진욱_20261202_v0.1.json",
+      "url": "https://drive.google.com/file/d/1EtsGWpi7SdPckGsY7P08ER7SemPqu4ib/view",
+      "sha256": "d92d8ce8d69964001cb51b94250495882d4700e91f17e47b4da9f9ff82486257",
+      "bytes": 23078
+    },
+    {
+      "id": "BE_WRITE_FIXTURE",
+      "title": "P2_BE_WriteAPI_Fixtures_이진욱_20261202_v0.1.json",
+      "url": "https://drive.google.com/file/d/1l-7IVlV_yNbcZORDsCvZC4r-if8qA4lF/view",
+      "sha256": "2b98770e8d9da5e2326b1eb6fc4b79ba94af61b5910dc51b84844e83689ef378",
+      "bytes": 2831
+    },
+    {
+      "id": "BE_OPENAPI",
+      "title": "P2_BE_OpenAPI_20261202_v0.3.json",
+      "url": "https://drive.google.com/file/d/1IJM7F_VtcvuYytcYm0X479fztn7vEcna/view",
+      "sha256": "295ddb45b5edd501f4d2cbacb778cab08f5ab035be431faa248cf4764f9bd2d0",
+      "bytes": 111331
+    },
+    {
+      "id": "BE_HISTORY_FIXTURE",
+      "title": "P2_BE_HistoryAPI_Fixtures_이진욱_20261202_v0.1.json",
+      "url": "https://drive.google.com/file/d/1jSKDf5pv-Die5IKZ0PIFtUE4t3o5_IBq/view",
+      "sha256": "f43b28b17dd9ade46822d88a97b0ff255956c04c6c4bd5e18b4b7f945d559507",
+      "bytes": 8420,
+      "evidence_kind": "EXPECTED"
+    },
+    {
+      "id": "BE_HISTORY_HANDOVER",
+      "url": "https://drive.google.com/file/d/1MJxGICFUhOjsFUq7pgpz6l7tz92PwWsf/view",
+      "use": "a228b0e document/history API handover; migration after owner coordination"
+    },
+    {
+      "id": "BE_HISTORY_REPORT",
+      "url": "https://drive.google.com/file/d/1x3XReeXpUn3YNFLR6f-aRN5YihqxIi8D/view",
+      "use": "Backend owner reported 37 TEST PASS and 13 DEV read smoke PASS; not our Agent integration evidence"
+    },
+    {
+      "id": "FE_SCREEN",
+      "url": "https://docs.google.com/document/d/1IJWYqg40u1CxdRHSH3ewArQi9jetxFPlVN-uHWHDpws/edit",
+      "use": "SCR/FR/RT/UI mapping; design only"
+    },
+    {
+      "id": "FE_DAY01",
+      "url": "https://drive.google.com/file/d/17PCifuFyenjF0V8e8cdcif6KHvBDZ3Ob/view",
+      "use": "10 design documents; UI and API execution tests NOT_TESTED"
+    },
+    {
+      "id": "BE_OPENAPI_V04_COMPATIBILITY_CHECK",
+      "title": "P2_BE_OpenAPI_20261202_v0.4.json",
+      "url": "https://drive.google.com/file/d/1PaG88s1qXeBQZi8lwVKYF7P8Nl4GkEeL/view",
+      "sha256": "4ef4c5086618a0c2aaf23d4ad10558846c22be6b9d19dadc9d28c2a946dc1755",
+      "bytes": 126011,
+      "use": "Newer file observed before delivery. Existing communication contracts unchanged; artifact stays pinned to v0.3."
+    }
+  ],
+  "schemas": {
+    "backend_openapi_subset": {
+      "openapi": "3.1.0",
+      "info": {
+        "title": "P2 AI Production Manager",
+        "version": "0.3"
+      },
+      "components": {
+        "schemas": {
+          "Contract": {
+            "properties": {
+              "contract_id": {
+                "type": "string",
+                "title": "Contract Id"
+              },
+              "status": {
+                "type": "string",
+                "title": "Status"
+              },
+              "currency": {
+                "type": "string",
+                "const": "KRW",
+                "title": "Currency"
+              },
+              "total_krw": {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "title": "Total Krw"
+              },
+              "confirmed_paid_krw": {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "title": "Confirmed Paid Krw"
+              },
+              "outstanding_krw": {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "title": "Outstanding Krw"
+              }
+            },
+            "type": "object",
+            "required": [
+              "contract_id",
+              "status",
+              "currency",
+              "total_krw",
+              "confirmed_paid_krw",
+              "outstanding_krw"
+            ],
+            "title": "Contract"
+          },
+          "CreateDraft": {
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                "title": "Project Id"
+              },
+              "recipients": {
+                "items": {
+                  "type": "string",
+                  "maxLength": 254,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*@example\\.invalid$"
+                },
+                "type": "array",
+                "maxItems": 50,
+                "minItems": 1,
+                "title": "Recipients"
+              },
+              "subject": {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00]+$",
+                "title": "Subject"
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 50000,
+                "minLength": 1,
+                "pattern": "^[^\\x00]+$",
+                "title": "Body"
+              },
+              "related_estimate_document_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Related Estimate Document Id"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "project_id",
+              "recipients",
+              "subject",
+              "body"
+            ],
+            "title": "CreateDraft"
+          },
+          "DraftCreated": {
+            "properties": {
+              "document_version_id": {
+                "type": "string",
+                "title": "Document Version Id"
+              },
+              "target_type": {
+                "type": "string",
+                "const": "EMAIL",
+                "title": "Target Type"
+              },
+              "target_id": {
+                "type": "string",
+                "title": "Target Id"
+              },
+              "target_version": {
+                "type": "integer",
+                "const": 1,
+                "title": "Target Version"
+              },
+              "content_hash": {
+                "type": "string",
+                "title": "Content Hash"
+              },
+              "status": {
+                "type": "string",
+                "const": "draft",
+                "title": "Status"
+              }
+            },
+            "type": "object",
+            "required": [
+              "document_version_id",
+              "target_type",
+              "target_id",
+              "target_version",
+              "content_hash",
+              "status"
+            ],
+            "title": "DraftCreated"
+          },
+          "Email": {
+            "properties": {
+              "email_id": {
+                "type": "string",
+                "title": "Email Id"
+              },
+              "project_id": {
+                "type": "string",
+                "title": "Project Id"
+              },
+              "source_message_id": {
+                "type": "string",
+                "title": "Source Message Id"
+              },
+              "sender": {
+                "type": "string",
+                "title": "Sender"
+              },
+              "received_at": {
+                "type": "string",
+                "format": "date-time",
+                "title": "Received At"
+              },
+              "subject": {
+                "type": "string",
+                "title": "Subject"
+              },
+              "body": {
+                "type": "string",
+                "title": "Body"
+              },
+              "synthetic": {
+                "type": "boolean",
+                "const": true,
+                "title": "Synthetic"
+              }
+            },
+            "type": "object",
+            "required": [
+              "email_id",
+              "project_id",
+              "source_message_id",
+              "sender",
+              "received_at",
+              "subject",
+              "body",
+              "synthetic"
+            ],
+            "title": "Email"
+          },
+          "ErrorDetail": {
+            "properties": {
+              "code": {
+                "type": "string",
+                "title": "Code"
+              },
+              "message": {
+                "type": "string",
+                "title": "Message"
+              },
+              "details": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object",
+                "title": "Details"
+              }
+            },
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "details"
+            ],
+            "title": "ErrorDetail"
+          },
+          "Failure": {
+            "properties": {
+              "error": {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              "request_id": {
+                "type": "string",
+                "title": "Request Id"
+              }
+            },
+            "type": "object",
+            "required": [
+              "error",
+              "request_id"
+            ],
+            "title": "Failure"
+          },
+          "Meta": {
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "title": "Request Id"
+              },
+              "schema_version": {
+                "type": "string",
+                "const": "1.1",
+                "title": "Schema Version",
+                "default": "1.1"
+              }
+            },
+            "type": "object",
+            "required": [
+              "request_id"
+            ],
+            "title": "Meta"
+          },
+          "Page_Email_": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/Email"
+                },
+                "type": "array",
+                "title": "Items"
+              },
+              "next_cursor": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Next Cursor"
+              }
+            },
+            "type": "object",
+            "required": [
+              "items",
+              "next_cursor"
+            ],
+            "title": "Page[Email]"
+          },
+          "Page_Project_": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/Project"
+                },
+                "type": "array",
+                "title": "Items"
+              },
+              "next_cursor": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Next Cursor"
+              }
+            },
+            "type": "object",
+            "required": [
+              "items",
+              "next_cursor"
+            ],
+            "title": "Page[Project]"
+          },
+          "Project": {
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "title": "Project Id"
+              },
+              "client_id": {
+                "type": "string",
+                "title": "Client Id"
+              },
+              "project_family_id": {
+                "type": "string",
+                "title": "Project Family Id"
+              },
+              "title": {
+                "type": "string",
+                "title": "Title"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "inquiry",
+                  "needs_info",
+                  "planning",
+                  "estimating",
+                  "review_blocked",
+                  "awaiting_internal_approval",
+                  "awaiting_client",
+                  "clarification_required",
+                  "on_hold",
+                  "cancelled",
+                  "confirmed",
+                  "in_production",
+                  "delivered",
+                  "invoicing",
+                  "awaiting_payment",
+                  "closed"
+                ],
+                "title": "Status"
+              },
+              "revision": {
+                "type": "integer",
+                "exclusiveMinimum": 0.0,
+                "title": "Revision"
+              },
+              "requirements": {
+                "$ref": "#/components/schemas/Requirements"
+              },
+              "synthetic": {
+                "type": "boolean",
+                "const": true,
+                "title": "Synthetic"
+              }
+            },
+            "type": "object",
+            "required": [
+              "project_id",
+              "client_id",
+              "project_family_id",
+              "title",
+              "status",
+              "revision",
+              "requirements",
+              "synthetic"
+            ],
+            "title": "Project"
+          },
+          "ProjectDetail": {
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "title": "Project Id"
+              },
+              "client_id": {
+                "type": "string",
+                "title": "Client Id"
+              },
+              "project_family_id": {
+                "type": "string",
+                "title": "Project Family Id"
+              },
+              "title": {
+                "type": "string",
+                "title": "Title"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "inquiry",
+                  "needs_info",
+                  "planning",
+                  "estimating",
+                  "review_blocked",
+                  "awaiting_internal_approval",
+                  "awaiting_client",
+                  "clarification_required",
+                  "on_hold",
+                  "cancelled",
+                  "confirmed",
+                  "in_production",
+                  "delivered",
+                  "invoicing",
+                  "awaiting_payment",
+                  "closed"
+                ],
+                "title": "Status"
+              },
+              "revision": {
+                "type": "integer",
+                "exclusiveMinimum": 0.0,
+                "title": "Revision"
+              },
+              "requirements": {
+                "$ref": "#/components/schemas/Requirements"
+              },
+              "synthetic": {
+                "type": "boolean",
+                "const": true,
+                "title": "Synthetic"
+              },
+              "contract_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Contract Id"
+              },
+              "contract": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Contract"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object",
+            "required": [
+              "project_id",
+              "client_id",
+              "project_family_id",
+              "title",
+              "status",
+              "revision",
+              "requirements",
+              "synthetic",
+              "contract_id",
+              "contract"
+            ],
+            "title": "ProjectDetail"
+          },
+          "Requirements": {
+            "properties": {
+              "video_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Video Type"
+              },
+              "budget_krw": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "maximum": 9007199254740991.0,
+                    "minimum": 0.0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Budget Krw"
+              },
+              "shoot_date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Shoot Date"
+              },
+              "location_label": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Location Label"
+              },
+              "delivery_date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Delivery Date"
+              },
+              "deliverable_spec": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Deliverable Spec"
+              },
+              "missing_fields": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "title": "Missing Fields"
+              }
+            },
+            "type": "object",
+            "required": [
+              "video_type",
+              "budget_krw",
+              "shoot_date",
+              "location_label",
+              "delivery_date",
+              "deliverable_spec",
+              "missing_fields"
+            ],
+            "title": "Requirements"
+          },
+          "RequirementsInput": {
+            "properties": {
+              "video_type": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "minLength": 1,
+                    "pattern": "^[^\\x00]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Video Type"
+              },
+              "budget_krw": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "maximum": 9007199254740991.0,
+                    "minimum": 0.0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Budget Krw"
+              },
+              "shoot_date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Shoot Date"
+              },
+              "location_label": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "minLength": 1,
+                    "pattern": "^[^\\x00]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Location Label"
+              },
+              "delivery_date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Delivery Date"
+              },
+              "deliverable_spec": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "minLength": 1,
+                    "pattern": "^[^\\x00]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Deliverable Spec"
+              },
+              "missing_fields": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Missing Fields"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "title": "RequirementsInput"
+          },
+          "Success_DraftCreated_": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/DraftCreated"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[DraftCreated]"
+          },
+          "Success_Page_Email__": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Page_Email_"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[Page[Email]]"
+          },
+          "Success_Page_Project__": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Page_Project_"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[Page[Project]]"
+          },
+          "Success_ProjectDetail_": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ProjectDetail"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[ProjectDetail]"
+          },
+          "Success_Project_": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Project"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[Project]"
+          },
+          "UpdateRequirements": {
+            "properties": {
+              "expected_revision": {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "exclusiveMinimum": 0.0,
+                "title": "Expected Revision"
+              },
+              "requirements": {
+                "$ref": "#/components/schemas/RequirementsInput"
+              },
+              "source_email_id": {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                "title": "Source Email Id"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "expected_revision",
+              "requirements",
+              "source_email_id"
+            ],
+            "title": "UpdateRequirements"
+          },
+          "Approval": {
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "title": "Approval Id"
+              },
+              "project_id": {
+                "type": "string",
+                "title": "Project Id"
+              },
+              "document_version_id": {
+                "type": "string",
+                "title": "Document Version Id"
+              },
+              "target_type": {
+                "type": "string",
+                "enum": [
+                  "EMAIL",
+                  "ESTIMATE",
+                  "INVOICE",
+                  "AUTOMATION_ACTION"
+                ],
+                "title": "Target Type"
+              },
+              "target_id": {
+                "type": "string",
+                "title": "Target Id"
+              },
+              "target_version": {
+                "type": "integer",
+                "exclusiveMinimum": 0.0,
+                "title": "Target Version"
+              },
+              "content_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Content Hash"
+              },
+              "validation_id": {
+                "type": "string",
+                "title": "Validation Id"
+              },
+              "approval_status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected"
+                ],
+                "title": "Approval Status"
+              },
+              "requested_by": {
+                "type": "string",
+                "title": "Requested By"
+              },
+              "approved_by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Approved By"
+              },
+              "approved_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Approved At"
+              },
+              "decided_by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decided By"
+              },
+              "decided_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decided At"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time",
+                "title": "Created At"
+              }
+            },
+            "type": "object",
+            "required": [
+              "approval_id",
+              "project_id",
+              "document_version_id",
+              "target_type",
+              "target_id",
+              "target_version",
+              "content_hash",
+              "validation_id",
+              "approval_status",
+              "requested_by",
+              "approved_by",
+              "approved_at",
+              "decided_by",
+              "decided_at",
+              "comment",
+              "created_at"
+            ],
+            "title": "Approval"
+          },
+          "EmailDraft": {
+            "properties": {
+              "document_version_id": {
+                "type": "string",
+                "title": "Document Version Id"
+              },
+              "project_id": {
+                "type": "string",
+                "title": "Project Id"
+              },
+              "target_type": {
+                "type": "string",
+                "const": "EMAIL",
+                "title": "Target Type"
+              },
+              "target_id": {
+                "type": "string",
+                "title": "Target Id"
+              },
+              "target_version": {
+                "type": "integer",
+                "exclusiveMinimum": 0.0,
+                "title": "Target Version"
+              },
+              "content_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Content Hash"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "validated",
+                  "approved",
+                  "rejected",
+                  "superseded"
+                ],
+                "title": "Status"
+              },
+              "materialization_status": {
+                "type": "string",
+                "const": "ready",
+                "title": "Materialization Status"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time",
+                "title": "Created At"
+              },
+              "recipients": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "title": "Recipients"
+              },
+              "subject": {
+                "type": "string",
+                "title": "Subject"
+              },
+              "body": {
+                "type": "string",
+                "title": "Body"
+              },
+              "related_estimate_document_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Related Estimate Document Id"
+              },
+              "approval_status": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Approval Status"
+              },
+              "approval_history": {
+                "items": {
+                  "$ref": "#/components/schemas/Approval"
+                },
+                "type": "array",
+                "title": "Approval History"
+              }
+            },
+            "type": "object",
+            "required": [
+              "document_version_id",
+              "project_id",
+              "target_type",
+              "target_id",
+              "target_version",
+              "content_hash",
+              "status",
+              "materialization_status",
+              "created_at",
+              "recipients",
+              "subject",
+              "body",
+              "related_estimate_document_id",
+              "approval_status",
+              "approval_history"
+            ],
+            "title": "EmailDraft"
+          },
+          "Page_Approval_": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/Approval"
+                },
+                "type": "array",
+                "title": "Items"
+              },
+              "next_cursor": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Next Cursor"
+              }
+            },
+            "type": "object",
+            "required": [
+              "items",
+              "next_cursor"
+            ],
+            "title": "Page[Approval]"
+          },
+          "Success_EmailDraft_": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/EmailDraft"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[EmailDraft]"
+          },
+          "Success_Page_Approval__": {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Page_Approval_"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/Meta"
+              }
+            },
+            "type": "object",
+            "required": [
+              "data",
+              "meta"
+            ],
+            "title": "Success[Page[Approval]]"
+          }
+        }
+      },
+      "description": "24 unchanged component schemas copied from official OpenAPI file v0.3. Not a modified Backend contract. Retain components reference context."
+    },
+    "agent_proposal": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:hope:communication-agent:fe-proposal:0.2",
+      "title": "Communication Agent FE proposal and preview schemas v0.1",
+      "description": "REVIEW_REQUIRED Agent/FE proposal, not an implemented or approved common API. G01 four-field request unchanged.",
+      "$defs": {
+        "Meta": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "schema_version": {
+              "const": "1.1"
+            }
+          },
+          "required": [
+            "request_id",
+            "schema_version"
+          ],
+          "additionalProperties": false
+        },
+        "RequirementsFields": {
+          "type": "object",
+          "properties": {
+            "video_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "budget_krw": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9007199254740991.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "shoot_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "location_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "delivery_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deliverable_spec": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "video_type",
+            "budget_krw",
+            "shoot_date",
+            "location_label",
+            "delivery_date",
+            "deliverable_spec"
+          ],
+          "additionalProperties": false
+        },
+        "Evidence": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "video_type",
+                "budget_krw",
+                "shoot_date",
+                "location_label",
+                "delivery_date",
+                "deliverable_spec"
+              ]
+            },
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "email",
+                "project"
+              ]
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "json_pointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "excerpt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "field",
+            "source_type",
+            "source_id",
+            "json_pointer",
+            "excerpt"
+          ],
+          "additionalProperties": false
+        },
+        "Question": {
+          "type": "object",
+          "properties": {
+            "question_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "field": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "video_type",
+                    "budget_krw",
+                    "shoot_date",
+                    "location_label",
+                    "delivery_date",
+                    "deliverable_spec"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "required_missing",
+                "optional_followup",
+                "conflict_resolution"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "question_id",
+            "field",
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "Conflict": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "video_type",
+                "budget_krw",
+                "shoot_date",
+                "location_label",
+                "delivery_date",
+                "deliverable_spec"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "minItems": 2
+            },
+            "resolution": {
+              "const": "unresolved"
+            }
+          },
+          "required": [
+            "field",
+            "description",
+            "source_ids",
+            "resolution"
+          ],
+          "additionalProperties": false
+        },
+        "AdditionalDetail": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "shoot_days",
+                "included_revision_rounds"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source_email_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "excerpt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "key",
+            "value",
+            "source_email_id",
+            "excerpt"
+          ],
+          "additionalProperties": false
+        },
+        "Coverage": {
+          "type": "object",
+          "properties": {
+            "email_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "email_count",
+            "complete",
+            "next_cursor"
+          ],
+          "additionalProperties": false
+        },
+        "AnalysisResult": {
+          "type": "object",
+          "properties": {
+            "result_version": {
+              "const": "0.2",
+              "type": "string"
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "project_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "source_email_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "uniqueItems": true
+            },
+            "coverage": {
+              "$ref": "#/$defs/Coverage"
+            },
+            "extracted_requirements": {
+              "$ref": "#/$defs/RequirementsFields"
+            },
+            "missing_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "video_type",
+                  "budget_krw",
+                  "shoot_date",
+                  "location_label",
+                  "delivery_date",
+                  "deliverable_spec"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "field_evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Evidence"
+              }
+            },
+            "conflicts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Conflict"
+              }
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Question"
+              }
+            },
+            "additional_details": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AdditionalDetail"
+              }
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "requirements_complete",
+                "needs_information",
+                "conflict_requires_review",
+                "insufficient_source"
+              ]
+            },
+            "next_action": {
+              "type": "string",
+              "enum": [
+                "review_reply_draft",
+                "ask_missing_information",
+                "review_conflicts",
+                "load_more_emails"
+              ]
+            },
+            "stop_reason": {
+              "type": "string",
+              "enum": [
+                "READ_ONLY_ANALYSIS_PREVIEW",
+                "PARTIAL_CONTEXT_REVIEW",
+                "COMMUNICATION_DRAFT_STORED",
+                "HUMAN_APPROVAL_REQUESTED"
+              ]
+            }
+          },
+          "required": [
+            "result_version",
+            "project_id",
+            "project_revision",
+            "source_email_ids",
+            "coverage",
+            "extracted_requirements",
+            "missing_fields",
+            "field_evidence",
+            "conflicts",
+            "questions",
+            "additional_details",
+            "outcome",
+            "next_action",
+            "stop_reason"
+          ],
+          "additionalProperties": false
+        },
+        "DraftPreview": {
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "title": "Project Id"
+            },
+            "recipients": {
+              "items": {
+                "type": "string",
+                "maxLength": 254,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*@example\\.invalid$"
+              },
+              "type": "array",
+              "maxItems": 50,
+              "minItems": 1,
+              "title": "Recipients"
+            },
+            "subject": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\x00]+$",
+              "title": "Subject"
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 50000,
+              "minLength": 1,
+              "pattern": "^[^\\x00]+$",
+              "title": "Body"
+            },
+            "related_estimate_document_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Related Estimate Document Id"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "project_id",
+            "recipients",
+            "subject",
+            "body"
+          ]
+        },
+        "ActivityItem": {
+          "type": "object",
+          "properties": {
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stage": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tool_name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "get_project",
+                    "get_project_emails"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            },
+            "evidence_kind": {
+              "const": "EXPECTED_MOCK"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "tool_name",
+            "summary",
+            "source_ids",
+            "evidence_kind"
+          ],
+          "additionalProperties": false
+        },
+        "PreviewViewModel": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "const": "mock_analysis_preview"
+            },
+            "run": {
+              "type": "null"
+            },
+            "analysis_state": {
+              "const": "completed"
+            },
+            "analysis_result": {
+              "$ref": "#/$defs/AnalysisResult"
+            },
+            "draft_preview": {
+              "$ref": "#/$defs/DraftPreview"
+            },
+            "draft_persistence": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "not_saved"
+                },
+                "document_ref": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "state",
+                "document_ref"
+              ],
+              "additionalProperties": false
+            },
+            "document_validation": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "not_requested"
+                },
+                "validation_id": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "state",
+                "validation_id"
+              ],
+              "additionalProperties": false
+            },
+            "human_approval": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "not_requested"
+                },
+                "approval_id": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "state",
+                "approval_id"
+              ],
+              "additionalProperties": false
+            },
+            "sending": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "not_requested"
+                },
+                "send_record_id": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "state",
+                "send_record_id"
+              ],
+              "additionalProperties": false
+            },
+            "activity": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ActivityItem"
+              }
+            }
+          },
+          "required": [
+            "source",
+            "run",
+            "analysis_state",
+            "analysis_result",
+            "draft_preview",
+            "draft_persistence",
+            "document_validation",
+            "human_approval",
+            "sending",
+            "activity"
+          ],
+          "additionalProperties": false
+        },
+        "StartRunRequest": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "workflow": {
+              "type": "string",
+              "enum": [
+                "intake",
+                "estimate",
+                "revise_estimate",
+                "invoice_draft"
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "demo",
+                "live"
+              ]
+            },
+            "expected_project_revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "project_id",
+            "workflow",
+            "mode",
+            "expected_project_revision"
+          ],
+          "additionalProperties": false
+        },
+        "RunAccepted": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "status": {
+              "const": "queued"
+            },
+            "poll_path": {
+              "type": "string",
+              "pattern": "^/agent/v1/runs/[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            }
+          },
+          "required": [
+            "run_id",
+            "status",
+            "poll_path"
+          ],
+          "additionalProperties": false
+        },
+        "RunAcceptedEnvelope": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/RunAccepted"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            }
+          },
+          "required": [
+            "data",
+            "meta"
+          ],
+          "additionalProperties": false
+        },
+        "RunOutputRef": {
+          "type": "object",
+          "properties": {
+            "document_version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "approval_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            }
+          },
+          "required": [
+            "document_version_id"
+          ],
+          "additionalProperties": false
+        },
+        "AgentErrorDetail": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "details": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "details"
+          ],
+          "additionalProperties": false
+        },
+        "RunEvent": {
+          "type": "object",
+          "properties": {
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stage": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tool_name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "result_code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "event_type",
+            "tool_name",
+            "result_code",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        },
+        "RunSnapshot": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "workflow": {
+              "type": "string",
+              "enum": [
+                "intake",
+                "estimate",
+                "revise_estimate",
+                "invoice_draft"
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "demo",
+                "live"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "running",
+                "waiting_human",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "prompt_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stage": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "output_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RunOutputRef"
+              }
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AgentErrorDetail"
+              }
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RunEvent"
+              }
+            },
+            "communication_result": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CommunicationOutput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "parent_run_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "input_context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/InputContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stage_results": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/StageResult"
+              }
+            },
+            "human_wait": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HumanWait"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "run_id",
+            "project_id",
+            "workflow",
+            "mode",
+            "status",
+            "revision",
+            "prompt_version",
+            "stage",
+            "output_refs",
+            "errors",
+            "events",
+            "communication_result"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "waiting_human"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "output_refs": {
+                    "contains": {
+                      "type": "object",
+                      "required": [
+                        "document_version_id",
+                        "approval_id"
+                      ],
+                      "properties": {
+                        "document_version_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                        },
+                        "approval_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                        }
+                      }
+                    }
+                  },
+                  "human_wait": {
+                    "$ref": "#/$defs/HumanWait"
+                  }
+                },
+                "required": [
+                  "human_wait"
+                ]
+              }
+            }
+          ]
+        },
+        "RunSnapshotEnvelope": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/RunSnapshot"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            }
+          },
+          "required": [
+            "data",
+            "meta"
+          ],
+          "additionalProperties": false
+        },
+        "AgentFailureEnvelope": {
+          "type": "object",
+          "properties": {
+            "error": {
+              "$ref": "#/$defs/AgentErrorDetail"
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "error",
+            "request_id"
+          ],
+          "additionalProperties": false
+        },
+        "CommunicationOutput": {
+          "type": "object",
+          "properties": {
+            "analysis_result": {
+              "$ref": "#/$defs/AnalysisResult"
+            },
+            "draft_preview": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DraftPreview"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "draft_save_receipt": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DraftSaveReceipt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "analysis_result",
+            "draft_preview"
+          ],
+          "additionalProperties": false
+        },
+        "DocumentRef": {
+          "type": "object",
+          "properties": {
+            "document_version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "target_type": {
+              "type": "string",
+              "const": "EMAIL"
+            },
+            "target_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "target_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "validated",
+                "approved",
+                "rejected",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "document_version_id",
+            "target_type",
+            "target_id",
+            "target_version",
+            "content_hash",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "DraftSaveReceipt": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "B08"
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "document": {
+              "$ref": "#/$defs/DocumentRef"
+            }
+          },
+          "required": [
+            "operation",
+            "request_id",
+            "document"
+          ],
+          "additionalProperties": false
+        },
+        "InputContext": {
+          "type": "object",
+          "properties": {
+            "selection_policy": {
+              "const": "project_context"
+            },
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "project_revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "trigger_email_id": {
+              "type": "null"
+            },
+            "source_email_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            },
+            "coverage": {
+              "$ref": "#/$defs/Coverage"
+            },
+            "snapshot_status": {
+              "const": "fixed_inputs"
+            }
+          },
+          "required": [
+            "selection_policy",
+            "project_id",
+            "project_revision",
+            "trigger_email_id",
+            "source_email_ids",
+            "coverage",
+            "snapshot_status"
+          ],
+          "additionalProperties": false
+        },
+        "StageResult": {
+          "type": "object",
+          "properties": {
+            "stage": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "running",
+                "succeeded",
+                "failed",
+                "skipped",
+                "unknown"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            },
+            "document_version_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "stage",
+            "state",
+            "evidence_ids",
+            "document_version_ids",
+            "summary"
+          ],
+          "additionalProperties": false
+        },
+        "HumanWait": {
+          "type": "object",
+          "properties": {
+            "approval_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "validation_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "document_version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "target_type": {
+              "const": "EMAIL"
+            },
+            "target_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "target_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "approval_status": {
+              "const": "pending"
+            }
+          },
+          "required": [
+            "approval_id",
+            "validation_id",
+            "document_version_id",
+            "target_type",
+            "target_id",
+            "target_version",
+            "content_hash",
+            "approval_status"
+          ],
+          "additionalProperties": false,
+          "description": "Communication EMAIL approval wait proposal only; common estimate/invoice/action wait references require 08_PM_ORCHESTRATOR agreement."
+        },
+        "RetryRunRequest": {
+          "type": "object",
+          "properties": {
+            "failed_stage": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "failed_stage",
+            "expected_revision"
+          ],
+          "additionalProperties": false
+        },
+        "RetryAccepted": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "parent_run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "status": {
+              "const": "queued"
+            },
+            "poll_path": {
+              "type": "string",
+              "pattern": "^/agent/v1/runs/[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            }
+          },
+          "required": [
+            "run_id",
+            "parent_run_id"
+          ],
+          "additionalProperties": false
+        },
+        "RetryAcceptedEnvelope": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/RetryAccepted"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            }
+          },
+          "required": [
+            "data",
+            "meta"
+          ],
+          "additionalProperties": false
+        },
+        "WorkflowViewModel": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "const": "mock_workflow_state"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "last_server_status": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "running",
+                "waiting_human",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            },
+            "draft_persistence": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "not_saved",
+                    "saved",
+                    "unknown"
+                  ]
+                },
+                "document_ref": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/DocumentRef"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "document_ref"
+              ],
+              "additionalProperties": false
+            },
+            "document_validation": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "not_requested",
+                    "passed",
+                    "failed"
+                  ]
+                },
+                "validation_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "validation_id"
+              ],
+              "additionalProperties": false
+            },
+            "human_approval": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "not_requested",
+                    "pending",
+                    "approved",
+                    "rejected"
+                  ]
+                },
+                "approval_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "approval_id"
+              ],
+              "additionalProperties": false
+            },
+            "sending": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "not_requested"
+                },
+                "send_record_id": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "state",
+                "send_record_id"
+              ],
+              "additionalProperties": false
+            },
+            "controls": {
+              "type": "object",
+              "properties": {
+                "save_duplicate_enabled": {
+                  "const": false
+                },
+                "save_new_version_enabled": {
+                  "const": false
+                },
+                "approval_request_enabled": {
+                  "const": false
+                },
+                "approval_decision_enabled": {
+                  "const": false
+                },
+                "simulate_send_enabled": {
+                  "const": false
+                },
+                "real_send_enabled": {
+                  "const": false
+                }
+              },
+              "required": [
+                "save_duplicate_enabled",
+                "save_new_version_enabled",
+                "approval_request_enabled",
+                "approval_decision_enabled",
+                "simulate_send_enabled",
+                "real_send_enabled"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "source",
+            "run_id",
+            "last_server_status",
+            "draft_persistence",
+            "document_validation",
+            "human_approval",
+            "sending",
+            "controls"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "draft_persistence": {
+                    "properties": {
+                      "state": {
+                        "const": "saved"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "draft_persistence": {
+                    "properties": {
+                      "document_ref": {
+                        "$ref": "#/$defs/DocumentRef"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "human_approval": {
+                    "properties": {
+                      "state": {
+                        "const": "pending"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "human_approval": {
+                    "properties": {
+                      "approval_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                      }
+                    }
+                  },
+                  "document_validation": {
+                    "properties": {
+                      "state": {
+                        "const": "passed"
+                      },
+                      "validation_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                      }
+                    }
+                  },
+                  "draft_persistence": {
+                    "properties": {
+                      "state": {
+                        "const": "saved"
+                      },
+                      "document_ref": {
+                        "$ref": "#/$defs/DocumentRef"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "last_server_status": {
+                    "const": "waiting_human"
+                  }
+                },
+                "required": [
+                  "last_server_status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "human_approval": {
+                    "properties": {
+                      "state": {
+                        "const": "pending"
+                      },
+                      "approval_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                      }
+                    }
+                  },
+                  "document_validation": {
+                    "properties": {
+                      "state": {
+                        "const": "passed"
+                      },
+                      "validation_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                      }
+                    }
+                  },
+                  "draft_persistence": {
+                    "properties": {
+                      "state": {
+                        "const": "saved"
+                      },
+                      "document_ref": {
+                        "$ref": "#/$defs/DocumentRef"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "backend_reuse": {
+    "read_fixture_metadata": {
+      "version": "0.1",
+      "commit": "ceb8d0ae79aac319c5f22abe6981bc05bab20839",
+      "mode": "demo",
+      "synthetic": true,
+      "description": "Mock replay cases, not live test results. recorded_http_before_minor_fix: two documented actual responses; constructed_mock: reconstructed or hypothetical examples. Failure cases requiring DB/configuration fault are mock only; do not intentionally break shared DB. No credentials. validation only checks response JSON Schema."
+    },
+    "read_cases": [
+      {
+        "case_id": "S04",
+        "operation_id": "B04",
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/projects/PRJ-001",
+          "query": {},
+          "auth": "valid_local_demo_token"
+        },
+        "expected": {
+          "status": 200,
+          "headers": {},
+          "body": {
+            "data": {
+              "project_id": "PRJ-001",
+              "client_id": "CLI-001",
+              "project_family_id": "DEV-FAM-001",
+              "title": "기업 홍보영상",
+              "status": "inquiry",
+              "revision": 1,
+              "requirements": {
+                "video_type": "기업 홍보영상",
+                "budget_krw": 5000000,
+                "shoot_date": "2026-12-06",
+                "location_label": "SYNTH-SET-001",
+                "delivery_date": "2026-12-12",
+                "deliverable_spec": "4K 홍보영상 3분 1편",
+                "missing_fields": []
+              },
+              "synthetic": true,
+              "contract_id": null,
+              "contract": null
+            },
+            "meta": {
+              "request_id": "req_13dca39453ae4a7a8cf70c5e505997ef",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "origin": "recorded_http_before_minor_fix",
+        "validation": "JSON_SCHEMA_PASS"
+      },
+      {
+        "case_id": "S06",
+        "operation_id": "B06",
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/projects/PRJ-001/emails",
+          "query": {},
+          "auth": "valid_local_demo_token"
+        },
+        "expected": {
+          "status": 200,
+          "headers": {},
+          "body": {
+            "data": {
+              "items": [
+                {
+                  "email_id": "EML-001",
+                  "project_id": "PRJ-001",
+                  "source_message_id": "SYNTH-MSG-001",
+                  "sender": "client-001@example.invalid",
+                  "received_at": "2026-12-01T00:00:00Z",
+                  "subject": "[합성 문의] 기업 홍보영상 제작",
+                  "body": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                  "synthetic": true
+                }
+              ],
+              "next_cursor": null
+            },
+            "meta": {
+              "request_id": "req_154e759666bd4eaa82a9b21688ce6162",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "origin": "recorded_http_before_minor_fix",
+        "validation": "JSON_SCHEMA_PASS"
+      }
+    ],
+    "write_fixture_evidence": "EXPECTED",
+    "write_examples": {
+      "B07": {
+        "status": 200,
+        "request": {
+          "expected_revision": 1,
+          "requirements": {
+            "budget_krw": null
+          },
+          "source_email_id": "EML-001"
+        },
+        "response": {
+          "data": {
+            "project_id": "PRJ-001",
+            "client_id": "CLI-001",
+            "project_family_id": "DEV-FAM-001",
+            "title": "Synthetic project",
+            "status": "inquiry",
+            "revision": 2,
+            "requirements": {
+              "video_type": null,
+              "budget_krw": null,
+              "shoot_date": null,
+              "location_label": null,
+              "delivery_date": null,
+              "deliverable_spec": null,
+              "missing_fields": [
+                "video_type",
+                "budget_krw",
+                "shoot_date",
+                "location_label",
+                "delivery_date",
+                "deliverable_spec"
+              ]
+            },
+            "synthetic": true
+          },
+          "meta": {
+            "request_id": "req_example",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      "B08": {
+        "status": 201,
+        "request": {
+          "project_id": "PRJ-001",
+          "recipients": [
+            "example@example.invalid"
+          ],
+          "subject": "Synthetic draft",
+          "body": "Draft for review"
+        },
+        "response": {
+          "data": {
+            "document_version_id": "DOC-EXAMPLE",
+            "target_type": "EMAIL",
+            "target_id": "DRAFT-EXAMPLE",
+            "target_version": 1,
+            "content_hash": "5d3c46253fe6cbcf10a209102320d264d8a511ee16ede521c1d35211c5da313e",
+            "status": "draft"
+          },
+          "meta": {
+            "request_id": "req_example",
+            "schema_version": "1.1"
+          }
+        }
+      }
+    },
+    "warning": "Original B07 is an independent EXPECTED example, not the result of patching S04. Do not chain these examples.",
+    "history_fixture_evidence": "EXPECTED",
+    "history_examples": {
+      "B09": {
+        "method": "GET",
+        "path": "/api/v1/email-drafts/DOC-EMAIL-EXAMPLE",
+        "status": 200,
+        "response": {
+          "data": {
+            "document_version_id": "DOC-EMAIL-EXAMPLE",
+            "project_id": "PRJ-EXAMPLE",
+            "target_type": "EMAIL",
+            "target_id": "EMAIL-EXAMPLE",
+            "target_version": 1,
+            "content_hash": "bba2d36669004a3ef16764b0dfe370dfc0c22263976dfd3d896370b3fa39be0d",
+            "status": "draft",
+            "materialization_status": "ready",
+            "created_at": "2026-12-02T00:00:00Z",
+            "recipients": [
+              "example@example.invalid"
+            ],
+            "subject": "Synthetic example",
+            "body": "Synthetic draft",
+            "related_estimate_document_id": null,
+            "approval_status": null,
+            "approval_history": []
+          },
+          "meta": {
+            "request_id": "req_example",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      "B21": {
+        "method": "GET",
+        "path": "/api/v1/approvals?target_type=ESTIMATE",
+        "status": 200,
+        "response": {
+          "data": {
+            "items": [
+              {
+                "approval_id": "APP-EXAMPLE",
+                "project_id": "PRJ-EXAMPLE",
+                "document_version_id": "DOC-EST-EXAMPLE",
+                "target_type": "ESTIMATE",
+                "target_id": "EST-EXAMPLE",
+                "target_version": 1,
+                "content_hash": "bba2d36669004a3ef16764b0dfe370dfc0c22263976dfd3d896370b3fa39be0d",
+                "validation_id": "VAL-EXAMPLE",
+                "approval_status": "pending",
+                "requested_by": "fixture",
+                "approved_by": null,
+                "approved_at": null,
+                "decided_by": null,
+                "decided_at": null,
+                "comment": null,
+                "created_at": "2026-12-02T00:00:00Z"
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "req_example",
+            "schema_version": "1.1"
+          }
+        }
+      }
+    },
+    "history_errors": {
+      "401": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "A valid DEMO Bearer token is required.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      },
+      "404": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Resource not found.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      },
+      "409": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "The stored data requires review.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      },
+      "422": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request parameters.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      },
+      "503": {
+        "error": {
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "The read API is temporarily unavailable.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "history_warning": "Independent EXPECTED examples, not a sequence. Original B21 is ESTIMATE, not EMAIL. No actual approval or document created in this session."
+  },
+  "scenarios": {
+    "normal_inquiry": {
+      "scenario_id": "COM-FE-01",
+      "evidence_kind": "EXPECTED_MOCK",
+      "origin": "constructed_from_read_fixture_S04_S06",
+      "load_policy": "selected_scenario_only",
+      "backend": {
+        "project_list_response": {
+          "data": {
+            "items": [
+              {
+                "project_id": "PRJ-001",
+                "client_id": "CLI-001",
+                "project_family_id": "DEV-FAM-001",
+                "title": "기업 홍보영상",
+                "status": "inquiry",
+                "revision": 1,
+                "requirements": {
+                  "video_type": "기업 홍보영상",
+                  "budget_krw": 5000000,
+                  "shoot_date": "2026-12-06",
+                  "location_label": "SYNTH-SET-001",
+                  "delivery_date": "2026-12-12",
+                  "deliverable_spec": "4K 홍보영상 3분 1편",
+                  "missing_fields": []
+                },
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "mock_req_normal_projects",
+            "schema_version": "1.1"
+          }
+        },
+        "project_response": {
+          "data": {
+            "project_id": "PRJ-001",
+            "client_id": "CLI-001",
+            "project_family_id": "DEV-FAM-001",
+            "title": "기업 홍보영상",
+            "status": "inquiry",
+            "revision": 1,
+            "requirements": {
+              "video_type": "기업 홍보영상",
+              "budget_krw": 5000000,
+              "shoot_date": "2026-12-06",
+              "location_label": "SYNTH-SET-001",
+              "delivery_date": "2026-12-12",
+              "deliverable_spec": "4K 홍보영상 3분 1편",
+              "missing_fields": []
+            },
+            "synthetic": true,
+            "contract_id": null,
+            "contract": null
+          },
+          "meta": {
+            "request_id": "mock_req_normal_project",
+            "schema_version": "1.1"
+          }
+        },
+        "emails_response": {
+          "data": {
+            "items": [
+              {
+                "email_id": "EML-001",
+                "project_id": "PRJ-001",
+                "source_message_id": "SYNTH-MSG-001",
+                "sender": "client-001@example.invalid",
+                "received_at": "2026-12-01T00:00:00Z",
+                "subject": "[합성 문의] 기업 홍보영상 제작",
+                "body": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "mock_req_normal_emails",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      "view_model": {
+        "source": "mock_analysis_preview",
+        "run": null,
+        "analysis_state": "completed",
+        "analysis_result": {
+          "result_version": "0.2",
+          "project_id": "PRJ-001",
+          "project_revision": 1,
+          "source_email_ids": [
+            "EML-001"
+          ],
+          "coverage": {
+            "email_count": 1,
+            "complete": true,
+            "next_cursor": null
+          },
+          "extracted_requirements": {
+            "video_type": "기업 홍보영상",
+            "budget_krw": 5000000,
+            "shoot_date": "2026-12-06",
+            "location_label": "SYNTH-SET-001",
+            "delivery_date": "2026-12-12",
+            "deliverable_spec": "4K 홍보영상 3분 1편"
+          },
+          "missing_fields": [],
+          "field_evidence": [
+            {
+              "field": "video_type",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/subject",
+              "excerpt": "[합성 문의] 기업 홍보영상 제작"
+            },
+            {
+              "field": "budget_krw",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "희망 예산 5000000원"
+            },
+            {
+              "field": "shoot_date",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-06부터 2일 촬영"
+            },
+            {
+              "field": "location_label",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "장소 SYNTH-SET-001"
+            },
+            {
+              "field": "delivery_date",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-12까지"
+            },
+            {
+              "field": "deliverable_spec",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "4K 홍보영상 3분 1편"
+            }
+          ],
+          "conflicts": [],
+          "questions": [
+            {
+              "question_id": "mock_question_reference",
+              "field": null,
+              "kind": "optional_followup",
+              "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+            }
+          ],
+          "additional_details": [
+            {
+              "key": "shoot_days",
+              "value": 2,
+              "source_email_id": "EML-001",
+              "excerpt": "2일 촬영"
+            },
+            {
+              "key": "included_revision_rounds",
+              "value": 1,
+              "source_email_id": "EML-001",
+              "excerpt": "수정 1회"
+            }
+          ],
+          "outcome": "requirements_complete",
+          "next_action": "review_reply_draft",
+          "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+        },
+        "draft_preview": {
+          "project_id": "PRJ-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+          "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+          "related_estimate_document_id": null
+        },
+        "draft_persistence": {
+          "state": "not_saved",
+          "document_ref": null
+        },
+        "document_validation": {
+          "state": "not_requested",
+          "validation_id": null
+        },
+        "human_approval": {
+          "state": "not_requested",
+          "approval_id": null
+        },
+        "sending": {
+          "state": "not_requested",
+          "send_record_id": null
+        },
+        "activity": [
+          {
+            "sequence": 1,
+            "stage": "project_lookup",
+            "tool_name": "get_project",
+            "summary": "프로젝트 조회 결과 예시",
+            "source_ids": [
+              "PRJ-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 2,
+            "stage": "email_lookup",
+            "tool_name": "get_project_emails",
+            "summary": "프로젝트 이메일 1건 조회 결과 예시",
+            "source_ids": [
+              "EML-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 3,
+            "stage": "requirements_analysis",
+            "tool_name": null,
+            "summary": "필수 6개 요구사항이 추출된 분석 예시",
+            "source_ids": [
+              "EML-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 4,
+            "stage": "reply_preview",
+            "tool_name": null,
+            "summary": "미저장 답변 초안 예시. 승인·발송 없음.",
+            "source_ids": [
+              "EML-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          }
+        ]
+      }
+    },
+    "missing_shoot_date": {
+      "scenario_id": "COM-FE-02",
+      "evidence_kind": "EXPECTED_MOCK",
+      "origin": "constructed_from_read_fixture_S04_S06",
+      "load_policy": "selected_scenario_only",
+      "backend": {
+        "project_list_response": {
+          "data": {
+            "items": [
+              {
+                "project_id": "MOCK-PRJ-MISSING-001",
+                "client_id": "CLI-001",
+                "project_family_id": "MOCK-FAM-MISSING-001",
+                "title": "기업 홍보영상",
+                "status": "inquiry",
+                "revision": 1,
+                "requirements": {
+                  "video_type": "기업 홍보영상",
+                  "budget_krw": 5000000,
+                  "shoot_date": null,
+                  "location_label": "SYNTH-SET-001",
+                  "delivery_date": "2026-12-12",
+                  "deliverable_spec": "4K 홍보영상 3분 1편",
+                  "missing_fields": [
+                    "shoot_date"
+                  ]
+                },
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "mock_req_missing_projects",
+            "schema_version": "1.1"
+          }
+        },
+        "project_response": {
+          "data": {
+            "project_id": "MOCK-PRJ-MISSING-001",
+            "client_id": "CLI-001",
+            "project_family_id": "MOCK-FAM-MISSING-001",
+            "title": "기업 홍보영상",
+            "status": "inquiry",
+            "revision": 1,
+            "requirements": {
+              "video_type": "기업 홍보영상",
+              "budget_krw": 5000000,
+              "shoot_date": null,
+              "location_label": "SYNTH-SET-001",
+              "delivery_date": "2026-12-12",
+              "deliverable_spec": "4K 홍보영상 3분 1편",
+              "missing_fields": [
+                "shoot_date"
+              ]
+            },
+            "synthetic": true,
+            "contract_id": null,
+            "contract": null
+          },
+          "meta": {
+            "request_id": "mock_req_missing_project",
+            "schema_version": "1.1"
+          }
+        },
+        "emails_response": {
+          "data": {
+            "items": [
+              {
+                "email_id": "MOCK-EML-MISSING-001",
+                "project_id": "MOCK-PRJ-MISSING-001",
+                "source_message_id": "MOCK-MSG-MISSING-001",
+                "sender": "client-001@example.invalid",
+                "received_at": "2026-12-01T00:00:00Z",
+                "subject": "[합성 문의] 기업 홍보영상 제작",
+                "body": "2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "mock_req_missing_emails",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      "view_model": {
+        "source": "mock_analysis_preview",
+        "run": null,
+        "analysis_state": "completed",
+        "analysis_result": {
+          "result_version": "0.2",
+          "project_id": "MOCK-PRJ-MISSING-001",
+          "project_revision": 1,
+          "source_email_ids": [
+            "MOCK-EML-MISSING-001"
+          ],
+          "coverage": {
+            "email_count": 1,
+            "complete": true,
+            "next_cursor": null
+          },
+          "extracted_requirements": {
+            "video_type": "기업 홍보영상",
+            "budget_krw": 5000000,
+            "shoot_date": null,
+            "location_label": "SYNTH-SET-001",
+            "delivery_date": "2026-12-12",
+            "deliverable_spec": "4K 홍보영상 3분 1편"
+          },
+          "missing_fields": [
+            "shoot_date"
+          ],
+          "field_evidence": [
+            {
+              "field": "video_type",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/subject",
+              "excerpt": "[합성 문의] 기업 홍보영상 제작"
+            },
+            {
+              "field": "budget_krw",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "희망 예산 5000000원"
+            },
+            {
+              "field": "location_label",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "장소 SYNTH-SET-001"
+            },
+            {
+              "field": "delivery_date",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-12까지"
+            },
+            {
+              "field": "deliverable_spec",
+              "source_type": "email",
+              "source_id": "MOCK-EML-MISSING-001",
+              "json_pointer": "/body",
+              "excerpt": "4K 홍보영상 3분 1편"
+            }
+          ],
+          "conflicts": [],
+          "questions": [
+            {
+              "question_id": "mock_question_shoot_date",
+              "field": "shoot_date",
+              "kind": "required_missing",
+              "text": "2일 촬영의 시작일은 언제로 희망하시나요?"
+            },
+            {
+              "question_id": "mock_question_reference",
+              "field": null,
+              "kind": "optional_followup",
+              "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+            }
+          ],
+          "additional_details": [
+            {
+              "key": "shoot_days",
+              "value": 2,
+              "source_email_id": "MOCK-EML-MISSING-001",
+              "excerpt": "2일 촬영"
+            },
+            {
+              "key": "included_revision_rounds",
+              "value": 1,
+              "source_email_id": "MOCK-EML-MISSING-001",
+              "excerpt": "수정 1회"
+            }
+          ],
+          "outcome": "needs_information",
+          "next_action": "ask_missing_information",
+          "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+        },
+        "draft_preview": {
+          "project_id": "MOCK-PRJ-MISSING-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+          "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2일 촬영을 요청하신 내용을 확인했습니다. 촬영 시작일을 알려주시겠어요?\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+          "related_estimate_document_id": null
+        },
+        "draft_persistence": {
+          "state": "not_saved",
+          "document_ref": null
+        },
+        "document_validation": {
+          "state": "not_requested",
+          "validation_id": null
+        },
+        "human_approval": {
+          "state": "not_requested",
+          "approval_id": null
+        },
+        "sending": {
+          "state": "not_requested",
+          "send_record_id": null
+        },
+        "activity": [
+          {
+            "sequence": 1,
+            "stage": "project_lookup",
+            "tool_name": "get_project",
+            "summary": "프로젝트 조회 결과 예시",
+            "source_ids": [
+              "MOCK-PRJ-MISSING-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 2,
+            "stage": "email_lookup",
+            "tool_name": "get_project_emails",
+            "summary": "프로젝트 이메일 1건 조회 결과 예시",
+            "source_ids": [
+              "MOCK-EML-MISSING-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 3,
+            "stage": "requirements_analysis",
+            "tool_name": null,
+            "summary": "촬영일 확인 질문이 필요한 분석 예시",
+            "source_ids": [
+              "MOCK-EML-MISSING-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 4,
+            "stage": "reply_preview",
+            "tool_name": null,
+            "summary": "미저장 답변 초안 예시. 승인·발송 없음.",
+            "source_ids": [
+              "MOCK-EML-MISSING-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          }
+        ]
+      }
+    },
+    "reply_draft_preview": {
+      "scenario_id": "COM-FE-03",
+      "evidence_kind": "EXPECTED_MOCK",
+      "origin": "copy_of_COM-FE-01_focused_on_unsaved_email_preview",
+      "load_policy": "selected_scenario_only",
+      "backend": {
+        "project_list_response": {
+          "data": {
+            "items": [
+              {
+                "project_id": "PRJ-001",
+                "client_id": "CLI-001",
+                "project_family_id": "DEV-FAM-001",
+                "title": "기업 홍보영상",
+                "status": "inquiry",
+                "revision": 1,
+                "requirements": {
+                  "video_type": "기업 홍보영상",
+                  "budget_krw": 5000000,
+                  "shoot_date": "2026-12-06",
+                  "location_label": "SYNTH-SET-001",
+                  "delivery_date": "2026-12-12",
+                  "deliverable_spec": "4K 홍보영상 3분 1편",
+                  "missing_fields": []
+                },
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "mock_req_normal_projects",
+            "schema_version": "1.1"
+          }
+        },
+        "project_response": {
+          "data": {
+            "project_id": "PRJ-001",
+            "client_id": "CLI-001",
+            "project_family_id": "DEV-FAM-001",
+            "title": "기업 홍보영상",
+            "status": "inquiry",
+            "revision": 1,
+            "requirements": {
+              "video_type": "기업 홍보영상",
+              "budget_krw": 5000000,
+              "shoot_date": "2026-12-06",
+              "location_label": "SYNTH-SET-001",
+              "delivery_date": "2026-12-12",
+              "deliverable_spec": "4K 홍보영상 3분 1편",
+              "missing_fields": []
+            },
+            "synthetic": true,
+            "contract_id": null,
+            "contract": null
+          },
+          "meta": {
+            "request_id": "mock_req_normal_project",
+            "schema_version": "1.1"
+          }
+        },
+        "emails_response": {
+          "data": {
+            "items": [
+              {
+                "email_id": "EML-001",
+                "project_id": "PRJ-001",
+                "source_message_id": "SYNTH-MSG-001",
+                "sender": "client-001@example.invalid",
+                "received_at": "2026-12-01T00:00:00Z",
+                "subject": "[합성 문의] 기업 홍보영상 제작",
+                "body": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "mock_req_normal_emails",
+            "schema_version": "1.1"
+          }
+        }
+      },
+      "view_model": {
+        "source": "mock_analysis_preview",
+        "run": null,
+        "analysis_state": "completed",
+        "analysis_result": {
+          "result_version": "0.2",
+          "project_id": "PRJ-001",
+          "project_revision": 1,
+          "source_email_ids": [
+            "EML-001"
+          ],
+          "coverage": {
+            "email_count": 1,
+            "complete": true,
+            "next_cursor": null
+          },
+          "extracted_requirements": {
+            "video_type": "기업 홍보영상",
+            "budget_krw": 5000000,
+            "shoot_date": "2026-12-06",
+            "location_label": "SYNTH-SET-001",
+            "delivery_date": "2026-12-12",
+            "deliverable_spec": "4K 홍보영상 3분 1편"
+          },
+          "missing_fields": [],
+          "field_evidence": [
+            {
+              "field": "video_type",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/subject",
+              "excerpt": "[합성 문의] 기업 홍보영상 제작"
+            },
+            {
+              "field": "budget_krw",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "희망 예산 5000000원"
+            },
+            {
+              "field": "shoot_date",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-06부터 2일 촬영"
+            },
+            {
+              "field": "location_label",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "장소 SYNTH-SET-001"
+            },
+            {
+              "field": "delivery_date",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "2026-12-12까지"
+            },
+            {
+              "field": "deliverable_spec",
+              "source_type": "email",
+              "source_id": "EML-001",
+              "json_pointer": "/body",
+              "excerpt": "4K 홍보영상 3분 1편"
+            }
+          ],
+          "conflicts": [],
+          "questions": [
+            {
+              "question_id": "mock_question_reference",
+              "field": null,
+              "kind": "optional_followup",
+              "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+            }
+          ],
+          "additional_details": [
+            {
+              "key": "shoot_days",
+              "value": 2,
+              "source_email_id": "EML-001",
+              "excerpt": "2일 촬영"
+            },
+            {
+              "key": "included_revision_rounds",
+              "value": 1,
+              "source_email_id": "EML-001",
+              "excerpt": "수정 1회"
+            }
+          ],
+          "outcome": "requirements_complete",
+          "next_action": "review_reply_draft",
+          "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+        },
+        "draft_preview": {
+          "project_id": "PRJ-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작 내용 확인",
+          "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+          "related_estimate_document_id": null
+        },
+        "draft_persistence": {
+          "state": "not_saved",
+          "document_ref": null
+        },
+        "document_validation": {
+          "state": "not_requested",
+          "validation_id": null
+        },
+        "human_approval": {
+          "state": "not_requested",
+          "approval_id": null
+        },
+        "sending": {
+          "state": "not_requested",
+          "send_record_id": null
+        },
+        "activity": [
+          {
+            "sequence": 1,
+            "stage": "project_lookup",
+            "tool_name": "get_project",
+            "summary": "프로젝트 조회 결과 예시",
+            "source_ids": [
+              "PRJ-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 2,
+            "stage": "email_lookup",
+            "tool_name": "get_project_emails",
+            "summary": "프로젝트 이메일 1건 조회 결과 예시",
+            "source_ids": [
+              "EML-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 3,
+            "stage": "requirements_analysis",
+            "tool_name": null,
+            "summary": "필수 6개 요구사항이 추출된 분석 예시",
+            "source_ids": [
+              "EML-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          },
+          {
+            "sequence": 4,
+            "stage": "reply_preview",
+            "tool_name": null,
+            "summary": "미저장 답변 초안 예시. 승인·발송 없음.",
+            "source_ids": [
+              "EML-001"
+            ],
+            "evidence_kind": "EXPECTED_MOCK"
+          }
+        ]
+      },
+      "focus": "AI_GENERATED_EMAIL_DRAFT"
+    }
+  },
+  "agent_api_examples": {
+    "G01_accepted": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "POST",
+        "path": "/agent/v1/runs",
+        "headers": {
+          "Idempotency-Key": "mock_start_intake_001"
+        },
+        "body": {
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "expected_project_revision": 1
+        }
+      },
+      "http_status": 202,
+      "response_schema": "RunAcceptedEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "status": "queued",
+          "poll_path": "/agent/v1/runs/mock_run_intake_001"
+        },
+        "meta": {
+          "request_id": "mock_req_agent_start",
+          "schema_version": "1.1"
+        }
+      },
+      "request_schema": "StartRunRequest"
+    },
+    "G02_queued": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "GET",
+        "path": "/agent/v1/runs/mock_run_intake_001"
+      },
+      "http_status": 200,
+      "response_schema": "RunSnapshotEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "queued",
+          "revision": 1,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": null,
+          "output_refs": [],
+          "errors": [],
+          "events": [],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_queued",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "G02_running": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "GET",
+        "path": "/agent/v1/runs/mock_run_intake_001"
+      },
+      "http_status": 200,
+      "response_schema": "RunSnapshotEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "running",
+          "revision": 2,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "email_lookup",
+          "output_refs": [],
+          "errors": [],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_running",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "G02_failed": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "GET",
+        "path": "/agent/v1/runs/mock_run_intake_001"
+      },
+      "http_status": 200,
+      "response_schema": "RunSnapshotEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "failed",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "email_lookup",
+          "output_refs": [],
+          "errors": [
+            {
+              "code": "AGENT_BACKEND_UNAVAILABLE",
+              "message": "이메일 조회 서비스를 사용할 수 없습니다.",
+              "details": {
+                "backend_code": "SERVICE_UNAVAILABLE"
+              }
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_failed",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "G02_cancelled": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "GET",
+        "path": "/agent/v1/runs/mock_run_intake_001"
+      },
+      "http_status": 200,
+      "response_schema": "RunSnapshotEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "cancelled",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": null,
+          "output_refs": [],
+          "errors": [],
+          "events": [],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_cancelled",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "G02_running_analysis_preview": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "GET",
+        "path": "/agent/v1/runs/mock_run_intake_001"
+      },
+      "http_status": 200,
+      "response_schema": "RunSnapshotEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "running",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "draft_preview_ready",
+          "output_refs": [],
+          "errors": [],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": {
+            "analysis_result": {
+              "result_version": "0.2",
+              "project_id": "PRJ-001",
+              "project_revision": 1,
+              "source_email_ids": [
+                "EML-001"
+              ],
+              "coverage": {
+                "email_count": 1,
+                "complete": true,
+                "next_cursor": null
+              },
+              "extracted_requirements": {
+                "video_type": "기업 홍보영상",
+                "budget_krw": 5000000,
+                "shoot_date": "2026-12-06",
+                "location_label": "SYNTH-SET-001",
+                "delivery_date": "2026-12-12",
+                "deliverable_spec": "4K 홍보영상 3분 1편"
+              },
+              "missing_fields": [],
+              "field_evidence": [
+                {
+                  "field": "video_type",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/subject",
+                  "excerpt": "[합성 문의] 기업 홍보영상 제작"
+                },
+                {
+                  "field": "budget_krw",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "희망 예산 5000000원"
+                },
+                {
+                  "field": "shoot_date",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "2026-12-06부터 2일 촬영"
+                },
+                {
+                  "field": "location_label",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "장소 SYNTH-SET-001"
+                },
+                {
+                  "field": "delivery_date",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "2026-12-12까지"
+                },
+                {
+                  "field": "deliverable_spec",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "4K 홍보영상 3분 1편"
+                }
+              ],
+              "conflicts": [],
+              "questions": [
+                {
+                  "question_id": "mock_question_reference",
+                  "field": null,
+                  "kind": "optional_followup",
+                  "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+                }
+              ],
+              "additional_details": [
+                {
+                  "key": "shoot_days",
+                  "value": 2,
+                  "source_email_id": "EML-001",
+                  "excerpt": "2일 촬영"
+                },
+                {
+                  "key": "included_revision_rounds",
+                  "value": 1,
+                  "source_email_id": "EML-001",
+                  "excerpt": "수정 1회"
+                }
+              ],
+              "outcome": "requirements_complete",
+              "next_action": "review_reply_draft",
+              "stop_reason": "READ_ONLY_ANALYSIS_PREVIEW"
+            },
+            "draft_preview": {
+              "project_id": "PRJ-001",
+              "recipients": [
+                "client-001@example.invalid"
+              ],
+              "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+              "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+              "related_estimate_document_id": null
+            }
+          }
+        },
+        "meta": {
+          "request_id": "mock_req_agent_analysis_snapshot",
+          "schema_version": "1.1"
+        }
+      },
+      "note": "Proposed intermediate run response: analysis preview is ready, but whole intake is still running; no document saved or approval created."
+    },
+    "G03_accepted": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "POST",
+        "path": "/agent/v1/runs/mock_run_intake_001/retry",
+        "headers": {
+          "Idempotency-Key": "mock_retry_operation_001"
+        },
+        "body": {
+          "failed_stage": "email_lookup",
+          "expected_revision": 3
+        }
+      },
+      "request_schema": "RetryRunRequest",
+      "http_status": 202,
+      "response_schema": "RetryAcceptedEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_retry_001",
+          "parent_run_id": "mock_run_intake_001",
+          "status": "queued",
+          "poll_path": "/agent/v1/runs/mock_run_retry_001"
+        },
+        "meta": {
+          "request_id": "mock_req_retry_accepted",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "G02_retry_child_queued": {
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "method": "GET",
+        "path": "/agent/v1/runs/mock_run_retry_001"
+      },
+      "http_status": 200,
+      "response_schema": "RunSnapshotEnvelope",
+      "body": {
+        "data": {
+          "run_id": "mock_run_retry_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "queued",
+          "revision": 1,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": null,
+          "output_refs": [],
+          "errors": [],
+          "events": [],
+          "communication_result": null,
+          "parent_run_id": "mock_run_intake_001"
+        },
+        "meta": {
+          "request_id": "mock_req_retry_child_snapshot",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  },
+  "error_examples": [
+    {
+      "case_id": "COM-FE-E401",
+      "origin": "backend_fixture_reuse",
+      "source_case_id": "E401",
+      "evidence_kind": "EXPECTED_MOCK",
+      "operation_id": "B04",
+      "http_status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "A valid DEMO Bearer token is required.",
+          "details": {
+            "reason": "bearer_required"
+          }
+        },
+        "request_id": "req_fixture_e401"
+      },
+      "ui_action": "인증 설정을 확인하고 자동 재시도 중단"
+    },
+    {
+      "case_id": "COM-FE-E404",
+      "origin": "backend_fixture_reuse",
+      "source_case_id": "E404",
+      "evidence_kind": "EXPECTED_MOCK",
+      "operation_id": "B04",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Resource not found.",
+          "details": {}
+        },
+        "request_id": "req_fixture_e404"
+      },
+      "ui_action": "선택 대상과 프로젝트 확인"
+    },
+    {
+      "case_id": "COM-FE-E422",
+      "origin": "backend_fixture_reuse",
+      "source_case_id": "E422",
+      "evidence_kind": "EXPECTED_MOCK",
+      "operation_id": "B03",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request parameters.",
+          "details": {}
+        },
+        "request_id": "req_fixture_e422"
+      },
+      "ui_action": "입력 수정"
+    },
+    {
+      "case_id": "COM-FE-E503",
+      "origin": "backend_fixture_reuse",
+      "source_case_id": "E503",
+      "evidence_kind": "EXPECTED_MOCK",
+      "operation_id": "B41",
+      "http_status": 503,
+      "body": {
+        "error": {
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "The read API is temporarily unavailable.",
+          "details": {}
+        },
+        "request_id": "req_fixture_e503"
+      },
+      "ui_action": "일시 장애 안내, 정책 범위 내 재시도"
+    },
+    {
+      "case_id": "COM-FE-BE-FORBIDDEN",
+      "origin": "backend_code_with_constructed_example_message",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "이 작업을 실행할 권한이 없습니다.",
+          "details": {}
+        },
+        "request_id": "mock_req_forbidden"
+      },
+      "ui_action": "입력을 보존하고 원인 확인. 무조건 자동 재시도하지 않음."
+    },
+    {
+      "case_id": "COM-FE-BE-STALE_VERSION",
+      "origin": "backend_code_with_constructed_example_message",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 409,
+      "body": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "프로젝트가 변경되었습니다. 최신 내용을 확인해 주세요.",
+          "details": {}
+        },
+        "request_id": "mock_req_stale_version"
+      },
+      "ui_action": "입력을 보존하고 원인 확인. 무조건 자동 재시도하지 않음."
+    },
+    {
+      "case_id": "COM-FE-BE-IDEMPOTENCY_CONFLICT",
+      "origin": "backend_code_with_constructed_example_message",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 409,
+      "body": {
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "message": "같은 요청 키에 다른 본문이 사용되었습니다.",
+          "details": {}
+        },
+        "request_id": "mock_req_idempotency_conflict"
+      },
+      "ui_action": "입력을 보존하고 원인 확인. 무조건 자동 재시도하지 않음."
+    },
+    {
+      "case_id": "COM-FE-BE-INVALID_TRANSITION",
+      "origin": "backend_code_with_constructed_example_message",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 409,
+      "body": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "현재 프로젝트 상태에서는 요구사항을 변경할 수 없습니다.",
+          "details": {}
+        },
+        "request_id": "mock_req_invalid_transition"
+      },
+      "ui_action": "입력을 보존하고 원인 확인. 무조건 자동 재시도하지 않음."
+    },
+    {
+      "case_id": "COM-FE-BE-VALIDATION_FAILED",
+      "origin": "backend_code_with_constructed_example_message",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "이메일 또는 견적의 프로젝트 참조 관계를 확인해 주세요.",
+          "details": {}
+        },
+        "request_id": "mock_req_validation_failed"
+      },
+      "ui_action": "입력을 보존하고 원인 확인. 무조건 자동 재시도하지 않음."
+    },
+    {
+      "case_id": "COM-FE-BE-INVALID_INPUT",
+      "origin": "backend_code_with_constructed_example_message",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "쓰기 요청의 입력 형식을 확인해 주세요.",
+          "details": {}
+        },
+        "request_id": "mock_req_invalid_input"
+      },
+      "ui_action": "입력을 보존하고 원인 확인. 무조건 자동 재시도하지 않음."
+    },
+    {
+      "case_id": "COM-FE-AGENT_MODEL_UNAVAILABLE",
+      "origin": "agent_run_error_proposal",
+      "contract_status": "REVIEW_REQUIRED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 200,
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "failed",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "model_call",
+          "output_refs": [],
+          "errors": [
+            {
+              "code": "AGENT_MODEL_UNAVAILABLE",
+              "message": "모델 응답을 사용할 수 없습니다.",
+              "details": {}
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_model_unavailable",
+          "schema_version": "1.1"
+        }
+      },
+      "ui_action": "HTTP 조회는 성공했지만 run.status=failed임을 표시. data.errors의 코드와 원인 확인.",
+      "error_phase": "after_202_acceptance",
+      "response_schema": "RunSnapshotEnvelope"
+    },
+    {
+      "case_id": "COM-FE-AGENT_OUTPUT_INVALID",
+      "origin": "agent_run_error_proposal",
+      "contract_status": "REVIEW_REQUIRED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 200,
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "failed",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "output_validation",
+          "output_refs": [],
+          "errors": [
+            {
+              "code": "AGENT_OUTPUT_INVALID",
+              "message": "분석 결과 형식을 검증하지 못했습니다.",
+              "details": {}
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_output_invalid",
+          "schema_version": "1.1"
+        }
+      },
+      "ui_action": "HTTP 조회는 성공했지만 run.status=failed임을 표시. data.errors의 코드와 원인 확인.",
+      "error_phase": "after_202_acceptance",
+      "response_schema": "RunSnapshotEnvelope"
+    },
+    {
+      "case_id": "COM-FE-AGENT_TOOL_NOT_ALLOWED",
+      "origin": "agent_run_error_proposal",
+      "contract_status": "REVIEW_REQUIRED",
+      "evidence_kind": "EXPECTED_MOCK",
+      "http_status": 200,
+      "body": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "failed",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "tool_authorization",
+          "output_refs": [],
+          "errors": [
+            {
+              "code": "AGENT_TOOL_NOT_ALLOWED",
+              "message": "현재 단계에서 허용되지 않은 도구 요청이 차단되었습니다.",
+              "details": {}
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_tool_not_allowed",
+          "schema_version": "1.1"
+        }
+      },
+      "ui_action": "HTTP 조회는 성공했지만 run.status=failed임을 표시. data.errors의 코드와 원인 확인.",
+      "error_phase": "after_202_acceptance",
+      "response_schema": "RunSnapshotEnvelope"
+    }
+  ],
+  "ui_examples": {
+    "loading": {
+      "kind": "LOCAL_UX_SIMULATION",
+      "state": "loading",
+      "label": "분석 요청 준비 중",
+      "server_progress": null
+    },
+    "empty_emails": {
+      "kind": "EXPECTED_MOCK",
+      "response": {
+        "data": {
+          "items": [],
+          "next_cursor": null
+        },
+        "meta": {
+          "request_id": "mock_req_empty_emails",
+          "schema_version": "1.1"
+        }
+      },
+      "ui_action": "분석할 이메일 없음. 분석 실행 비활성."
+    },
+    "partial_emails": {
+      "kind": "EXPECTED_MOCK",
+      "response": {
+        "data": {
+          "items": [
+            {
+              "email_id": "EML-001",
+              "project_id": "PRJ-001",
+              "source_message_id": "SYNTH-MSG-001",
+              "sender": "client-001@example.invalid",
+              "received_at": "2026-12-01T00:00:00Z",
+              "subject": "[합성 문의] 기업 홍보영상 제작",
+              "body": "2026-12-06부터 2일 촬영, 2026-12-12까지 4K 홍보영상 3분 1편 납품을 요청합니다. 장소 SYNTH-SET-001, 수정 1회, 희망 예산 5000000원입니다.",
+              "synthetic": true
+            }
+          ],
+          "next_cursor": "mock_cursor_page_2_not_for_live_use"
+        },
+        "meta": {
+          "request_id": "mock_req_partial_emails",
+          "schema_version": "1.1"
+        }
+      },
+      "ui_action": "추가 페이지 있음. 전체 대화 분석 완료로 표시하지 않음."
+    },
+    "approval_not_requested": {
+      "kind": "LOCAL_VIEW_MODEL",
+      "state": "not_requested",
+      "approval_id": null,
+      "label": "승인 요청 미생성"
+    },
+    "transport_policy": {
+      "default": "mock",
+      "mode": "demo",
+      "real_network_calls_allowed": false,
+      "real_approval_enabled": false,
+      "simulate_send_enabled": false,
+      "real_send_enabled": false,
+      "default_scenario": "normal_inquiry",
+      "future_approval_mock_opt_in_required": true,
+      "query_cache_dimensions": [
+        "transport",
+        "mode",
+        "scenario",
+        "project_id",
+        "run_id",
+        "input_selection"
+      ]
+    },
+    "polling_stopped_after_5_minutes": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "last_server_status": "running",
+      "polling_state": "stopped",
+      "polling_stop_reason": "client_deadline",
+      "server_cancelled": false,
+      "text": "자동 조회 5분이 지나 멈췄습니다. 마지막 확인 상태는 실행 중이며, 같은 실행 상태를 다시 확인할 수 있습니다."
+    },
+    "project_selection_guard": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "button_label": "프로젝트 문의 분석",
+      "helper_text": "이 Mock은 프로젝트 단위 분석 협의안을 사용합니다. G01에는 분석 대상 이메일 선택 필드가 없으며, 이메일 한 건 지정 방식은 공동 협의 중입니다."
+    }
+  },
+  "workflow_scenarios": {
+    "saved_draft": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "synthetic": true,
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "BACKEND_CODE_PRESENT_AGENT_NOT_IMPLEMENTED",
+      "derived_from": "scenarios.normal_inquiry",
+      "note": "Synthetic snapshot: B08 saved and B09 read in a future Agent integration. Entire intake exit condition not agreed, so this does not claim intake succeeded. Mock hash is a fixture consistency marker, not a Backend canonical hash.",
+      "backend": {
+        "B08": {
+          "request": {
+            "method": "POST",
+            "path": "/api/v1/email-drafts",
+            "headers": {
+              "Idempotency-Key": "mock_logical_draft_operation_001"
+            },
+            "body": {
+              "project_id": "PRJ-001",
+              "recipients": [
+                "client-001@example.invalid"
+              ],
+              "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+              "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+              "related_estimate_document_id": null
+            }
+          },
+          "http_status": 201,
+          "response": {
+            "data": {
+              "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+              "target_type": "EMAIL",
+              "target_id": "MOCK-EMAIL-DRAFT-001",
+              "target_version": 1,
+              "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+              "status": "draft"
+            },
+            "meta": {
+              "request_id": "mock_req_draft_saved_001",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "B09": {
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/email-drafts/MOCK-DOC-EMAIL-SAVED-001"
+          },
+          "http_status": 200,
+          "response": {
+            "data": {
+              "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+              "project_id": "PRJ-001",
+              "target_type": "EMAIL",
+              "target_id": "MOCK-EMAIL-DRAFT-001",
+              "target_version": 1,
+              "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+              "status": "draft",
+              "materialization_status": "ready",
+              "created_at": "2026-12-02T00:00:00Z",
+              "recipients": [
+                "client-001@example.invalid"
+              ],
+              "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+              "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+              "related_estimate_document_id": null,
+              "approval_status": null,
+              "approval_history": []
+            },
+            "meta": {
+              "request_id": "mock_req_draft_read_001",
+              "schema_version": "1.1"
+            }
+          }
+        }
+      },
+      "g02_response": {
+        "data": {
+          "run_id": "mock_run_draft_saved_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "running",
+          "revision": 5,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "draft_saved",
+          "output_refs": [
+            {
+              "document_version_id": "MOCK-DOC-EMAIL-SAVED-001"
+            }
+          ],
+          "errors": [],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            },
+            {
+              "sequence": 2,
+              "stage": "draft_store",
+              "event_type": "tool_result",
+              "tool_name": "create_email_draft",
+              "result_code": "OK",
+              "evidence_ids": [
+                "MOCK-DOC-EMAIL-SAVED-001"
+              ]
+            }
+          ],
+          "communication_result": {
+            "analysis_result": {
+              "result_version": "0.2",
+              "project_id": "PRJ-001",
+              "project_revision": 1,
+              "source_email_ids": [
+                "EML-001"
+              ],
+              "coverage": {
+                "email_count": 1,
+                "complete": true,
+                "next_cursor": null
+              },
+              "extracted_requirements": {
+                "video_type": "기업 홍보영상",
+                "budget_krw": 5000000,
+                "shoot_date": "2026-12-06",
+                "location_label": "SYNTH-SET-001",
+                "delivery_date": "2026-12-12",
+                "deliverable_spec": "4K 홍보영상 3분 1편"
+              },
+              "missing_fields": [],
+              "field_evidence": [
+                {
+                  "field": "video_type",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/subject",
+                  "excerpt": "[합성 문의] 기업 홍보영상 제작"
+                },
+                {
+                  "field": "budget_krw",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "희망 예산 5000000원"
+                },
+                {
+                  "field": "shoot_date",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "2026-12-06부터 2일 촬영"
+                },
+                {
+                  "field": "location_label",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "장소 SYNTH-SET-001"
+                },
+                {
+                  "field": "delivery_date",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "2026-12-12까지"
+                },
+                {
+                  "field": "deliverable_spec",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "4K 홍보영상 3분 1편"
+                }
+              ],
+              "conflicts": [],
+              "questions": [
+                {
+                  "question_id": "mock_question_reference",
+                  "field": null,
+                  "kind": "optional_followup",
+                  "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+                }
+              ],
+              "additional_details": [
+                {
+                  "key": "shoot_days",
+                  "value": 2,
+                  "source_email_id": "EML-001",
+                  "excerpt": "2일 촬영"
+                },
+                {
+                  "key": "included_revision_rounds",
+                  "value": 1,
+                  "source_email_id": "EML-001",
+                  "excerpt": "수정 1회"
+                }
+              ],
+              "outcome": "requirements_complete",
+              "next_action": "review_reply_draft",
+              "stop_reason": "COMMUNICATION_DRAFT_STORED"
+            },
+            "draft_preview": {
+              "project_id": "PRJ-001",
+              "recipients": [
+                "client-001@example.invalid"
+              ],
+              "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+              "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+              "related_estimate_document_id": null
+            },
+            "draft_save_receipt": {
+              "operation": "B08",
+              "request_id": "mock_req_draft_saved_001",
+              "document": {
+                "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+                "target_type": "EMAIL",
+                "target_id": "MOCK-EMAIL-DRAFT-001",
+                "target_version": 1,
+                "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+                "status": "draft"
+              }
+            }
+          },
+          "parent_run_id": null,
+          "input_context": {
+            "selection_policy": "project_context",
+            "project_id": "PRJ-001",
+            "project_revision": 1,
+            "trigger_email_id": null,
+            "source_email_ids": [
+              "EML-001"
+            ],
+            "coverage": {
+              "email_count": 1,
+              "complete": true,
+              "next_cursor": null
+            },
+            "snapshot_status": "fixed_inputs"
+          },
+          "stage_results": [
+            {
+              "stage": "project_lookup",
+              "state": "succeeded",
+              "evidence_ids": [
+                "PRJ-001"
+              ],
+              "document_version_ids": [],
+              "summary": "Synthetic B04 read completed."
+            },
+            {
+              "stage": "email_lookup",
+              "state": "succeeded",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "document_version_ids": [],
+              "summary": "Synthetic B06 context frozen for this example."
+            },
+            {
+              "stage": "requirements_analysis",
+              "state": "succeeded",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "document_version_ids": [],
+              "summary": "All six required fields present."
+            },
+            {
+              "stage": "requirements_store",
+              "state": "skipped",
+              "evidence_ids": [
+                "PRJ-001",
+                "EML-001"
+              ],
+              "document_version_ids": [],
+              "summary": "No newly evidenced changes; no B07 request."
+            },
+            {
+              "stage": "draft_store",
+              "state": "succeeded",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "document_version_ids": [
+                "MOCK-DOC-EMAIL-SAVED-001"
+              ],
+              "summary": "Synthetic B08 receipt only; no approval requested."
+            }
+          ],
+          "human_wait": null
+        },
+        "meta": {
+          "request_id": "mock_req_saved_run_snapshot",
+          "schema_version": "1.1"
+        }
+      },
+      "view_model": {
+        "source": "mock_workflow_state",
+        "run_id": "mock_run_draft_saved_001",
+        "last_server_status": "running",
+        "draft_persistence": {
+          "state": "saved",
+          "document_ref": {
+            "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+            "target_type": "EMAIL",
+            "target_id": "MOCK-EMAIL-DRAFT-001",
+            "target_version": 1,
+            "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+            "status": "draft"
+          }
+        },
+        "document_validation": {
+          "state": "not_requested",
+          "validation_id": null
+        },
+        "human_approval": {
+          "state": "not_requested",
+          "approval_id": null
+        },
+        "sending": {
+          "state": "not_requested",
+          "send_record_id": null
+        },
+        "controls": {
+          "save_duplicate_enabled": false,
+          "save_new_version_enabled": false,
+          "approval_request_enabled": false,
+          "approval_decision_enabled": false,
+          "simulate_send_enabled": false,
+          "real_send_enabled": false
+        }
+      }
+    },
+    "failed_run": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "note": "HTTP 200 is a successful G02 lookup; data.status=failed is an unsuccessful Agent run.",
+      "g02_response": {
+        "data": {
+          "run_id": "mock_run_intake_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "failed",
+          "revision": 3,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "email_lookup",
+          "output_refs": [],
+          "errors": [
+            {
+              "code": "AGENT_BACKEND_UNAVAILABLE",
+              "message": "이메일 조회 서비스를 사용할 수 없습니다.",
+              "details": {
+                "backend_code": "SERVICE_UNAVAILABLE"
+              }
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            }
+          ],
+          "communication_result": null
+        },
+        "meta": {
+          "request_id": "mock_req_agent_failed",
+          "schema_version": "1.1"
+        }
+      },
+      "ui_expected": {
+        "stop_polling": true,
+        "automatic_G03": false,
+        "last_server_status": "failed",
+        "failure_message_path": "data.errors[0].message"
+      }
+    },
+    "approval_waiting_future": {
+      "evidence_kind": "EXPECTED_FUTURE_MOCK",
+      "synthetic": true,
+      "contract_status": "REVIEW_REQUIRED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "derived_from": "scenarios.normal_inquiry",
+      "note": "UI-only hypothetical approval waiting scenario. All IDs, hash and timestamps are fabricated fixture markers. B09/B21 read schemas exist, but validation execution, approval creation/decision and Agent waiting orchestration are not implemented. Never treat this as an actual pending approval or enable a live action.",
+      "g02_response": {
+        "data": {
+          "run_id": "mock_run_waiting_human_future_001",
+          "project_id": "PRJ-001",
+          "workflow": "intake",
+          "mode": "demo",
+          "status": "waiting_human",
+          "revision": 7,
+          "prompt_version": "communication-proposal-0.2",
+          "stage": "approval_wait",
+          "output_refs": [
+            {
+              "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+              "approval_id": "MOCK-APP-EMAIL-FUTURE-001"
+            }
+          ],
+          "errors": [],
+          "events": [
+            {
+              "sequence": 1,
+              "stage": "project_lookup",
+              "event_type": "tool_result",
+              "tool_name": "get_project",
+              "result_code": "OK",
+              "evidence_ids": [
+                "PRJ-001"
+              ]
+            },
+            {
+              "sequence": 2,
+              "stage": "draft_store",
+              "event_type": "tool_result",
+              "tool_name": "create_email_draft",
+              "result_code": "OK",
+              "evidence_ids": [
+                "MOCK-DOC-EMAIL-FUTURE-001"
+              ]
+            }
+          ],
+          "communication_result": {
+            "analysis_result": {
+              "result_version": "0.2",
+              "project_id": "PRJ-001",
+              "project_revision": 1,
+              "source_email_ids": [
+                "EML-001"
+              ],
+              "coverage": {
+                "email_count": 1,
+                "complete": true,
+                "next_cursor": null
+              },
+              "extracted_requirements": {
+                "video_type": "기업 홍보영상",
+                "budget_krw": 5000000,
+                "shoot_date": "2026-12-06",
+                "location_label": "SYNTH-SET-001",
+                "delivery_date": "2026-12-12",
+                "deliverable_spec": "4K 홍보영상 3분 1편"
+              },
+              "missing_fields": [],
+              "field_evidence": [
+                {
+                  "field": "video_type",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/subject",
+                  "excerpt": "[합성 문의] 기업 홍보영상 제작"
+                },
+                {
+                  "field": "budget_krw",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "희망 예산 5000000원"
+                },
+                {
+                  "field": "shoot_date",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "2026-12-06부터 2일 촬영"
+                },
+                {
+                  "field": "location_label",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "장소 SYNTH-SET-001"
+                },
+                {
+                  "field": "delivery_date",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "2026-12-12까지"
+                },
+                {
+                  "field": "deliverable_spec",
+                  "source_type": "email",
+                  "source_id": "EML-001",
+                  "json_pointer": "/body",
+                  "excerpt": "4K 홍보영상 3분 1편"
+                }
+              ],
+              "conflicts": [],
+              "questions": [
+                {
+                  "question_id": "mock_question_reference",
+                  "field": null,
+                  "kind": "optional_followup",
+                  "text": "참고 영상이나 원하시는 분위기가 있으면 공유해 주세요."
+                }
+              ],
+              "additional_details": [
+                {
+                  "key": "shoot_days",
+                  "value": 2,
+                  "source_email_id": "EML-001",
+                  "excerpt": "2일 촬영"
+                },
+                {
+                  "key": "included_revision_rounds",
+                  "value": 1,
+                  "source_email_id": "EML-001",
+                  "excerpt": "수정 1회"
+                }
+              ],
+              "outcome": "requirements_complete",
+              "next_action": "review_reply_draft",
+              "stop_reason": "HUMAN_APPROVAL_REQUESTED"
+            },
+            "draft_preview": {
+              "project_id": "PRJ-001",
+              "recipients": [
+                "client-001@example.invalid"
+              ],
+              "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+              "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+              "related_estimate_document_id": null
+            },
+            "draft_save_receipt": {
+              "operation": "B08",
+              "request_id": "mock_req_future_original_b08",
+              "document": {
+                "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+                "target_type": "EMAIL",
+                "target_id": "MOCK-EMAIL-FUTURE-001",
+                "target_version": 1,
+                "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+                "status": "draft"
+              }
+            }
+          },
+          "parent_run_id": null,
+          "input_context": {
+            "selection_policy": "project_context",
+            "project_id": "PRJ-001",
+            "project_revision": 1,
+            "trigger_email_id": null,
+            "source_email_ids": [
+              "EML-001"
+            ],
+            "coverage": {
+              "email_count": 1,
+              "complete": true,
+              "next_cursor": null
+            },
+            "snapshot_status": "fixed_inputs"
+          },
+          "stage_results": [
+            {
+              "stage": "project_lookup",
+              "state": "succeeded",
+              "evidence_ids": [
+                "PRJ-001"
+              ],
+              "document_version_ids": [],
+              "summary": "Synthetic B04 read completed."
+            },
+            {
+              "stage": "email_lookup",
+              "state": "succeeded",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "document_version_ids": [],
+              "summary": "Synthetic B06 context frozen for this example."
+            },
+            {
+              "stage": "requirements_analysis",
+              "state": "succeeded",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "document_version_ids": [],
+              "summary": "All six required fields present."
+            },
+            {
+              "stage": "requirements_store",
+              "state": "skipped",
+              "evidence_ids": [
+                "PRJ-001",
+                "EML-001"
+              ],
+              "document_version_ids": [],
+              "summary": "No newly evidenced changes; no B07 request."
+            },
+            {
+              "stage": "draft_store",
+              "state": "succeeded",
+              "evidence_ids": [
+                "EML-001"
+              ],
+              "document_version_ids": [
+                "MOCK-DOC-EMAIL-FUTURE-001"
+              ],
+              "summary": "Hypothetical original draft save; see B09 for current version state."
+            },
+            {
+              "stage": "document_validation",
+              "state": "succeeded",
+              "evidence_ids": [
+                "MOCK-VAL-EMAIL-FUTURE-001"
+              ],
+              "document_version_ids": [
+                "MOCK-DOC-EMAIL-FUTURE-001"
+              ],
+              "summary": "Future synthetic validation record; not an actual API execution."
+            },
+            {
+              "stage": "approval_request",
+              "state": "succeeded",
+              "evidence_ids": [
+                "MOCK-APP-EMAIL-FUTURE-001"
+              ],
+              "document_version_ids": [
+                "MOCK-DOC-EMAIL-FUTURE-001"
+              ],
+              "summary": "Future synthetic pending approval exists only inside this fixture."
+            }
+          ],
+          "human_wait": {
+            "approval_id": "MOCK-APP-EMAIL-FUTURE-001",
+            "validation_id": "MOCK-VAL-EMAIL-FUTURE-001",
+            "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+            "target_type": "EMAIL",
+            "target_id": "MOCK-EMAIL-FUTURE-001",
+            "target_version": 1,
+            "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+            "approval_status": "pending"
+          }
+        },
+        "meta": {
+          "request_id": "mock_req_future_wait_snapshot",
+          "schema_version": "1.1"
+        }
+      },
+      "view_model": {
+        "source": "mock_workflow_state",
+        "run_id": "mock_run_waiting_human_future_001",
+        "last_server_status": "waiting_human",
+        "draft_persistence": {
+          "state": "saved",
+          "document_ref": {
+            "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+            "target_type": "EMAIL",
+            "target_id": "MOCK-EMAIL-FUTURE-001",
+            "target_version": 1,
+            "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+            "status": "validated"
+          }
+        },
+        "document_validation": {
+          "state": "passed",
+          "validation_id": "MOCK-VAL-EMAIL-FUTURE-001"
+        },
+        "human_approval": {
+          "state": "pending",
+          "approval_id": "MOCK-APP-EMAIL-FUTURE-001"
+        },
+        "sending": {
+          "state": "not_requested",
+          "send_record_id": null
+        },
+        "controls": {
+          "save_duplicate_enabled": false,
+          "save_new_version_enabled": false,
+          "approval_request_enabled": false,
+          "approval_decision_enabled": false,
+          "simulate_send_enabled": false,
+          "real_send_enabled": false
+        }
+      },
+      "backend": {
+        "B09": {
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/email-drafts/MOCK-DOC-EMAIL-FUTURE-001"
+          },
+          "http_status": 200,
+          "response": {
+            "data": {
+              "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+              "project_id": "PRJ-001",
+              "target_type": "EMAIL",
+              "target_id": "MOCK-EMAIL-FUTURE-001",
+              "target_version": 1,
+              "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+              "status": "validated",
+              "materialization_status": "ready",
+              "created_at": "2026-12-02T00:00:00Z",
+              "recipients": [
+                "client-001@example.invalid"
+              ],
+              "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+              "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+              "related_estimate_document_id": null,
+              "approval_status": "pending",
+              "approval_history": [
+                {
+                  "approval_id": "MOCK-APP-EMAIL-FUTURE-001",
+                  "project_id": "PRJ-001",
+                  "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+                  "target_type": "EMAIL",
+                  "target_id": "MOCK-EMAIL-FUTURE-001",
+                  "target_version": 1,
+                  "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+                  "validation_id": "MOCK-VAL-EMAIL-FUTURE-001",
+                  "approval_status": "pending",
+                  "requested_by": "mock_human_operator",
+                  "approved_by": null,
+                  "approved_at": null,
+                  "decided_by": null,
+                  "decided_at": null,
+                  "comment": null,
+                  "created_at": "2026-12-02T00:00:00Z"
+                }
+              ]
+            },
+            "meta": {
+              "request_id": "mock_req_future_draft_read",
+              "schema_version": "1.1"
+            }
+          }
+        },
+        "B21": {
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/approvals?project_id=PRJ-001&target_type=EMAIL&approval_status=pending"
+          },
+          "http_status": 200,
+          "response": {
+            "data": {
+              "items": [
+                {
+                  "approval_id": "MOCK-APP-EMAIL-FUTURE-001",
+                  "project_id": "PRJ-001",
+                  "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+                  "target_type": "EMAIL",
+                  "target_id": "MOCK-EMAIL-FUTURE-001",
+                  "target_version": 1,
+                  "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+                  "validation_id": "MOCK-VAL-EMAIL-FUTURE-001",
+                  "approval_status": "pending",
+                  "requested_by": "mock_human_operator",
+                  "approved_by": null,
+                  "approved_at": null,
+                  "decided_by": null,
+                  "decided_at": null,
+                  "comment": null,
+                  "created_at": "2026-12-02T00:00:00Z"
+                }
+              ],
+              "next_cursor": null
+            },
+            "meta": {
+              "request_id": "mock_req_future_approval_read",
+              "schema_version": "1.1"
+            }
+          }
+        }
+      },
+      "validation_record_proposal": {
+        "evidence_kind": "EXPECTED_FUTURE_MOCK",
+        "validation_id": "MOCK-VAL-EMAIL-FUTURE-001",
+        "project_id": "PRJ-001",
+        "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+        "target_type": "EMAIL",
+        "target_id": "MOCK-EMAIL-FUTURE-001",
+        "target_version": 1,
+        "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+        "result": "passed",
+        "note": "Proposed fixture record only; no real validation API response."
+      },
+      "ui_banner": "FUTURE MOCK — 승인 요청·검증을 실행한 기록이 아닙니다."
+    }
+  },
+  "coordination_proposals": {
+    "status": "REVIEW_REQUIRED",
+    "handover_target": "08_PM_ORCHESTRATOR",
+    "email_selection": {
+      "current_G01_fields": [
+        "project_id",
+        "workflow",
+        "mode",
+        "expected_project_revision"
+      ],
+      "compatible_proposal": "project_context",
+      "selected_email_UI_is_not_a_server_filter": true,
+      "future_optional_selector_candidate": {
+        "name": "trigger_email_id",
+        "type": "string",
+        "send_now": false
+      },
+      "actual_input_refs": "data.input_context.source_email_ids and data.communication_result.analysis_result.source_email_ids",
+      "policy": "Freeze actual B04/B06 input snapshot server-side; expose coverage. No complete=true if pages are missing. A project revision alone is not proof that email contents are frozen."
+    },
+    "revision_targets": {
+      "G01.expected_project_revision": "project",
+      "G02.data.revision": "run_snapshot",
+      "G03.expected_revision": "parent_run_snapshot",
+      "B07.expected_revision": "project",
+      "B10.expected_target_version": "document_target_future_contract"
+    },
+    "polling": {
+      "policy_version": "0.2-proposal",
+      "normal_interval_ms": 2000,
+      "client_monitor_deadline_ms": 300000,
+      "max_get_attempts": 150,
+      "max_in_flight": 1,
+      "first_poll": "immediate_after_valid_202",
+      "stop_at_deadline_before_next_request": true,
+      "count_transport_retries_in_attempt_budget": true,
+      "transient_retry_max_additional_attempts": 2,
+      "transient_retry_delays_ms": [
+        2000,
+        4000
+      ],
+      "retry_after": "Use max(policy delay, valid Retry-After); stop if it cannot fit within remaining deadline. Do not ignore Retry-After or spin.",
+      "automatic_retry_statuses": [
+        429,
+        503
+      ],
+      "automatic_retry_network_errors": true,
+      "retry_other_5xx_without_explicit_contract": false,
+      "consecutive_error_budget_resets_on_success": true,
+      "single_retry_owner": "polling scheduler; disable nested HTTP client retries",
+      "active_run_budget_ms": 120000,
+      "active_budget_scope": "Server-owned; inclusion of queue/tool/human wait unresolved for 08_PM_ORCHESTRATOR",
+      "terminal_or_pause_states": [
+        "succeeded",
+        "failed",
+        "cancelled",
+        "waiting_human"
+      ],
+      "other_stop_reasons": [
+        "page_left",
+        "auth_401",
+        "permission_403",
+        "query_limit",
+        "client_deadline",
+        "attempt_budget",
+        "transient_retries_exhausted",
+        "run_not_found",
+        "invalid_response",
+        "id_mismatch",
+        "contract_conflict"
+      ],
+      "page_leave_cancels_server": false,
+      "local_timeout_mutates_server_status": false,
+      "focus_or_remount_resets_budget": false,
+      "manual_status_check": "One explicit GET for same run_id, not G03. A new monitoring window requires explicit user action and preserved cumulative history."
+    },
+    "G03": {
+      "allowed_parent_status": "failed",
+      "cancelled_policy": "REVIEW_REQUIRED; not automatically retryable",
+      "new_child_run": true,
+      "same_key_same_body_same_child": true,
+      "preserve_parent_history": true,
+      "successful_B07_B08_effects": "Reuse original successful checkpoint/receipt; never regenerate keys just because child run_id changed.",
+      "unknown_write_outcome": "Only original owner may replay exact original key and body in the same principal+method+path scope. No FE duplicate POST.",
+      "changed_inputs": "Re-read and compare; classify as new work/revision change after review, not blind retry.",
+      "concurrent_children": "At most one active retry for a parent revision; server atomicity pending design."
+    },
+    "draft_ownership": {
+      "agent_saved_B08": "FE reads actual receipt then B09 using document_version_id. No second B08 for same logical draft.",
+      "manual_compose": "Separate explicitly assigned logical operation, never a fallback for an unknown Agent save.",
+      "post_save_edit_fields": [
+        "recipients",
+        "subject",
+        "body",
+        "related_estimate_document_id"
+      ],
+      "post_save_changed_content": "Requires new version of same target; B10 not implemented, save-version action disabled.",
+      "unchanged_content": "No redundant write/version.",
+      "project_change": "Not an edit of existing document; needs a separately reviewed operation.",
+      "approval_after_edit": "Old approval never authorizes modified content."
+    },
+    "security": {
+      "tokens_in_browser": false,
+      "formal_auth_complete": false,
+      "project_ACL_complete": false,
+      "CORS_verified": false,
+      "server_adapter": "REVIEW_REQUIRED; frontend VITE_ values are not a secret store."
+    }
+  },
+  "semantic_examples": {
+    "same_B08_retry": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "initial_request": {
+        "method": "POST",
+        "path": "/api/v1/email-drafts",
+        "headers": {
+          "Idempotency-Key": "mock_logical_draft_operation_001"
+        },
+        "body": {
+          "project_id": "PRJ-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+          "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+          "related_estimate_document_id": null
+        }
+      },
+      "retry_request": {
+        "method": "POST",
+        "path": "/api/v1/email-drafts",
+        "headers": {
+          "Idempotency-Key": "mock_logical_draft_operation_001"
+        },
+        "body": {
+          "project_id": "PRJ-001",
+          "recipients": [
+            "client-001@example.invalid"
+          ],
+          "subject": "Re: [합성 문의] 기업 홍보영상 제작",
+          "body": "안녕하세요. 기업 홍보영상 제작 문의 감사합니다.\n2026년 12월 6일부터 2일 촬영을 희망하시는 내용으로 확인했습니다.\n장소는 SYNTH-SET-001, 결과물은 4K 홍보영상 3분 1편, 납품 희망일은 2026년 12월 12일로 확인했습니다. 수정 1회와 희망 예산 5,000,000원도 함께 검토하겠습니다.\n제작 가능 일정과 견적은 내부 검토 후 별도로 안내드리겠습니다. 참고 영상이나 원하시는 분위기가 있으면 공유해 주세요.\n감사합니다.",
+          "related_estimate_document_id": null
+        }
+      },
+      "expected_same_response": {
+        "data": {
+          "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+          "target_type": "EMAIL",
+          "target_id": "MOCK-EMAIL-DRAFT-001",
+          "target_version": 1,
+          "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+          "status": "draft"
+        },
+        "meta": {
+          "request_id": "mock_req_draft_saved_001",
+          "schema_version": "1.1"
+        }
+      },
+      "actual_http_execution": "NOT_TESTED",
+      "note": "Original request_id may repeat. Same principal+method+path+key+body required; different key can create a duplicate."
+    },
+    "same_G03_retry": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "initial_request": {
+        "method": "POST",
+        "path": "/agent/v1/runs/mock_run_intake_001/retry",
+        "headers": {
+          "Idempotency-Key": "mock_retry_operation_001"
+        },
+        "body": {
+          "failed_stage": "email_lookup",
+          "expected_revision": 3
+        }
+      },
+      "retry_request": {
+        "method": "POST",
+        "path": "/agent/v1/runs/mock_run_intake_001/retry",
+        "headers": {
+          "Idempotency-Key": "mock_retry_operation_001"
+        },
+        "body": {
+          "failed_stage": "email_lookup",
+          "expected_revision": 3
+        }
+      },
+      "expected_same_child_run_id": "mock_run_retry_001",
+      "actual_http_execution": "NOT_TESTED"
+    },
+    "B08_unknown_outcome": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "view_state": "unknown",
+      "document_ref": null,
+      "automatic_new_key": false,
+      "FE_duplicate_POST_allowed": false,
+      "action": "Reconcile server-owned checkpoint or replay the identical request under original principal; preserve uncertainty."
+    },
+    "saved_draft_edited_B10_unavailable": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+      "target_version": 1,
+      "edited_field": "subject",
+      "local_dirty": true,
+      "new_document_version_id": null,
+      "new_content_hash": null,
+      "save_new_version_enabled": false,
+      "fallback_B08_allowed": false,
+      "old_approval_applies": false
+    },
+    "no_pending_approval_guard": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "document_version_id": "MOCK-DOC-EMAIL-SAVED-001",
+      "approval_status": null,
+      "approval_history": [],
+      "waiting_human_allowed": false
+    },
+    "mismatched_approval_hash_guard": {
+      "evidence_kind": "EXPECTED_FUTURE_MOCK",
+      "document_ref": {
+        "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+        "target_type": "EMAIL",
+        "target_id": "MOCK-EMAIL-FUTURE-001",
+        "target_version": 1,
+        "content_hash": "4e19be480470c6e41d6ecb5f36b6667df1beff855543088c12a8d401601269c0",
+        "status": "validated"
+      },
+      "approval_record": {
+        "approval_id": "MOCK-APP-EMAIL-FUTURE-001",
+        "project_id": "PRJ-001",
+        "document_version_id": "MOCK-DOC-EMAIL-FUTURE-001",
+        "target_type": "EMAIL",
+        "target_id": "MOCK-EMAIL-FUTURE-001",
+        "target_version": 1,
+        "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "validation_id": "MOCK-VAL-EMAIL-FUTURE-001",
+        "approval_status": "pending",
+        "requested_by": "mock_human_operator",
+        "approved_by": null,
+        "approved_at": null,
+        "decided_by": null,
+        "decided_at": null,
+        "comment": null,
+        "created_at": "2026-12-02T00:00:00Z"
+      },
+      "expected": "REVIEW_REQUIRED",
+      "waiting_human_display_allowed": false,
+      "send_enabled": false
+    },
+    "B07_omit_unknown": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "analysis_unknown_field": "location_label",
+      "analysis_value": null,
+      "request": {
+        "expected_revision": 1,
+        "requirements": {
+          "budget_krw": 5500000
+        },
+        "source_email_id": "EML-001"
+      },
+      "expectation": "Only evidenced budget change is sent. location_label is omitted and retained by server. This is a policy example, not an executed sequence or evidence that EML-001 contains this new amount."
+    },
+    "B07_explicit_clear": {
+      "evidence_kind": "EXPECTED_MOCK",
+      "request": {
+        "expected_revision": 1,
+        "requirements": {
+          "location_label": null
+        },
+        "source_email_id": "EML-001"
+      },
+      "precondition": "Explicit newly verified deletion intent in same-project email; synthetic policy illustration only.",
+      "expectation": "Explicit null clears existing value; server returns recalculated missing_fields."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+README.md
+agent-service/integration/CHANGES.md
+agent-service/integration/verification_actual.py
+agent-service/integration/negotiator_handoff.py
+agent-service/integration/finance_handoff.py
+agent-service/tests/test_verification_actual.py
+agent-service/tests/test_negotiator_handoff.py
+agent-service/tests/test_finance_handoff.py
+docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md
+docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md
+docs/multi-agent-integration/evidence/v27-handover/PRESENTATION_GUIDE.md
+docs/multi-agent-integration/evidence/v30-verification/actual-verification-input.json
+docs/multi-agent-integration/evidence/v31-handoff/approved-handoff.json
+docs/multi-agent-integration/evidence/v31-handoff/followup-stage-manifest.txt
+docs/multi-agent-integration/evidence/v31-handoff/followup-commit-message.txt

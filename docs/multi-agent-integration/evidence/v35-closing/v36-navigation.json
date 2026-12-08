@@ -1,0 +1,12 @@
+{
+  "scope": "DEDICATED_FRONTEND_CHROME",
+  "url": "http://127.0.0.1:5173/agent-log/reader-preflight",
+  "direct_navigation": "PASS",
+  "refresh": "PASS",
+  "title": "Reader Preflight",
+  "environment": "INTEGRATION DEMO",
+  "approval_after_reload": "unqueried",
+  "handoff_after_reload": "not provided",
+  "new_run_created": false,
+  "other_windows_accessed": false
+}

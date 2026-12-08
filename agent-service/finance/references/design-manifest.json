@@ -1,0 +1,39 @@
+{
+  "source": "11_FINANCE_AGENT_DOCUMENTS/STEP01_BASELINE_V0.2",
+  "files": [
+    {
+      "name": "FINANCE_STEP01_DESIGN_V0.2.md",
+      "bytes": 24975,
+      "sha256": "b7f670a8af473a215e4ae7283197bef42d2c577b3e81c62be849f65ced0ab274"
+    },
+    {
+      "name": "FINANCE_STEP01_QA_DEMOS_V0.2.md",
+      "bytes": 19025,
+      "sha256": "d4b5220e496a040dedc54e216afa9e4814d03b6afa79bd2eda3166a1b7768b95"
+    },
+    {
+      "name": "FINANCE_STEP01_README_V0.2.md",
+      "bytes": 1924,
+      "sha256": "7509382c10bf57aae7664d9f068a85fb26e04ce062567c376bd07d94da0d952d"
+    },
+    {
+      "name": "FINANCE_STEP01_SCHEMAS_V0.2.md",
+      "bytes": 55711,
+      "sha256": "987e38ce764c17eee367c559b7641fb4444311770d347b1df6137cfb7adfa802"
+    },
+    {
+      "name": "FINANCE_STEP01A_CORRECTION_READBACK_REPORT.md",
+      "bytes": 9683,
+      "sha256": "e8fbf2470333c82d64b639e85194100bb5ee3c0573ccd5d267a5ce7581cab217"
+    },
+    {
+      "name": "FINANCE_STEP01A_DRIVE_VERIFICATION_RECEIPT.json",
+      "bytes": 10943,
+      "sha256": "be462eabbfe5a1f6de1f6ad7506ebd1789dc73e92c28e84a5586730bc49fd53a"
+    }
+  ],
+  "extracted_schema_canonical_sha256": {
+    "input": "85ff1de1172489479c7ad72d712bb9be1921a175d8601879bb37e220e4157bea",
+    "output": "8174978627301d80a590a74fadc1769140b14652a8bca9f0cd36a58ca3771b32"
+  }
+}
