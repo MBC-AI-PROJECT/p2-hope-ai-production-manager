@@ -1,0 +1,33 @@
+feat(integration): complete human-approved estimate and seven-agent handoff
+
+Implemented:
+- Add a pure actual-estimate verification path preserving Native Mock safety.
+- Record completed human B19/B20 approval and matching Backend readback.
+- Bind read-only Negotiator and Finance handoffs to the actual approved estimate.
+- Reuse existing native modules for separately labelled offline scenarios.
+- Keep customer acceptance, contracts, payments and external actions gated.
+
+Verified:
+- Read back the human-approved B20 receipt and matching estimate/version/hash.
+- Match the Backend total of KRW 4,912,600 to the approved Option A estimate.
+- Focus actual verification, mismatched binding and missing-evidence checks.
+- Integration Verification: 3 focused test methods PASS.
+- Negotiator: 3 focused test methods PASS.
+- Finance: 5 focused test methods PASS.
+- Exercise original downstream offline paths without real business writes.
+- Preserve prior QA counts; do not claim a full seven-agent live E2E pass.
+
+Documentation:
+- Update README, CHANGES, consolidated integration and Frontend handover.
+- Reuse the presentation guide for the actual B20 approval result.
+- Include synthetic/public actual-data snapshots required by focused local tests.
+
+Known limitations:
+- PM full business execution remains incomplete.
+- Negotiator and Finance actual Backend workflows remain unverified.
+- Frontend E2E and full seven-agent live E2E remain unverified.
+- Existing Negotiator/Finance source checkouts remain required dependencies.
+- Port 8010 remains Reader preflight; Frontend E2E is NOT_TESTED.
+- Customer acceptance, contracts, payments and invoicing remain unexecuted.
+- B19/B20 remain human controlled; no new approval is granted by these adapters.
+- No paid LLM, main merge, force push or shared database changes.

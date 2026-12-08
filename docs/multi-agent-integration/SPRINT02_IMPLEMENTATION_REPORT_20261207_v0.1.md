@@ -533,3 +533,66 @@ V2.8의 미결정 항목은 사용자 V2.9로 확정되었다. Option A, 촬영1
 ### 승인된 게시 사전 확인
 
 DAY06 Integration Publish 사용자 승인에 따라108경로를 확인했다. 실제 변경 Stage107개, 기존 tracked `docs/openapi-v0.14-candidate.json`은 변경없음. 범위 밖 Stage0. 캐시/바이너리/실제env/실행receipt/사람실행스크립트 제외. 비밀 패턴 검사는 발견0이며 estimator/schemas/result.json은 실행receipt가 아닌 정상 schema로 확인했다. 원격 Integration branch 부재를 MBC AI CLASS GitHub 연결로 새로 확인했다(이전 link_id 미발견 제한 해소). README/CHANGES/기존 인계 자료에 설치·checkout·commit 정책을 추가했다. Diff check에서 인계 EOF 공백을 수정했으며 기존 .patch의 빈 context line은 patch 문법상 유지한다. 제품QA는 반복하지 않았다.
+
+게시 실행 결과:107개 파일 Commit `8bfb76d8df687af710c3175ff078745bfd09d06f` 생성 완료. 정확한 메시지는 해당 Git commit body에 보존했다. 지정 origin/branch 일반 Push1회는 로컬 Git 인증 부재로 실패(exit1, unable to get password from user). GitHub 연결 조회는 가능하지만 로컬 Git 인증과 별개다. 사용자에게 Git Credential Manager device 로그인만 요청했고 토큰값 공유는 요청하지 않았다. 원격게시 및 SHA일치 NOT_VERIFIED, main/force push0. 이 문단과 handover의 실제commit 기록은 commit 생성 뒤 로컬 보충이며 아직 커밋되지 않았다. PlanVersion1 및 사람 Review 대기 상태는 변경없다.
+
+### Backend baseline update — 실제 집중 재조회
+
+### V3.1 B20 확인 및 후속 업무 통합
+
+사람 B20 결과파일 HTTP200/reread_matches=true 확인 후 Reader GET4건으로 Project/Estimate/Approval/Plan을 재조회했다. Approval `APR-58498eae90a5497ab43f51eef514670c` approved, 실제 Estimate/Document/Version1/Hash/총4,912,600원과 일치. Project estimating/revision4, 문서draft 및 별도승인record approved를 사실대로 보존한다. `evidence/v31-handoff/approved-handoff.json`은 실제내부승인 인계이며 customer_acceptance=false/execution_enabled=false/writes_authorized=false다.
+
+| Agent | 실제 연결·완료 범위 | 아직 완료로 주장하지 않는 범위 |
+|---|---|---|
+| Communication | B08 실제 초안 저장·재조회·보존 | 실제 이메일 발송, Live LLM |
+| PM | 기존 orchestration 및8010 실제 Reader preflight | 전체업무 자동 Executor/영속 Run·Event E2E |
+| Producer | 실제근거·단가 후보 PlanVersion1 저장, 사람 Review accepted | Native preview 자동승인, 전체Native live 생성 |
+| Estimator | 승인A candidate/native validators, Backend실제 견적 계산·저장4912600 | full Native 컨텍스트 생성·live LLM |
+| Verification | B18실제 passed + V3.0 실제데이터 Integration검증PASS | 기존MockRuntime 자체의live전환 |
+| Negotiator | 실제승인견적 읽기전용handoff, 기존모듈 합성 응답분류·수정요청·차단 | PRJ-001 실제고객응답/수락/재견적쓰기 |
+| Finance | 실제승인견적 후속단계 후보, 기존모듈offline 연결 | 실제계약/선금/납품수락/청구/잔금 실행 |
+
+Negotiator 원본 `09_NEGOTIATOR_AGENT` feature/ai-negotiator-agent HEAD7c8380854dafb1fa92fbb06900572ea18e5b9d4d를 재사용했다. 새prepare_negotiator_handoff는 실제내부승인 tuple만 연결하고 고객응답을 생성하지 않는다. 집중3메서드PASS: 실제handoff, stale/pending/hash 불일치4건차단, 원본합성 conditional_acceptance/revision_requested/stale3시나리오. 외부호출0/고객수락False/쓰기False. 원본checkout 및 local실제입력 의존 없으면 실패하며 자동Mock fallback은 없다.
+
+18_PRELIMINARY_PRESENTATION이 없음을 확인하여 README 인계진입점만 추가하고 기존 PRESENTATION_GUIDE.md를 최신 B20 증거로 갱신했다. 기존FE인계도 유지하며 신규모듈을8010실제업무버튼에 연결하지 않는다. 실제고객응답·계약·지급 근거가 없으므로 지금 실행할 후속 업무쓰기 묶음은 없다. 근거 확보 뒤 문서Version/Hash·API body·사람승인·호출상한을 한 묶음으로 제시해야 한다.
+
+후속 게시 준비: `evidence/v31-handoff/followup-stage-manifest.txt`의15개 후보와 상세 `followup-commit-message.txt`. V3.0/3.1 소스·시험·필수합성공개입력 snapshot·기존문서만 대상으로 하며 토큰/env/캐시/사람실행스크립트 제외. 기존09/11checkout 의존은 새Integration게시만으로 사라지지 않는다. 17번QA/18번발표진입점은 Integration worktree 밖이므로 이manifest에 넣지 않았다. Stage/Commit/Push/Merge0, 기존8bfb76d 보존.
+
+Finance 새 집중5메서드PASS(failures/errors/skips0). 실제승인견적 tuple은 CANDIDATE_ONLY로 연결하고 계약/선금/납품/인보이스/잔금 각각에 미확인근거 blocker를 유지했다. 별도 원본 PRJ-003 고정fixture로 contract_review/billing_review/draft_invoice/settlement_review4개 diagnosticPASS; B30은Mock1회만, 실제재정API쓰기0. 권한없는 원본Runtime 입력은 INVALID_INPUT/ledger0, 근거누락·tuple불일치·원본누락차단PASS. child audit network/write/subprocess0. 기존 Finance source feature/ai-finance-agent HEAD285e1edfb75a894744d179dffef8dcce17b77b23 재사용; P2_FINANCE_SOURCE_ROOT로 기존package를명시하며 없으면fail-closed. evidence/v31-handoff/finance-focused-results.json에 실제·합성 범위를 분리했다. 기존전체QA재실행0, 88TestID 신규전체PASS가산0.
+
+### V3.0 Verification Connection / Final Approval 준비
+
+원인: 기존 Native Runtime은 _new에서 LIVE_EXECUTION_DISABLED를 설정하고 _evaluate에서 Mock fixture key와 문서 전체 바인딩을 요구한다. actual_prj001은 미등록이므로 VER_UNKNOWN_FIXTURE이며 기존NativeFAIL은 정상적인 지원범위 차단이다. 이를 지우거나 실제값을 fixture에 넣지 않았다.
+
+최소 Integration 어댑터 `agent-service/integration/verification_actual.py` 추가. 실제 Reader 재조회 견적·Plan/Review·단가, 기존 B12 정책 본문/hash, 실제 B18 결과와 실행기록을 결합했다. 실제 Estimate/Document/Version/Hash·선택A9항목·비용조건·금액·정책근거·Validation ID/오류없음 및 canonical hash 재계산 검증 PASS. 출력 HUMAN_APPROVAL_REQUIRED, human_approved=false/execution_enabled=false. 이는 별도 실제데이터 Integration 검증 성공이며 원본Native MockRuntime이 live로 전환됐다는 뜻은 아니다.
+
+집중 unittest3개 메서드 PASS(정상1 + 불일치17 subcases + 필드누락2 subcases). 잘못된 최초 모듈경로의 import오류는 올바른 tests discovery로 수정했다. 기존 전체QA반복0. 실제 어댑터 실행도 PASS, Backend API쓰기0, 원래B18재실행0, Mock응답대체0. `evidence/v30-verification/actual-verification-input.json`, `actual-verification-result.json`, `verification-gate.json` 및 fresh-readback.json 보존.
+
+B18 응답에는 doc/hash가 없고 별도 validation상세GET도 없다. 요청은 실제 execute_estimate.py와 receipt에서 재구성했다고 표시하며 latest_validation_proven=false를 유지한다. 최종적 최신검증/증거상태는 B19/B20 Backend가 다시 확인한다. 새 어댑터는 인증·승인을 대신하지 않는다.
+
+현재 실제 견적draft/ready, 프로젝트estimating/r4, 승인목록0건. B20 전에 필요한 것은 **B19 POST /api/v1/approvals**뿐이며 별도 B29나 submit 상태전환은 불필요하다. 정확한 request는 document_version_id=DOC-35aeb5273f3b467a8ef678f3b37bfb10, validation_id=VAL-3889231e7a5242f1a16f64eaa1329a6b, 내부합성검토 comment. B19가 실제APR을 반환해야 B20 POST /api/v1/approvals/{actual_approval_id}/decision을 구성할 수 있다. B20 body: expected_target_version1, content_hash c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2, decision approved, 내부시험 한정 comment. APR ID를 임의 생성하지 않았다.
+
+사람 직접 실행 helper `evidence/v30-verification/human_approval.py request`는 B19만, `... decide`는 실제B19성공·재조회후 B20만 실행하도록 분리했다. 각자 확인문구와 실제DTO재확인/버전변경중단/중복시도중단/쓰기후재조회가 있다. 둘 다 아직 미실행. 기존 승인된 4,912,600원·일정·제작범위·비용제외조건은 유지한다. Negotiator/Finance 준비는 기존 인계문서 §10에 정리했고 신규Agent/제품FE/업무쓰기/Commit/Push/Merge 없음.
+
+### V2.9 실제 견적 생성 및 검증 — B20 미실행
+
+사람 B29 estimating HTTP200 및 최신 PRJ-001 estimating/revision4를 확인했다. 기존 PlanVersion1/accepted OptionA/실제 Review ID·정책·단가를 결합하여 B14를1회 호출, HTTP201. 원본Native Estimator의 완전한 컨텍스트를 꾸며내지 않고 기존 candidate handoff와 Native policy/rate/wire validators를 재사용했다. B29 후 Plan input_current=false는 revision증가 때문이며 값을 변경하지 않았다. 실제 전환 직전 detail로 과거 승인 바인딩을 검증하고 현재 detail의 나머지 내용·Hash·Review 일치 및 새project revision을 확인했다. 기존 BusinessWorkflow의 자동 연결은 이 상태를 처리하지 못하므로 승인범위 Host에서 CommonBackendAdapter B14/B18을 직접 호출했다. Backend가 실제 estimating gate와 plan binding을 다시 검증했다.
+
+- Estimate ID `EST-4c86ef57811845148386cd5f47691321`, Version1.
+- Document Version ID `DOC-35aeb5273f3b467a8ef678f3b37bfb10`.
+- Content Hash `c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2`.
+- Backend 실제 계산: subtotal4,060,000 + fee406,000 + VAT446,600 = **4,912,600원**, 예상과 차이0.
+- 실제 B17 재조회2회가 receipt ID/Version/Hash/금액과 일치. scope.production_plan은 실제 PlanVersion/Hash/Review/OptionA를 보존하고 실제 POL-01/POL-02 evidence refs2건을 반환했다.
+- B18 1회 HTTP200: Validation `VAL-3889231e7a5242f1a16f64eaa1329a6b`, result=passed/errors=[]. 검증 후 실제 문서 재조회 완료.
+- Native Verification Runtime은 실제문서 바인딩 입력으로1회 실행했으나 diagnostic_status=FAIL, LIVE_EXECUTION_DISABLED/VER_UNKNOWN_FIXTURE. Mock-only runtime의 실제문서 지원 부재이며 Backend 금액검증 실패와 구분한다. mock_calls0/actual_external_calls0/approval_decisions0. Native live 검증PASS로 보고하지 않는다.
+- 추가 B09 문서목록은 QUERY_CONTRACT_INVALID로 어댑터에서 차단돼 미전송. B14/B18/B17은 이미 성공한 사실을 보존했고 쓰기 재실행0. 별도 로컬 완료 대조에서 문서·금액 일치를 확인했다.
+- 증거: `evidence/v29-business/estimate-execution-result.json`, `estimate-final-verification.json`. 현재 estimating/revision4, 견적draft, B19/B20 실행0. 전체 상태 REVIEW_REQUIRED(Native live 미지원), 실제 Backend 검증PASS. 기존 환경/QA/Commit/Push 반복0.
+- 독립 신규결과 대조PASS: 승인A9항목·실제B13·정책·Plan/Review binding 및 금액 일치. B17 snapshot과 정책source hash를 Backend 순수 estimate_content_hash 함수로 재계산해 실제c571...a2d2와 완전일치. `17_SYSTEM_QA_TEST_CASES/evidence/v29-estimate-check.json`. 기존 전체Test ID 신규PASS 가산0, Native 실행지원 한계는 유지.
+
+**사람 Plan Review 완료 후:** 실제 결과 파일 HTTP201/reread_matches=true 및 Reader 재조회로 accepted/OptionA/Review `PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b` 확인. 현재 planning/revision3(Review는 revision을 증가시키지 않음), PlanVersion1/hash 불변/input_current=true. `evidence/v29-business/pre-estimating-readback.json` 보존. 직접 실행용 human_estimating.py는 실제 Plan/Review ID와 expected_revision3을 바인딩하며 사람 입력 후 B29 1회와 재조회만 수행한다. Agent 실행0. 실제 estimating 전환 확인 이후 견적·계산·검증을 진행하고 예상4,912,600원과 비교한다. B20은 별도 승인 유지. 기존 QA/환경점검/Commit/Push 반복없음.
+
+**최신 게시 결과(사용자 직접 실행 보고):** 일반 PowerShell Push 완료, feature/ai-multi-agent-integration의 Local/Remote `8bfb76d8df687af710c3175ff078745bfd09d06f` 일치PASS, 중앙 Chat 독립 GitHub 검증PASS. 이전 인증차단은 해소된 과거 기록이다. 이번 Agent는 재Commit/Push/QA/환경점검을 하지 않았다. README·CHANGES·기존 인계문서의 후속 상태를 로컬 미커밋으로 보존했다. 실제 PlanVersion1/hash는 유지하며 사람 직접 실행용 `evidence/v29-business/human_plan_review.py`를 준비했다. 실행 직전 revision3/최신Plan/Hash/미검토 여부를 읽고 사람이 명시수락한 경우에만 Approver Review1회 및 재조회한다. Agent 실행0, B29/Estimator/Verification/B20은 아직 진행하지 않았다.
+
+Backend 이진욱 PC 사용자 전달 결과: mainfb8a846/Python3.12.10/8000, B41 200/SUPABASE, GET9/9·전체10/10 PASS, B12 정책2건·10.58초, planning/revision3. 다른 PC 결과이므로 기존 김형석 QA 집계에 합산하지 않는다.
+
+김형석 PC 이번 Reader GET4건(B41/Project/Plan/B08): 모두HTTP200. B41 서버로그 target=SUPABASE, PRJ-001 planning/revision3, 실제 Plan ID·Version1·Content Hash 기존값 일치, input_current=true/review=null, B08 내용 불변. `evidence/v29-business/baseline-readback.json`에 보존. B12는 기존 성공 증거 재사용, 신규호출0·RAG재구축0·전체QA반복0. 이후 동일commit Push 재시도도 로컬 인증부재로 실패했고 GitHub 연결 조회상 branch없음. Merge/force push/DB변경0. 기존 인계문서에 출처별 결과·실제문서·실제 과거Run·게시Blocker 반영. 사람 Plan Review 및 이후 B29/견적/검증/최종승인 Gate 유지.

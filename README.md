@@ -556,6 +556,10 @@ Google Drive는 기획, 기술 문서, 테스트 증거,
 
 ## Integration DAY06 V2.9 — Frontend 인계
 
+**V3.1 최신 업무 상태:** 사람 B20 결과와 실제 재조회 일치. PRJ-001 estimating/revision4, EstimateVersion1 총4,912,600원, Approval `APR-58498eae90a5497ab43f51eef514670c` approved. 문서draft와 별도승인record를 구분한다. 실제 고객수락·계약·지급·청구는 없으며 Negotiator/Finance는 실제승인견적 기반 후속handoff와 기존offline 합성시험으로 연결한다. V3.x 신규코드·문서는 로컬미커밋이며 게시8bfb76d에 포함됐다고 주장하지 않는다.
+
+**최신 게시 상태:** 사용자가 일반 PowerShell에서 Push 완료. Branch `feature/ai-multi-agent-integration`, Local/Remote SHA 모두 `8bfb76d8df687af710c3175ff078745bfd09d06f`, 중앙 Chat GitHub 독립 대조 PASS(사용자 전달). 아래 미게시·인증차단 내용은 이전 기록이다. [원격 Branch](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/feature/ai-multi-agent-integration)에서 해당 commit을 checkout한다. 이 상태 갱신을 포함한 후속 문서는 로컬 미커밋으로 보존하며 재Commit/Push하지 않았다.
+
 강신영님 및 BRAINSTORM #06 전달 자료는 [Frontend 실행·API·게시 인계](docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md) 한 문서에 정리한다. [통합 보고서](docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md)는 실제 업무 증거와 승인 경계를 유지한다.
 
 - 로컬 branch `feature/ai-multi-agent-integration`, HEAD `31f0501d5ec910eb5283b518d8107d46458c52c9`. Agent 소스는 로컬에 있으나 대부분 untracked이며 이 HEAD에 포함되지 않는다. 중앙 확인상 원격 integration branch 미게시; 이번 직접 원격 조회는 인증 불가로 완료하지 못했다. 사용자 제공 최신 main은 `fb8a846ba473ba1e15b145883145fc4e97ffeb97`이다. 현재 HEAD만 checkout해서 동일 실행을 기대하면 안 된다.

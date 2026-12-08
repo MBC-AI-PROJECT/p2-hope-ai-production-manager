@@ -1,0 +1,958 @@
+{
+  "source": "ACTUAL_BACKEND_READER_AFTER_HUMAN_B20",
+  "project": {
+    "project_id": "PRJ-001",
+    "client_id": "CLI-001",
+    "project_family_id": "DEV-FAM-001",
+    "title": "기업 홍보영상",
+    "status": "estimating",
+    "revision": 4,
+    "requirements": {
+      "video_type": "기업 홍보영상",
+      "budget_krw": 5000000,
+      "shoot_date": "2026-12-09",
+      "location_label": "SYNTH-SET-001",
+      "delivery_date": "2026-12-12",
+      "deliverable_spec": "4K 기업 홍보영상 3분 1편; 기본 자막; 수정1회; 촬영2026-12-09~10(2일); 편집12-11~12; 최종납품2026-12-12 18:00 KST. V2.9 합성 PRJ-001 내부 시험용 일정 변경 승인(실제 고객 승인 아님); EML-001은 원문의 맥락 참조일 뿐 변경 승인 근거가 아님. Option A 선택. 내부 담당자 제작진행으로 별도 producer_fee 제외; contingency 제외; 정책수수료10% 및 VAT 유지; 범위변경/추가작업시 재견적. 촬영감독 연출겸임, 고객제공 출연자·사용권확보자료 전제, 추가 장소·교통비 없음. 최종금액은 Backend 실제 계산·검증 기준.",
+      "missing_fields": []
+    },
+    "synthetic": true,
+    "contract_id": null,
+    "contract": null
+  },
+  "estimate": {
+    "document_version_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+    "project_id": "PRJ-001",
+    "target_type": "ESTIMATE",
+    "target_id": "EST-4c86ef57811845148386cd5f47691321",
+    "target_version": 1,
+    "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2",
+    "status": "draft",
+    "materialization_status": "ready",
+    "created_at": "2026-12-08T02:33:49.380084Z",
+    "currency": "KRW",
+    "subtotal_krw": 4060000,
+    "fee_krw": 406000,
+    "taxable_krw": 4466000,
+    "tax_krw": 446600,
+    "total_krw": 4912600,
+    "items": [
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-001",
+        "rate_id": "RATE-P-03",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 600000,
+        "amount_krw": 1200000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-002",
+        "rate_id": "RATE-P-04",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 300000,
+        "amount_krw": 600000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-003",
+        "rate_id": "RATE-P-07",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 1,
+        "unit_price_krw": 400000,
+        "amount_krw": 400000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-004",
+        "rate_id": "RATE-P-08",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 400000,
+        "amount_krw": 800000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-005",
+        "rate_id": "RATE-E-01",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 200000,
+        "amount_krw": 400000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-006",
+        "rate_id": "RATE-E-02",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 100000,
+        "amount_krw": 200000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-007",
+        "rate_id": "RATE-E-03",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 30000,
+        "amount_krw": 60000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-008",
+        "rate_id": "RATE-E-06",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 150000,
+        "amount_krw": 300000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-009",
+        "rate_id": "RATE-E-07",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 50000,
+        "amount_krw": 100000
+      }
+    ],
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "pricing_date": "2026-12-08",
+    "scope": {
+      "rate_units": {
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-001": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-002": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-003": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-004": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-005": "device/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-006": "set/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-007": "device/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-008": "set/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-009": "set/day"
+      },
+      "evidence_usage": "reference_only",
+      "production_plan": {
+        "option_id": "A",
+        "plan_hash": "73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18",
+        "review_id": "PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b",
+        "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb"
+      },
+      "evidence_text_hashes": {
+        "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      "evidence_source_hashes": {
+        "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      "pricing_policy_source_id": "POL-01",
+      "pricing_policy_source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+    },
+    "evidence_refs": [
+      {
+        "evidence_link_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-REF-001",
+        "chunk_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "claim": "reference_only"
+      },
+      {
+        "evidence_link_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-REF-002",
+        "chunk_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "claim": "reference_only"
+      }
+    ]
+  },
+  "approval": {
+    "approval_id": "APR-58498eae90a5497ab43f51eef514670c",
+    "project_id": "PRJ-001",
+    "document_version_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+    "target_type": "ESTIMATE",
+    "target_id": "EST-4c86ef57811845148386cd5f47691321",
+    "target_version": 1,
+    "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2",
+    "validation_id": "VAL-3889231e7a5242f1a16f64eaa1329a6b",
+    "approval_status": "approved",
+    "requested_by": "DEMO-AGENT",
+    "approved_by": "DEMO-APPROVER",
+    "approved_at": "2026-12-08T02:52:38.009410Z",
+    "decided_by": "DEMO-APPROVER",
+    "decided_at": "2026-12-08T02:52:38.009410Z",
+    "comment": "V3.0 합성 PRJ-001 내부 견적 Version1 Option A 4,912,600원 최종 사람 승인. 기존 일정·제작범위·비용제외 유지. 실제 고객 승인·계약·지급·발송 승인 아님.",
+    "created_at": "2026-12-08T02:51:53.187717Z"
+  },
+  "plan": {
+    "plan_id": "PLAN-89da2380baca4478853a96ebbb873824",
+    "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb",
+    "version": 1,
+    "content_hash": "73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18",
+    "project_id": "PRJ-001",
+    "synthetic": true,
+    "input_project_revision": 3,
+    "snapshot_id": "SNAP-V29-1922012dc7bf67d7f823327c",
+    "producer_result": {
+      "schema_version": "p0-synthetic-candidate",
+      "decision": "GO",
+      "can_submit_estimate": false,
+      "blockers": [],
+      "source_refs": [
+        "REF-V28-A-0-POL-01",
+        "REF-V28-A-0-POL-02",
+        "REF-V28-A-1-POL-01",
+        "REF-V28-A-1-POL-02",
+        "REF-V28-A-2-POL-01",
+        "REF-V28-A-2-POL-02",
+        "REF-V28-A-3-POL-01",
+        "REF-V28-A-3-POL-02",
+        "REF-V28-A-4-POL-01",
+        "REF-V28-A-4-POL-02",
+        "REF-V28-A-5-POL-01",
+        "REF-V28-A-5-POL-02",
+        "REF-V28-A-6-POL-01",
+        "REF-V28-A-6-POL-02",
+        "REF-V28-A-7-POL-01",
+        "REF-V28-A-7-POL-02",
+        "REF-V28-A-8-POL-01",
+        "REF-V28-A-8-POL-02"
+      ],
+      "options": [
+        {
+          "option_id": "A",
+          "items": [
+            {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-P-04",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-P-07",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 1
+            },
+            {
+              "rate_id": "RATE-P-08",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-02",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-03",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-06",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-07",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            }
+          ],
+          "producer_fee": "not_required",
+          "contingency": "not_required"
+        }
+      ]
+    },
+    "source_refs": [
+      {
+        "ref_id": "REF-V28-A-0-POL-01",
+        "claim_path": "/options/0/items/0",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-0-POL-02",
+        "claim_path": "/options/0/items/0",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-1-POL-01",
+        "claim_path": "/options/0/items/1",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-1-POL-02",
+        "claim_path": "/options/0/items/1",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-2-POL-01",
+        "claim_path": "/options/0/items/2",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-2-POL-02",
+        "claim_path": "/options/0/items/2",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-3-POL-01",
+        "claim_path": "/options/0/items/3",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-3-POL-02",
+        "claim_path": "/options/0/items/3",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-4-POL-01",
+        "claim_path": "/options/0/items/4",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-4-POL-02",
+        "claim_path": "/options/0/items/4",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-5-POL-01",
+        "claim_path": "/options/0/items/5",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-5-POL-02",
+        "claim_path": "/options/0/items/5",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-6-POL-01",
+        "claim_path": "/options/0/items/6",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-6-POL-02",
+        "claim_path": "/options/0/items/6",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-7-POL-01",
+        "claim_path": "/options/0/items/7",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-7-POL-02",
+        "claim_path": "/options/0/items/7",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-8-POL-01",
+        "claim_path": "/options/0/items/8",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-8-POL-02",
+        "claim_path": "/options/0/items/8",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      }
+    ],
+    "review": {
+      "review_id": "PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b",
+      "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb",
+      "selected_option_id": "A",
+      "decision": "accepted",
+      "reason": "V2.9 합성 PRJ-001 내부 시험 제작계획 Option A 검토. 실제 고객 승인 아님.",
+      "reviewed_by": "DEMO-APPROVER",
+      "reviewed_at": "2026-12-08T02:27:09.803267Z"
+    },
+    "input_current": false,
+    "producer_diagnostics": null,
+    "source_registry": null
+  },
+  "human_receipt_matches": true,
+  "customer_acceptance": false,
+  "execution_enabled": false,
+  "writes_authorized": false,
+  "raw_responses": {
+    "project": {
+      "data": {
+        "project_id": "PRJ-001",
+        "client_id": "CLI-001",
+        "project_family_id": "DEV-FAM-001",
+        "title": "기업 홍보영상",
+        "status": "estimating",
+        "revision": 4,
+        "requirements": {
+          "video_type": "기업 홍보영상",
+          "budget_krw": 5000000,
+          "shoot_date": "2026-12-09",
+          "location_label": "SYNTH-SET-001",
+          "delivery_date": "2026-12-12",
+          "deliverable_spec": "4K 기업 홍보영상 3분 1편; 기본 자막; 수정1회; 촬영2026-12-09~10(2일); 편집12-11~12; 최종납품2026-12-12 18:00 KST. V2.9 합성 PRJ-001 내부 시험용 일정 변경 승인(실제 고객 승인 아님); EML-001은 원문의 맥락 참조일 뿐 변경 승인 근거가 아님. Option A 선택. 내부 담당자 제작진행으로 별도 producer_fee 제외; contingency 제외; 정책수수료10% 및 VAT 유지; 범위변경/추가작업시 재견적. 촬영감독 연출겸임, 고객제공 출연자·사용권확보자료 전제, 추가 장소·교통비 없음. 최종금액은 Backend 실제 계산·검증 기준.",
+          "missing_fields": []
+        },
+        "synthetic": true,
+        "contract_id": null,
+        "contract": null
+      },
+      "meta": {
+        "request_id": "req_98369ee5f9084bc28a773a97a3cc10ba",
+        "schema_version": "1.1"
+      }
+    },
+    "estimate": {
+      "data": {
+        "document_version_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+        "project_id": "PRJ-001",
+        "target_type": "ESTIMATE",
+        "target_id": "EST-4c86ef57811845148386cd5f47691321",
+        "target_version": 1,
+        "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2",
+        "status": "draft",
+        "materialization_status": "ready",
+        "created_at": "2026-12-08T02:33:49.380084Z",
+        "currency": "KRW",
+        "subtotal_krw": 4060000,
+        "fee_krw": 406000,
+        "taxable_krw": 4466000,
+        "tax_krw": 446600,
+        "total_krw": 4912600,
+        "items": [
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-001",
+            "rate_id": "RATE-P-03",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 600000,
+            "amount_krw": 1200000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-002",
+            "rate_id": "RATE-P-04",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 300000,
+            "amount_krw": 600000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-003",
+            "rate_id": "RATE-P-07",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 1,
+            "unit_price_krw": 400000,
+            "amount_krw": 400000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-004",
+            "rate_id": "RATE-P-08",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 400000,
+            "amount_krw": 800000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-005",
+            "rate_id": "RATE-E-01",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 200000,
+            "amount_krw": 400000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-006",
+            "rate_id": "RATE-E-02",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 100000,
+            "amount_krw": 200000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-007",
+            "rate_id": "RATE-E-03",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 30000,
+            "amount_krw": 60000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-008",
+            "rate_id": "RATE-E-06",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 150000,
+            "amount_krw": 300000
+          },
+          {
+            "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-009",
+            "rate_id": "RATE-E-07",
+            "rate_version": 1,
+            "quantity": 1,
+            "days": 2,
+            "unit_price_krw": 50000,
+            "amount_krw": 100000
+          }
+        ],
+        "fee_bps": 1000,
+        "tax_bps": 1000,
+        "pricing_date": "2026-12-08",
+        "scope": {
+          "rate_units": {
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-001": "person/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-002": "person/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-003": "person/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-004": "person/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-005": "device/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-006": "set/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-007": "device/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-008": "set/day",
+            "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-009": "set/day"
+          },
+          "evidence_usage": "reference_only",
+          "production_plan": {
+            "option_id": "A",
+            "plan_hash": "73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18",
+            "review_id": "PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b",
+            "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb"
+          },
+          "evidence_text_hashes": {
+            "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          "evidence_source_hashes": {
+            "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          "pricing_policy_source_id": "POL-01",
+          "pricing_policy_source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+        },
+        "evidence_refs": [
+          {
+            "evidence_link_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-REF-001",
+            "chunk_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "claim": "reference_only"
+          },
+          {
+            "evidence_link_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-REF-002",
+            "chunk_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "claim": "reference_only"
+          }
+        ]
+      },
+      "meta": {
+        "request_id": "req_c86fb6bec6594ef7956e1aefc129cc2d",
+        "schema_version": "1.1"
+      }
+    },
+    "approvals": {
+      "data": {
+        "items": [
+          {
+            "approval_id": "APR-58498eae90a5497ab43f51eef514670c",
+            "project_id": "PRJ-001",
+            "document_version_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+            "target_type": "ESTIMATE",
+            "target_id": "EST-4c86ef57811845148386cd5f47691321",
+            "target_version": 1,
+            "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2",
+            "validation_id": "VAL-3889231e7a5242f1a16f64eaa1329a6b",
+            "approval_status": "approved",
+            "requested_by": "DEMO-AGENT",
+            "approved_by": "DEMO-APPROVER",
+            "approved_at": "2026-12-08T02:52:38.009410Z",
+            "decided_by": "DEMO-APPROVER",
+            "decided_at": "2026-12-08T02:52:38.009410Z",
+            "comment": "V3.0 합성 PRJ-001 내부 견적 Version1 Option A 4,912,600원 최종 사람 승인. 기존 일정·제작범위·비용제외 유지. 실제 고객 승인·계약·지급·발송 승인 아님.",
+            "created_at": "2026-12-08T02:51:53.187717Z"
+          }
+        ],
+        "next_cursor": null
+      },
+      "meta": {
+        "request_id": "req_22076b208d4b4228868416d425ccbd09",
+        "schema_version": "1.1"
+      }
+    },
+    "plan": {
+      "data": {
+        "plan_id": "PLAN-89da2380baca4478853a96ebbb873824",
+        "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb",
+        "version": 1,
+        "content_hash": "73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18",
+        "project_id": "PRJ-001",
+        "synthetic": true,
+        "input_project_revision": 3,
+        "snapshot_id": "SNAP-V29-1922012dc7bf67d7f823327c",
+        "producer_result": {
+          "schema_version": "p0-synthetic-candidate",
+          "decision": "GO",
+          "can_submit_estimate": false,
+          "blockers": [],
+          "source_refs": [
+            "REF-V28-A-0-POL-01",
+            "REF-V28-A-0-POL-02",
+            "REF-V28-A-1-POL-01",
+            "REF-V28-A-1-POL-02",
+            "REF-V28-A-2-POL-01",
+            "REF-V28-A-2-POL-02",
+            "REF-V28-A-3-POL-01",
+            "REF-V28-A-3-POL-02",
+            "REF-V28-A-4-POL-01",
+            "REF-V28-A-4-POL-02",
+            "REF-V28-A-5-POL-01",
+            "REF-V28-A-5-POL-02",
+            "REF-V28-A-6-POL-01",
+            "REF-V28-A-6-POL-02",
+            "REF-V28-A-7-POL-01",
+            "REF-V28-A-7-POL-02",
+            "REF-V28-A-8-POL-01",
+            "REF-V28-A-8-POL-02"
+          ],
+          "options": [
+            {
+              "option_id": "A",
+              "items": [
+                {
+                  "rate_id": "RATE-P-03",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-P-04",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-P-07",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 1
+                },
+                {
+                  "rate_id": "RATE-P-08",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-E-01",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-E-02",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-E-03",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-E-06",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                },
+                {
+                  "rate_id": "RATE-E-07",
+                  "rate_version": 1,
+                  "quantity": 1,
+                  "days": 2
+                }
+              ],
+              "producer_fee": "not_required",
+              "contingency": "not_required"
+            }
+          ]
+        },
+        "source_refs": [
+          {
+            "ref_id": "REF-V28-A-0-POL-01",
+            "claim_path": "/options/0/items/0",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-0-POL-02",
+            "claim_path": "/options/0/items/0",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-1-POL-01",
+            "claim_path": "/options/0/items/1",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-1-POL-02",
+            "claim_path": "/options/0/items/1",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-2-POL-01",
+            "claim_path": "/options/0/items/2",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-2-POL-02",
+            "claim_path": "/options/0/items/2",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-3-POL-01",
+            "claim_path": "/options/0/items/3",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-3-POL-02",
+            "claim_path": "/options/0/items/3",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-4-POL-01",
+            "claim_path": "/options/0/items/4",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-4-POL-02",
+            "claim_path": "/options/0/items/4",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-5-POL-01",
+            "claim_path": "/options/0/items/5",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-5-POL-02",
+            "claim_path": "/options/0/items/5",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-6-POL-01",
+            "claim_path": "/options/0/items/6",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-6-POL-02",
+            "claim_path": "/options/0/items/6",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-7-POL-01",
+            "claim_path": "/options/0/items/7",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-7-POL-02",
+            "claim_path": "/options/0/items/7",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          },
+          {
+            "ref_id": "REF-V28-A-8-POL-01",
+            "claim_path": "/options/0/items/8",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "source_id": "POL-01",
+            "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+            "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+          },
+          {
+            "ref_id": "REF-V28-A-8-POL-02",
+            "claim_path": "/options/0/items/8",
+            "kind": "rag",
+            "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "source_id": "POL-02",
+            "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+            "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+          }
+        ],
+        "review": {
+          "review_id": "PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b",
+          "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb",
+          "selected_option_id": "A",
+          "decision": "accepted",
+          "reason": "V2.9 합성 PRJ-001 내부 시험 제작계획 Option A 검토. 실제 고객 승인 아님.",
+          "reviewed_by": "DEMO-APPROVER",
+          "reviewed_at": "2026-12-08T02:27:09.803267Z"
+        },
+        "input_current": false,
+        "producer_diagnostics": null,
+        "source_registry": null
+      },
+      "meta": {
+        "request_id": "req_d0503cf197e44ed9ac8c3ae499309890",
+        "schema_version": "1.1"
+      }
+    }
+  }
+}
