@@ -1,0 +1,10 @@
+{
+  "rows": 210,
+  "candidates": 12,
+  "source_csv_unchanged": true,
+  "source_csv_sha256": "bf3ed45f20735110a765d95e85fa9249834af0ad1f8b9ab4c4aafa0f6a081f9e",
+  "html_rows": 210,
+  "review_status_counts": {
+    "pending": 210
+  }
+}

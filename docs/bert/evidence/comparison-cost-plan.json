@@ -1,0 +1,42 @@
+{
+  "status": "ESTIMATE_NOT_SPEND",
+  "config": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "reasoning_effort": "low",
+    "max_output_tokens": 1024,
+    "input_usd_per_million": 2.0,
+    "output_usd_per_million": 10.0,
+    "pricing_checked_on": "2026-12-08",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "planned_input_tokens": 800,
+    "planned_output_tokens_including_reasoning": 256,
+    "max_calls": 60,
+    "hybrid_rule": "use_bert_if_accepted_else_reuse_llm_only_response",
+    "automatic_retries": 0,
+    "snapshot_note": "Official model page exposes alias; record actual response.model. No dated snapshot guarantee."
+  },
+  "actual_api_calls": 0,
+  "llm_only_calls": 60,
+  "llm_only_estimated_usd": 0.2496,
+  "paired_llm_plus_hybrid_calls": 60,
+  "paired_estimated_usd": 0.2496,
+  "standalone_hybrid_calls_range": [
+    0,
+    60
+  ],
+  "standalone_hybrid_estimated_usd_range": [
+    0,
+    0.2496
+  ],
+  "separate_uncached_both_calls_range": [
+    60,
+    120
+  ],
+  "separate_uncached_both_estimated_usd_range": [
+    0.2496,
+    0.4992
+  ],
+  "assumptions": "800 input and 256 billed output tokens including reasoning per call; no retries, cache discount, taxes or FX. Actual usage/availability not tested."
+}

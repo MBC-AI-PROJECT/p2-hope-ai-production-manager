@@ -1,0 +1,638 @@
+[
+  {
+    "source": "outputs/bert/comparison-preflight/dashboard.json",
+    "published": "docs/bert/evidence/release/results/comparison-preflight/dashboard.json",
+    "bytes": 4147,
+    "sha256": "7b4d613418da1e7bad4d05197fb051ce553352d38b2d3bbe7839b58d6ef525b7"
+  },
+  {
+    "source": "outputs/bert/comparison-preflight/index.html",
+    "published": "docs/bert/evidence/release/results/comparison-preflight/index.html",
+    "bytes": 2004,
+    "sha256": "5efda7eba20baa2ab80fe1ff2f8dc270bd72006e6c0f9df6318b2a70c9a638ad"
+  },
+  {
+    "source": "outputs/bert/comparison-preflight/preflight.json",
+    "published": "docs/bert/evidence/release/results/comparison-preflight/preflight.json",
+    "bytes": 1615,
+    "sha256": "e3c58a3c1b524e19fa8cca3260f333d72b2797d2006192d5bdbd9f5171eb1203"
+  },
+  {
+    "source": "outputs/bert/comparison-preflight/summary.csv",
+    "published": "docs/bert/evidence/release/results/comparison-preflight/summary.csv",
+    "bytes": 603,
+    "sha256": "3797c26d997a86b1ba9919330b3b942ccc72e8a60213f3314febdf8981d37dea"
+  },
+  {
+    "source": "outputs/bert/dataset-manifests/head-seed42.json",
+    "published": "docs/bert/evidence/release/results/dataset-manifests/head-seed42.json",
+    "bytes": 121359,
+    "sha256": "3fc032501998c4425492ccf5c47c80f702439f286021c5a04fe478fb5732687b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/history.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/history.json",
+    "bytes": 24579,
+    "sha256": "e6e3de360892cc4a7f389507a7d6f87d54f12b8567ea123cf7273c857741aa0b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/manifest.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/manifest.json",
+    "bytes": 2191,
+    "sha256": "c3a685f9e06991beae1b6e0765099dd8ef0f05209b50d279eb24af72b3d46dff"
+  },
+  {
+    "source": "outputs/bert/head-seed42/run-status.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/run-status.json",
+    "bytes": 143,
+    "sha256": "875c9aba2ce42c00a758bb5c9deaa7ec15c60645cd109b538b9af5513c0b445b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/validation-error-analysis.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/validation-error-analysis.csv",
+    "bytes": 5890,
+    "sha256": "6707a698345c5ba8d6e9ac575262e62d79d3654284a290c6a5667880f39890ae"
+  },
+  {
+    "source": "outputs/bert/head-seed42/validation-metrics.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/validation-metrics.json",
+    "bytes": 1843,
+    "sha256": "3258b79130131ed405323d3a9908c0d07807f6fda816725e5d50ae89f31cc144"
+  },
+  {
+    "source": "outputs/bert/test-seals/8b1bde4cd1c0eaa26f8ed767491356ef49db7bd9001b4d4c5089324e83dabd94.json",
+    "published": "docs/bert/evidence/release/results/test-seals/8b1bde4cd1c0eaa26f8ed767491356ef49db7bd9001b4d4c5089324e83dabd94.json",
+    "bytes": 115,
+    "sha256": "3df24453c2a1a20a56fe9dc15134fa819bc08883cb9f3686a14a44755078114c"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-26-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-1.json",
+    "bytes": 4662,
+    "sha256": "fb19df04870292df9a2b7f495f96bf37ed9477aac8a3fefb1ff1e93a0f62d74f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-26-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-2.json",
+    "bytes": 4661,
+    "sha256": "1f383c92c48a37722b3ae7c80dc0eb3abe17ee2b0d95607975c02a95701dc3a7"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-26-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-3.json",
+    "bytes": 4672,
+    "sha256": "634829e19cac7c8ef098cbe77a0a937f285f9188e51e6e53c2e845bfa076f76c"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-26-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-4.json",
+    "bytes": 4676,
+    "sha256": "551fab55b911d81b84d66fa88e57c6c4669cb72920789616348873c35b93fe54"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-26-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-5.json",
+    "bytes": 4673,
+    "sha256": "15eec4a6098e7608bbbcbfa70087e5c22e48923d54a25bfb19c31f18ff8099bc"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-26-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-6.json",
+    "bytes": 4662,
+    "sha256": "ce2c4d9178138e6f9ab4b7367f5417db2f16e0b5915e58c841340259e468928e"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-27-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-1.json",
+    "bytes": 4661,
+    "sha256": "3e1d98a888e9d0cef1e4deb2832b7c46ec6642e3c827f2b20497235f97ba3cac"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-27-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-2.json",
+    "bytes": 4661,
+    "sha256": "083b42a681d504e7bf8e5f619be30607bb87fdd67aeee11f7e41da185f061f65"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-27-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-3.json",
+    "bytes": 4672,
+    "sha256": "d8834f2a5ca6f3317f2530cdb8a29e4268761c63d37b1641d782e0674f87bcb7"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-27-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-4.json",
+    "bytes": 4676,
+    "sha256": "2cb105ca7a678896494a233f65caf14f3b2d8d251ddbe5187e66efb67ea44bb8"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-27-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-5.json",
+    "bytes": 4673,
+    "sha256": "d02dde9783e62213d983166d86b0d4e75dfed41997388f8a89fce483b4c1959b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-27-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-6.json",
+    "bytes": 4662,
+    "sha256": "75da5080517eb4f8b6991feb96ba469b0c4bd17b840688f8ed4c514041f7525c"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-28-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-1.json",
+    "bytes": 4662,
+    "sha256": "5e6f7f6e2c4f8ce711112fe39c577ed0b331fac22b3714e716e0577a3b792ac9"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-28-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-2.json",
+    "bytes": 4660,
+    "sha256": "cfdcd2f7c4f0a364d3bc519975326723f466ea36c21da8418f191994d3ec3aef"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-28-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-3.json",
+    "bytes": 4672,
+    "sha256": "9e6958a0b6be1a1eb264213360317f0809878fc64768ec1db34384a69898155b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-28-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-4.json",
+    "bytes": 4676,
+    "sha256": "8973c2c8d7d1139acb9d78a6837e7c1d7431fea760ab37db0712d10a8a37ec38"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-28-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-5.json",
+    "bytes": 4672,
+    "sha256": "77820e6067ed1a1504ac705b7a47db2f620f88ae984ffee41cdae3254e146258"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-28-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-6.json",
+    "bytes": 4662,
+    "sha256": "4077cbd1bcce228b676ce0a262ec57a6a469d5c323a365d4e6500efabef8200e"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-29-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-1.json",
+    "bytes": 4662,
+    "sha256": "4c7c7b8cf3428bb5bfd5616e2040ea248e8e59c41f616125d92d2a2f6d5b2eff"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-29-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-2.json",
+    "bytes": 4661,
+    "sha256": "3a2145ba208e0b8225614be77b441a519e004cda97de2170df13ab7bc28b2116"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-29-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-3.json",
+    "bytes": 4672,
+    "sha256": "540414748f9b37d13734b30ed038699b824f3021643d823e4a165ab3f63c366d"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-29-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-4.json",
+    "bytes": 4676,
+    "sha256": "8f936164094720742d719a9a2148790318f25180a447f4ccc9bc326002aa3cf3"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-29-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-5.json",
+    "bytes": 4673,
+    "sha256": "02ceb7b6f0cee8f9e95113db15ff8ffb8d665450ae3a9dfd5216417d338e08a7"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-29-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-6.json",
+    "bytes": 4661,
+    "sha256": "c67dfcd3a007104b62588e0ad4a6f71a629371d622f445b0cec328f70988e32b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-30-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-1.json",
+    "bytes": 4662,
+    "sha256": "f9586ef421096b93c23978e565be984e0d63076986a4d80506cc2b11dad66b85"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-30-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-2.json",
+    "bytes": 4661,
+    "sha256": "344d24a1f1da320346e7fc0a9f5ffc8ff1840101e4602a0aad91208f40714130"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-30-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-3.json",
+    "bytes": 4672,
+    "sha256": "a997cf4a06d278ba6750bc2ff4534006f37eae3b84e5e52c6525f3325001ef6d"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-30-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-4.json",
+    "bytes": 4676,
+    "sha256": "1000a1ba637a20e04c32fdeb99f16acb29958204a0d85756ed61405105e83edc"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-30-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-5.json",
+    "bytes": 4661,
+    "sha256": "b2232ff33d0ae8dbe198f4104e9c95a93707aa7984f634677854203776ae7a50"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-30-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-6.json",
+    "bytes": 4662,
+    "sha256": "9c2ab0d32b84a3035ace663dd4da983e5bf6a740edbc5f97960dc6286b8babcb"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-31-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-1.json",
+    "bytes": 4662,
+    "sha256": "b64ac6023429ab8457ea9e727b128c41a9739b00e7fe7a5484cf4ba7b1badc03"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-31-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-2.json",
+    "bytes": 4661,
+    "sha256": "6a181c16786abcadaed256153b6a85ed4d1c4e8ae6ef4a54fb1885ca08337cde"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-31-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-3.json",
+    "bytes": 4672,
+    "sha256": "5e9164fa1f17b4e2bc1541d9543081be81343ba20acaa056b48759c1a7d936e8"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-31-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-4.json",
+    "bytes": 4675,
+    "sha256": "920f98fca487b599b60e25386f415f6152ab5d55fd87a3a03a1927d3262b7523"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-31-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-5.json",
+    "bytes": 4672,
+    "sha256": "1156dcb836031e708fb8adc6dff41c81e59d825114cc3fd5715c3da0b20a54a0"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-31-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-6.json",
+    "bytes": 4662,
+    "sha256": "536f240f6ebc44ccfe80c1819ff109d5330e50074f3b90641e33b0813c5a6363"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-32-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-1.json",
+    "bytes": 4662,
+    "sha256": "9d0836e7c2e948a1314efdb1f862ddf321332827de8fd2fb7ae78efb7f9e6258"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-32-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-2.json",
+    "bytes": 4661,
+    "sha256": "86efede7ba0c08de4483ad6b748901791e3d455a08fc6536fc46429b4e6a4682"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-32-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-3.json",
+    "bytes": 4671,
+    "sha256": "c566f1cb8f0c957feecdc332a7823756e19aeab5de96afefe53c4c3bbbd2a228"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-32-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-4.json",
+    "bytes": 4676,
+    "sha256": "7551251d7d7fd482d9751e595e3622fd3183fa6562e72258f929d75eb4642552"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-32-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-5.json",
+    "bytes": 4673,
+    "sha256": "ec483f08c97af9fae3b93724c7e4e327b83ae3605526fbf4c574b897f18a8ea5"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-32-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-6.json",
+    "bytes": 4662,
+    "sha256": "c4f8dc9501473c079b26fcb2ceafa873270a9aa5aab7bbe1f51b24822a81691a"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-33-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-1.json",
+    "bytes": 4661,
+    "sha256": "c51240bd116b62c923b0cec74ccfc80add3c7f00685b50b9d9a561e69e99afae"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-33-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-2.json",
+    "bytes": 4660,
+    "sha256": "f125b91e78aeed61774b72c9bb97da03cd3e47d5d21207a839810cf7c648be38"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-33-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-3.json",
+    "bytes": 4672,
+    "sha256": "f55864cd62c0219475a8cfd04a2340b75223bf8cd2a54d21bb1a5e785fed314a"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-33-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-4.json",
+    "bytes": 4676,
+    "sha256": "7c78c30ab558442a42fd49009184de671519051665f448a874ccf0616fef10bd"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-33-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-5.json",
+    "bytes": 4673,
+    "sha256": "95a3b021b498348383baaf7f03a9719c8c5337e770378bf7b92c14dc5093ffd6"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-33-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-6.json",
+    "bytes": 4662,
+    "sha256": "7556543529b14e0daefbb9fe53151c7618803b65394f8bdd095513c7f0d6eff3"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-34-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-1.json",
+    "bytes": 4662,
+    "sha256": "174479caacb4dd714065e3050f862778fa84fbf67eab34196a9913e69e5dd3d5"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-34-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-2.json",
+    "bytes": 4661,
+    "sha256": "bce5dd663b7eeafc9848345a4f742fa813b2eaf54af22e617190a2cad3172c22"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-34-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-3.json",
+    "bytes": 4672,
+    "sha256": "b3150a6b397692e0e46b0b281085f42df5ba70c256e732c22d3c2e91939085e3"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-34-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-4.json",
+    "bytes": 4676,
+    "sha256": "42f11e12f0c855f63e30ad74c0e5ea9dacf3e36c7722b3037289cb7683d5d997"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-34-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-5.json",
+    "bytes": 4670,
+    "sha256": "b970646a4ad71d38ec31200677f90251b658c20005a0e3514efe3eb1e1fa047f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-34-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-6.json",
+    "bytes": 4662,
+    "sha256": "d063f7bb64f05a28a8ab95b4a38c08e64e040bb9cf0cdc8249ba9cd57cf540a6"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-35-1.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-1.json",
+    "bytes": 4662,
+    "sha256": "224fb6360197efa7c78da49e601f358d61e7f2f70d623b8df5024a9f5fae0f8f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-35-2.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-2.json",
+    "bytes": 4661,
+    "sha256": "644207b9aaef0b4efcba70eeaccca43105d3a33bb4460a7fcd90ab1d56747ec9"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-35-3.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-3.json",
+    "bytes": 4671,
+    "sha256": "f14c21a0acf018ba4fb566efda0d4aa6a203a57fc8dc5d5d4c37dbb82f9043c2"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-35-4.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-4.json",
+    "bytes": 4676,
+    "sha256": "88c4b3f686c65dea8ee3588de43207977ce2add1f6f4a165669851330ef332d4"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-35-5.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-5.json",
+    "bytes": 4673,
+    "sha256": "5a4489dd9123e2562cebf7550c1b9635bf08cb90d368fa437cdf53f75ca5334b"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/BERT-A-35-6.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-6.json",
+    "bytes": 4662,
+    "sha256": "5e303772a8b019a7b976575820f77c79efd568ee552df5b47e55e8b5459d115f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/calls.jsonl",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/calls.jsonl",
+    "bytes": 10486,
+    "sha256": "95ec0eab803726240bf9fadbc8e433c5ecd2c8bf7c97e94bf9dc33a36112c337"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/comparison-dashboard.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/comparison-dashboard.json",
+    "bytes": 44055,
+    "sha256": "fbb92dd7ba99a264c031faacf415d614a08473acd376f72779da33b1c1eb8ee7"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/comparison-predictions.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/comparison-predictions.csv",
+    "bytes": 8112,
+    "sha256": "a97528f3b6becc9cd39a4f85022be6c51741a3e1ecc9331b3c42d1c837984a0e"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/comparison-summary.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/comparison-summary.csv",
+    "bytes": 767,
+    "sha256": "d80c68a9dfdc2d3a215ee1955095672ff7048b9da3b25d997caa6c068aef7c50"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/experiment.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/experiment.json",
+    "bytes": 617,
+    "sha256": "cc36a8bfe372691a429b791d0364f4bb61b27c457b45a7e68ca49aadc61fd41f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison/paid-execution-lock.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison/paid-execution-lock.json",
+    "bytes": 157,
+    "sha256": "433106f1433576ead553227999d8c939b3433927643fcb0fb46c6445cb732c02"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/bert_only-confusion.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/bert_only-confusion.csv",
+    "bytes": 265,
+    "sha256": "07d0bb3f21ac008f9bac07e77f1db4ca30da044a6d26ec8230b31f2a91e98e38"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/dashboard.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/dashboard.json",
+    "bytes": 76643,
+    "sha256": "aeb7b17024990f10d0d90e354ae4d3836822bf13fadc4e1be1eefa1c33b16442"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/hybrid_cached_routing-confusion.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/hybrid_cached_routing-confusion.csv",
+    "bytes": 269,
+    "sha256": "24d444ac07de628ee74326fa57669d1c3fb68d07119e8cd88a852ac1e4c014df"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/index.html",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/index.html",
+    "bytes": 15142,
+    "sha256": "408893714d99f4875162d0a65198f6ab9535243b83c5c1e14c0bcfa03f4b583a"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/integrity.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/integrity.json",
+    "bytes": 841,
+    "sha256": "49f23dbcb41836b5ae99c50c1431a10a1d526f2d395d911d1c3fdb2ca3b44ad6"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/llm_only-confusion.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/llm_only-confusion.csv",
+    "bytes": 269,
+    "sha256": "24d444ac07de628ee74326fa57669d1c3fb68d07119e8cd88a852ac1e4c014df"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/per-class.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/per-class.csv",
+    "bytes": 994,
+    "sha256": "74e900d804c506fe3c120f5965c1fdb437a5fed2fb625107afca8902ded47cca"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/predictions.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/predictions.csv",
+    "bytes": 16925,
+    "sha256": "94ab3560a36b91f4ce2d9f7b9cfdc1fed19e5208026bb8c8dc0e369a17f521d9"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-handover/summary.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-handover/summary.csv",
+    "bytes": 761,
+    "sha256": "c8469e601ccbfca19e84fd851dab3bac288feb8f1dba76d9c91c5d6771ccc8e2"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-sandbox-denied-attempt/BERT-A-26-1.failure.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/BERT-A-26-1.failure.json",
+    "bytes": 80,
+    "sha256": "3caf44ed1ed556ba413dda955556d14a8ca6f0e51dc75a32dbd011195efed396"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-sandbox-denied-attempt/calls.jsonl",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/calls.jsonl",
+    "bytes": 175,
+    "sha256": "9f94170e8bc5d54ef6b72dbb42fdffd6b111d5f7eab276750ffae5a8ab4eb22a"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-sandbox-denied-attempt/experiment.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/experiment.json",
+    "bytes": 617,
+    "sha256": "cc36a8bfe372691a429b791d0364f4bb61b27c457b45a7e68ca49aadc61fd41f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-sandbox-denied-attempt/paid-execution-lock.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/paid-execution-lock.json",
+    "bytes": 157,
+    "sha256": "433106f1433576ead553227999d8c939b3433927643fcb0fb46c6445cb732c02"
+  },
+  {
+    "source": "outputs/bert/head-seed42/comparison-sandbox-denied-attempt/resolution.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/resolution.json",
+    "bytes": 317,
+    "sha256": "1c1e4dd85d810ec7a9068f79085eabe784503d2eacf37cfc74d248dfba01c811"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/confusion_matrix.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/confusion_matrix.csv",
+    "bytes": 270,
+    "sha256": "a325aff965023771e69e82395c32c9760b819b4a8e72b0039d796a1525218e2f"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/confusion_matrix.html",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/confusion_matrix.html",
+    "bytes": 955,
+    "sha256": "d88120b89ebe230bb3c73b79b2bfc8bd16c7ca6eff3acf1d9138f0edc1fe947e"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/confusion_matrix.svg",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/confusion_matrix.svg",
+    "bytes": 4590,
+    "sha256": "f1bbedcce7b0cf4ab36fc4b99b3fa1bb6e75ea575ff8a73cd0d0da40a93203b7"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/dashboard.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/dashboard.json",
+    "bytes": 10593,
+    "sha256": "13768add6a69eecc506dc30f73d0ebed56412ffcd8385660c00436d4e1f9671c"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/index.html",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/index.html",
+    "bytes": 475,
+    "sha256": "19d9bcd4d949bdb0cc6799fcbfe62d89c72195ec66cdfc6d78fc9c684b877ddb"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/language_performance.svg",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/language_performance.svg",
+    "bytes": 1223,
+    "sha256": "8d44185f266cb42673bee16182fd86ca1bccfb7a896767a0c96845ff48c5acdd"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/predictions.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/predictions.csv",
+    "bytes": 11667,
+    "sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/summary.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/summary.csv",
+    "bytes": 376,
+    "sha256": "c744daebda562f33490f06492d6b69cd6b8a244ec186ffeae8cfc07a0ab8ff83"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/supplementary-metrics.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/supplementary-metrics.json",
+    "bytes": 573,
+    "sha256": "e4da9c3721c9de84610c98fcd8dcd55722c5033b4b8f766d108ab65f14f72324"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/training_history.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/training_history.csv",
+    "bytes": 579,
+    "sha256": "eba90f4286578ebef8150b38131d0289f1192f0d0849d3628c80e7290045ad37"
+  },
+  {
+    "source": "outputs/bert/head-seed42/dashboard/validation_curve.svg",
+    "published": "docs/bert/evidence/release/results/head-seed42/dashboard/validation_curve.svg",
+    "bytes": 2036,
+    "sha256": "1319d562228960b79eedd3c13a5a598c471a20a86cac311ed31741dbe939ef4d"
+  },
+  {
+    "source": "outputs/bert/head-seed42/final-test/completed.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/final-test/completed.json",
+    "bytes": 302,
+    "sha256": "18c0ac53a92b1668ab64e6256f50db66ab87a646923c069ed6ec1d67f7685b06"
+  },
+  {
+    "source": "outputs/bert/head-seed42/final-test/error-analysis.csv",
+    "published": "docs/bert/evidence/release/results/head-seed42/final-test/error-analysis.csv",
+    "bytes": 11667,
+    "sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d"
+  },
+  {
+    "source": "outputs/bert/head-seed42/final-test/metrics.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/final-test/metrics.json",
+    "bytes": 8417,
+    "sha256": "801db6f7e9f087815c0efae3d82908c069bb172c47018b8eeb515d2e19ab86fc"
+  },
+  {
+    "source": "outputs/bert/head-seed42/final-test/opened.json",
+    "published": "docs/bert/evidence/release/results/head-seed42/final-test/opened.json",
+    "bytes": 131,
+    "sha256": "861a13c1faac66ce2eb1ba984433fd91f76bad5e1faa5ff245b70689d7e58ec4"
+  }
+]

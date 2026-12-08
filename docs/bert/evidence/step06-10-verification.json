@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "test_count": 52,
+  "tests_log": "step06-10-tests.txt",
+  "review_html_rows": 210,
+  "all_source_texts_present": true,
+  "original_review_csv_unchanged": true,
+  "pending_reviews": 210,
+  "historical_evidence_unchanged": {
+    "docs/bert/evidence/tests-final.txt": true,
+    "docs/bert/evidence/gpu-offline-verification.json": true,
+    "docs/bert/evidence/model-manifest.json": true,
+    "docs/bert/requirements-resolved.txt": true,
+    "docs/bert/evidence/protection-after.json": true
+  },
+  "scope_confined_to_bert_worktree": true,
+  "tracked_changes": [
+    ".gitignore",
+    "README.md"
+  ],
+  "syntax_check": "PASS",
+  "diff_check": "PASS",
+  "guards": [
+    {
+      "module": "accelerated",
+      "exit_code": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "module": "compare",
+      "exit_code": 2,
+      "expected": 2,
+      "passed": true
+    }
+  ],
+  "training_executed": false,
+  "final_evaluation_executed": false,
+  "paid_api_calls": 0,
+  "installation_repeated": false,
+  "model_download_repeated": false,
+  "outputs_files": 0
+}

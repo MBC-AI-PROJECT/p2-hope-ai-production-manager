@@ -1,0 +1,2 @@
+
+PAID_EXECUTION_DISABLED: use --plan; actual API requires separate approval

@@ -1,0 +1,4 @@
+﻿method,language,accuracy,precision_macro,recall_macro,macro_f1,conditional_to_explicit_count,conditional_to_explicit_rate,api_calls,api_cost_usd
+bert_only,all,0.6,0.5722222222222223,0.6,0.5605685336335491,4,0.4,0,0
+bert_only,ko,0.5,0.4351851851851852,0.5,0.42894524959742353,3,0.6,0,0
+bert_only,en,0.7,0.6092592592592593,0.7000000000000001,0.6432900432900434,1,0.2,0,0

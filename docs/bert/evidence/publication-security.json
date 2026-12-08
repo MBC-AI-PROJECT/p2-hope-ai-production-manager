@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "files_scanned": 230,
+  "patterns": [
+    "api_key",
+    "private_key",
+    "signed_url",
+    "jwt"
+  ],
+  "known_credential_values_checked_in_memory": true,
+  "findings": [],
+  "image_files": 0,
+  "scope": "independent experiment paths only; names in synthetic data and author metadata intentional"
+}

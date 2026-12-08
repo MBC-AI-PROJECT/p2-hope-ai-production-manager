@@ -1,0 +1,464 @@
+{
+  "status": "MEASURED",
+  "summary": [
+    {
+      "method": "bert_only",
+      "language": "all",
+      "accuracy": 0.6,
+      "precision_macro": 0.5722222222222223,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5605685336335491,
+      "conditional_to_explicit_count": 4,
+      "conditional_to_explicit_rate": 0.4,
+      "api_calls": 0,
+      "api_cost_usd": 0
+    },
+    {
+      "method": "bert_only",
+      "language": "ko",
+      "accuracy": 0.5,
+      "precision_macro": 0.4351851851851852,
+      "recall_macro": 0.5,
+      "macro_f1": 0.42894524959742353,
+      "conditional_to_explicit_count": 3,
+      "conditional_to_explicit_rate": 0.6,
+      "api_calls": 0,
+      "api_cost_usd": 0
+    },
+    {
+      "method": "bert_only",
+      "language": "en",
+      "accuracy": 0.7,
+      "precision_macro": 0.6092592592592593,
+      "recall_macro": 0.7000000000000001,
+      "macro_f1": 0.6432900432900434,
+      "conditional_to_explicit_count": 1,
+      "conditional_to_explicit_rate": 0.2,
+      "api_calls": 0,
+      "api_cost_usd": 0
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.6,
+    "precision_macro": 0.5722222222222223,
+    "recall_macro": 0.6,
+    "macro_f1": 0.5605685336335491,
+    "per_class": {
+      "question": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "unclear": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 10
+      },
+      "revision_requested": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "support": 10
+      },
+      "conditional_acceptance": {
+        "precision": 0.6,
+        "recall": 0.3,
+        "f1": 0.4,
+        "support": 10
+      },
+      "explicit_acceptance": {
+        "precision": 0.3333333333333333,
+        "recall": 0.8,
+        "f1": 0.47058823529411764,
+        "support": 10
+      },
+      "rejected": {
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454,
+        "support": 10
+      }
+    },
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        7,
+        3
+      ],
+      [
+        0,
+        0,
+        9,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        4,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        6
+      ]
+    ],
+    "label_order": [
+      "question",
+      "unclear",
+      "revision_requested",
+      "conditional_acceptance",
+      "explicit_acceptance",
+      "rejected"
+    ],
+    "conditional_to_explicit": {
+      "count": 4,
+      "denominator": 10,
+      "rate": 0.4
+    },
+    "selective": {
+      "threshold": 0.5,
+      "accepted": 17,
+      "coverage": 0.2833333333333333,
+      "accuracy": 1.0,
+      "conditional_to_explicit_count": 0
+    },
+    "latency": {
+      "unit": "milliseconds",
+      "batch_size": 1,
+      "includes": "tokenization, host/device transfer, forward, softmax",
+      "excludes": "model load and one warm-up",
+      "n": 60,
+      "mean": 5.858266666473355,
+      "p50": 5.76195000030566,
+      "p95": 7.57196499944257,
+      "per_sample_ms": [
+        5.144900002051145,
+        4.6212000015657395,
+        4.876999999396503,
+        4.5368999999482185,
+        4.066599998623133,
+        5.356200003006961,
+        4.800599999725819,
+        4.394100003992207,
+        4.387799999676645,
+        4.401199999847449,
+        4.738499999803025,
+        4.848299999139272,
+        5.048600003647152,
+        5.788000002212357,
+        5.685599993739743,
+        6.165999999211635,
+        6.925499998033047,
+        6.75500000215834,
+        6.559200002811849,
+        5.799500002467539,
+        6.587299998500384,
+        6.708599998091813,
+        5.949099999270402,
+        7.196400001703296,
+        8.054900004935917,
+        6.573599996045232,
+        5.685899996024091,
+        6.755800000973977,
+        6.65389999630861,
+        6.033999998180661,
+        6.913199998962227,
+        6.542299997818191,
+        6.625599999097176,
+        6.461899996793363,
+        6.064900000637863,
+        5.650999999488704,
+        4.6714999989490025,
+        6.172199995489791,
+        5.229000002145767,
+        5.2100000029895455,
+        5.30379999690922,
+        6.092900002840906,
+        5.660499999066815,
+        7.28250000247499,
+        5.381699993449729,
+        5.627300000924151,
+        5.847100001119543,
+        4.7850000046310015,
+        8.171100002073217,
+        5.375499997171573,
+        5.735899998398963,
+        6.058499995560851,
+        6.379499995091464,
+        5.620900003123097,
+        4.845899995416403,
+        6.074600001738872,
+        7.8145000006770715,
+        5.622000004223082,
+        5.615800000668969,
+        7.559199999377597
+      ]
+    },
+    "peak_cuda_allocated_bytes": 587346944,
+    "peak_cuda_reserved_bytes": 622854144,
+    "split": "test",
+    "threshold_tuned_on_test": false,
+    "by_language": {
+      "ko": {
+        "accuracy": 0.5,
+        "precision_macro": 0.4351851851851852,
+        "recall_macro": 0.5,
+        "macro_f1": 0.42894524959742353,
+        "per_class": {
+          "question": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "unclear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "revision_requested": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888,
+            "support": 5
+          },
+          "conditional_acceptance": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "explicit_acceptance": {
+            "precision": 0.2777777777777778,
+            "recall": 1.0,
+            "f1": 0.43478260869565216,
+            "support": 5
+          },
+          "rejected": {
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "f1": 0.25,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            1
+          ]
+        ],
+        "label_order": [
+          "question",
+          "unclear",
+          "revision_requested",
+          "conditional_acceptance",
+          "explicit_acceptance",
+          "rejected"
+        ],
+        "conditional_to_explicit": {
+          "count": 3,
+          "denominator": 5,
+          "rate": 0.6
+        },
+        "selective": {
+          "threshold": 0.5,
+          "accepted": 5,
+          "coverage": 0.16666666666666666,
+          "accuracy": 1.0,
+          "conditional_to_explicit_count": 0
+        }
+      },
+      "en": {
+        "accuracy": 0.7,
+        "precision_macro": 0.6092592592592593,
+        "recall_macro": 0.7000000000000001,
+        "macro_f1": 0.6432900432900434,
+        "per_class": {
+          "question": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "unclear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "revision_requested": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "conditional_acceptance": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6,
+            "support": 5
+          },
+          "explicit_acceptance": {
+            "precision": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454,
+            "support": 5
+          },
+          "rejected": {
+            "precision": 0.5555555555555556,
+            "recall": 1.0,
+            "f1": 0.7142857142857143,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "label_order": [
+          "question",
+          "unclear",
+          "revision_requested",
+          "conditional_acceptance",
+          "explicit_acceptance",
+          "rejected"
+        ],
+        "conditional_to_explicit": {
+          "count": 1,
+          "denominator": 5,
+          "rate": 0.2
+        },
+        "selective": {
+          "threshold": 0.5,
+          "accepted": 12,
+          "coverage": 0.4,
+          "accuracy": 1.0,
+          "conditional_to_explicit_count": 0
+        }
+      }
+    }
+  },
+  "source_sha256": "801db6f7e9f087815c0efae3d82908c069bb172c47018b8eeb515d2e19ab86fc",
+  "training_duration_seconds": 6.7096807999987504,
+  "manifest_sha256": "c3a685f9e06991beae1b6e0765099dd8ef0f05209b50d279eb24af72b3d46dff"
+}

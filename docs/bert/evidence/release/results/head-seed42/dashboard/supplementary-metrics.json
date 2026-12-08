@@ -1,0 +1,24 @@
+{
+  "averages": {
+    "macro": {
+      "precision": 0.5722222222222223,
+      "recall": 0.6,
+      "f1": 0.5605685336335491
+    },
+    "micro": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6
+    },
+    "weighted": {
+      "precision": 0.5722222222222222,
+      "recall": 0.6,
+      "f1": 0.5605685336335492
+    }
+  },
+  "errors": 24,
+  "explicit_to_conditional": 2,
+  "training_peak_allocated_bytes": 630729728,
+  "training_peak_reserved_bytes": 656408576,
+  "source": "sealed final-test predictions; no model inference or tuning"
+}

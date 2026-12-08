@@ -1,0 +1,3 @@
+# Preserve pinned SHA256 evidence and experiment inputs across checkout platforms.
+/docs/bert/** -text
+/experiments/communication_bert/** -text

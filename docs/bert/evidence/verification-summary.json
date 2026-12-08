@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "pip-check",
+      "command": [
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\05_BERT_EXPERIMENT\\.venv-bert\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "tests-final",
+      "command": [
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\05_BERT_EXPERIMENT\\.venv-bert\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/communication_bert/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "dataset-validation",
+      "command": [
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\05_BERT_EXPERIMENT\\.venv-bert\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "experiments.communication_bert.validate_dataset"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "train-guard",
+      "command": [
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\05_BERT_EXPERIMENT\\.venv-bert\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "experiments.communication_bert.train",
+        "--check-only"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "passed": true
+    },
+    {
+      "name": "evaluate-guard",
+      "command": [
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\05_BERT_EXPERIMENT\\.venv-bert\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "experiments.communication_bert.evaluate",
+        "--allow-final-test"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "passed": true
+    },
+    {
+      "name": "gpu-offline-console",
+      "command": [
+        "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\05_BERT_EXPERIMENT\\.venv-bert\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "experiments.communication_bert.verify_environment"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    }
+  ],
+  "syntax": "PASS",
+  "training_executed": false,
+  "final_evaluation_executed": false
+}

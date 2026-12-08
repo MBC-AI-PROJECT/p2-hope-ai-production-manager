@@ -1,0 +1,15 @@
+{
+  "branch": "experiment/ai-communication-bert",
+  "head": "06d50d8d7ef5ff0464dcd62c88adb4997654d4c2",
+  "git_dir": "C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-hope-ai-production-manager/.git/worktrees/05_BERT_EXPERIMENT",
+  "common_dir": "C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-hope-ai-production-manager/.git",
+  "status": [
+    " M .gitignore",
+    " M README.md",
+    "?? CHANGES.md",
+    "?? docs/bert/",
+    "?? experiments/"
+  ],
+  "worktrees": "worktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-hope-ai-production-manager\nHEAD 06d50d8d7ef5ff0464dcd62c88adb4997654d4c2\nbranch refs/heads/feature/ai-communication-mock\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/05_BERT_EXPERIMENT\nHEAD 06d50d8d7ef5ff0464dcd62c88adb4997654d4c2\nbranch refs/heads/experiment/ai-communication-bert\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/06_PRODUCER_AGENT\nHEAD ab1cf60418d7a8e83e6bafff1eac08eb437cafce\nbranch refs/heads/feature/ai-producer-agent\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/07_ESTIMATOR_AGENT\nHEAD ae3cf3e90de38224a558e9d3e740580c0632c84f\nbranch refs/heads/feature/ai-estimator-agent\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/08_PM_ORCHESTRATOR\nHEAD f830739abb072372c2f8d428c4f1888434114115\nbranch refs/heads/feature/ai-pm-orchestrator\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/09_NEGOTIATOR_AGENT\nHEAD 7c8380854dafb1fa92fbb06900572ea18e5b9d4d\nbranch refs/heads/feature/ai-negotiator-agent\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/10_VERIFICATION_AGENT\nHEAD ba48acac88bf853d78a09bce9a9007869e083e73\nbranch refs/heads/feature/ai-verification-agent\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/11_FINANCE_AGENT\nHEAD 285e1edfb75a894744d179dffef8dcce17b77b23\nbranch refs/heads/feature/ai-finance-agent\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/14_MULTI_AGENT_INTEGRATION\nHEAD f4f1d1108175e0438605cd47476539c2efd5c86f\nbranch refs/heads/feature/ai-multi-agent-integration\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-backend-local-9d59533\nHEAD 9d59533b344778234f917ec58987f4b2e9a74ad9\ndetached\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-backend-shared-e520d53\nHEAD e520d53583b2cd18c06a299e869ec868a913bf73\ndetached\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-backend-shared-fb8a846\nHEAD fb8a846ba473ba1e15b145883145fc4e97ffeb97\ndetached\n\nworktree C:/WORKSPACE/MBC AI 데이터 저널리즘 PROJECTS/프로젝트. 2_AI_PRODUCTION_MANAGER/p2-backend-test-6e2a092\nHEAD 6e2a09206e52d644e94633bf7590661cc103851e\ndetached\n\n",
+  "commit_push_merge_executed": false
+}

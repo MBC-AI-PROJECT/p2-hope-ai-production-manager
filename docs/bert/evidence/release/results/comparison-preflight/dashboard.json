@@ -1,0 +1,134 @@
+{
+  "preflight": {
+    "status": "BLOCKED_BEFORE_API",
+    "reason": "CONSERVATIVE_RESERVATION_EXCEEDS_APPROVED_BUDGET",
+    "max_usd": 1,
+    "expected_usd": 0.2496,
+    "conservative_reservation_usd": 1.07727,
+    "actual_api_calls": 0,
+    "actual_api_cost_usd": 0,
+    "model_access_tested": false,
+    "requested_model": "gpt-6.2-sol",
+    "response_model": null,
+    "official_price_source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "input_usd_per_million": 2,
+    "output_usd_per_million": 10,
+    "experiment_sha256": "da566b4ac04becf446ab2b483f46d39cf2e6dab76bfa49ac1edb48c7e4c386d6",
+    "binding": {
+      "dataset_manifest_sha256": "3fc032501998c4425492ccf5c47c80f702439f286021c5a04fe478fb5732687b",
+      "bert_manifest_sha256": "c3a685f9e06991beae1b6e0765099dd8ef0f05209b50d279eb24af72b3d46dff",
+      "bert_predictions_sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d",
+      "comparison_config_sha256": "4d93f741d92313e8c70c51c0f74e7a39cb813b3ed2e3ee5f45dd460124cd2541",
+      "comparison_prompt_sha256": "e2915530920399a6c010b198345afd11b87e9e36e692b0be930deac49cd39a61"
+    },
+    "bert_artifacts_unchanged": true,
+    "hybrid_policy": "use_bert_if_accepted_else_reuse_llm_only_response",
+    "hybrid_threshold": 0.5,
+    "conditional_call_simulation": {
+      "would_route_bert": 17,
+      "would_route_llm": 43,
+      "measured_cost_usd": null,
+      "measured_latency_ms": null
+    },
+    "approval": {
+      "approved_by": "김형석",
+      "max_usd": 1,
+      "max_calls": 60,
+      "source": "explicit user STEP 09-13 request",
+      "recorded_at": "2026-12-08T13:08:33.603779+09:00"
+    }
+  },
+  "summary": [
+    {
+      "method": "bert_only",
+      "language": "all",
+      "status": "MEASURED",
+      "accuracy": 0.6,
+      "precision_macro": 0.5722222222222223,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5605685336335491,
+      "agreement_rate": null
+    },
+    {
+      "method": "bert_only",
+      "language": "ko",
+      "status": "MEASURED",
+      "accuracy": 0.5,
+      "precision_macro": 0.4351851851851852,
+      "recall_macro": 0.5,
+      "macro_f1": 0.42894524959742353,
+      "agreement_rate": null
+    },
+    {
+      "method": "bert_only",
+      "language": "en",
+      "status": "MEASURED",
+      "accuracy": 0.7,
+      "precision_macro": 0.6092592592592593,
+      "recall_macro": 0.7000000000000001,
+      "macro_f1": 0.6432900432900434,
+      "agreement_rate": null
+    },
+    {
+      "method": "llm_only",
+      "language": "all",
+      "status": "NOT_RUN_BUDGET_BLOCKED",
+      "accuracy": null,
+      "precision_macro": null,
+      "recall_macro": null,
+      "macro_f1": null,
+      "agreement_rate": null
+    },
+    {
+      "method": "llm_only",
+      "language": "ko",
+      "status": "NOT_RUN_BUDGET_BLOCKED",
+      "accuracy": null,
+      "precision_macro": null,
+      "recall_macro": null,
+      "macro_f1": null,
+      "agreement_rate": null
+    },
+    {
+      "method": "llm_only",
+      "language": "en",
+      "status": "NOT_RUN_BUDGET_BLOCKED",
+      "accuracy": null,
+      "precision_macro": null,
+      "recall_macro": null,
+      "macro_f1": null,
+      "agreement_rate": null
+    },
+    {
+      "method": "hybrid_cached_routing",
+      "language": "all",
+      "status": "NOT_RUN_BUDGET_BLOCKED",
+      "accuracy": null,
+      "precision_macro": null,
+      "recall_macro": null,
+      "macro_f1": null,
+      "agreement_rate": null
+    },
+    {
+      "method": "hybrid_cached_routing",
+      "language": "ko",
+      "status": "NOT_RUN_BUDGET_BLOCKED",
+      "accuracy": null,
+      "precision_macro": null,
+      "recall_macro": null,
+      "macro_f1": null,
+      "agreement_rate": null
+    },
+    {
+      "method": "hybrid_cached_routing",
+      "language": "en",
+      "status": "NOT_RUN_BUDGET_BLOCKED",
+      "accuracy": null,
+      "precision_macro": null,
+      "recall_macro": null,
+      "macro_f1": null,
+      "agreement_rate": null
+    }
+  ],
+  "missing_values_are_not_zero": true
+}

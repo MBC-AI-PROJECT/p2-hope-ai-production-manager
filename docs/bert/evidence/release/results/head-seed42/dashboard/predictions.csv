@@ -1,0 +1,61 @@
+﻿sample_id,language,scenario_family_id,text,truth,prediction,confidence,accepted,error,conditional_to_explicit
+BERT-A-26-1,en,sf_drone,Which weather limits would cause the proposed aerial shoot to be postponed?,question,question,0.9998173117637634,True,False,False
+BERT-A-26-2,ko,sf_drone,항공 촬영 설명은 받았어요. 선택할지는 조금 더 고민하겠습니다.,unclear,explicit_acceptance,0.2792799770832062,False,True,False
+BERT-A-26-3,en,sf_drone,Revise the aerial route to avoid the road and focus on the courtyard.,revision_requested,revision_requested,0.6070703268051147,True,False,False
+BERT-A-26-4,ko,sf_drone,비행 허가가 확보된다는 전제라면 항공 촬영안을 수락하겠습니다.,conditional_acceptance,rejected,0.3126581907272339,False,True,False
+BERT-A-26-5,en,sf_drone,"The aerial filming route, dates and fee are approved without further conditions.",explicit_acceptance,explicit_acceptance,0.4255504906177521,False,False,False
+BERT-A-26-6,ko,sf_drone,드론 촬영은 진행하지 않기로 했으므로 해당 제안을 거절합니다.,rejected,rejected,0.3237560987472534,False,False,False
+BERT-A-27-1,ko,sf_immersive_360,360도 영상에서 연결 부위가 보이지 않도록 처리하는 작업도 포함인가요?,question,question,0.9778196215629578,True,False,False
+BERT-A-27-2,en,sf_immersive_360,"The immersive concept is intriguing, though we have not reached an answer.",unclear,rejected,0.43919628858566284,False,True,False
+BERT-A-27-3,ko,sf_immersive_360,360도 영상의 시작 시선을 입구 대신 전시물 쪽으로 바꿔 주세요.,revision_requested,revision_requested,0.30255457758903503,False,False,False
+BERT-A-27-4,en,sf_immersive_360,We approve the immersive tour provided a headset compatibility check is part of delivery.,conditional_acceptance,conditional_acceptance,0.5009992122650146,True,False,False
+BERT-A-27-5,ko,sf_immersive_360,360도 투어 제작 범위에 동의하며 제안된 사양 그대로 승인합니다.,explicit_acceptance,explicit_acceptance,0.3246055841445923,False,False,False
+BERT-A-27-6,en,sf_immersive_360,We are rejecting the immersive tour option. It is not the direction we will take.,rejected,rejected,0.3871035873889923,False,False,False
+BERT-A-28-1,en,sf_sign_interpreter,Will the sign-language interpreter appear throughout or only in selected sections?,question,question,0.9997382760047913,True,False,False
+BERT-A-28-2,ko,sf_sign_interpreter,수어 통역 배치는 확인했습니다. 내부 협의가 남아 답을 보류합니다.,unclear,explicit_acceptance,0.3364306688308716,False,True,False
+BERT-A-28-3,en,sf_sign_interpreter,Enlarge the interpreter window and keep the hands fully inside the frame.,revision_requested,revision_requested,0.5944587588310242,True,False,False
+BERT-A-28-4,ko,sf_sign_interpreter,수어 통역 화면을 별도 버전으로도 받을 수 있다면 제안을 승인합니다.,conditional_acceptance,explicit_acceptance,0.29290273785591125,False,True,True
+BERT-A-28-5,en,sf_sign_interpreter,We accept the interpreter placement and service scope shown in this version.,explicit_acceptance,conditional_acceptance,0.44617852568626404,False,True,False
+BERT-A-28-6,ko,sf_sign_interpreter,수어 통역 서비스의 취지는 좋지만 이번 건에서는 해당 제안을 채택하지 않겠습니다. 추가 수정안을 요청하는 것은 아닙니다.,rejected,explicit_acceptance,0.30778977274894714,False,True,False
+BERT-A-29-1,ko,sf_stream_redundancy,주 회선이 끊기면 예비 송출로 넘어가는 데 얼마나 걸립니까?,question,question,0.9761042594909668,True,False,False
+BERT-A-29-2,en,sf_stream_redundancy,The backup-stream arrangement is noted; we still need to consider our options.,unclear,explicit_acceptance,0.3427666127681732,False,True,False
+BERT-A-29-3,ko,sf_stream_redundancy,예비 송출 전환 절차를 수동 방식에서 자동 방식으로 수정해 주세요.,revision_requested,revision_requested,0.3254428803920746,False,False,False
+BERT-A-29-4,en,sf_stream_redundancy,Guarantee a rehearsal of the failover and we will approve the streaming plan.,conditional_acceptance,conditional_acceptance,0.25657039880752563,False,False,False
+BERT-A-29-5,ko,sf_stream_redundancy,주 송출과 예비 송출 구성 모두 제안된 내용으로 승인합니다.,explicit_acceptance,explicit_acceptance,0.31060951948165894,False,False,False
+BERT-A-29-6,en,sf_stream_redundancy,We decline this streaming resilience package and do not authorize it to go ahead.,rejected,rejected,0.4547768235206604,False,False,False
+BERT-A-30-1,en,sf_generated_asset_disclosure,Where would the proposed film disclose that some backgrounds are AI-generated?,question,question,0.999729573726654,True,False,False
+BERT-A-30-2,ko,sf_generated_asset_disclosure,생성 이미지 활용 제안은 봤습니다. 판단할 시간이 좀 더 필요해요.,unclear,explicit_acceptance,0.29480814933776855,False,True,False
+BERT-A-30-3,en,sf_generated_asset_disclosure,Replace the generated city background with a clearly illustrated imaginary setting.,revision_requested,revision_requested,0.7269589304924011,True,False,False
+BERT-A-30-4,ko,sf_generated_asset_disclosure,생성형 이미지 사용 사실을 명시하는 조건으로 해당 연출안을 수락합니다.,conditional_acceptance,explicit_acceptance,0.3160228431224823,False,True,True
+BERT-A-30-5,en,sf_generated_asset_disclosure,I approve the generated-background approach and the disclosure wording in the proposal.,explicit_acceptance,explicit_acceptance,0.37886637449264526,False,False,False
+BERT-A-30-6,ko,sf_generated_asset_disclosure,생성 이미지 활용안은 승인하지 않기로 결정했습니다. 이 방향은 진행하지 마세요.,rejected,explicit_acceptance,0.2760758101940155,False,True,False
+BERT-A-31-1,ko,sf_child_privacy,어린이 얼굴을 식별할 수 없게 처리하는 범위가 어디까지인가요?,question,question,0.9863510727882385,True,False,False
+BERT-A-31-2,en,sf_child_privacy,We are looking carefully at the child-privacy treatment. No decision has been made.,unclear,rejected,0.4677024483680725,False,True,False
+BERT-A-31-3,ko,sf_child_privacy,얼굴뿐 아니라 이름표도 가리는 내용으로 보호 조치안을 고쳐 주세요.,revision_requested,revision_requested,0.28948771953582764,False,False,False
+BERT-A-31-4,en,sf_child_privacy,Please add a guardian-permission register. Only if those permissions are documented will we accept the filming proposal; this is not a go-ahead yet.,conditional_acceptance,explicit_acceptance,0.37461426854133606,False,True,True
+BERT-A-31-5,ko,sf_child_privacy,개인 식별 방지 조치가 명시된 현재 촬영안을 변경 없이 승인합니다.,explicit_acceptance,explicit_acceptance,0.3291066884994507,False,False,False
+BERT-A-31-6,en,sf_child_privacy,We are not accepting this child-focused filming proposal. Please stop planning it.,rejected,rejected,0.4473685324192047,False,False,False
+BERT-A-32-1,en,sf_museum_projection,What surface dimensions were used to calculate the projection mapping estimate?,question,question,0.9997748732566833,True,False,False
+BERT-A-32-2,ko,sf_museum_projection,전시 투사 시안은 잘 봤어요. 지금은 확정 의견을 드릴 수 없습니다.,unclear,explicit_acceptance,0.27590212225914,False,True,False
+BERT-A-32-3,en,sf_museum_projection,Redesign the projection edges to keep all imagery off the doorway.,revision_requested,revision_requested,0.5902764201164246,True,False,False
+BERT-A-32-4,ko,sf_museum_projection,개관 전 현장 정렬 테스트를 할 수 있다면 투사 영상안을 승인하겠습니다.,conditional_acceptance,rejected,0.288928359746933,False,True,False
+BERT-A-32-5,en,sf_museum_projection,The projection design and installation scope have our approval as documented.,explicit_acceptance,explicit_acceptance,0.541938066482544,True,False,False
+BERT-A-32-6,ko,sf_museum_projection,전시 투사 영상 제안을 받아들이지 않겠습니다. 설치 준비는 하지 마세요.,rejected,explicit_acceptance,0.3496840298175812,False,True,False
+BERT-A-33-1,ko,sf_food_styling,음식 촬영에서 실제 식재료와 모형은 어떻게 구분해 사용할 계획인가요?,question,question,0.9858667254447937,True,False,False
+BERT-A-33-2,en,sf_food_styling,"The food styling boards are helpful, but our response is still undecided.",unclear,rejected,0.2721686363220215,False,True,False
+BERT-A-33-3,ko,sf_food_styling,음식의 윤기를 과장하는 표현을 줄이고 자연광 느낌으로 시안을 수정해 주세요.,revision_requested,revision_requested,0.3039798140525818,False,False,False
+BERT-A-33-4,en,sf_food_styling,We can accept the food styling concept if all visible ingredients are clearly identified.,conditional_acceptance,rejected,0.28345203399658203,False,True,False
+BERT-A-33-5,ko,sf_food_styling,음식 연출안과 촬영 구성에 모두 동의합니다. 제시한 안으로 확정합니다.,explicit_acceptance,explicit_acceptance,0.36098527908325195,False,False,False
+BERT-A-33-6,en,sf_food_styling,We have decided not to use this food styling concept and reject the proposal.,rejected,rejected,0.6834734678268433,True,False,False
+BERT-A-34-1,en,sf_miniature_sets,"Is the miniature set kept after filming, and who would store it?",question,question,0.9996970891952515,True,False,False
+BERT-A-34-2,ko,sf_miniature_sets,미니어처 세트 아이디어는 이해했습니다. 좋다 나쁘다 결론을 내리지는 못했어요.,unclear,explicit_acceptance,0.2766728401184082,False,True,False
+BERT-A-34-3,en,sf_miniature_sets,Make the miniature walls removable and update the construction drawing accordingly.,revision_requested,revision_requested,0.4929705560207367,False,False,False
+BERT-A-34-4,ko,sf_miniature_sets,세트 보관 비용이 추가되지 않는다면 미니어처 제작안을 승인하겠습니다.,conditional_acceptance,explicit_acceptance,0.2675929367542267,False,True,True
+BERT-A-34-5,en,sf_miniature_sets,Please proceed with the miniature build exactly as drawn; we approve the proposal.,explicit_acceptance,conditional_acceptance,0.3340126574039459,False,True,False
+BERT-A-34-6,ko,sf_miniature_sets,미니어처 세트 제작안은 거절합니다. 자재 주문을 진행하지 마세요.,rejected,explicit_acceptance,0.33892449736595154,False,True,False
+BERT-A-35-1,ko,sf_physical_delivery,저장 매체 납품 시 파일 검증 결과도 함께 받을 수 있습니까?,question,question,0.9892958998680115,True,False,False
+BERT-A-35-2,en,sf_physical_delivery,We have read the physical delivery terms. A final response will have to wait.,unclear,explicit_acceptance,0.27074405550956726,False,True,False
+BERT-A-35-3,ko,sf_physical_delivery,납품용 저장 매체 수량을 두 개로 바꾸고 포장 목록을 수정해 주세요.,revision_requested,explicit_acceptance,0.3130064904689789,False,True,False
+BERT-A-35-4,en,sf_physical_delivery,We will approve physical delivery if the media are encrypted before dispatch.,conditional_acceptance,conditional_acceptance,0.39530205726623535,False,False,False
+BERT-A-35-5,ko,sf_physical_delivery,저장 매체 납품 조건을 모두 수락합니다. 운송장 번호를 나중에 알려 주세요. 번호 안내 여부와 무관하게 현재 제안은 승인한 것입니다.,explicit_acceptance,explicit_acceptance,0.3580048084259033,False,False,False
+BERT-A-35-6,en,sf_physical_delivery,The physical media delivery option is declined. We will not order this package.,rejected,rejected,0.4064633250236511,False,False,False

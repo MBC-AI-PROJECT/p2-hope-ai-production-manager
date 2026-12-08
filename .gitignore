@@ -52,3 +52,14 @@ Desktop.ini
 # LOCAL IDE SETTINGS
 .idea/
 .vscode/
+
+# Independent communication BERT experiment
+/.venv-bert/
+/model-cache/
+/outputs/bert/
+/temp/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+**/checkpoint-*/

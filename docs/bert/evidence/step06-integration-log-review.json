@@ -1,0 +1,42 @@
+{
+  "prior_fail_sha256": "158702aab7bc58435cdfbd6554570be0c1e18cc3d985a40bd863c9c59cc4ede5",
+  "prior_fail_unchanged": true,
+  "read_only": true,
+  "findings": "Integration reflog records a separate integration commit at 2026-12-08T12:04:23+09:00. This explains the HEAD movement. Uncommitted path changes lack author attribution; do not infer all authorship. No restore/reset performed.",
+  "records": [
+    {
+      "command": [
+        "log",
+        "-4",
+        "--date=iso-strict",
+        "--format=%H %cI %s"
+      ],
+      "output": "f4f1d1108175e0438605cd47476539c2efd5c86f 2026-12-08T12:04:23+09:00 feat(integration): complete human-approved estimate and seven-agent handoff\n8bfb76d8df687af710c3175ff078745bfd09d06f 2026-12-08T11:11:54+09:00 feat(integration): publish reader preflight service and frontend handover\n31f0501d5ec910eb5283b518d8107d46458c52c9 2026-12-07T17:22:10+09:00 Merge pull request #4 from MBC-AI-PROJECT/feature/frontend\n00f6e2b45ffaeab19f2fac2b205eefdb7eacfaae 2026-12-07T16:34:10+09:00 fix(frontend): align project reads with the main Backend\n"
+    },
+    {
+      "command": [
+        "reflog",
+        "-5",
+        "--date=iso-strict",
+        "--format=%H %gD %gs"
+      ],
+      "output": "f4f1d1108175e0438605cd47476539c2efd5c86f HEAD@{2026-12-08T12:04:23+09:00} commit: feat(integration): complete human-approved estimate and seven-agent handoff\n8bfb76d8df687af710c3175ff078745bfd09d06f HEAD@{2026-12-08T11:11:54+09:00} commit: feat(integration): publish reader preflight service and frontend handover\n31f0501d5ec910eb5283b518d8107d46458c52c9 HEAD@{2026-12-07T18:29:46+09:00} reset: moving to HEAD\n31f0501d5ec910eb5283b518d8107d46458c52c9 HEAD@{2026-12-07T18:29:46+09:00} \n"
+    },
+    {
+      "command": [
+        "show",
+        "--stat",
+        "--oneline",
+        "f4f1d1108175e0438605cd47476539c2efd5c86f"
+      ],
+      "output": "f4f1d11 feat(integration): complete human-approved estimate and seven-agent handoff\n README.md                                          |   4 +\n agent-service/integration/CHANGES.md               |  32 +\n agent-service/integration/finance_handoff.py       | 185 ++++\n agent-service/integration/negotiator_handoff.py    |  40 +\n agent-service/integration/verification_actual.py   | 134 +++\n agent-service/tests/test_finance_handoff.py        |  91 ++\n agent-service/tests/test_negotiator_handoff.py     |  81 ++\n agent-service/tests/test_verification_actual.py    |  65 ++\n ...SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md |  63 ++\n .../v27-handover/EXECUTOR_FRONTEND_HANDOVER.md     |  59 ++\n .../evidence/v27-handover/PRESENTATION_GUIDE.md    |  42 +\n .../actual-verification-input.json                 | 742 ++++++++++++++++\n .../evidence/v31-handoff/approved-handoff.json     | 958 +++++++++++++++++++++\n .../v31-handoff/followup-commit-message.txt        |  33 +\n .../v31-handoff/followup-stage-manifest.txt        |  15 +\n 15 files changed, 2544 insertions(+)\n"
+    },
+    {
+      "command": [
+        "status",
+        "--short"
+      ],
+      "output": " M README.md\n M agent-service/integration/CHANGES.md\n M docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md\n M docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md\n M docs/multi-agent-integration/evidence/v27-handover/PRESENTATION_GUIDE.md\n M frontend/src/app/router.tsx\n M frontend/src/features/agentLog/AgentLogPage.tsx\n M frontend/vite.config.ts\n?? agent-service/integration/final_readonly_flow.py\n?? agent-service/integration/service_final_readonly.py\n?? agent-service/tests/test_final_readonly_flow.py\n?? agent-service/tests/test_service_final_readonly.py\n?? docs/multi-agent-integration/GEMINI_AUDIT_TRACKER_STEP03.md\n?? docs/multi-agent-integration/INTEGRATION_ARCHITECTURE_AND_FILE_PLAN_20261207_v0.1.md\n?? docs/multi-agent-integration/SOURCE_MANIFEST_20261207_v0.1.json\n?? docs/multi-agent-integration/SOURCE_MANIFEST_STEP03_v0.2.json\n?? docs/multi-agent-integration/SOURCE_MANIFEST_STEP04_v0.3.json\n?? docs/multi-agent-integration/SPRINT02_PRESERVATION_AFTER.json\n?? docs/multi-agent-integration/SPRINT02_PRESERVATION_BEFORE.json\n?? docs/multi-agent-integration/STEP02_DEVELOPMENT_LOG_20261207_v0.1.md\n?? docs/multi-agent-integration/STEP02_VERIFICATION_20261207.json\n?? docs/multi-agent-integration/STEP03_ARCHITECTURE_HANDOFF_v0.1.md\n?? docs/multi-agent-integration/STEP03_DEVELOPMENT_LOG_20261207_v0.1.md\n?? docs/multi-agent-integration/STEP03_EXECUTION_LEDGER.md\n?? docs/multi-agent-integration/STEP03_IMPLEMENTATION_PLAN_20261207_v0.1.md\n?? docs/multi-agent-integration/STEP03_PRESERVATION_AFTER.json\n?? docs/multi-agent-integration/STEP03_PRESERVATION_BEFORE.json\n?? docs/multi-agent-integration/STEP03_QA_MATRIX.md\n?? docs/multi-agent-integration/STEP04_IMPLEMENTATION_HANDOVER_v0.1.md\n?? docs/multi-agent-integration/STEP04_NATIVE_SELECTION.json\n?? docs/multi-agent-integration/STEP04_PRESERVATION_AFTER.json\n?? docs/multi-agent-integration/STEP04_PRESERVATION_BEFORE.json\n?? docs/multi-agent-integration/STEP05_CONNECTION_PLAN_v0.1.md\n?? docs/multi-agent-integration/evidence/backend-reader-20261207T120057153462Z/\n?? docs/multi-agent-integration/evidence/service-v19-20261207T111104480221Z/\n?? docs/multi-agent-integration/evidence/sprint02-qa-20261207T105020307454Z/\n?? docs/multi-agent-integration/evidence/step03-qa-20261207T100853717539Z/\n?? docs/multi-agent-integration/evidence/step04-qa-20261207T103007340621Z/\n?? docs/multi-agent-integration/evidence/v25-business-20261207T121410158568Z/\n?? docs/multi-agent-integration/evidence/v25-server-transition/\n?? docs/multi-agent-integration/evidence/v25-write-reservations/\n?? docs/multi-agent-integration/evidence/v26-frontend/\n?? docs/multi-agent-integration/evidence/v26-recovery/\n?? docs/multi-agent-integration/evidence/v27-handover/PR_DRAFTS.md\n?? docs/multi-agent-integration/evidence/v27-handover/PR_PREPARATION.md\n?? docs/multi-agent-integration/evidence/v27-handover/SHA256.json\n?? docs/multi-agent-integration/evidence/v27-handover/agent-pr-readiness.json\n?? docs/multi-agent-integration/evidence/v27-handover/business-approval-preparation.json\n?? docs/multi-agent-integration/evidence/v27-handover/business-existing-focused.txt\n?? docs/multi-agent-integration/evidence/v27-handover/source-verification.json\n?? docs/multi-agent-integration/evidence/v27-recovery/\n?? docs/multi-agent-integration/evidence/v28-business/\n?? docs/multi-agent-integration/evidence/v28-service-wiring/\n?? docs/multi-agent-integration/evidence/v29-business/\n?? docs/multi-agent-integration/evidence/v29/publish-commit-message.txt\n?? docs/multi-agent-integration/evidence/v30-verification/actual-verification-result.json\n?? docs/multi-agent-integration/evidence/v30-verification/fresh-readback.json\n?? docs/multi-agent-integration/evidence/v30-verification/human-decide-approval-reservation.json\n?? docs/multi-agent-integration/evidence/v30-verification/human-decide-approval-result.json\n?? docs/multi-agent-integration/evidence/v30-verification/human-request-approval-reservation.json\n?? docs/multi-agent-integration/evidence/v30-verification/human-request-approval-result.json\n?? docs/multi-agent-integration/evidence/v30-verification/human_approval.py\n?? docs/multi-agent-integration/evidence/v30-verification/verification-gate.json\n?? docs/multi-agent-integration/evidence/v31-handoff/finance-actual-handoff.json\n?? docs/multi-agent-integration/evidence/v31-handoff/finance-focused-results.json\n?? docs/multi-agent-integration/evidence/v31-handoff/finance-source-manifest.json\n?? docs/multi-agent-integration/evidence/v31-handoff/negotiator-result.json\n?? docs/multi-agent-integration/evidence/v32-flow/\n?? docs/multi-agent-integration/evidence/v32-frontend/\n?? frontend/agentPreflightProxy.ts\n?? frontend/src/features/agentLog/ReaderPreflightPage.tsx\n?? frontend/src/shared/api/agentPreflightApi.ts\n?? frontend/src/shared/api/preflightScope.ts\n"
+    }
+  ]
+}

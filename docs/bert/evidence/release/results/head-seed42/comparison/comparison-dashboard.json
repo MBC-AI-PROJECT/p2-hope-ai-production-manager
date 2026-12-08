@@ -1,0 +1,1485 @@
+{
+  "status": "MEASURED_API_WITH_CACHED_HYBRID_ROUTING",
+  "experiment_sha256": "da566b4ac04becf446ab2b483f46d39cf2e6dab76bfa49ac1edb48c7e4c386d6",
+  "results": {
+    "llm_only": {
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389308,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "unclear": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523,
+          "support": 10
+        },
+        "revision_requested": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "explicit_acceptance": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": 0.0,
+        "accepted": 60,
+        "coverage": 1.0,
+        "accuracy": 0.9833333333333333,
+        "conditional_to_explicit_count": 0
+      },
+      "confidence_note": "one-hot encoding of hard labels for metrics only; not confidence estimates",
+      "by_language": {
+        "ko": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "conditional_to_explicit_count": 0
+          }
+        },
+        "en": {
+          "accuracy": 0.9666666666666667,
+          "precision_macro": 0.9722222222222223,
+          "recall_macro": 0.9666666666666667,
+          "macro_f1": 0.9663299663299663,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 0.9666666666666667,
+            "conditional_to_explicit_count": 0
+          }
+        }
+      }
+    },
+    "hybrid_cached_routing": {
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389308,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "unclear": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523,
+          "support": 10
+        },
+        "revision_requested": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "explicit_acceptance": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": 0.0,
+        "accepted": 60,
+        "coverage": 1.0,
+        "accuracy": 0.9833333333333333,
+        "conditional_to_explicit_count": 0
+      },
+      "confidence_note": "one-hot encoding of hard labels for metrics only; not confidence estimates",
+      "by_language": {
+        "ko": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "conditional_to_explicit_count": 0
+          }
+        },
+        "en": {
+          "accuracy": 0.9666666666666667,
+          "precision_macro": 0.9722222222222223,
+          "recall_macro": 0.9666666666666667,
+          "macro_f1": 0.9663299663299663,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 0.9666666666666667,
+            "conditional_to_explicit_count": 0
+          }
+        }
+      }
+    }
+  },
+  "actual_api_requests": 60,
+  "usage_cost_usd_at_uncached_rate": 0.044534,
+  "standalone_hybrid_equivalent_calls": 43,
+  "standalone_hybrid_equivalent_cost_usd": 0.032118,
+  "incremental_hybrid_api_requests": 0,
+  "latency_note": "LLM request time measured; Hybrid latency is sum of separately observed BERT/LLM components, not a live sequential benchmark",
+  "pricing_note": "usage-based estimate at uncached standard rates, not provider invoice; excludes tax/FX/cache discounts",
+  "rows": [
+    {
+      "sample_id": "BERT-A-26-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 3355.2427000031457,
+      "hybrid_component_sum_ms": 5.144900002051145,
+      "usage_cost_usd_at_uncached_rate": 0.00072,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-26-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1386.7727999968338,
+      "hybrid_component_sum_ms": 1391.3939999983995,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-26-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1453.4253999954672,
+      "hybrid_component_sum_ms": 4.876999999396503,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-26-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "rejected",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 3343.1216000026325,
+      "hybrid_component_sum_ms": 3347.6585000025807,
+      "usage_cost_usd_at_uncached_rate": 0.000758,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-26-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1904.1348999962793,
+      "hybrid_component_sum_ms": 1908.2014999949024,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-26-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1309.0210000009392,
+      "hybrid_component_sum_ms": 1314.3772000039462,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-27-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1545.694700005697,
+      "hybrid_component_sum_ms": 4.800599999725819,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-27-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "rejected",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1058.5458000059589,
+      "hybrid_component_sum_ms": 1062.939900009951,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-27-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1391.5396000011242,
+      "hybrid_component_sum_ms": 1395.9274000008008,
+      "usage_cost_usd_at_uncached_rate": 0.000748,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-27-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1128.6036000019521,
+      "hybrid_component_sum_ms": 4.401199999847449,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-27-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1202.3033000004943,
+      "hybrid_component_sum_ms": 1207.0418000002974,
+      "usage_cost_usd_at_uncached_rate": 0.000754,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-27-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1157.4696000025142,
+      "hybrid_component_sum_ms": 1162.3179000016535,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-28-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1365.0810999970417,
+      "hybrid_component_sum_ms": 5.048600003647152,
+      "usage_cost_usd_at_uncached_rate": 0.00072,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-28-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1039.707099997031,
+      "hybrid_component_sum_ms": 1045.4950999992434,
+      "usage_cost_usd_at_uncached_rate": 0.000746,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-28-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1298.1625000029453,
+      "hybrid_component_sum_ms": 5.685599993739743,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-28-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1258.4485999977915,
+      "hybrid_component_sum_ms": 1264.614599997003,
+      "usage_cost_usd_at_uncached_rate": 0.000756,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-28-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1511.780800006818,
+      "hybrid_component_sum_ms": 1518.706300004851,
+      "usage_cost_usd_at_uncached_rate": 0.00074,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-28-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1222.8355999977794,
+      "hybrid_component_sum_ms": 1229.5905999999377,
+      "usage_cost_usd_at_uncached_rate": 0.000768,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-29-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1435.4103000005125,
+      "hybrid_component_sum_ms": 6.559200002811849,
+      "usage_cost_usd_at_uncached_rate": 0.000736,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-29-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1229.6228999985033,
+      "hybrid_component_sum_ms": 1235.4224000009708,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-29-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1366.4418999978807,
+      "hybrid_component_sum_ms": 1373.029199996381,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-29-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1410.8246999967378,
+      "hybrid_component_sum_ms": 1417.5332999948296,
+      "usage_cost_usd_at_uncached_rate": 0.000746,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-29-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1573.9776999980677,
+      "hybrid_component_sum_ms": 1579.926799997338,
+      "usage_cost_usd_at_uncached_rate": 0.00075,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-29-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1137.903599999845,
+      "hybrid_component_sum_ms": 1145.1000000015483,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-30-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1059.7363999986555,
+      "hybrid_component_sum_ms": 8.054900004935917,
+      "usage_cost_usd_at_uncached_rate": 0.00072,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-30-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1111.4741999990656,
+      "hybrid_component_sum_ms": 1118.0477999951108,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-30-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1372.9779000059352,
+      "hybrid_component_sum_ms": 5.685899996024091,
+      "usage_cost_usd_at_uncached_rate": 0.000728,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-30-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1240.4453999988618,
+      "hybrid_component_sum_ms": 1247.2011999998358,
+      "usage_cost_usd_at_uncached_rate": 0.000754,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-30-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1405.8370999991894,
+      "hybrid_component_sum_ms": 1412.490999995498,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-30-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1194.2875000022468,
+      "hybrid_component_sum_ms": 1200.3215000004275,
+      "usage_cost_usd_at_uncached_rate": 0.000746,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-31-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1348.4277000025031,
+      "hybrid_component_sum_ms": 6.913199998962227,
+      "usage_cost_usd_at_uncached_rate": 0.000736,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-31-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "rejected",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1037.5294999976177,
+      "hybrid_component_sum_ms": 1044.0717999954359,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-31-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1250.4222999996273,
+      "hybrid_component_sum_ms": 1257.0478999987245,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-31-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 996.2766999960877,
+      "hybrid_component_sum_ms": 1002.7385999928811,
+      "usage_cost_usd_at_uncached_rate": 0.000774,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-31-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1220.381199993426,
+      "hybrid_component_sum_ms": 1226.4460999940638,
+      "usage_cost_usd_at_uncached_rate": 0.000756,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-31-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1353.9178999999422,
+      "hybrid_component_sum_ms": 1359.5688999994309,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-32-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1552.9323000009754,
+      "hybrid_component_sum_ms": 4.6714999989490025,
+      "usage_cost_usd_at_uncached_rate": 0.000718,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-32-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1031.4150999984122,
+      "hybrid_component_sum_ms": 1037.587299993902,
+      "usage_cost_usd_at_uncached_rate": 0.00075,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-32-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1130.894800000533,
+      "hybrid_component_sum_ms": 5.229000002145767,
+      "usage_cost_usd_at_uncached_rate": 0.00073,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-32-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "rejected",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1239.5742000007886,
+      "hybrid_component_sum_ms": 1244.784200003778,
+      "usage_cost_usd_at_uncached_rate": 0.000756,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-32-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1065.9020000020973,
+      "hybrid_component_sum_ms": 5.30379999690922,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-32-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1391.3248000026215,
+      "hybrid_component_sum_ms": 1397.4177000054624,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-33-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1318.014200005564,
+      "hybrid_component_sum_ms": 5.660499999066815,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-33-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "rejected",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1162.198600002739,
+      "hybrid_component_sum_ms": 1169.481100005214,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-33-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1172.2286000003805,
+      "hybrid_component_sum_ms": 1177.6102999938303,
+      "usage_cost_usd_at_uncached_rate": 0.000748,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-33-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "rejected",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1198.1391000008443,
+      "hybrid_component_sum_ms": 1203.7664000017685,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-33-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1087.5764000011259,
+      "hybrid_component_sum_ms": 1093.4235000022454,
+      "usage_cost_usd_at_uncached_rate": 0.000762,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-33-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1364.5907000027364,
+      "hybrid_component_sum_ms": 4.7850000046310015,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-34-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1802.0181999963825,
+      "hybrid_component_sum_ms": 8.171100002073217,
+      "usage_cost_usd_at_uncached_rate": 0.000722,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-34-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1175.8017999964068,
+      "hybrid_component_sum_ms": 1181.1772999935783,
+      "usage_cost_usd_at_uncached_rate": 0.000758,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-34-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1306.0035999951651,
+      "hybrid_component_sum_ms": 1311.739499993564,
+      "usage_cost_usd_at_uncached_rate": 0.000728,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-34-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1096.7339999988326,
+      "hybrid_component_sum_ms": 1102.7924999943934,
+      "usage_cost_usd_at_uncached_rate": 0.000754,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-34-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 944.36819999828,
+      "hybrid_component_sum_ms": 950.7476999933715,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-34-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1451.0754000002635,
+      "hybrid_component_sum_ms": 1456.6963000033866,
+      "usage_cost_usd_at_uncached_rate": 0.000748,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-35-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1201.3460999951349,
+      "hybrid_component_sum_ms": 4.845899995416403,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-35-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1100.1764000029652,
+      "hybrid_component_sum_ms": 1106.251000004704,
+      "usage_cost_usd_at_uncached_rate": 0.000736,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-35-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1253.451500000665,
+      "hybrid_component_sum_ms": 1261.266000001342,
+      "usage_cost_usd_at_uncached_rate": 0.00075,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-35-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1429.1971999991802,
+      "hybrid_component_sum_ms": 1434.8192000034032,
+      "usage_cost_usd_at_uncached_rate": 0.00074,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-35-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1029.0460999967763,
+      "hybrid_component_sum_ms": 1034.6618999974453,
+      "usage_cost_usd_at_uncached_rate": 0.000794,
+      "conditional_to_explicit": false
+    },
+    {
+      "sample_id": "BERT-A-35-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1149.0229999981239,
+      "hybrid_component_sum_ms": 1156.5821999975014,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false
+    }
+  ]
+}

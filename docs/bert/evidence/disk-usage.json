@@ -1,0 +1,33 @@
+{
+  "directory_sizes": {
+    ".venv-bert": {
+      "files": 31403,
+      "logical_bytes": 5040277173
+    },
+    "model-cache": {
+      "files": 7,
+      "logical_bytes": 544760914
+    },
+    "experiments/communication_bert": {
+      "files": 30,
+      "logical_bytes": 371548
+    },
+    "docs/bert": {
+      "files": 35,
+      "logical_bytes": 498468
+    },
+    "outputs/bert": {
+      "files": 0,
+      "logical_bytes": 0
+    },
+    "temp": {
+      "files": 0,
+      "logical_bytes": 0
+    }
+  },
+  "workspace_logical_bytes": 5589290799,
+  "drive_total_bytes": 1001921703936,
+  "drive_used_bytes": 272923168768,
+  "drive_free_bytes": 728998535168,
+  "measurement": "Actual file lengths, not NTFS allocated clusters; temporary and documentation sizes may change on later verification"
+}

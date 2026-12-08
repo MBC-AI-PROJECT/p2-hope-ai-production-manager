@@ -1,0 +1,10 @@
+{
+  "experiment_sha256": "da566b4ac04becf446ab2b483f46d39cf2e6dab76bfa49ac1edb48c7e4c386d6",
+  "binding": {
+    "dataset_manifest_sha256": "3fc032501998c4425492ccf5c47c80f702439f286021c5a04fe478fb5732687b",
+    "bert_manifest_sha256": "c3a685f9e06991beae1b6e0765099dd8ef0f05209b50d279eb24af72b3d46dff",
+    "bert_predictions_sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d",
+    "comparison_config_sha256": "4d93f741d92313e8c70c51c0f74e7a39cb813b3ed2e3ee5f45dd460124cd2541",
+    "comparison_prompt_sha256": "e2915530920399a6c010b198345afd11b87e9e36e692b0be930deac49cd39a61"
+  }
+}

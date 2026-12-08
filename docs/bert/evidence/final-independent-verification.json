@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "method": "Independent Python standard-library calculation; no existing metrics/compare implementation imported",
+  "metrics": {
+    "bert": {
+      "accuracy": 0.6,
+      "precision_macro": 0.5722222222222222,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5605685336335491,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          3
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          4,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6
+        ]
+      ]
+    },
+    "llm": {
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389307,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "hybrid": {
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389307,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "bert_mean_latency_ms": 5.858266666473355,
+  "llm_mean_latency_ms": 1338.8469649999024,
+  "successful_llm_responses": 60,
+  "input_tokens": 17722,
+  "output_tokens": 909,
+  "usage_priced_usd": 0.044534,
+  "hybrid_bert_count": 17,
+  "hybrid_llm_reused_count": 43,
+  "conditional_api_reduction_potential": 0.2833333333333333,
+  "reduction_status": "SIMULATED, not measured conditional API calls",
+  "bert_retrained": false,
+  "paid_api_calls_this_verification": 0,
+  "test_evidence": {
+    "prior_full_suite": {
+      "count": 52,
+      "log": "docs/bert/evidence/step06-10-tests.txt",
+      "scope": "dataset/schema/leakage/review gates, metrics, pipeline, workflow, accelerated and integrity tests before human approval"
+    },
+    "later_subset": {
+      "count": 15,
+      "log": "docs/bert/evidence/comparison-regression-tests.txt",
+      "scope": "test_accelerated + test_accelerated_integrity; overlapping subset of earlier 52, not 15 new independent tests"
+    },
+    "unique_total_claim": "NOT 67"
+  }
+}

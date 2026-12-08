@@ -1,5 +1,22 @@
 # AI PRODUCTION MANAGER
 
+> **2026-12-08 / 독립 BERT 실험 Branch** — `experiment/ai-communication-bert`
+>
+> 환경 구축·210건 합성 데이터 준비와 검증은 [BERT 실행 안내](experiments/communication_bert/README.md),
+> [DAY 06 보고서](docs/bert/DAY06_REPORT.md), [라벨 검수 안내](docs/bert/LABEL_REVIEW_GUIDE.md)를 참고하세요.
+> 사람의 정답 검수 전에는 학습·최종 평가를 실행하지 않습니다.
+> 김형석의 사용자 일괄 승인 반영 후 학습·최종 평가 완료: Test Accuracy 60.0%, Macro-F1 0.5606.
+> [실측 보고서](docs/bert/TRAINING_EVALUATION_REPORT_20261208.md) · [그래프 Dashboard](outputs/bert/head-seed42/dashboard/index.html).
+> $1.25 상향 승인 후 LLM 60건 및 Hybrid 재사용 비교 완료: 각각 Accuracy 98.33%, Macro-F1 0.9833.
+> [최종 비교·인계 보고](docs/bert/COMPARISON_FINAL_20261208.md) · [비교 Dashboard](outputs/bert/head-seed42/comparison-handover/index.html).
+> **Git 게시용:** [최종 Checkpoint·담당자별 인계](docs/bert/FINAL_CHECKPOINT_HANDOVER.md) · [추적 가능한 Dashboard](docs/bert/evidence/release/results/head-seed42/comparison-handover/index.html).
+> 원본 예측을 표준 Python으로 재계산: `python -B -m experiments.communication_bert.final_checkpoint` (모델/API 불필요).
+> [공식 Drive 문서6건·내용/부모 검증](docs/bert/drive-publication/verified-publication.json). 팀원 검토·재현은 대기 상태입니다.
+> 이전 $1 예산 중단은 [역사적 기록](docs/bert/COMPARISON_HANDOVER_20261208.md)으로 보존했습니다.
+> [CT AI 사전 검토 기록](docs/bert/CT_AI_PRE_REVIEW_20261208.md)은 승인 전 역사적 기록입니다.
+> 전체 210건을 한 번에 검수하려면 [클래스별 검수 화면](docs/bert/review/LABEL_REVIEW_ALL_210.html)을 여세요.
+> BERT는 여덟 번째 Agent가 아니며 기존 제품 Agent/API Contract는 변경하지 않습니다.
+
 ### Multi-Agent AI Production Management System
 
 MBC AI Data Journalism Project 2 | TEAM HOPE
