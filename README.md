@@ -352,6 +352,96 @@ Health → 프로젝트 목록 → 상세 순서로 확인한다. 스크립트�
 | 브라우저에서만 요청 실패 | Backend Health가 열리는지 확인한 뒤 Frontend 개발 프록시와 요청 주소를 확인한다. |
 | B12 검색 `503` 또는 검토 필요 응답 | 모델 캐시·고정 버전·로컬 코퍼스와 원문 정합성을 확인한다. |
 
+### 10.7 공동 Supabase 실행 및 통합 검증 (2026-12-08)
+
+기준 main: `405cb80a0f6da88ef0fee38ac3a59d861721554a`. 운영 DB는 공동 Supabase 하나를 사용한다. LOCAL PostgreSQL은 격리 테스트 및 오프라인 시연용이며 운영 DB가 아니다. 조직 Owner/Administrator와 PostgreSQL 로그인은 별개다. 웹서비스는 `p2_backend`, 마이그레이션은 승인된 유지보수 계정으로 분리한다. `p2_backend` 전환은 전체 업무 호환성 검증 후 확정한다.
+
+**환경 준비 — Windows PowerShell, 저장소 루트**
+
+```powershell
+py -3.12 --version
+# .venv가 없는 경우에만 생성
+if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+node --version
+npm.cmd --version
+npm.cmd --prefix frontend ci
+```
+
+Python 3.12.10을 기준으로 한다. Node.js는 설치한 Vite의 engine 조건에 맞는 버전을 사용한다. 기존 .env를 덮어쓰지 않는다. 실제 DB URL, CA 파일, 토큰은 Git 및 브라우저에 공개하지 않는다.
+
+| 환경변수 | 설정 및 사용 위치 |
+| --- | --- |
+| APP_MODE | development (Backend) |
+| P2_DB_TARGET | supabase (Backend) |
+| DATABASE_URL | 승인된 p2_backend의 Session pooler URI; TLS verify-full 및 CA 경로 권장 |
+| P2_READ_TOKEN | Backend와 신뢰된 Frontend 서버 프록시 및 Agent Reader |
+| P2_AGENT_TOKEN / P2_AGENT_PRINCIPAL_ID | Backend의 Agent 인증; Agent에 자신의 토큰만 전달 |
+| P2_OPERATOR_TOKEN / P2_OPERATOR_PRINCIPAL_ID | Backend의 사람 Operator 인증 |
+| P2_APPROVER_TOKEN / P2_APPROVER_PRINCIPAL_ID | Backend의 사람 Approver 인증 |
+| P2_REFERENCE_CATALOG | 1: Reference API 등록, 0 또는 미설정: 비활성 |
+| P2_ANALYTICS_DATA | 기본 0; 공동 DB 적용·권한·사람 승인 검증 후 1 |
+| P2_ANALYTICS_READ_TOKEN | Analytics 전용 별도 서버 토큰; 다른 역할 토큰과 중복 금지 |
+| P2_ENABLE_PROJECT_READ | Frontend Vite 서버에서만 1 |
+
+DATABASE_URL 형식 예시 (비밀값 없음): `postgresql+psycopg://p2_backend.<project-ref>:<URL-encoded-password>@<session-pooler-host>:5432/postgres?sslmode=verify-full&sslrootcert=<URL-encoded-CA-path>`.
+환경변수는 .env보다 기존 프로세스 설정이 우선하므로 새 터미널을 사용한다. 검증용 8001 서버는 별도 실행용이며 기존 Frontend는 8000으로 고정 연결된다. 기존 8000 서버를 정식 전환할 때에는 팀원과 조율하고, 중복 실행하지 않는다.
+
+**터미널 A — Backend (공동 Supabase)**
+
+```powershell
+$env:P2_REFERENCE_CATALOG = '1'
+$env:P2_ANALYTICS_DATA = '0' # 승인된 배포 전에는 0 유지
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --env-file .env
+```
+
+Swagger: http://127.0.0.1:8000/docs ; Health: http://127.0.0.1:8000/api/v1/health. Health 200 및 서버 로그 target=SUPABASE 확인. Health만으로 계정 권한 전체를 검증했다고 판단하지 않는다. Swagger의 DemoReadToken에 API Reader 토큰을 입력한다(DB 비밀번호 아님).
+
+**터미널 B — Frontend**
+
+```powershell
+cd frontend
+$readToken = Read-Host 'Backend Read token' -AsSecureString
+$env:P2_ENABLE_PROJECT_READ = '1'
+try {
+    $env:P2_READ_TOKEN = [System.Net.NetworkCredential]::new('', $readToken).Password
+    npm.cmd run dev -- --host localhost --port 5173 --strictPort
+} finally {
+    Remove-Item Env:P2_READ_TOKEN, Env:P2_ENABLE_PROJECT_READ -ErrorAction SilentlyContinue
+    $readToken.Dispose()
+}
+```
+
+http://localhost:5173/dashboard 및 http://localhost:5173/projects 접속. Projects에서 Backend 조회를 선택한다. 기준 main의 프록시는 Health, 프로젝트 목록·상세 GET만 허용한다. Dashboard·Reference·Analytics 실시간 연동은 후속 Frontend 작업이다. `VITE_*`에 DB URL/토큰을 넣지 않는다. 각 PC에서 localhost는 자기 PC만 가리킨다. Agent는 별도 승인된 서버 어댑터와 담당자의 통합 브랜치 문서를 따른다 (후보 포트 8010). Agent/Frontend에 DB 로그인이나 사람 승인 토큰을 전달하지 않는다.
+
+**터미널 C — 읽기 전용 API 검사**
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_shared_api.py --port 8000
+# 검증 서버를 사용 중일 경우 --port 8001
+# Analytics 적재 후 승인 전: --analytics pending
+# 실제 사람 승인 후: --analytics approved
+```
+
+공동 DB에 POST/PATCH/DELETE를 보내지 않는다. Reference category는 `crew_role`, `equipment_model`, `facility`, `production_type`, `price_observation`이다. 숫자 기준은 2026-12-08 스냅샷이며 팀원의 정상 업무 변경이 생기면 근거 확인 후 테스트 기준을 갱신한다.
+
+**격리 회귀 및 Frontend 검사 — 저장소 루트**
+
+```powershell
+$env:P2_TEST_PG_BIN = 'C:\Program Files\PostgreSQL\18\bin'
+$env:P2_ANALYTICS_TEST_ZIP = (Read-Host '검증된 STEP10-A ZIP 전체 경로').Trim('"')
+$env:P2_IMPORT_TEST_PACKAGE = 'data/imports/step08'
+# STEP08-D 및 승인 selection, 고정 RAG 모델 캐시 필요
+.\scripts\verify_rag.ps1 -IncludePostgreSQL
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run build
+```
+
+검증 결과: 기능 커밋 340e3cd에서 전체 회귀 244 PASS / 2 SKIP / 0 FAIL, ZIP 환경변수 설정 후 Analytics 집중 8 PASS. 단일 246 PASS 실행으로 표기하지 않는다. 초기 고객 응답 HTTP 500 3건은 재실행에서 실패 보고 없음, 근본 원인 미확인. 신규 읽기 전용 스크립트 및 팀 통합 최종 코드의 실제 실행은 별도 확인한다.
+
+
 ## 11. GITHUB COLLABORATION — 공동 개발
 
 Feature Branch + Pull Request 방식을 사용한다.
