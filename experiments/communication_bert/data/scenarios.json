@@ -1,0 +1,282 @@
+[
+  {"family":"schedule","split":"train","texts":[
+    "전체 흐름은 좋아 보입니다. 다만 촬영일은 확정된 날짜인가요, 조정 가능한 날짜인가요? 답을 듣고 결정하겠습니다.",
+    "I have seen the proposed timetable. Let me sit with it for a while.",
+    "촬영은 그대로 두고 초안 전달 날짜만 이틀 뒤로 옮겨 주세요.",
+    "We can approve this schedule provided the review meeting moves to Friday.",
+    "일정표 전체를 확인했으며 제시된 날짜대로 진행하는 데 동의합니다.",
+    "The proposed calendar cannot work for us, so we are declining this proposal."
+  ]},
+  {"family":"runtime","split":"train","texts":[
+    "Does the quoted running time include the opening and end credits?",
+    "길이는 봤어요. 짧다고 해야 할지, 이 정도면 괜찮다고 해야 할지 모르겠네요.",
+    "The opening works well, but please cut the closing sequence so the film runs for ninety seconds. I will review the revised cut before deciding.",
+    "전체 분량을 2분 이내로 줄일 수 있다면 이 안으로 진행하겠습니다.",
+    "The proposed duration is approved as written; no cuts are needed.",
+    "제시된 분량으로는 목적을 달성할 수 없어 이번 안을 거절합니다."
+  ]},
+  {"family":"music","split":"train","texts":[
+    "배경음악 사용료에 온라인 광고 집행 권한도 들어 있나요?",
+    "The soundtrack has an interesting feel. I have not decided what I think yet.",
+    "음악이 내레이션을 가립니다. 음량을 낮추고 도입부 곡은 교체해 주세요.",
+    "If worldwide music rights are included at this price, you have our approval.",
+    "음원과 사용 범위를 검토했고 추가 조건 없이 현재 제안을 승인합니다. 착수 안내는 언제 보내 주시나요? 이 질문은 승인 조건은 아닙니다.",
+    "The musical style is appealing, but we will not proceed with this package; please close the proposal."
+  ]},
+  {"family":"subtitles","split":"train","texts":[
+    "How many subtitle languages are covered by the estimate?",
+    "자막 제안은 전달받았습니다. 담당자들과 이야기해 볼게요.",
+    "Change the subtitle font and move the captions clear of the product label.",
+    "자막 방향은 좋습니다. 영어 자막 감수가 포함되는 것을 확인해 주시면 이 견적을 수락하겠습니다. 확인 전에는 착수하지 마세요.",
+    "I accept the subtitle specification and its quoted cost without changes. Please tell me who will coordinate delivery; that does not affect my acceptance.",
+    "자막 구성은 저희 요구와 달라 채택하지 않겠습니다."
+  ]},
+  {"family":"aspect_ratio","split":"train","texts":[
+    "세로형 버전은 가로형을 잘라 만드는 방식인가요, 별도로 편집하나요?",
+    "The format options are on my desk. There may be something we can use.",
+    "정사각형 출력은 빼고 세로형 화면 구성을 새로 잡아 주세요.",
+    "Include a separately framed vertical cut and we will accept the package.",
+    "가로형과 세로형 납품 규격 모두 현재 기재된 내용으로 확정해 주세요. 승인합니다.",
+    "Neither proposed aspect-ratio package suits the campaign. We reject both."
+  ]},
+  {"family":"voice","split":"train","texts":[
+    "Can we hear a voice sample before choosing from the proposed narrators?",
+    "목소리 분위기는 독특하네요. 내부 의견이 아직 모이지 않았습니다.",
+    "Replace the energetic delivery with a calmer reading in the narration plan.",
+    "같은 금액으로 재녹음 1회를 보장한다면 성우 제안을 승인할 수 있습니다.",
+    "Please book the narrator specified in the proposal; I approve the fee and scope.",
+    "이번 성우 섭외안은 수락하지 않겠습니다. 진행을 멈춰 주세요."
+  ]},
+  {"family":"color","split":"train","texts":[
+    "색보정 견적에는 장면별 색상 일치 작업도 포함되어 있습니까?",
+    "That grading reference is quite a look. We need to think about the mood.",
+    "푸른 기운을 줄이고 피부색이 자연스럽게 보이도록 보정 방향을 바꿔 주세요.",
+    "We agree to the grading proposal only if a neutral version is supplied too.",
+    "색보정 기준과 비용에 이견 없습니다. 제안 그대로 작업을 시작해 주세요.",
+    "We are turning down the grading offer because it does not fit our visual direction."
+  ]},
+  {"family":"location","split":"train","texts":[
+    "Is the location permit included, or would we arrange it separately?",
+    "장소 사진은 잘 받았습니다. 여기서 찍으면 어떨지 상상 중이에요.",
+    "Swap the outdoor courtyard for an indoor room in the location proposal.",
+    "우천 시 실내 대체 장소를 확보해 주는 조건으로 촬영 장소안을 수락합니다.",
+    "The location and permit arrangement in this document have our unconditional approval.",
+    "제안된 장소에서는 촬영하지 않겠습니다. 해당 장소안은 거절합니다."
+  ]},
+  {"family":"cast","split":"train","texts":[
+    "출연자 견적의 촬영 시간에는 대기 시간도 포함되는지 궁금합니다.",
+    "The shortlist seems promising, although one colleague disagrees. We received it, but it is too early to call it either way.",
+    "출연 인원을 세 명에서 두 명으로 바꾸고 견적을 다시 보내 주세요.",
+    "The cast is acceptable if the quoted fee also covers the rehearsal.",
+    "출연자 구성과 촬영 조건을 모두 승인합니다. 이 명단으로 섭외를 진행해 주세요.",
+    "We have decided against this casting proposal and will not take it forward."
+  ]},
+  {"family":"revision_rounds","split":"train","texts":[
+    "What counts as one revision round under the proposed editing terms?",
+    "수정 횟수 조항은 읽었습니다. 일단 내용은 알겠어요.",
+    "Rewrite the editing terms to show the deadline for each feedback round.",
+    "편집 방향에는 동의해요. 다만 수정 가능 횟수가 세 번으로 늘어나는 조건이 충족되어야 현재 제안을 받아들이겠습니다.",
+    "I agree to the two revision rounds exactly as described in the offer. My earlier request for a third round is withdrawn.",
+    "수정 정책을 수용할 수 없으므로 이 편집 제안은 진행하지 않겠습니다."
+  ]},
+  {"family":"delivery_files","split":"train","texts":[
+    "최종 전달 목록에 편집 프로젝트 파일도 포함되나요?",
+    "I looked through the delivery list. I am not ready to confirm it.",
+    "납품 목록에서 저해상도 미리보기는 삭제하고 무자막 마스터를 추가해 주세요.",
+    "We will sign off on delivery if the editable source files are added.",
+    "납품 파일 목록과 형식을 확인했습니다. 변경 없이 이대로 승인합니다.",
+    "The offered file package is not sufficient, and we are rejecting it rather than requesting changes."
+  ]},
+  {"family":"usage_rights","split":"train","texts":[
+    "Does the usage period start at delivery or at the first public release?",
+    "사용권 설명은 이해했습니다만 저희 입장은 조금 더 정리해야겠네요.",
+    "Please replace the regional usage clause with a clearly itemized territory list.",
+    "사용 기간을 1년으로 연장해 주시면 계약 조건안을 승인하겠습니다.",
+    "We accept the stated usage term and territory, with no additional requirements.",
+    "해당 사용권 제한에는 동의할 수 없습니다. 이번 제안을 거절하겠습니다."
+  ]},
+  {"family":"payment_schedule","split":"train","texts":[
+    "제안된 지급 일정에서 두 번째 지급 시점은 어떤 산출물 기준인가요?",
+    "The proposed instalments are noted. Our team is still discussing them.",
+    "지급 일정 표의 중도금 비율을 낮춘 수정안을 보내 주세요.",
+    "We accept the payment schedule on condition that the last instalment follows final delivery.",
+    "제시된 분할 지급 일정에 동의합니다. 조건안은 이 내용으로 승인합니다.",
+    "We cannot accept these payment terms and decline the offer entirely."
+  ]},
+  {"family":"animation","split":"train","texts":[
+    "Will the proposed animation use custom illustrations or stock elements?",
+    "애니메이션 느낌은 잘 봤습니다. 마음이 한쪽으로 정해지지는 않았어요.",
+    "Remove the rotating icons and use simpler transitions in the animation treatment.",
+    "핵심 도형을 직접 제작한다는 조건이라면 애니메이션안을 채택하겠습니다.",
+    "The animation treatment is approved in full. Please follow this version.",
+    "이 애니메이션 연출 방향은 채택하지 않기로 했습니다."
+  ]},
+  {"family":"logo_placement","split":"train","texts":[
+    "로고 노출 시간은 제안서의 어느 항목에서 확인할 수 있을까요?",
+    "The logo treatment caught our attention; we have no firm response yet.",
+    "마지막 로고를 중앙 대신 오른쪽 아래로 옮긴 시안을 부탁드립니다.",
+    "As long as the logo remains readable on mobile, we approve the placement proposal.",
+    "로고 위치와 크기 모두 검토를 마쳤습니다. 제안한 배치로 진행해 주세요.",
+    "We decline the logo placement concept and do not want it produced."
+  ]},
+  {"family":"product_shots","split":"train","texts":[
+    "How many close-up product shots does this shot list allow for?",
+    "제품 컷 설명을 보고 있습니다. 이 구성이 맞을지 아직 판단 중입니다.",
+    "Add a shot showing the product opening and remove the spinning tabletop shot.",
+    "실제 사용 장면 한 컷을 포함할 수 있다면 제품 촬영안을 승인합니다.",
+    "We authorize the product shot list as supplied, including its quoted budget.",
+    "제품 촬영 제안은 이번에 채택하지 않겠습니다. 제작하지 말아 주세요."
+  ]},
+  {"family":"interview","split":"train","texts":[
+    "인터뷰 질문지는 촬영 며칠 전에 받을 수 있나요?",
+    "The interview outline is useful background. We will come back with a decision.",
+    "인터뷰 질문에서 개인 경력 부분을 빼고 작업 방식 질문을 늘려 주세요.",
+    "We approve the interview plan if the speaker can review the questions in advance.",
+    "인터뷰 구성과 질문 방향에 동의합니다. 제안된 구성으로 확정하겠습니다.",
+    "We are declining the interview format; this proposal should not proceed."
+  ]},
+  {"family":"script","split":"train","texts":[
+    "Which version of the script is the estimate based on?",
+    "대본은 읽었습니다. 좋은 부분도 있는데 지금 답을 드리기는 어렵네요.",
+    "Shorten the opening dialogue and rewrite the final call to action.",
+    "전문 용어를 쉬운 말로 풀어 준다면 이 대본을 승인하겠습니다.",
+    "This script version is accepted. No revisions are requested before production.",
+    "현재 대본안은 거절합니다. 해당 내용으로 촬영을 시작하지 마세요."
+  ]},
+  {"family":"storyboard","split":"train","texts":[
+    "스토리보드의 점선 화살표는 카메라 이동을 뜻하나요?",
+    "The storyboard is with the team. We are weighing up the sequence.",
+    "세 번째 컷과 네 번째 컷의 순서를 바꾸고 연결 장면을 추가해 주세요.",
+    "Provided the transition between the two scenes is clarified, we accept this storyboard.",
+    "스토리보드 전 컷을 확인했습니다. 제시된 순서와 구도를 승인합니다.",
+    "We have ruled out this storyboard and do not approve its production."
+  ]},
+  {"family":"audio_description","split":"train","texts":[
+    "Is audio description delivered as a separate track in this accessibility offer?",
+    "화면 해설 제안은 검토 중입니다. 포함할지는 아직 말씀드리기 어렵습니다.",
+    "Move the descriptive narration into the pauses so it does not overlap dialogue.",
+    "별도 해설 음성 파일까지 제공한다면 접근성 패키지를 수락합니다.",
+    "I approve the accessibility package including the described audio track, as quoted.",
+    "이번 화면 해설 패키지는 이용하지 않기로 결정했습니다. 제안을 거절합니다."
+  ]},
+  {"family":"data_visualization","split":"validation","texts":[
+    "그래프에 쓰인 수치의 출처 표시는 영상 안에 들어가나요?",
+    "Those chart mockups give us something to discuss; our position is still open.",
+    "막대그래프를 선그래프로 바꾸고 축 단위를 더 크게 표시해 주세요.",
+    "The visual style is approved in principle, but the sequence is accepted only once a source credit is included on every graph.",
+    "데이터 시각화 시안과 설명 방식을 모두 승인합니다. 현재 안을 사용해 주세요.",
+    "The proposed chart sequence will not be used. We decline this treatment."
+  ]},
+  {"family":"stop_motion","split":"validation","texts":[
+    "How many stop-motion frames are planned for each second of the sequence?",
+    "스톱모션 제안은 신선하네요. 채택 여부는 더 이야기해 봐야 합니다.",
+    "Replace the paper figures with clay shapes in the stop-motion proposal.",
+    "모형 파손에 대비한 예비 소품이 준비된다면 스톱모션안을 승인할게요.",
+    "Go ahead with the stop-motion method and materials specified; both are approved.",
+    "스톱모션 방식은 이번 영상에 사용하지 않겠습니다. 제안은 불수락입니다."
+  ]},
+  {"family":"screen_recording","split":"validation","texts":[
+    "화면 녹화는 어떤 해상도로 진행할 예정인지 설명해 주실 수 있나요?",
+    "I understand the screen-capture approach. That is an acknowledgement, not a decision yet.",
+    "화면 녹화 구간에서 마우스 움직임을 줄이고 클릭 위치를 강조해 주세요.",
+    "We can proceed with screen capture only if all account details are replaced with dummy data.",
+    "화면 녹화 구성은 전달된 안 그대로 수락합니다. 추가 요청은 없습니다.",
+    "We reject the screen-recording proposal and will not commission this version."
+  ]},
+  {"family":"live_captions","split":"validation","texts":[
+    "Who checks caption errors during the proposed live captioning session?",
+    "실시간 자막 방식은 알겠습니다. 가능성을 열어 두고 검토할게요.",
+    "The live caption approach is useful. Change the layout to two lines and increase its contrast, then send the revision for another review.",
+    "현장 교정 담당자가 배치되는 경우에만 실시간 자막 제안을 승인합니다.",
+    "The live captioning arrangement is accepted exactly as proposed.",
+    "실시간 자막 운영안에는 동의하지 않습니다. 이 제안은 종료해 주세요."
+  ]},
+  {"family":"archival_material","split":"validation","texts":[
+    "자료 화면 복원 작업과 사용 허가 확인은 각각 견적에 포함되나요?",
+    "We have taken note of the archive selections. There is no conclusion from us so far.",
+    "자료 화면 중 흐릿한 구간은 제외하고 대체 사진으로 구성해 주세요.",
+    "If written clearance for the archive clips is supplied, we accept the proposed edit.",
+    "자료 화면 선택과 복원 범위를 확인했으니 이 제안으로 진행하는 것을 승인합니다.",
+    "We will pass on the archive-based edit. Please do not proceed with this offer."
+  ]},
+  {"family":"drone","split":"test","texts":[
+    "Which weather limits would cause the proposed aerial shoot to be postponed?",
+    "항공 촬영 설명은 받았어요. 선택할지는 조금 더 고민하겠습니다.",
+    "Revise the aerial route to avoid the road and focus on the courtyard.",
+    "비행 허가가 확보된다는 전제라면 항공 촬영안을 수락하겠습니다.",
+    "The aerial filming route, dates and fee are approved without further conditions.",
+    "드론 촬영은 진행하지 않기로 했으므로 해당 제안을 거절합니다."
+  ]},
+  {"family":"immersive_360","split":"test","texts":[
+    "360도 영상에서 연결 부위가 보이지 않도록 처리하는 작업도 포함인가요?",
+    "The immersive concept is intriguing, though we have not reached an answer.",
+    "360도 영상의 시작 시선을 입구 대신 전시물 쪽으로 바꿔 주세요.",
+    "We approve the immersive tour provided a headset compatibility check is part of delivery.",
+    "360도 투어 제작 범위에 동의하며 제안된 사양 그대로 승인합니다.",
+    "We are rejecting the immersive tour option. It is not the direction we will take."
+  ]},
+  {"family":"sign_interpreter","split":"test","texts":[
+    "Will the sign-language interpreter appear throughout or only in selected sections?",
+    "수어 통역 배치는 확인했습니다. 내부 협의가 남아 답을 보류합니다.",
+    "Enlarge the interpreter window and keep the hands fully inside the frame.",
+    "수어 통역 화면을 별도 버전으로도 받을 수 있다면 제안을 승인합니다.",
+    "We accept the interpreter placement and service scope shown in this version.",
+    "수어 통역 서비스의 취지는 좋지만 이번 건에서는 해당 제안을 채택하지 않겠습니다. 추가 수정안을 요청하는 것은 아닙니다."
+  ]},
+  {"family":"stream_redundancy","split":"test","texts":[
+    "주 회선이 끊기면 예비 송출로 넘어가는 데 얼마나 걸립니까?",
+    "The backup-stream arrangement is noted; we still need to consider our options.",
+    "예비 송출 전환 절차를 수동 방식에서 자동 방식으로 수정해 주세요.",
+    "Guarantee a rehearsal of the failover and we will approve the streaming plan.",
+    "주 송출과 예비 송출 구성 모두 제안된 내용으로 승인합니다.",
+    "We decline this streaming resilience package and do not authorize it to go ahead."
+  ]},
+  {"family":"generated_asset_disclosure","split":"test","texts":[
+    "Where would the proposed film disclose that some backgrounds are AI-generated?",
+    "생성 이미지 활용 제안은 봤습니다. 판단할 시간이 좀 더 필요해요.",
+    "Replace the generated city background with a clearly illustrated imaginary setting.",
+    "생성형 이미지 사용 사실을 명시하는 조건으로 해당 연출안을 수락합니다.",
+    "I approve the generated-background approach and the disclosure wording in the proposal.",
+    "생성 이미지 활용안은 승인하지 않기로 결정했습니다. 이 방향은 진행하지 마세요."
+  ]},
+  {"family":"child_privacy","split":"test","texts":[
+    "어린이 얼굴을 식별할 수 없게 처리하는 범위가 어디까지인가요?",
+    "We are looking carefully at the child-privacy treatment. No decision has been made.",
+    "얼굴뿐 아니라 이름표도 가리는 내용으로 보호 조치안을 고쳐 주세요.",
+    "Please add a guardian-permission register. Only if those permissions are documented will we accept the filming proposal; this is not a go-ahead yet.",
+    "개인 식별 방지 조치가 명시된 현재 촬영안을 변경 없이 승인합니다.",
+    "We are not accepting this child-focused filming proposal. Please stop planning it."
+  ]},
+  {"family":"museum_projection","split":"test","texts":[
+    "What surface dimensions were used to calculate the projection mapping estimate?",
+    "전시 투사 시안은 잘 봤어요. 지금은 확정 의견을 드릴 수 없습니다.",
+    "Redesign the projection edges to keep all imagery off the doorway.",
+    "개관 전 현장 정렬 테스트를 할 수 있다면 투사 영상안을 승인하겠습니다.",
+    "The projection design and installation scope have our approval as documented.",
+    "전시 투사 영상 제안을 받아들이지 않겠습니다. 설치 준비는 하지 마세요."
+  ]},
+  {"family":"food_styling","split":"test","texts":[
+    "음식 촬영에서 실제 식재료와 모형은 어떻게 구분해 사용할 계획인가요?",
+    "The food styling boards are helpful, but our response is still undecided.",
+    "음식의 윤기를 과장하는 표현을 줄이고 자연광 느낌으로 시안을 수정해 주세요.",
+    "We can accept the food styling concept if all visible ingredients are clearly identified.",
+    "음식 연출안과 촬영 구성에 모두 동의합니다. 제시한 안으로 확정합니다.",
+    "We have decided not to use this food styling concept and reject the proposal."
+  ]},
+  {"family":"miniature_sets","split":"test","texts":[
+    "Is the miniature set kept after filming, and who would store it?",
+    "미니어처 세트 아이디어는 이해했습니다. 좋다 나쁘다 결론을 내리지는 못했어요.",
+    "Make the miniature walls removable and update the construction drawing accordingly.",
+    "세트 보관 비용이 추가되지 않는다면 미니어처 제작안을 승인하겠습니다.",
+    "Please proceed with the miniature build exactly as drawn; we approve the proposal.",
+    "미니어처 세트 제작안은 거절합니다. 자재 주문을 진행하지 마세요."
+  ]},
+  {"family":"physical_delivery","split":"test","texts":[
+    "저장 매체 납품 시 파일 검증 결과도 함께 받을 수 있습니까?",
+    "We have read the physical delivery terms. A final response will have to wait.",
+    "납품용 저장 매체 수량을 두 개로 바꾸고 포장 목록을 수정해 주세요.",
+    "We will approve physical delivery if the media are encrypted before dispatch.",
+    "저장 매체 납품 조건을 모두 수락합니다. 운송장 번호를 나중에 알려 주세요. 번호 안내 여부와 무관하게 현재 제안은 승인한 것입니다.",
+    "The physical media delivery option is declined. We will not order this package."
+  ]}
+]

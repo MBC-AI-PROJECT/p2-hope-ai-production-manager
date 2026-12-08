@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "cached_responses_validated": 60,
+  "request_hashes_match": true,
+  "input_contains_only_scope_and_text": true,
+  "bert_artifacts_and_historical_tests_unchanged": true,
+  "regression_tests_passed": 15,
+  "default_paid_and_training_guards": "PASS",
+  "budget_reservation_usd": 1.095196,
+  "max_usd": 1.25,
+  "llm_errors": 1,
+  "hybrid_errors": 1,
+  "agreement": 35,
+  "actual_response_models": {
+    "gpt-6.2-sol": 60
+  }
+}

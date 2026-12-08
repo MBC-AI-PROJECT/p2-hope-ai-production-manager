@@ -1,0 +1,1170 @@
+{
+  "status": "PASS",
+  "reviewed_stage_count": 232,
+  "scope": "4 root documentation/config files plus independent experiment/docs only",
+  "staged_secret_scan": "PASS",
+  "raw_bytes_preserved": true,
+  "preserved_trailing_blank_lines": "historical evidence unchanged; reviewed, no execution impact",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 144,
+      "staged_sha256": "d6f3f1817266610a29c2c0ab9de5078ad69a129b6791421b7dbcb7b3b6f81b8c"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 652,
+      "staged_sha256": "8025da7f0a0d44a333930b8b374758b7d9272cc7863e508f51d9c83843bebb67"
+    },
+    {
+      "path": "CHANGES.md",
+      "bytes": 7401,
+      "staged_sha256": "24f02515fa357612e6d38984bb66f55cc67e06fcdfb0518c9b0774cbeab426e8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15193,
+      "staged_sha256": "f19692de983800ed7fb0654edd61f9e691d4efc2499d92d7dde7822982fb3a16"
+    },
+    {
+      "path": "docs/bert/ACCELERATED_PLAN.md",
+      "bytes": 1876,
+      "staged_sha256": "c6f8050cd21df9b9ac2ea8df5b09f3eb14caa52895a0b1d44c25837f5e57decf"
+    },
+    {
+      "path": "docs/bert/ACCELERATED_REVIEW_AND_RUNBOOK.md",
+      "bytes": 10572,
+      "staged_sha256": "872d67ef63fe0a50d2b00b1a611faf75144873a74c5528fe466649cb3c138ca6"
+    },
+    {
+      "path": "docs/bert/COMPARISON_FINAL_20261208.md",
+      "bytes": 7402,
+      "staged_sha256": "99827bc6a475e9953517484d9a3698a496be98d08019209769a4399e393e0192"
+    },
+    {
+      "path": "docs/bert/COMPARISON_HANDOVER_20261208.md",
+      "bytes": 4283,
+      "staged_sha256": "20846e7c44deb3a49b98ca2954bbec8b4ebd9305e5ead702783befa48f5ca302"
+    },
+    {
+      "path": "docs/bert/CT_AI_PRE_REVIEW_20261208.md",
+      "bytes": 2741,
+      "staged_sha256": "6d0fa3f750be6415adcfddb1f3c249911f003b79ffd1b855171a76926f167d23"
+    },
+    {
+      "path": "docs/bert/DATASET_CARD.md",
+      "bytes": 4098,
+      "staged_sha256": "f46ebee635b321db06f9218cf93ce72e9fe736765dcbbc9abe5450e579825e5a"
+    },
+    {
+      "path": "docs/bert/DAY06_REPORT.md",
+      "bytes": 6512,
+      "staged_sha256": "04612197571d2c873ff5ccae8efbb8d29910085192e229fd311fa5cc87f8000d"
+    },
+    {
+      "path": "docs/bert/DECISIONS.md",
+      "bytes": 3936,
+      "staged_sha256": "5fbf91e4a17c9966a52fd6e28abfde1569a27435cc2ce342dfcbcc27a0b0c0d4"
+    },
+    {
+      "path": "docs/bert/FINAL_CHECKPOINT_HANDOVER.md",
+      "bytes": 4997,
+      "staged_sha256": "6b6d3662307822bdf766e458597bb21cb4966e04e15cb18e3cff3546beb4293e"
+    },
+    {
+      "path": "docs/bert/IMPLEMENTATION_PLAN.md",
+      "bytes": 4119,
+      "staged_sha256": "cd884b45f9d3f1a90876ea5c1b1e632103125bd7fa2b2eefecf45416ca1dad18"
+    },
+    {
+      "path": "docs/bert/LABEL_REVIEW_GUIDE.md",
+      "bytes": 4374,
+      "staged_sha256": "a37fefe19b1d9f8b67d6702ac4d9b43d20c1d0f07444bca3f71643d044e30ceb"
+    },
+    {
+      "path": "docs/bert/SETUP.md",
+      "bytes": 5011,
+      "staged_sha256": "8f06ab50e70a656f6614b3058d0f60b9ee8ef07c345f030ec01400ee03f5952d"
+    },
+    {
+      "path": "docs/bert/TRAINING_EVALUATION_REPORT_20261208.md",
+      "bytes": 7501,
+      "staged_sha256": "963771158dcdc8b2f4a46a35ce94709d7102fab790e4e58eea6272d2145751cb"
+    },
+    {
+      "path": "docs/bert/dashboard-preparation.json",
+      "bytes": 463,
+      "staged_sha256": "e1082c3335926193effc07f76038936b885e69a66d33993a438c4a73c45f32d6"
+    },
+    {
+      "path": "docs/bert/drive-publication/P2_AI_BERT_LLM_Hybrid_최종비교분석_김형석_20261208_v1.0.md",
+      "bytes": 9833,
+      "staged_sha256": "3cd56c8227540e3b47f339207cedfc24c0f9b2f4470946ae9a9813ed985c06e4"
+    },
+    {
+      "path": "docs/bert/drive-publication/P2_AI_BERT_기술인계및실행가이드_김형석_20261208_v1.0.md",
+      "bytes": 7389,
+      "staged_sha256": "da068e0fec825028cddd102a172372ba63c8703477f2f1217112b2a3b74751af"
+    },
+    {
+      "path": "docs/bert/drive-publication/P2_AI_BERT_데이터셋및학습검증_김형석_20261208_v1.0.md",
+      "bytes": 14096,
+      "staged_sha256": "a1487c481ab330f326e2b254f27ec0e74d07017c06a999041a3bcc077df48eee"
+    },
+    {
+      "path": "docs/bert/drive-publication/P2_AI_BERT_실험결과_Evidence_김형석_20261208_v1.0.md",
+      "bytes": 11211,
+      "staged_sha256": "aa108929bf4faf83b7b785bb93791b2c24a0e54b15f5b560fd28ade8140e9ae4"
+    },
+    {
+      "path": "docs/bert/drive-publication/P2_AI_BERT_실험기획및모델선정_김형석_20261208_v1.0.md",
+      "bytes": 11615,
+      "staged_sha256": "807c112d2c869b17b8f726e99fd1e4edbeda802eafcbe30973dd76c737549f97"
+    },
+    {
+      "path": "docs/bert/drive-publication/P2_DAILY_System_QA_김형석_20261208_v0.2.md",
+      "bytes": 10488,
+      "staged_sha256": "aa16cdfaea8ff47efc9afd864d787bec96437790da101b2f9f1876037caa6a65"
+    },
+    {
+      "path": "docs/bert/drive-publication/daily-prior-v0.1.md",
+      "bytes": 5030,
+      "staged_sha256": "770859b55d95566c71e2f9a3d246549d63f755aa1b99a8fcc0237b924be4a0a1"
+    },
+    {
+      "path": "docs/bert/drive-publication/upload-manifest.json",
+      "bytes": 2187,
+      "staged_sha256": "2e96722eee55ad71790557e9b60957dd62fad4deae897e96f278e55ab8312220"
+    },
+    {
+      "path": "docs/bert/drive-publication/verified-publication.json",
+      "bytes": 2991,
+      "staged_sha256": "e08bcd68d745ae4e92f33aec658ae7d56c4a26e5d756cc8937a96c74ab9e3b9c"
+    },
+    {
+      "path": "docs/bert/evidence/artifact-inventory.json",
+      "bytes": 11320,
+      "staged_sha256": "7cac22a556688b235e3aeb61f6604fed54b38bd9787298bec6a786e6825ac9e4"
+    },
+    {
+      "path": "docs/bert/evidence/comparison-cost-plan.json",
+      "bytes": 1377,
+      "staged_sha256": "bac261e450fab251aa21de1710eafc34eba1a1b1c7f8aab8dc5781ad6ef157ce"
+    },
+    {
+      "path": "docs/bert/evidence/comparison-final-verification.json",
+      "bytes": 464,
+      "staged_sha256": "33795e65ffa3aea509ed75c94b09be0722ed37b76ace18da627fc4129d3e461f"
+    },
+    {
+      "path": "docs/bert/evidence/comparison-paid-approval.json",
+      "bytes": 323,
+      "staged_sha256": "fd0d612aa1f6c76877e3306d6c7d09b0cbcde7d24ab6bc0ffb5cfb5c71f749ff"
+    },
+    {
+      "path": "docs/bert/evidence/comparison-regression-tests.txt",
+      "bytes": 896,
+      "staged_sha256": "04e0c338976a5221ae59e1104d86a9022f0512ac6654b6e22f15ad7cfa5cd5fe"
+    },
+    {
+      "path": "docs/bert/evidence/dataset-build.txt",
+      "bytes": 2206,
+      "staged_sha256": "193b0244f778c9caed61a7e62ed855337fa252da2d9d6bab4721d9f167c332dc"
+    },
+    {
+      "path": "docs/bert/evidence/dataset-quality.json",
+      "bytes": 2788,
+      "staged_sha256": "a93d5c0a06600296c8982a845eed3f011f4726573c1649b85aa09e1ed3ccb819"
+    },
+    {
+      "path": "docs/bert/evidence/dataset-validation.txt",
+      "bytes": 2790,
+      "staged_sha256": "8c5108adf4ed65c75ee6b3e7e3d6bebb02cbf617d223e187a5577bae2ba3479c"
+    },
+    {
+      "path": "docs/bert/evidence/disk-usage.json",
+      "bytes": 820,
+      "staged_sha256": "d20bb6be732a46b95e031d0c5f564169d727ce223217225b9b4a173450f59a57"
+    },
+    {
+      "path": "docs/bert/evidence/evaluate-guard.txt",
+      "bytes": 31,
+      "staged_sha256": "b5f62606c89f28335a5d4db5e7003101754496e18b20777dc75bb8c731089d0c"
+    },
+    {
+      "path": "docs/bert/evidence/final-independent-verification.json",
+      "bytes": 3772,
+      "staged_sha256": "8808c9ecfbbcfca01b061b809727b180febbbf4ab2c01940a9b2c0ed9cbdbab6"
+    },
+    {
+      "path": "docs/bert/evidence/git-final.json",
+      "bytes": 3317,
+      "staged_sha256": "f789e3583b73bfcf5ec3173d1fef170e2a603cdaf34092866cfe65cc00e8f975"
+    },
+    {
+      "path": "docs/bert/evidence/git-hygiene.json",
+      "bytes": 374,
+      "staged_sha256": "7ee1aa61b8b9622df8457dcbb81a3f9f8ec490f6ca1fbee138cbaf5f6fa1179f"
+    },
+    {
+      "path": "docs/bert/evidence/gpu-offline-console.txt",
+      "bytes": 2074,
+      "staged_sha256": "e3bff90285adea8c9234ffbbd9ead27ee9e9679fe556a6bd3fb2d171a47bf3fd"
+    },
+    {
+      "path": "docs/bert/evidence/gpu-offline-verification.json",
+      "bytes": 1684,
+      "staged_sha256": "cc5f59307d8e4693f35452d7b887db6baf4670027636bf8d8d46076db78e005c"
+    },
+    {
+      "path": "docs/bert/evidence/install-packages.txt",
+      "bytes": 14552,
+      "staged_sha256": "f4e48c9fe267245d1494411eabfa1a7e7654bfee72ce294718813643ce2cf332"
+    },
+    {
+      "path": "docs/bert/evidence/install-torch.txt",
+      "bytes": 5650,
+      "staged_sha256": "15810e443888d8b2c2bfe2a29a68d2c36bc611555e52ea1b7945d4b304698f47"
+    },
+    {
+      "path": "docs/bert/evidence/installed-packages.json",
+      "bytes": 1428,
+      "staged_sha256": "787346180d96aff043f5b0f7d5ce82e7a109e22c79532ec0f12a7a5b906944e5"
+    },
+    {
+      "path": "docs/bert/evidence/label-review-before-user-bulk-approval.csv",
+      "bytes": 74800,
+      "staged_sha256": "bf3ed45f20735110a765d95e85fa9249834af0ad1f8b9ab4c4aafa0f6a081f9e"
+    },
+    {
+      "path": "docs/bert/evidence/model-download-recovery.txt",
+      "bytes": 3880,
+      "staged_sha256": "79cedeed05cdd5c95a550f6c32d0ccf3c3bf12acfa05a8b4d1c7224d46b03012"
+    },
+    {
+      "path": "docs/bert/evidence/model-download.txt",
+      "bytes": 12234,
+      "staged_sha256": "c231e3e1586a349c1960e4890e175399d724715d719636e11c0960edc4e15794"
+    },
+    {
+      "path": "docs/bert/evidence/model-manifest.json",
+      "bytes": 1939,
+      "staged_sha256": "451716fbb5b04b2689d2dd509c41052179427a537537a5d1090eb131aac47251"
+    },
+    {
+      "path": "docs/bert/evidence/pip-check.txt",
+      "bytes": 33,
+      "staged_sha256": "f224655f1ff1d95e2b2a3014fe5560b31fa92ad15dac4fd90897e156ebeac2fd"
+    },
+    {
+      "path": "docs/bert/evidence/preflight.json",
+      "bytes": 351,
+      "staged_sha256": "1bfcd4d6b34e64dd5f3dab889b71f512dd70b4406ced1165bd686d2dc5f2a634"
+    },
+    {
+      "path": "docs/bert/evidence/protection-after.json",
+      "bytes": 17319,
+      "staged_sha256": "158702aab7bc58435cdfbd6554570be0c1e18cc3d985a40bd863c9c59cc4ede5"
+    },
+    {
+      "path": "docs/bert/evidence/protection-before.json",
+      "bytes": 279225,
+      "staged_sha256": "d25fab8ffcd32ce7d283fe121b9b907e46094aaf3fb53baa1a4f07e698b38079"
+    },
+    {
+      "path": "docs/bert/evidence/publication-security.json",
+      "bytes": 338,
+      "staged_sha256": "168c01bbe0523d5784f1ff15e278f793e87d729bd1be0780af91b0f3c9c1cdb0"
+    },
+    {
+      "path": "docs/bert/evidence/release/copy-manifest.json",
+      "bytes": 30108,
+      "staged_sha256": "ae1905fd484a6e828ce6d9b3e7a1911c7087410d82957a7a4a09e9b012798e35"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/comparison-preflight/dashboard.json",
+      "bytes": 4147,
+      "staged_sha256": "7b4d613418da1e7bad4d05197fb051ce553352d38b2d3bbe7839b58d6ef525b7"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/comparison-preflight/index.html",
+      "bytes": 2004,
+      "staged_sha256": "5efda7eba20baa2ab80fe1ff2f8dc270bd72006e6c0f9df6318b2a70c9a638ad"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/comparison-preflight/preflight.json",
+      "bytes": 1615,
+      "staged_sha256": "e3c58a3c1b524e19fa8cca3260f333d72b2797d2006192d5bdbd9f5171eb1203"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/comparison-preflight/summary.csv",
+      "bytes": 603,
+      "staged_sha256": "3797c26d997a86b1ba9919330b3b942ccc72e8a60213f3314febdf8981d37dea"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/dataset-manifests/head-seed42.json",
+      "bytes": 121359,
+      "staged_sha256": "3fc032501998c4425492ccf5c47c80f702439f286021c5a04fe478fb5732687b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/bert_only-confusion.csv",
+      "bytes": 265,
+      "staged_sha256": "07d0bb3f21ac008f9bac07e77f1db4ca30da044a6d26ec8230b31f2a91e98e38"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/dashboard.json",
+      "bytes": 76643,
+      "staged_sha256": "aeb7b17024990f10d0d90e354ae4d3836822bf13fadc4e1be1eefa1c33b16442"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/hybrid_cached_routing-confusion.csv",
+      "bytes": 269,
+      "staged_sha256": "24d444ac07de628ee74326fa57669d1c3fb68d07119e8cd88a852ac1e4c014df"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/index.html",
+      "bytes": 15142,
+      "staged_sha256": "408893714d99f4875162d0a65198f6ab9535243b83c5c1e14c0bcfa03f4b583a"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/integrity.json",
+      "bytes": 841,
+      "staged_sha256": "49f23dbcb41836b5ae99c50c1431a10a1d526f2d395d911d1c3fdb2ca3b44ad6"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/llm_only-confusion.csv",
+      "bytes": 269,
+      "staged_sha256": "24d444ac07de628ee74326fa57669d1c3fb68d07119e8cd88a852ac1e4c014df"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/per-class.csv",
+      "bytes": 994,
+      "staged_sha256": "74e900d804c506fe3c120f5965c1fdb437a5fed2fb625107afca8902ded47cca"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/predictions.csv",
+      "bytes": 16925,
+      "staged_sha256": "94ab3560a36b91f4ce2d9f7b9cfdc1fed19e5208026bb8c8dc0e369a17f521d9"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-handover/summary.csv",
+      "bytes": 761,
+      "staged_sha256": "c8469e601ccbfca19e84fd851dab3bac288feb8f1dba76d9c91c5d6771ccc8e2"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/BERT-A-26-1.failure.json",
+      "bytes": 80,
+      "staged_sha256": "3caf44ed1ed556ba413dda955556d14a8ca6f0e51dc75a32dbd011195efed396"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/calls.jsonl",
+      "bytes": 175,
+      "staged_sha256": "9f94170e8bc5d54ef6b72dbb42fdffd6b111d5f7eab276750ffae5a8ab4eb22a"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/experiment.json",
+      "bytes": 617,
+      "staged_sha256": "cc36a8bfe372691a429b791d0364f4bb61b27c457b45a7e68ca49aadc61fd41f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/paid-execution-lock.json",
+      "bytes": 157,
+      "staged_sha256": "433106f1433576ead553227999d8c939b3433927643fcb0fb46c6445cb732c02"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison-sandbox-denied-attempt/resolution.json",
+      "bytes": 317,
+      "staged_sha256": "1c1e4dd85d810ec7a9068f79085eabe784503d2eacf37cfc74d248dfba01c811"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-1.json",
+      "bytes": 4662,
+      "staged_sha256": "fb19df04870292df9a2b7f495f96bf37ed9477aac8a3fefb1ff1e93a0f62d74f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-2.json",
+      "bytes": 4661,
+      "staged_sha256": "1f383c92c48a37722b3ae7c80dc0eb3abe17ee2b0d95607975c02a95701dc3a7"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-3.json",
+      "bytes": 4672,
+      "staged_sha256": "634829e19cac7c8ef098cbe77a0a937f285f9188e51e6e53c2e845bfa076f76c"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-4.json",
+      "bytes": 4676,
+      "staged_sha256": "551fab55b911d81b84d66fa88e57c6c4669cb72920789616348873c35b93fe54"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-5.json",
+      "bytes": 4673,
+      "staged_sha256": "15eec4a6098e7608bbbcbfa70087e5c22e48923d54a25bfb19c31f18ff8099bc"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-26-6.json",
+      "bytes": 4662,
+      "staged_sha256": "ce2c4d9178138e6f9ab4b7367f5417db2f16e0b5915e58c841340259e468928e"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-1.json",
+      "bytes": 4661,
+      "staged_sha256": "3e1d98a888e9d0cef1e4deb2832b7c46ec6642e3c827f2b20497235f97ba3cac"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-2.json",
+      "bytes": 4661,
+      "staged_sha256": "083b42a681d504e7bf8e5f619be30607bb87fdd67aeee11f7e41da185f061f65"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-3.json",
+      "bytes": 4672,
+      "staged_sha256": "d8834f2a5ca6f3317f2530cdb8a29e4268761c63d37b1641d782e0674f87bcb7"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-4.json",
+      "bytes": 4676,
+      "staged_sha256": "2cb105ca7a678896494a233f65caf14f3b2d8d251ddbe5187e66efb67ea44bb8"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-5.json",
+      "bytes": 4673,
+      "staged_sha256": "d02dde9783e62213d983166d86b0d4e75dfed41997388f8a89fce483b4c1959b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-27-6.json",
+      "bytes": 4662,
+      "staged_sha256": "75da5080517eb4f8b6991feb96ba469b0c4bd17b840688f8ed4c514041f7525c"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-1.json",
+      "bytes": 4662,
+      "staged_sha256": "5e6f7f6e2c4f8ce711112fe39c577ed0b331fac22b3714e716e0577a3b792ac9"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-2.json",
+      "bytes": 4660,
+      "staged_sha256": "cfdcd2f7c4f0a364d3bc519975326723f466ea36c21da8418f191994d3ec3aef"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-3.json",
+      "bytes": 4672,
+      "staged_sha256": "9e6958a0b6be1a1eb264213360317f0809878fc64768ec1db34384a69898155b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-4.json",
+      "bytes": 4676,
+      "staged_sha256": "8973c2c8d7d1139acb9d78a6837e7c1d7431fea760ab37db0712d10a8a37ec38"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-5.json",
+      "bytes": 4672,
+      "staged_sha256": "77820e6067ed1a1504ac705b7a47db2f620f88ae984ffee41cdae3254e146258"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-28-6.json",
+      "bytes": 4662,
+      "staged_sha256": "4077cbd1bcce228b676ce0a262ec57a6a469d5c323a365d4e6500efabef8200e"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-1.json",
+      "bytes": 4662,
+      "staged_sha256": "4c7c7b8cf3428bb5bfd5616e2040ea248e8e59c41f616125d92d2a2f6d5b2eff"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-2.json",
+      "bytes": 4661,
+      "staged_sha256": "3a2145ba208e0b8225614be77b441a519e004cda97de2170df13ab7bc28b2116"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-3.json",
+      "bytes": 4672,
+      "staged_sha256": "540414748f9b37d13734b30ed038699b824f3021643d823e4a165ab3f63c366d"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-4.json",
+      "bytes": 4676,
+      "staged_sha256": "8f936164094720742d719a9a2148790318f25180a447f4ccc9bc326002aa3cf3"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-5.json",
+      "bytes": 4673,
+      "staged_sha256": "02ceb7b6f0cee8f9e95113db15ff8ffb8d665450ae3a9dfd5216417d338e08a7"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-29-6.json",
+      "bytes": 4661,
+      "staged_sha256": "c67dfcd3a007104b62588e0ad4a6f71a629371d622f445b0cec328f70988e32b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-1.json",
+      "bytes": 4662,
+      "staged_sha256": "f9586ef421096b93c23978e565be984e0d63076986a4d80506cc2b11dad66b85"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-2.json",
+      "bytes": 4661,
+      "staged_sha256": "344d24a1f1da320346e7fc0a9f5ffc8ff1840101e4602a0aad91208f40714130"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-3.json",
+      "bytes": 4672,
+      "staged_sha256": "a997cf4a06d278ba6750bc2ff4534006f37eae3b84e5e52c6525f3325001ef6d"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-4.json",
+      "bytes": 4676,
+      "staged_sha256": "1000a1ba637a20e04c32fdeb99f16acb29958204a0d85756ed61405105e83edc"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-5.json",
+      "bytes": 4661,
+      "staged_sha256": "b2232ff33d0ae8dbe198f4104e9c95a93707aa7984f634677854203776ae7a50"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-30-6.json",
+      "bytes": 4662,
+      "staged_sha256": "9c2ab0d32b84a3035ace663dd4da983e5bf6a740edbc5f97960dc6286b8babcb"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-1.json",
+      "bytes": 4662,
+      "staged_sha256": "b64ac6023429ab8457ea9e727b128c41a9739b00e7fe7a5484cf4ba7b1badc03"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-2.json",
+      "bytes": 4661,
+      "staged_sha256": "6a181c16786abcadaed256153b6a85ed4d1c4e8ae6ef4a54fb1885ca08337cde"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-3.json",
+      "bytes": 4672,
+      "staged_sha256": "5e9164fa1f17b4e2bc1541d9543081be81343ba20acaa056b48759c1a7d936e8"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-4.json",
+      "bytes": 4675,
+      "staged_sha256": "920f98fca487b599b60e25386f415f6152ab5d55fd87a3a03a1927d3262b7523"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-5.json",
+      "bytes": 4672,
+      "staged_sha256": "1156dcb836031e708fb8adc6dff41c81e59d825114cc3fd5715c3da0b20a54a0"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-31-6.json",
+      "bytes": 4662,
+      "staged_sha256": "536f240f6ebc44ccfe80c1819ff109d5330e50074f3b90641e33b0813c5a6363"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-1.json",
+      "bytes": 4662,
+      "staged_sha256": "9d0836e7c2e948a1314efdb1f862ddf321332827de8fd2fb7ae78efb7f9e6258"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-2.json",
+      "bytes": 4661,
+      "staged_sha256": "86efede7ba0c08de4483ad6b748901791e3d455a08fc6536fc46429b4e6a4682"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-3.json",
+      "bytes": 4671,
+      "staged_sha256": "c566f1cb8f0c957feecdc332a7823756e19aeab5de96afefe53c4c3bbbd2a228"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-4.json",
+      "bytes": 4676,
+      "staged_sha256": "7551251d7d7fd482d9751e595e3622fd3183fa6562e72258f929d75eb4642552"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-5.json",
+      "bytes": 4673,
+      "staged_sha256": "ec483f08c97af9fae3b93724c7e4e327b83ae3605526fbf4c574b897f18a8ea5"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-32-6.json",
+      "bytes": 4662,
+      "staged_sha256": "c4f8dc9501473c079b26fcb2ceafa873270a9aa5aab7bbe1f51b24822a81691a"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-1.json",
+      "bytes": 4661,
+      "staged_sha256": "c51240bd116b62c923b0cec74ccfc80add3c7f00685b50b9d9a561e69e99afae"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-2.json",
+      "bytes": 4660,
+      "staged_sha256": "f125b91e78aeed61774b72c9bb97da03cd3e47d5d21207a839810cf7c648be38"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-3.json",
+      "bytes": 4672,
+      "staged_sha256": "f55864cd62c0219475a8cfd04a2340b75223bf8cd2a54d21bb1a5e785fed314a"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-4.json",
+      "bytes": 4676,
+      "staged_sha256": "7c78c30ab558442a42fd49009184de671519051665f448a874ccf0616fef10bd"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-5.json",
+      "bytes": 4673,
+      "staged_sha256": "95a3b021b498348383baaf7f03a9719c8c5337e770378bf7b92c14dc5093ffd6"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-33-6.json",
+      "bytes": 4662,
+      "staged_sha256": "7556543529b14e0daefbb9fe53151c7618803b65394f8bdd095513c7f0d6eff3"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-1.json",
+      "bytes": 4662,
+      "staged_sha256": "174479caacb4dd714065e3050f862778fa84fbf67eab34196a9913e69e5dd3d5"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-2.json",
+      "bytes": 4661,
+      "staged_sha256": "bce5dd663b7eeafc9848345a4f742fa813b2eaf54af22e617190a2cad3172c22"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-3.json",
+      "bytes": 4672,
+      "staged_sha256": "b3150a6b397692e0e46b0b281085f42df5ba70c256e732c22d3c2e91939085e3"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-4.json",
+      "bytes": 4676,
+      "staged_sha256": "42f11e12f0c855f63e30ad74c0e5ea9dacf3e36c7722b3037289cb7683d5d997"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-5.json",
+      "bytes": 4670,
+      "staged_sha256": "b970646a4ad71d38ec31200677f90251b658c20005a0e3514efe3eb1e1fa047f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-34-6.json",
+      "bytes": 4662,
+      "staged_sha256": "d063f7bb64f05a28a8ab95b4a38c08e64e040bb9cf0cdc8249ba9cd57cf540a6"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-1.json",
+      "bytes": 4662,
+      "staged_sha256": "224fb6360197efa7c78da49e601f358d61e7f2f70d623b8df5024a9f5fae0f8f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-2.json",
+      "bytes": 4661,
+      "staged_sha256": "644207b9aaef0b4efcba70eeaccca43105d3a33bb4460a7fcd90ab1d56747ec9"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-3.json",
+      "bytes": 4671,
+      "staged_sha256": "f14c21a0acf018ba4fb566efda0d4aa6a203a57fc8dc5d5d4c37dbb82f9043c2"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-4.json",
+      "bytes": 4676,
+      "staged_sha256": "88c4b3f686c65dea8ee3588de43207977ce2add1f6f4a165669851330ef332d4"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-5.json",
+      "bytes": 4673,
+      "staged_sha256": "5a4489dd9123e2562cebf7550c1b9635bf08cb90d368fa437cdf53f75ca5334b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/BERT-A-35-6.json",
+      "bytes": 4662,
+      "staged_sha256": "5e303772a8b019a7b976575820f77c79efd568ee552df5b47e55e8b5459d115f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/calls.jsonl",
+      "bytes": 10486,
+      "staged_sha256": "95ec0eab803726240bf9fadbc8e433c5ecd2c8bf7c97e94bf9dc33a36112c337"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/comparison-dashboard.json",
+      "bytes": 44055,
+      "staged_sha256": "fbb92dd7ba99a264c031faacf415d614a08473acd376f72779da33b1c1eb8ee7"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/comparison-predictions.csv",
+      "bytes": 8112,
+      "staged_sha256": "a97528f3b6becc9cd39a4f85022be6c51741a3e1ecc9331b3c42d1c837984a0e"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/comparison-summary.csv",
+      "bytes": 767,
+      "staged_sha256": "d80c68a9dfdc2d3a215ee1955095672ff7048b9da3b25d997caa6c068aef7c50"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/experiment.json",
+      "bytes": 617,
+      "staged_sha256": "cc36a8bfe372691a429b791d0364f4bb61b27c457b45a7e68ca49aadc61fd41f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/comparison/paid-execution-lock.json",
+      "bytes": 157,
+      "staged_sha256": "433106f1433576ead553227999d8c939b3433927643fcb0fb46c6445cb732c02"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/confusion_matrix.csv",
+      "bytes": 270,
+      "staged_sha256": "a325aff965023771e69e82395c32c9760b819b4a8e72b0039d796a1525218e2f"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/confusion_matrix.html",
+      "bytes": 955,
+      "staged_sha256": "d88120b89ebe230bb3c73b79b2bfc8bd16c7ca6eff3acf1d9138f0edc1fe947e"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/confusion_matrix.svg",
+      "bytes": 4590,
+      "staged_sha256": "f1bbedcce7b0cf4ab36fc4b99b3fa1bb6e75ea575ff8a73cd0d0da40a93203b7"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/dashboard.json",
+      "bytes": 10593,
+      "staged_sha256": "13768add6a69eecc506dc30f73d0ebed56412ffcd8385660c00436d4e1f9671c"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/index.html",
+      "bytes": 475,
+      "staged_sha256": "19d9bcd4d949bdb0cc6799fcbfe62d89c72195ec66cdfc6d78fc9c684b877ddb"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/language_performance.svg",
+      "bytes": 1223,
+      "staged_sha256": "8d44185f266cb42673bee16182fd86ca1bccfb7a896767a0c96845ff48c5acdd"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/predictions.csv",
+      "bytes": 11667,
+      "staged_sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/summary.csv",
+      "bytes": 376,
+      "staged_sha256": "c744daebda562f33490f06492d6b69cd6b8a244ec186ffeae8cfc07a0ab8ff83"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/supplementary-metrics.json",
+      "bytes": 573,
+      "staged_sha256": "e4da9c3721c9de84610c98fcd8dcd55722c5033b4b8f766d108ab65f14f72324"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/training_history.csv",
+      "bytes": 579,
+      "staged_sha256": "eba90f4286578ebef8150b38131d0289f1192f0d0849d3628c80e7290045ad37"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/dashboard/validation_curve.svg",
+      "bytes": 2036,
+      "staged_sha256": "1319d562228960b79eedd3c13a5a598c471a20a86cac311ed31741dbe939ef4d"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/final-test/completed.json",
+      "bytes": 302,
+      "staged_sha256": "18c0ac53a92b1668ab64e6256f50db66ab87a646923c069ed6ec1d67f7685b06"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/final-test/error-analysis.csv",
+      "bytes": 11667,
+      "staged_sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/final-test/metrics.json",
+      "bytes": 8417,
+      "staged_sha256": "801db6f7e9f087815c0efae3d82908c069bb172c47018b8eeb515d2e19ab86fc"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/final-test/opened.json",
+      "bytes": 131,
+      "staged_sha256": "861a13c1faac66ce2eb1ba984433fd91f76bad5e1faa5ff245b70689d7e58ec4"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/history.json",
+      "bytes": 24579,
+      "staged_sha256": "e6e3de360892cc4a7f389507a7d6f87d54f12b8567ea123cf7273c857741aa0b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/manifest.json",
+      "bytes": 2191,
+      "staged_sha256": "c3a685f9e06991beae1b6e0765099dd8ef0f05209b50d279eb24af72b3d46dff"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/run-status.json",
+      "bytes": 143,
+      "staged_sha256": "875c9aba2ce42c00a758bb5c9deaa7ec15c60645cd109b538b9af5513c0b445b"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/validation-error-analysis.csv",
+      "bytes": 5890,
+      "staged_sha256": "6707a698345c5ba8d6e9ac575262e62d79d3654284a290c6a5667880f39890ae"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/head-seed42/validation-metrics.json",
+      "bytes": 1843,
+      "staged_sha256": "3258b79130131ed405323d3a9908c0d07807f6fda816725e5d50ae89f31cc144"
+    },
+    {
+      "path": "docs/bert/evidence/release/results/test-seals/8b1bde4cd1c0eaa26f8ed767491356ef49db7bd9001b4d4c5089324e83dabd94.json",
+      "bytes": 115,
+      "staged_sha256": "3df24453c2a1a20a56fe9dc15134fa819bc08883cb9f3686a14a44755078114c"
+    },
+    {
+      "path": "docs/bert/evidence/review-findings-red.txt",
+      "bytes": 16846,
+      "staged_sha256": "aa7c5bbc06c576a7b70afdb3299e22ada2985a4c3b1777fd216987c1effda72b"
+    },
+    {
+      "path": "docs/bert/evidence/step06-10-green.txt",
+      "bytes": 2592,
+      "staged_sha256": "46df0bdc69eac623786e686aba6e8c151846f8ef49500c1053870930f0aeec2e"
+    },
+    {
+      "path": "docs/bert/evidence/step06-10-red.txt",
+      "bytes": 22698,
+      "staged_sha256": "b3c32556a1570dbaf4eaac29018b5a37c6667c6c7bc394dab64f3db07e065938"
+    },
+    {
+      "path": "docs/bert/evidence/step06-10-review-red.txt",
+      "bytes": 7926,
+      "staged_sha256": "d934dcc61ebf35fdcf4c76a43431e620940d92ea59e3485ce4afedb27d6c5437"
+    },
+    {
+      "path": "docs/bert/evidence/step06-10-tests.txt",
+      "bytes": 14278,
+      "staged_sha256": "92dfc988b0ed717fe3de89aaeb2baa5bc9de082052034102b5215e2e04f3f536"
+    },
+    {
+      "path": "docs/bert/evidence/step06-10-verification.json",
+      "bytes": 1126,
+      "staged_sha256": "8677a9b506da777f11c7ee167036359ef8446a3f6a97e0c2f0d0e16231621134"
+    },
+    {
+      "path": "docs/bert/evidence/step06-accelerated-guard.txt",
+      "bytes": 105,
+      "staged_sha256": "b4120ae68b033bd0c47280c6f22c3fd8a8da61408b43dd5332f6c152938eb030"
+    },
+    {
+      "path": "docs/bert/evidence/step06-compare-guard.txt",
+      "bytes": 78,
+      "staged_sha256": "ef288a47118763e00418f6fe983442473d1c3b57c5fd87292c3860812536ae15"
+    },
+    {
+      "path": "docs/bert/evidence/step06-integration-log-review.json",
+      "bytes": 8053,
+      "staged_sha256": "2ac24d16b8d31a44e87d1c97762353964f1f82cf77d9e8964eefabf028037c68"
+    },
+    {
+      "path": "docs/bert/evidence/step06-review-pack.json",
+      "bytes": 243,
+      "staged_sha256": "327e0be4906f8d120c4556e84b3e9aad10da91e726d4e3beaaeb2a308c0d4ffb"
+    },
+    {
+      "path": "docs/bert/evidence/tests-contracts.txt",
+      "bytes": 2780,
+      "staged_sha256": "e001e3cf7ed4b24d950ea0bf64aaf1da4a47e96035e2fd4a51b51c750ec5f2fc"
+    },
+    {
+      "path": "docs/bert/evidence/tests-core-green.txt",
+      "bytes": 5308,
+      "staged_sha256": "d52d8c3b52207b325efdcb34b47fecaab5facb8a070090f10b108382b641727e"
+    },
+    {
+      "path": "docs/bert/evidence/tests-final.txt",
+      "bytes": 4482,
+      "staged_sha256": "a77062743af1f1f3fd45a0c748fcf9adaa4df656ceb07048a71c54dc813f6949"
+    },
+    {
+      "path": "docs/bert/evidence/tests-metrics-red.txt",
+      "bytes": 19766,
+      "staged_sha256": "88f71860740d979974cccc85da64c08d6f95598b5734dca19d53f4d0fa3c3ab3"
+    },
+    {
+      "path": "docs/bert/evidence/tests-pipeline-green.txt",
+      "bytes": 5942,
+      "staged_sha256": "c23996d09da5ab15febbc2ff5f4c01cc6519715a5763a5a17aeca14e8845eca2"
+    },
+    {
+      "path": "docs/bert/evidence/tests-pipeline-red.txt",
+      "bytes": 30566,
+      "staged_sha256": "33a9db024e39a8fc81859f4975bf8ba046bb36f14a7869c0e8deed18fd3be021"
+    },
+    {
+      "path": "docs/bert/evidence/tests-red.txt",
+      "bytes": 30004,
+      "staged_sha256": "6d9b2e8e965a376af0264c6d56a992578d7c5ae28ff4ab59459557bdeaa05819"
+    },
+    {
+      "path": "docs/bert/evidence/train-guard.txt",
+      "bytes": 31,
+      "staged_sha256": "b5f62606c89f28335a5d4db5e7003101754496e18b20777dc75bb8c731089d0c"
+    },
+    {
+      "path": "docs/bert/evidence/trained-offline-verification.json",
+      "bytes": 1482,
+      "staged_sha256": "850e01b403a1f0c10e913e7c923a07549c247ee2c899d69c689d2c241267f02b"
+    },
+    {
+      "path": "docs/bert/evidence/trained-offline-verification.txt",
+      "bytes": 2532,
+      "staged_sha256": "1ac30ec6c7f5ea161e544cdd067fee815444dbb674e356bc0c243f03355166e7"
+    },
+    {
+      "path": "docs/bert/evidence/training-evaluation-bundle-run.txt",
+      "bytes": 2754,
+      "staged_sha256": "8b07f1234ea6f0d1d294997c4e950fabd09fc9f1fff32c80b05cda8d387491ef"
+    },
+    {
+      "path": "docs/bert/evidence/training-evaluation-bundle.txt",
+      "bytes": 724,
+      "staged_sha256": "da98327f888f39f8ae006f03bad5348889be1b240a9bfe3e9f7f76555620ca51"
+    },
+    {
+      "path": "docs/bert/evidence/training-final-verification.json",
+      "bytes": 5611,
+      "staged_sha256": "5aaf63b793eeec2f42f596897eef1831ddac25ee7e52b18a7b89524d800eb19f"
+    },
+    {
+      "path": "docs/bert/evidence/user-bulk-approval.json",
+      "bytes": 577,
+      "staged_sha256": "9d0d04724fc372cfe9895588ec6d51f64a99104db904f32f9482efea7cbff47b"
+    },
+    {
+      "path": "docs/bert/evidence/verification-summary.json",
+      "bytes": 2606,
+      "staged_sha256": "7d14ad0faeffa5ab8fd108eafe0acf9f011fc7dd0287b9d3df741be86c2480d6"
+    },
+    {
+      "path": "docs/bert/requirements-resolved.txt",
+      "bytes": 588,
+      "staged_sha256": "f1cf4d1672177adfdacbffa0005732005be59b96b3c6d821da16e759f879d82c"
+    },
+    {
+      "path": "docs/bert/review/LABEL_REVIEW_ALL_210.html",
+      "bytes": 77460,
+      "staged_sha256": "b8a9264604bbf35687c0fc30327cb25eb41a39ffb75a98ccca57bb5c96560667"
+    },
+    {
+      "path": "docs/bert/review/LABEL_REVIEW_ALL_210.md",
+      "bytes": 43161,
+      "staged_sha256": "1bb2531096c71042fa22f5157dccc4169ae13a4839b56aaeef885fc551b35891"
+    },
+    {
+      "path": "docs/bert/review/review-triage.json",
+      "bytes": 3867,
+      "staged_sha256": "62017fa67b6eb6e837107a95216e4e75071e8f4cf689d1dedbd1cf701b2dafee"
+    },
+    {
+      "path": "experiments/communication_bert/README.md",
+      "bytes": 7979,
+      "staged_sha256": "0c00acb51217835a149a078979854a524bddd8bfa12b84751d12ee532415847e"
+    },
+    {
+      "path": "experiments/communication_bert/__init__.py",
+      "bytes": 68,
+      "staged_sha256": "3ef34451c2fc40e5feeb718fa290f3b49c04dec9fda5c9645a944adc800403ea"
+    },
+    {
+      "path": "experiments/communication_bert/accelerated.py",
+      "bytes": 4117,
+      "staged_sha256": "63338ae32ce6e4e949a0cd4d56d4f7d94ff9b2af0a802b54f9e0ca8e1f8f5e5c"
+    },
+    {
+      "path": "experiments/communication_bert/audit_workspace.py",
+      "bytes": 3613,
+      "staged_sha256": "62f24391a62912fee5fa2e3c3566de2c95b0104ddb58c446f44381dd00e95b09"
+    },
+    {
+      "path": "experiments/communication_bert/build_dataset.py",
+      "bytes": 3153,
+      "staged_sha256": "5598a574ceed7d23116b607c8c96db2c271171a1e066fa5dede6c1f7f7cd3cd3"
+    },
+    {
+      "path": "experiments/communication_bert/compare.py",
+      "bytes": 16706,
+      "staged_sha256": "5be9b1ea54ee25c31512d622a0df7efcaf5e591b308fe9e7c450cfb029d35762"
+    },
+    {
+      "path": "experiments/communication_bert/comparison_config.json",
+      "bytes": 663,
+      "staged_sha256": "4d93f741d92313e8c70c51c0f74e7a39cb813b3ed2e3ee5f45dd460124cd2541"
+    },
+    {
+      "path": "experiments/communication_bert/comparison_handover.py",
+      "bytes": 7434,
+      "staged_sha256": "127634ba2f678b7321164364760879a0baac7aeb901ddeb8df287d18c322f84e"
+    },
+    {
+      "path": "experiments/communication_bert/comparison_prompt.txt",
+      "bytes": 1148,
+      "staged_sha256": "e2915530920399a6c010b198345afd11b87e9e36e692b0be930deac49cd39a61"
+    },
+    {
+      "path": "experiments/communication_bert/config.json",
+      "bytes": 238,
+      "staged_sha256": "50cbc8c075a5d6193247493ef93d1ac795d885e12625162cf5ffc2a98f2cb280"
+    },
+    {
+      "path": "experiments/communication_bert/core.py",
+      "bytes": 7330,
+      "staged_sha256": "de2caf2a67d42bb14a8636f7c0438c3d36c995281a033c540d8937daa6957e14"
+    },
+    {
+      "path": "experiments/communication_bert/dashboard.py",
+      "bytes": 3115,
+      "staged_sha256": "3f86c8f5dd4302fa571a86e91ba77a369318058a2641493ec0bd7589758c49bd"
+    },
+    {
+      "path": "experiments/communication_bert/data/dataset.jsonl",
+      "bytes": 99191,
+      "staged_sha256": "e765cc5a8586de055d8f3500409944106ac37a843a114468d599c3464a973a68"
+    },
+    {
+      "path": "experiments/communication_bert/data/label_review.csv",
+      "bytes": 130800,
+      "staged_sha256": "41d411a730b892023a822e6591387cb4c11f255f5e8d41157f0ded4200f78fba"
+    },
+    {
+      "path": "experiments/communication_bert/data/quality_report.json",
+      "bytes": 2788,
+      "staged_sha256": "a93d5c0a06600296c8982a845eed3f011f4726573c1649b85aa09e1ed3ccb819"
+    },
+    {
+      "path": "experiments/communication_bert/data/scenarios.json",
+      "bytes": 22174,
+      "staged_sha256": "74593ac53ecbf63fbd4e6cc4d9be35bd0ab5c778e732fefb9b65b059fcef676f"
+    },
+    {
+      "path": "experiments/communication_bert/data/scope_cases.json",
+      "bytes": 1169,
+      "staged_sha256": "1404a83311469e42ebe58d99aa0d0e3bcd796a23933576fb325fbfd5c40ac5be"
+    },
+    {
+      "path": "experiments/communication_bert/data/test.jsonl",
+      "bytes": 28515,
+      "staged_sha256": "b49fc6d69d6b72338e02e98313dfed9bb9df98a648d45c126ce201283057e8b4"
+    },
+    {
+      "path": "experiments/communication_bert/data/train.jsonl",
+      "bytes": 56238,
+      "staged_sha256": "c6c8800117115d605e1ff8637462f09d8b56716ee6faa7194f18278e39575372"
+    },
+    {
+      "path": "experiments/communication_bert/data/validation.jsonl",
+      "bytes": 14438,
+      "staged_sha256": "4445eb09bddd0e53476601de546b5d53ab24f6ea376fe4e5db56fb641e50163d"
+    },
+    {
+      "path": "experiments/communication_bert/download_model.py",
+      "bytes": 2940,
+      "staged_sha256": "646cfedbaa4e76d93a910c50a097231ec12f9f243a18de035a220bfd29caffdc"
+    },
+    {
+      "path": "experiments/communication_bert/evaluate.py",
+      "bytes": 4658,
+      "staged_sha256": "cc78d80b91765ed26b42d2d5220c76e34ab3011069ba355ef9025d7f23e81424"
+    },
+    {
+      "path": "experiments/communication_bert/final_checkpoint.py",
+      "bytes": 4789,
+      "staged_sha256": "74abcc2b25dc35388b5fb58f39fd0295bc8fd2828e02f5a11131805fe70442dc"
+    },
+    {
+      "path": "experiments/communication_bert/metrics.py",
+      "bytes": 2780,
+      "staged_sha256": "7cf5595be8cc277211438ebb87de7b9773430794f392e6580cbe7aacb973d4bb"
+    },
+    {
+      "path": "experiments/communication_bert/pipeline.py",
+      "bytes": 8910,
+      "staged_sha256": "6c92fd90be6e15d345a4fee4cf37ae58e0db59bdaded3a36cf541929a156d4ee"
+    },
+    {
+      "path": "experiments/communication_bert/prepare_review.py",
+      "bytes": 10348,
+      "staged_sha256": "209811a08d302350629ff69e8d8309a3ebf4ecf26d694c642ead0570e3fb1a7f"
+    },
+    {
+      "path": "experiments/communication_bert/report_measured.py",
+      "bytes": 4922,
+      "staged_sha256": "1eb2d5ed2f0004fcbbf48535fc080262d7838e938ec09627619a730e6e9b21fc"
+    },
+    {
+      "path": "experiments/communication_bert/requirements.txt",
+      "bytes": 103,
+      "staged_sha256": "df9ae9ef68b8f280aca9856301a3b2d226ae9c7d04ab9eb0a82a96e6b40c1de8"
+    },
+    {
+      "path": "experiments/communication_bert/runtime.py",
+      "bytes": 2818,
+      "staged_sha256": "7f343865df6f694fbda635c8ac77355997e6ce298b51de88aefc8e03da49914f"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_accelerated.py",
+      "bytes": 3776,
+      "staged_sha256": "8aee6f3b00ea833a1bbaa6189ca5bfcc007a98922924b311a21a5ec110a197c2"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_accelerated_integrity.py",
+      "bytes": 3095,
+      "staged_sha256": "61fe260a344e6be600a2471323642278a7917d2919fd6c87636c1e57e1ed2e3d"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_contracts.py",
+      "bytes": 3143,
+      "staged_sha256": "9fd49add77a98d371c114f1a217e84e8b145b1f7053585c22927ed2cb751fa90"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_metrics.py",
+      "bytes": 1721,
+      "staged_sha256": "5af1e79662abff12e19afb8c959231244f01b130a4df63f4766b20e95c2d322a"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_pipeline.py",
+      "bytes": 1079,
+      "staged_sha256": "cd07bc5c92989617bac6c801a0f42de8754dda39abc361102f407da9d3c2cac4"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_review.py",
+      "bytes": 1874,
+      "staged_sha256": "7ff0cf72ea5d1d2b05b64cb56ac0e9b6b221b43658445ef4b3848914bc5da085"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_review_findings.py",
+      "bytes": 3817,
+      "staged_sha256": "58dd617887759374fef9e7052218b89d5d26e81e3181b1af110793e1f145369f"
+    },
+    {
+      "path": "experiments/communication_bert/tests/test_workflow.py",
+      "bytes": 3285,
+      "staged_sha256": "5645385e6b3e14bcfb021dd1e6207ff37ab9e1b1753d01f789fdec07e961748a"
+    },
+    {
+      "path": "experiments/communication_bert/train.py",
+      "bytes": 6184,
+      "staged_sha256": "b196ebeb55c4e1d1bdabbedceefb62f37e46067b615bf71371d945fce6a6ce09"
+    },
+    {
+      "path": "experiments/communication_bert/validate_dataset.py",
+      "bytes": 2123,
+      "staged_sha256": "381e75beb88bf44bf4230243e46e4ad83ee13baae713cf4d8f1d4b742c1c5ecc"
+    },
+    {
+      "path": "experiments/communication_bert/verify_all.py",
+      "bytes": 2140,
+      "staged_sha256": "b51d21d9c2a9290bafcd18d3b5ec6812219ac8334ac93aabb7695f013208b675"
+    },
+    {
+      "path": "experiments/communication_bert/verify_environment.py",
+      "bytes": 4364,
+      "staged_sha256": "951e2eaa81a10a7dc232f0a09647a3a9b4f9e337e9434ffd7995c5b6fd7db967"
+    },
+    {
+      "path": "experiments/communication_bert/verify_trained.py",
+      "bytes": 3781,
+      "staged_sha256": "9414c53797d555b42e248d3c08fce740e5eba8d4a18a274b7429ae3dc89329f6"
+    }
+  ]
+}

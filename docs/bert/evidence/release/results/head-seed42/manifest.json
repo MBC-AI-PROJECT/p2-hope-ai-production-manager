@@ -1,0 +1,56 @@
+{
+  "status": "TRAINED",
+  "provenance": {
+    "dataset_sha256": "e765cc5a8586de055d8f3500409944106ac37a843a114468d599c3464a973a68",
+    "review_sha256": "41d411a730b892023a822e6591387cb4c11f255f5e8d41157f0ded4200f78fba",
+    "config_sha256": "50cbc8c075a5d6193247493ef93d1ac795d885e12625162cf5ffc2a98f2cb280",
+    "model_id": "distilbert/distilbert-base-multilingual-cased",
+    "revision": "45c032ab32cc946ad88a166f7cb282f58c753c2e",
+    "model_manifest_sha256": "451716fbb5b04b2689d2dd509c41052179427a537537a5d1090eb131aac47251",
+    "labels": [
+      "question",
+      "unclear",
+      "revision_requested",
+      "conditional_acceptance",
+      "explicit_acceptance",
+      "rejected"
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_length": 128,
+    "batch_size": 8,
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "freeze_encoder": true,
+    "selection_metric": "validation_macro_f1",
+    "device": "cuda"
+  },
+  "best_epoch": 5,
+  "dataset_manifest_sha256": "3fc032501998c4425492ccf5c47c80f702439f286021c5a04fe478fb5732687b",
+  "best_validation_macro_f1": 0.6868987493987494,
+  "threshold_selection": {
+    "threshold": 0.5,
+    "accepted": 9,
+    "coverage": 0.3,
+    "accuracy": 1.0,
+    "conditional_to_explicit_count": 0,
+    "policy": "confidence_threshold",
+    "selection_split": "validation"
+  },
+  "checkpoint_sha256": {
+    "config.json": "5dfc560d1dd7a829f6d87d89d7df63f455976996620898377ab0eb140a4fdab9",
+    "model.safetensors": "20ec03fcd1c55dcb951de284a75fef79dea34ef8e13f2264c6306a96b08c4d16",
+    "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+    "tokenizer.json": "2559494e39f3b9db569650f75dd5cee79571a63950be9f4d52bafb453fe6e793",
+    "tokenizer_config.json": "6a719cc4fca8e1dde201ed9e5e907e56b5d1b97f6ab0de7f4df0715465c3723f",
+    "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c"
+  },
+  "duration_seconds": 6.7096807999987504,
+  "test_used": false,
+  "encoder_frozen": true,
+  "trainable_parameters": 595206,
+  "checkpoint_policy": "best only, earliest tie; no resume"
+}

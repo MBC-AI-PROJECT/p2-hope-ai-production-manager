@@ -1,0 +1,114 @@
+{
+  "accuracy": 0.7,
+  "precision_macro": 0.797979797979798,
+  "recall_macro": 0.7000000000000001,
+  "macro_f1": 0.6868987493987494,
+  "per_class": {
+    "question": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    "unclear": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714285714285714,
+      "support": 5
+    },
+    "revision_requested": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "support": 5
+    },
+    "conditional_acceptance": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714285714285714,
+      "support": 5
+    },
+    "explicit_acceptance": {
+      "precision": 0.45454545454545453,
+      "recall": 1.0,
+      "f1": 0.625,
+      "support": 5
+    },
+    "rejected": {
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1": 0.4444444444444444,
+      "support": 5
+    }
+  },
+  "confusion_matrix": [
+    [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      3,
+      2
+    ]
+  ],
+  "label_order": [
+    "question",
+    "unclear",
+    "revision_requested",
+    "conditional_acceptance",
+    "explicit_acceptance",
+    "rejected"
+  ],
+  "conditional_to_explicit": {
+    "count": 2,
+    "denominator": 5,
+    "rate": 0.4
+  },
+  "selective": {
+    "threshold": 0.5,
+    "accepted": 9,
+    "coverage": 0.3,
+    "accuracy": 1.0,
+    "conditional_to_explicit_count": 0
+  }
+}

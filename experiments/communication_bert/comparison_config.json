@@ -1,0 +1,17 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.2-sol",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "reasoning_effort": "low",
+  "max_output_tokens": 1024,
+  "input_usd_per_million": 2.0,
+  "output_usd_per_million": 10.0,
+  "pricing_checked_on": "2026-12-08",
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "planned_input_tokens": 800,
+  "planned_output_tokens_including_reasoning": 256,
+  "max_calls": 60,
+  "hybrid_rule": "use_bert_if_accepted_else_reuse_llm_only_response",
+  "automatic_retries": 0,
+  "snapshot_note": "Official model page exposes alias; record actual response.model. No dated snapshot guarantee."
+}

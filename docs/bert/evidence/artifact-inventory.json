@@ -1,0 +1,332 @@
+[
+  {
+    "path": "experiments/communication_bert/__init__.py",
+    "bytes": 68,
+    "sha256": "3ef34451c2fc40e5feeb718fa290f3b49c04dec9fda5c9645a944adc800403ea"
+  },
+  {
+    "path": "experiments/communication_bert/audit_workspace.py",
+    "bytes": 3613,
+    "sha256": "62f24391a62912fee5fa2e3c3566de2c95b0104ddb58c446f44381dd00e95b09"
+  },
+  {
+    "path": "experiments/communication_bert/build_dataset.py",
+    "bytes": 3153,
+    "sha256": "5598a574ceed7d23116b607c8c96db2c271171a1e066fa5dede6c1f7f7cd3cd3"
+  },
+  {
+    "path": "experiments/communication_bert/config.json",
+    "bytes": 238,
+    "sha256": "50cbc8c075a5d6193247493ef93d1ac795d885e12625162cf5ffc2a98f2cb280"
+  },
+  {
+    "path": "experiments/communication_bert/core.py",
+    "bytes": 7330,
+    "sha256": "de2caf2a67d42bb14a8636f7c0438c3d36c995281a033c540d8937daa6957e14"
+  },
+  {
+    "path": "experiments/communication_bert/data/dataset.jsonl",
+    "bytes": 99191,
+    "sha256": "e765cc5a8586de055d8f3500409944106ac37a843a114468d599c3464a973a68"
+  },
+  {
+    "path": "experiments/communication_bert/data/label_review.csv",
+    "bytes": 74800,
+    "sha256": "bf3ed45f20735110a765d95e85fa9249834af0ad1f8b9ab4c4aafa0f6a081f9e"
+  },
+  {
+    "path": "experiments/communication_bert/data/quality_report.json",
+    "bytes": 2788,
+    "sha256": "a93d5c0a06600296c8982a845eed3f011f4726573c1649b85aa09e1ed3ccb819"
+  },
+  {
+    "path": "experiments/communication_bert/data/scenarios.json",
+    "bytes": 22174,
+    "sha256": "74593ac53ecbf63fbd4e6cc4d9be35bd0ab5c778e732fefb9b65b059fcef676f"
+  },
+  {
+    "path": "experiments/communication_bert/data/scope_cases.json",
+    "bytes": 1169,
+    "sha256": "1404a83311469e42ebe58d99aa0d0e3bcd796a23933576fb325fbfd5c40ac5be"
+  },
+  {
+    "path": "experiments/communication_bert/data/test.jsonl",
+    "bytes": 28515,
+    "sha256": "b49fc6d69d6b72338e02e98313dfed9bb9df98a648d45c126ce201283057e8b4"
+  },
+  {
+    "path": "experiments/communication_bert/data/train.jsonl",
+    "bytes": 56238,
+    "sha256": "c6c8800117115d605e1ff8637462f09d8b56716ee6faa7194f18278e39575372"
+  },
+  {
+    "path": "experiments/communication_bert/data/validation.jsonl",
+    "bytes": 14438,
+    "sha256": "4445eb09bddd0e53476601de546b5d53ab24f6ea376fe4e5db56fb641e50163d"
+  },
+  {
+    "path": "experiments/communication_bert/download_model.py",
+    "bytes": 2940,
+    "sha256": "646cfedbaa4e76d93a910c50a097231ec12f9f243a18de035a220bfd29caffdc"
+  },
+  {
+    "path": "experiments/communication_bert/evaluate.py",
+    "bytes": 4091,
+    "sha256": "ce88744cfc421c26974b6430fd088cb95704326c1b3e4b293b0e824f3a264ff2"
+  },
+  {
+    "path": "experiments/communication_bert/metrics.py",
+    "bytes": 2780,
+    "sha256": "7cf5595be8cc277211438ebb87de7b9773430794f392e6580cbe7aacb973d4bb"
+  },
+  {
+    "path": "experiments/communication_bert/pipeline.py",
+    "bytes": 7992,
+    "sha256": "25f5e9b8ce39154596a66b502179063a602619184bf00f5878e94803cc9116de"
+  },
+  {
+    "path": "experiments/communication_bert/README.md",
+    "bytes": 7689,
+    "sha256": "66dcd03f23d23d05128a6f02b1ebb1b04cf4a28ff8dfb636636f7514c6ea88e4"
+  },
+  {
+    "path": "experiments/communication_bert/requirements.txt",
+    "bytes": 103,
+    "sha256": "df9ae9ef68b8f280aca9856301a3b2d226ae9c7d04ab9eb0a82a96e6b40c1de8"
+  },
+  {
+    "path": "experiments/communication_bert/runtime.py",
+    "bytes": 2818,
+    "sha256": "7f343865df6f694fbda635c8ac77355997e6ce298b51de88aefc8e03da49914f"
+  },
+  {
+    "path": "experiments/communication_bert/tests/test_contracts.py",
+    "bytes": 3143,
+    "sha256": "9fd49add77a98d371c114f1a217e84e8b145b1f7053585c22927ed2cb751fa90"
+  },
+  {
+    "path": "experiments/communication_bert/tests/test_metrics.py",
+    "bytes": 1721,
+    "sha256": "5af1e79662abff12e19afb8c959231244f01b130a4df63f4766b20e95c2d322a"
+  },
+  {
+    "path": "experiments/communication_bert/tests/test_pipeline.py",
+    "bytes": 1079,
+    "sha256": "cd07bc5c92989617bac6c801a0f42de8754dda39abc361102f407da9d3c2cac4"
+  },
+  {
+    "path": "experiments/communication_bert/tests/test_review.py",
+    "bytes": 1874,
+    "sha256": "7ff0cf72ea5d1d2b05b64cb56ac0e9b6b221b43658445ef4b3848914bc5da085"
+  },
+  {
+    "path": "experiments/communication_bert/tests/test_review_findings.py",
+    "bytes": 3817,
+    "sha256": "58dd617887759374fef9e7052218b89d5d26e81e3181b1af110793e1f145369f"
+  },
+  {
+    "path": "experiments/communication_bert/tests/test_workflow.py",
+    "bytes": 3285,
+    "sha256": "5645385e6b3e14bcfb021dd1e6207ff37ab9e1b1753d01f789fdec07e961748a"
+  },
+  {
+    "path": "experiments/communication_bert/train.py",
+    "bytes": 5874,
+    "sha256": "7670381204daf42cb763a66278c72fbc78f46ec3cbc2c23a2c224f973c66e6f2"
+  },
+  {
+    "path": "experiments/communication_bert/validate_dataset.py",
+    "bytes": 2123,
+    "sha256": "381e75beb88bf44bf4230243e46e4ad83ee13baae713cf4d8f1d4b742c1c5ecc"
+  },
+  {
+    "path": "experiments/communication_bert/verify_all.py",
+    "bytes": 2140,
+    "sha256": "b51d21d9c2a9290bafcd18d3b5ec6812219ac8334ac93aabb7695f013208b675"
+  },
+  {
+    "path": "experiments/communication_bert/verify_environment.py",
+    "bytes": 4364,
+    "sha256": "951e2eaa81a10a7dc232f0a09647a3a9b4f9e337e9434ffd7995c5b6fd7db967"
+  },
+  {
+    "path": "docs/bert/DATASET_CARD.md",
+    "bytes": 4098,
+    "sha256": "f46ebee635b321db06f9218cf93ce72e9fe736765dcbbc9abe5450e579825e5a"
+  },
+  {
+    "path": "docs/bert/DAY06_REPORT.md",
+    "bytes": 6512,
+    "sha256": "04612197571d2c873ff5ccae8efbb8d29910085192e229fd311fa5cc87f8000d"
+  },
+  {
+    "path": "docs/bert/DECISIONS.md",
+    "bytes": 3936,
+    "sha256": "5fbf91e4a17c9966a52fd6e28abfde1569a27435cc2ce342dfcbcc27a0b0c0d4"
+  },
+  {
+    "path": "docs/bert/evidence/dataset-build.txt",
+    "bytes": 2206,
+    "sha256": "193b0244f778c9caed61a7e62ed855337fa252da2d9d6bab4721d9f167c332dc"
+  },
+  {
+    "path": "docs/bert/evidence/dataset-quality.json",
+    "bytes": 2788,
+    "sha256": "a93d5c0a06600296c8982a845eed3f011f4726573c1649b85aa09e1ed3ccb819"
+  },
+  {
+    "path": "docs/bert/evidence/dataset-validation.txt",
+    "bytes": 2790,
+    "sha256": "8c5108adf4ed65c75ee6b3e7e3d6bebb02cbf617d223e187a5577bae2ba3479c"
+  },
+  {
+    "path": "docs/bert/evidence/disk-usage.json",
+    "bytes": 820,
+    "sha256": "d20bb6be732a46b95e031d0c5f564169d727ce223217225b9b4a173450f59a57"
+  },
+  {
+    "path": "docs/bert/evidence/evaluate-guard.txt",
+    "bytes": 31,
+    "sha256": "b5f62606c89f28335a5d4db5e7003101754496e18b20777dc75bb8c731089d0c"
+  },
+  {
+    "path": "docs/bert/evidence/git-final.json",
+    "bytes": 3317,
+    "sha256": "f789e3583b73bfcf5ec3173d1fef170e2a603cdaf34092866cfe65cc00e8f975"
+  },
+  {
+    "path": "docs/bert/evidence/git-hygiene.json",
+    "bytes": 374,
+    "sha256": "7ee1aa61b8b9622df8457dcbb81a3f9f8ec490f6ca1fbee138cbaf5f6fa1179f"
+  },
+  {
+    "path": "docs/bert/evidence/gpu-offline-console.txt",
+    "bytes": 2074,
+    "sha256": "e3bff90285adea8c9234ffbbd9ead27ee9e9679fe556a6bd3fb2d171a47bf3fd"
+  },
+  {
+    "path": "docs/bert/evidence/gpu-offline-verification.json",
+    "bytes": 1684,
+    "sha256": "cc5f59307d8e4693f35452d7b887db6baf4670027636bf8d8d46076db78e005c"
+  },
+  {
+    "path": "docs/bert/evidence/install-packages.txt",
+    "bytes": 14552,
+    "sha256": "f4e48c9fe267245d1494411eabfa1a7e7654bfee72ce294718813643ce2cf332"
+  },
+  {
+    "path": "docs/bert/evidence/install-torch.txt",
+    "bytes": 5650,
+    "sha256": "15810e443888d8b2c2bfe2a29a68d2c36bc611555e52ea1b7945d4b304698f47"
+  },
+  {
+    "path": "docs/bert/evidence/installed-packages.json",
+    "bytes": 1428,
+    "sha256": "787346180d96aff043f5b0f7d5ce82e7a109e22c79532ec0f12a7a5b906944e5"
+  },
+  {
+    "path": "docs/bert/evidence/model-download-recovery.txt",
+    "bytes": 3880,
+    "sha256": "79cedeed05cdd5c95a550f6c32d0ccf3c3bf12acfa05a8b4d1c7224d46b03012"
+  },
+  {
+    "path": "docs/bert/evidence/model-download.txt",
+    "bytes": 12234,
+    "sha256": "c231e3e1586a349c1960e4890e175399d724715d719636e11c0960edc4e15794"
+  },
+  {
+    "path": "docs/bert/evidence/model-manifest.json",
+    "bytes": 1939,
+    "sha256": "451716fbb5b04b2689d2dd509c41052179427a537537a5d1090eb131aac47251"
+  },
+  {
+    "path": "docs/bert/evidence/pip-check.txt",
+    "bytes": 33,
+    "sha256": "f224655f1ff1d95e2b2a3014fe5560b31fa92ad15dac4fd90897e156ebeac2fd"
+  },
+  {
+    "path": "docs/bert/evidence/preflight.json",
+    "bytes": 351,
+    "sha256": "1bfcd4d6b34e64dd5f3dab889b71f512dd70b4406ced1165bd686d2dc5f2a634"
+  },
+  {
+    "path": "docs/bert/evidence/protection-after.json",
+    "bytes": 17319,
+    "sha256": "158702aab7bc58435cdfbd6554570be0c1e18cc3d985a40bd863c9c59cc4ede5"
+  },
+  {
+    "path": "docs/bert/evidence/protection-before.json",
+    "bytes": 279225,
+    "sha256": "d25fab8ffcd32ce7d283fe121b9b907e46094aaf3fb53baa1a4f07e698b38079"
+  },
+  {
+    "path": "docs/bert/evidence/review-findings-red.txt",
+    "bytes": 16846,
+    "sha256": "aa7c5bbc06c576a7b70afdb3299e22ada2985a4c3b1777fd216987c1effda72b"
+  },
+  {
+    "path": "docs/bert/evidence/tests-contracts.txt",
+    "bytes": 2780,
+    "sha256": "e001e3cf7ed4b24d950ea0bf64aaf1da4a47e96035e2fd4a51b51c750ec5f2fc"
+  },
+  {
+    "path": "docs/bert/evidence/tests-core-green.txt",
+    "bytes": 5308,
+    "sha256": "d52d8c3b52207b325efdcb34b47fecaab5facb8a070090f10b108382b641727e"
+  },
+  {
+    "path": "docs/bert/evidence/tests-final.txt",
+    "bytes": 4482,
+    "sha256": "a77062743af1f1f3fd45a0c748fcf9adaa4df656ceb07048a71c54dc813f6949"
+  },
+  {
+    "path": "docs/bert/evidence/tests-metrics-red.txt",
+    "bytes": 19766,
+    "sha256": "88f71860740d979974cccc85da64c08d6f95598b5734dca19d53f4d0fa3c3ab3"
+  },
+  {
+    "path": "docs/bert/evidence/tests-pipeline-green.txt",
+    "bytes": 5942,
+    "sha256": "c23996d09da5ab15febbc2ff5f4c01cc6519715a5763a5a17aeca14e8845eca2"
+  },
+  {
+    "path": "docs/bert/evidence/tests-pipeline-red.txt",
+    "bytes": 30566,
+    "sha256": "33a9db024e39a8fc81859f4975bf8ba046bb36f14a7869c0e8deed18fd3be021"
+  },
+  {
+    "path": "docs/bert/evidence/tests-red.txt",
+    "bytes": 30004,
+    "sha256": "6d9b2e8e965a376af0264c6d56a992578d7c5ae28ff4ab59459557bdeaa05819"
+  },
+  {
+    "path": "docs/bert/evidence/train-guard.txt",
+    "bytes": 31,
+    "sha256": "b5f62606c89f28335a5d4db5e7003101754496e18b20777dc75bb8c731089d0c"
+  },
+  {
+    "path": "docs/bert/evidence/verification-summary.json",
+    "bytes": 2606,
+    "sha256": "7d14ad0faeffa5ab8fd108eafe0acf9f011fc7dd0287b9d3df741be86c2480d6"
+  },
+  {
+    "path": "docs/bert/IMPLEMENTATION_PLAN.md",
+    "bytes": 4119,
+    "sha256": "cd884b45f9d3f1a90876ea5c1b1e632103125bd7fa2b2eefecf45416ca1dad18"
+  },
+  {
+    "path": "docs/bert/LABEL_REVIEW_GUIDE.md",
+    "bytes": 4374,
+    "sha256": "a37fefe19b1d9f8b67d6702ac4d9b43d20c1d0f07444bca3f71643d044e30ceb"
+  },
+  {
+    "path": "docs/bert/requirements-resolved.txt",
+    "bytes": 588,
+    "sha256": "f1cf4d1672177adfdacbffa0005732005be59b96b3c6d821da16e759f879d82c"
+  },
+  {
+    "path": "docs/bert/SETUP.md",
+    "bytes": 5011,
+    "sha256": "8f06ab50e70a656f6614b3058d0f60b9ee8ef07c345f030ec01400ee03f5952d"
+  }
+]

@@ -1,0 +1,7 @@
+﻿true_label,question,unclear,revision_requested,conditional_acceptance,explicit_acceptance,rejected
+question,10,0,0,0,0,0
+unclear,0,0,0,0,7,3
+revision_requested,0,0,9,0,1,0
+conditional_acceptance,0,0,0,3,4,3
+explicit_acceptance,0,0,0,2,8,0
+rejected,0,0,0,0,4,6

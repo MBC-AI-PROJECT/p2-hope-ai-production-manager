@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "bert_artifacts_unchanged": true,
+  "files": {
+    "bert_only-confusion.csv": "07d0bb3f21ac008f9bac07e77f1db4ca30da044a6d26ec8230b31f2a91e98e38",
+    "dashboard.json": "aeb7b17024990f10d0d90e354ae4d3836822bf13fadc4e1be1eefa1c33b16442",
+    "hybrid_cached_routing-confusion.csv": "24d444ac07de628ee74326fa57669d1c3fb68d07119e8cd88a852ac1e4c014df",
+    "index.html": "408893714d99f4875162d0a65198f6ab9535243b83c5c1e14c0bcfa03f4b583a",
+    "llm_only-confusion.csv": "24d444ac07de628ee74326fa57669d1c3fb68d07119e8cd88a852ac1e4c014df",
+    "per-class.csv": "74e900d804c506fe3c120f5965c1fdb437a5fed2fb625107afca8902ded47cca",
+    "predictions.csv": "94ab3560a36b91f4ce2d9f7b9cfdc1fed19e5208026bb8c8dc0e369a17f521d9",
+    "summary.csv": "c8469e601ccbfca19e84fd851dab3bac288feb8f1dba76d9c91c5d6771ccc8e2"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "account": "dominickim77@gmail.com",
+  "files": [
+    {
+      "id": "1JFO8yldCEg9ZT26IzXQVo8DxovLoPdz5",
+      "title": "P2_AI_BERT_실험기획및모델선정_김형석_20261208_v1.0.md",
+      "url": "https://docs.google.com/document/d/1JFO8yldCEg9ZT26IzXQVo8DxovLoPdz5/edit",
+      "parent_ids": [
+        "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+      ],
+      "content_exact_match": true,
+      "sha256": "807c112d2c869b17b8f726e99fd1e4edbeda802eafcbe30973dd76c737549f97"
+    },
+    {
+      "id": "194BdmR2TgEWinwQsPCNbHHDOJyIta9Ft",
+      "title": "P2_AI_BERT_데이터셋및학습검증_김형석_20261208_v1.0.md",
+      "url": "https://docs.google.com/document/d/194BdmR2TgEWinwQsPCNbHHDOJyIta9Ft/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "parent_ids": [
+        "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+      ],
+      "content_exact_match": true,
+      "sha256": "a1487c481ab330f326e2b254f27ec0e74d07017c06a999041a3bcc077df48eee"
+    },
+    {
+      "id": "17oySddw0xG4rfspNUBeYKkG8V8swkhty",
+      "title": "P2_AI_BERT_LLM_Hybrid_최종비교분석_김형석_20261208_v1.0.md",
+      "url": "https://docs.google.com/document/d/17oySddw0xG4rfspNUBeYKkG8V8swkhty/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "parent_ids": [
+        "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+      ],
+      "content_exact_match": true,
+      "sha256": "3cd56c8227540e3b47f339207cedfc24c0f9b2f4470946ae9a9813ed985c06e4"
+    },
+    {
+      "id": "15qpMaEflLNucxxMPlcXKcnUeA_Ccz_HS",
+      "title": "P2_AI_BERT_기술인계및실행가이드_김형석_20261208_v1.0.md",
+      "url": "https://docs.google.com/document/d/15qpMaEflLNucxxMPlcXKcnUeA_Ccz_HS/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "parent_ids": [
+        "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+      ],
+      "content_exact_match": true,
+      "sha256": "da068e0fec825028cddd102a172372ba63c8703477f2f1217112b2a3b74751af"
+    },
+    {
+      "id": "1ImAAr40NhhwalJuyMfrI6Ne9-E4gHO-E",
+      "title": "P2_AI_BERT_실험결과_Evidence_김형석_20261208_v1.0.md",
+      "url": "https://docs.google.com/document/d/1ImAAr40NhhwalJuyMfrI6Ne9-E4gHO-E/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "parent_ids": [
+        "176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq"
+      ],
+      "content_exact_match": true,
+      "sha256": "aa108929bf4faf83b7b785bb93791b2c24a0e54b15f5b560fd28ade8140e9ae4"
+    },
+    {
+      "id": "1jCPujw8UCzHaREisi9ecUrSXeDCWMkEn",
+      "title": "P2_DAILY_System_QA_김형석_20261208_v0.2.md",
+      "url": "https://docs.google.com/document/d/1jCPujw8UCzHaREisi9ecUrSXeDCWMkEn/edit?usp=drivesdk&ouid=110938025391230133409&rtpof=true&sd=true",
+      "parent_ids": [
+        "18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se"
+      ],
+      "content_exact_match": true,
+      "sha256": "aa16cdfaea8ff47efc9afd864d787bec96437790da101b2f9f1876037caa6a65"
+    }
+  ]
+}

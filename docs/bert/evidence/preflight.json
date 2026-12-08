@@ -1,0 +1,6 @@
+﻿{
+    "target_was_empty":  true,
+    "base_python":  "C:\\WORKSPACE\\MBC AI 데이터 저널리즘 PROJECTS\\프로젝트. 2_AI_PRODUCTION_MANAGER\\_TOOLS\\PYTHON312_NUGET\\tools\\python.exe",
+    "remote_branch_check":  "ls-remote --exit-code returned 2: no matching head",
+    "baseline_head":  "06d50d8d7ef5ff0464dcd62c88adb4997654d4c2"
+}

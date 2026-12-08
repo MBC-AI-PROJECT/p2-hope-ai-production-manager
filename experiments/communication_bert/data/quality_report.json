@@ -1,0 +1,106 @@
+{
+  "errors": [],
+  "rows": 210,
+  "families": 35,
+  "counts": {
+    "test/conditional_acceptance": 10,
+    "test/explicit_acceptance": 10,
+    "test/question": 10,
+    "test/rejected": 10,
+    "test/revision_requested": 10,
+    "test/unclear": 10,
+    "train/conditional_acceptance": 20,
+    "train/explicit_acceptance": 20,
+    "train/question": 20,
+    "train/rejected": 20,
+    "train/revision_requested": 20,
+    "train/unclear": 20,
+    "validation/conditional_acceptance": 5,
+    "validation/explicit_acceptance": 5,
+    "validation/question": 5,
+    "validation/rejected": 5,
+    "validation/revision_requested": 5,
+    "validation/unclear": 5
+  },
+  "languages": {
+    "test/en": 30,
+    "test/ko": 30,
+    "train/en": 60,
+    "train/ko": 60,
+    "validation/en": 15,
+    "validation/ko": 15
+  },
+  "near_duplicates": [],
+  "similarity_policy": "NFKC alnum exact; cross-split same-language SequenceMatcher>=0.88 or word Jaccard>=0.80 (>=5 tokens)",
+  "semantic_review": "REVIEW_REQUIRED: lexical heuristics cannot prove semantic/translation independence",
+  "scope_cases": [
+    {
+      "case_id": "scope-01",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "passed": true
+    },
+    {
+      "case_id": "scope-02",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "passed": true
+    },
+    {
+      "case_id": "scope-03",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "passed": true
+    },
+    {
+      "case_id": "scope-04",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "passed": true
+    },
+    {
+      "case_id": "scope-05",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "passed": true
+    },
+    {
+      "case_id": "scope-06",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "passed": true
+    },
+    {
+      "case_id": "scope-07",
+      "expected": "OUT_OF_SCOPE",
+      "actual": "OUT_OF_SCOPE",
+      "passed": true
+    },
+    {
+      "case_id": "scope-08",
+      "expected": "OUT_OF_SCOPE",
+      "actual": "OUT_OF_SCOPE",
+      "passed": true
+    },
+    {
+      "case_id": "scope-09",
+      "expected": "VALID",
+      "actual": "VALID",
+      "passed": true
+    },
+    {
+      "case_id": "scope-10",
+      "expected": "VALID",
+      "actual": "VALID",
+      "passed": true
+    }
+  ],
+  "review_status_counts": {
+    "pending": 210
+  },
+  "dataset_sha256": "e765cc5a8586de055d8f3500409944106ac37a843a114468d599c3464a973a68",
+  "review_csv_sha256": "bf3ed45f20735110a765d95e85fa9249834af0ad1f8b9ab4c4aafa0f6a081f9e",
+  "training_executed": false,
+  "final_evaluation_executed": false,
+  "status": "PASS"
+}

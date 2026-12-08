@@ -1,0 +1,12 @@
+{
+  "approved_by": "김형석",
+  "approval_method": "user_bulk_approval",
+  "recorded_at": "2026-12-08T12:53:23.697703+09:00",
+  "rows": 210,
+  "labels_changed": 0,
+  "training_and_final_evaluation_approved": true,
+  "paid_api_approved": false,
+  "before_sha256": "bf3ed45f20735110a765d95e85fa9249834af0ad1f8b9ab4c4aafa0f6a081f9e",
+  "after_sha256": "41d411a730b892023a822e6591387cb4c11f255f5e8d41157f0ded4200f78fba",
+  "encoding_correction": "Initial PowerShell stdin encoding corrupted reviewer; corrected before training. First gate rejected invalid reviewer."
+}

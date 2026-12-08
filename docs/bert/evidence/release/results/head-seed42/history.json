@@ -1,0 +1,1202 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 1.7710418542226156,
+    "validation": {
+      "accuracy": 0.4666666666666667,
+      "precision_macro": 0.3082010582010582,
+      "recall_macro": 0.4666666666666666,
+      "macro_f1": 0.3502415458937198,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.2777777777777778,
+          "recall": 1.0,
+          "f1": 0.43478260869565216,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 2,
+    "training_loss": 1.3611346403757731,
+    "validation": {
+      "accuracy": 0.5,
+      "precision_macro": 0.6055555555555555,
+      "recall_macro": 0.5,
+      "macro_f1": 0.4625583566760037,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 0.3333333333333333,
+          "recall": 0.8,
+          "f1": 0.47058823529411764,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.3,
+          "recall": 0.6,
+          "f1": 0.4,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 2,
+        "denominator": 5,
+        "rate": 0.4
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 3,
+    "training_loss": 1.3580212394396465,
+    "validation": {
+      "accuracy": 0.6666666666666666,
+      "precision_macro": 0.6551587301587302,
+      "recall_macro": 0.6666666666666666,
+      "macro_f1": 0.5924836601307191,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333334,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.4166666666666667,
+          "recall": 1.0,
+          "f1": 0.5882352941176471,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 4,
+    "training_loss": 1.1908499797185261,
+    "validation": {
+      "accuracy": 0.6,
+      "precision_macro": 0.6694444444444444,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5849439775910364,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 0.4166666666666667,
+          "recall": 1.0,
+          "f1": 0.5882352941176471,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 1,
+        "denominator": 5,
+        "rate": 0.2
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 5,
+    "training_loss": 1.125589112440745,
+    "validation": {
+      "accuracy": 0.7,
+      "precision_macro": 0.797979797979798,
+      "recall_macro": 0.7000000000000001,
+      "macro_f1": 0.6868987493987494,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.45454545454545453,
+          "recall": 1.0,
+          "f1": 0.625,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444444444444444,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          2
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 2,
+        "denominator": 5,
+        "rate": 0.4
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 6,
+    "training_loss": 1.0277055859565736,
+    "validation": {
+      "accuracy": 0.5666666666666667,
+      "precision_macro": 0.6215277777777778,
+      "recall_macro": 0.5666666666666667,
+      "macro_f1": 0.5357142857142857,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 0.3125,
+          "recall": 1.0,
+          "f1": 0.47619047619047616,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          2
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 7,
+    "training_loss": 1.004281485080719,
+    "validation": {
+      "accuracy": 0.6333333333333333,
+      "precision_macro": 0.8055555555555557,
+      "recall_macro": 0.6333333333333333,
+      "macro_f1": 0.6349206349206349,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6,
+          "f1": 0.42857142857142855,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          2
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 1,
+        "denominator": 5,
+        "rate": 0.2
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 8,
+    "training_loss": 0.8268258134524028,
+    "validation": {
+      "accuracy": 0.6666666666666666,
+      "precision_macro": 0.6683501683501682,
+      "recall_macro": 0.6666666666666666,
+      "macro_f1": 0.6101190476190476,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "f1": 0.7142857142857143,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.45454545454545453,
+          "recall": 1.0,
+          "f1": 0.625,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 9,
+    "training_loss": 0.7850826422373454,
+    "validation": {
+      "accuracy": 0.6,
+      "precision_macro": 0.47460317460317464,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5173202614379085,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333334,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 0.3333333333333333,
+          "recall": 0.8,
+          "f1": 0.47058823529411764,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  },
+  {
+    "epoch": 10,
+    "training_loss": 0.7191315531730652,
+    "validation": {
+      "accuracy": 0.7,
+      "precision_macro": 0.8281385281385281,
+      "recall_macro": 0.7000000000000001,
+      "macro_f1": 0.6541666666666667,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "unclear": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5
+        },
+        "revision_requested": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333334,
+          "support": 5
+        },
+        "conditional_acceptance": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 5
+        },
+        "explicit_acceptance": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5
+        },
+        "rejected": {
+          "precision": 0.45454545454545453,
+          "recall": 1.0,
+          "f1": 0.625,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": null,
+        "accepted": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "conditional_to_explicit_count": 0
+      }
+    },
+    "peak_cuda_allocated_bytes": 630729728,
+    "peak_cuda_reserved_bytes": 656408576
+  }
+]

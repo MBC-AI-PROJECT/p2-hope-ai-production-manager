@@ -1,0 +1,13 @@
+{
+  "diff_check_exit": 0,
+  "ignored": {
+    ".venv-bert/Scripts/python.exe": true,
+    "model-cache/hub/example": true,
+    "outputs/bert/best/model.safetensors": true,
+    "temp/example": true,
+    ".env": true,
+    "experiments/communication_bert/data/label_review.csv": false,
+    "docs/bert/evidence/model-manifest.json": false
+  },
+  "staged_changes": []
+}

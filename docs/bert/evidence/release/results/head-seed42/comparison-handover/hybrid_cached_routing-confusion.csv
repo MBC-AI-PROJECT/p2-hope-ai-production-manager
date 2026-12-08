@@ -1,0 +1,7 @@
+﻿truth,question,unclear,revision_requested,conditional_acceptance,explicit_acceptance,rejected
+question,10,0,0,0,0,0
+unclear,0,10,0,0,0,0
+revision_requested,0,0,10,0,0,0
+conditional_acceptance,0,0,0,10,0,0
+explicit_acceptance,0,1,0,0,9,0
+rejected,0,0,0,0,0,10

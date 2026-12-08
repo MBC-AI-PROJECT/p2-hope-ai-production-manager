@@ -1,0 +1,120 @@
+{
+  "candidates": [
+    {
+      "a": "BERT-A-09-2",
+      "b": "BERT-A-24-2",
+      "kind": "AI_semantic_suspicion",
+      "reason": "긍정/수신 확인 뒤 결정을 유보하는 한영 표현. 주제는 다르지만 결정 구조가 유사함.",
+      "confirmed": false,
+      "candidate_id": "PAIR-001"
+    },
+    {
+      "a": "BERT-A-17-2",
+      "b": "BERT-A-27-2",
+      "kind": "AI_semantic_suspicion",
+      "reason": "자료를 확인했으나 답변을 보류하는 한영 unclear 표현.",
+      "confirmed": false,
+      "candidate_id": "PAIR-002"
+    },
+    {
+      "a": "BERT-A-18-2",
+      "b": "BERT-A-34-2",
+      "kind": "AI_semantic_suspicion",
+      "reason": "대상을 이해했으나 좋고 나쁨/채택 판단을 못한 한국어 표현.",
+      "confirmed": false,
+      "candidate_id": "PAIR-003"
+    },
+    {
+      "a": "BERT-A-10-3",
+      "b": "BERT-A-24-3",
+      "kind": "AI_semantic_suspicion",
+      "reason": "변경 요청 후 재검토: 조건부 수락 약속이 있는지 확인.",
+      "confirmed": false,
+      "candidate_id": "PAIR-004"
+    },
+    {
+      "a": "BERT-A-03-4",
+      "b": "BERT-A-25-4",
+      "kind": "AI_semantic_suspicion",
+      "reason": "사용 권한 확보를 전제로 하는 조건부 승인. 음악/자료화면의 시나리오 차이 검토.",
+      "confirmed": false,
+      "candidate_id": "PAIR-005"
+    },
+    {
+      "a": "BERT-A-04-5",
+      "b": "BERT-A-35-5",
+      "kind": "AI_semantic_suspicion",
+      "reason": "명시적 수락 뒤 부수적 질문/전달 요청. 영한 의미 구조가 가깝지만 질문 대상은 다름.",
+      "confirmed": false,
+      "candidate_id": "PAIR-006"
+    },
+    {
+      "a": "BERT-A-10-4",
+      "b": "BERT-A-21-4",
+      "kind": "AI_semantic_suspicion",
+      "reason": "방향에 긍정적이지만 추가 조건 충족 전 최종 승인 아님.",
+      "confirmed": false,
+      "candidate_id": "PAIR-007"
+    },
+    {
+      "a": "BERT-A-13-6",
+      "b": "BERT-A-24-6",
+      "kind": "AI_semantic_suspicion",
+      "reason": "조건을 수용하지 않고 제안을 종료하는 한영 거절 표현.",
+      "confirmed": false,
+      "candidate_id": "PAIR-008"
+    },
+    {
+      "a": "BERT-A-15-5",
+      "b": "BERT-A-29-5",
+      "kind": "AI_semantic_suspicion",
+      "reason": "제안된 배치/구성을 그대로 승인하는 한영 표현.",
+      "confirmed": false,
+      "candidate_id": "PAIR-009"
+    },
+    {
+      "a": "BERT-A-17-4",
+      "b": "BERT-A-31-4",
+      "kind": "AI_semantic_suspicion",
+      "reason": "조건/절차를 요구하면서 승인 의사를 밝히는 영문. 범위와 선행조건 차이 확인.",
+      "confirmed": false,
+      "candidate_id": "PAIR-010"
+    },
+    {
+      "a": "BERT-A-20-4",
+      "b": "BERT-A-28-4",
+      "kind": "AI_semantic_suspicion",
+      "reason": "별도 버전 제공 시 수락하는 한국어 문형. 해설/수어의 분리가 충분한지 검토.",
+      "confirmed": false,
+      "candidate_id": "PAIR-011"
+    },
+    {
+      "a": "BERT-A-08-2",
+      "b": "BERT-A-33-2",
+      "kind": "AI_semantic_suspicion",
+      "reason": "대상 자료를 확인했지만 결론이 없는 한영 반응.",
+      "confirmed": false,
+      "candidate_id": "PAIR-012"
+    }
+  ],
+  "confirmed_leaks": 0,
+  "meaning": "AI suspicion only; human must adjudicate",
+  "rows": 210,
+  "source_csv_sha256": "bf3ed45f20735110a765d95e85fa9249834af0ad1f8b9ab4c4aafa0f6a081f9e",
+  "counts": {
+    "question": 35,
+    "unclear": 35,
+    "revision_requested": 35,
+    "conditional_acceptance": 35,
+    "explicit_acceptance": 35,
+    "rejected": 35
+  },
+  "priority_counts": {
+    "P2": 95,
+    "P1": 91,
+    "P0": 24
+  },
+  "review_status_counts": {
+    "pending": 210
+  }
+}

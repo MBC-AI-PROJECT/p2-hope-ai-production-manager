@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "checkpoint_sha256": {
+    "config.json": "5dfc560d1dd7a829f6d87d89d7df63f455976996620898377ab0eb140a4fdab9",
+    "model.safetensors": "20ec03fcd1c55dcb951de284a75fef79dea34ef8e13f2264c6306a96b08c4d16",
+    "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+    "tokenizer.json": "2559494e39f3b9db569650f75dd5cee79571a63950be9f4d52bafb453fe6e793",
+    "tokenizer_config.json": "6a719cc4fca8e1dde201ed9e5e907e56b5d1b97f6ab0de7f4df0715465c3723f",
+    "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "cuda_runtime": "12.8",
+  "offline": true,
+  "network_attempts": 0,
+  "network_guard": "socket.connect/create_connection denied",
+  "shape": [
+    2,
+    6
+  ],
+  "finite_logits": true,
+  "repeat_exact_match": true,
+  "reload_exact_match": true,
+  "invalid_inputs_rejected": 6,
+  "caller_declared_scope_rejected": true,
+  "logits": [
+    [
+      -2.1806907653808594,
+      -0.4702160656452179,
+      0.4909488260746002,
+      -0.6382831931114197,
+      0.4874209463596344,
+      -0.2625408172607422
+    ],
+    [
+      -2.7972755432128906,
+      0.44249317049980164,
+      -2.299206495285034,
+      -0.7113510966300964,
+      0.2149208039045334,
+      1.3879142999649048
+    ]
+  ],
+  "duration_seconds": 0.9361671000006027,
+  "test_set_reopened": false,
+  "accuracy_evaluated": false
+}

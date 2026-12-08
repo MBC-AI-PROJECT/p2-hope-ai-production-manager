@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "approved_by": "김형석",
+  "approved_at": "2026-12-08T13:13:04.688652+09:00",
+  "experiment_sha256": "da566b4ac04becf446ab2b483f46d39cf2e6dab76bfa49ac1edb48c7e4c386d6",
+  "max_calls": 60,
+  "max_usd": 1.25,
+  "source": "Explicit user budget increase and comparative experiment resume"
+}

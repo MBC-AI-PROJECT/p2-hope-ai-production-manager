@@ -1,0 +1,2452 @@
+{
+  "status": "MEASURED_LLM_AND_CACHED_HYBRID",
+  "experiment_sha256": "da566b4ac04becf446ab2b483f46d39cf2e6dab76bfa49ac1edb48c7e4c386d6",
+  "requested_model": "gpt-6.2-sol",
+  "response_models": {
+    "gpt-6.2-sol": 60
+  },
+  "communication_prior_live_model": "gpt-6.1-terra",
+  "successful_api_responses": 60,
+  "network_denied_prior_attempts": 1,
+  "total_local_attempts": 61,
+  "usage": {
+    "input_tokens": 17722,
+    "output_tokens": 909,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "usage_priced_usd": 0.044534,
+  "uncached_upper_price_usd": 0.044534,
+  "pricing_note": "Usage times official standard rates incl cached discount; not provider invoice. Prior sandbox failure billing not independently confirmed; reservation retained.",
+  "approved_budget_usd": 1.25,
+  "conservative_total_reservation_usd": 1.095196,
+  "llm_latency_ms": {
+    "mean": 1338.8469649999024,
+    "p50": 1245.4338499992446,
+    "p95": 1807.124034996377,
+    "sum_requests": 80330.81789999414,
+    "scope": "HTTP request wall time including network; sequential; not total workflow elapsed"
+  },
+  "agreement": {
+    "count": 35,
+    "total": 60,
+    "rate": 0.5833333333333334
+  },
+  "routing": {
+    "policy": "pre-test fixed: BERT confidence >=0.50 else reuse LLM",
+    "threshold": 0.5,
+    "bert_count": 17,
+    "llm_count": 43,
+    "bert_selective_coverage": 0.2833333333333333,
+    "bert_review_rate": 0.7166666666666667,
+    "bert_selective_accuracy": 1.0,
+    "llm_auto_coverage": 1.0,
+    "hybrid_auto_coverage": 1.0,
+    "hybrid_review_rate": 0.0,
+    "note": "Hybrid has no disagreement REVIEW_REQUIRED gate. Valid LLM fallback returns all labels. Not a safety guarantee."
+  },
+  "conditional_simulation": {
+    "calls": 43,
+    "incremental_reuse_calls": 0,
+    "cost_usd_at_uncached_rate": 0.032118,
+    "mean_component_sum_ms": 931.3975549994211,
+    "status": "SIMULATED_COMPONENT_SUM_NOT_LIVE_CONDITIONAL_BENCHMARK"
+  },
+  "results": {
+    "bert_only": {
+      "accuracy": 0.6,
+      "precision_macro": 0.5722222222222223,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5605685336335491,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "unclear": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "revision_requested": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "conditional_acceptance": {
+          "precision": 0.6,
+          "recall": 0.3,
+          "f1": 0.4,
+          "support": 10
+        },
+        "explicit_acceptance": {
+          "precision": 0.3333333333333333,
+          "recall": 0.8,
+          "f1": 0.47058823529411764,
+          "support": 10
+        },
+        "rejected": {
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5454545454545454,
+          "support": 10
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          3
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          4,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 4,
+        "denominator": 10,
+        "rate": 0.4
+      },
+      "selective": {
+        "threshold": 0.5,
+        "accepted": 17,
+        "coverage": 0.2833333333333333,
+        "accuracy": 1.0,
+        "conditional_to_explicit_count": 0
+      },
+      "latency": {
+        "unit": "milliseconds",
+        "batch_size": 1,
+        "includes": "tokenization, host/device transfer, forward, softmax",
+        "excludes": "model load and one warm-up",
+        "n": 60,
+        "mean": 5.858266666473355,
+        "p50": 5.76195000030566,
+        "p95": 7.57196499944257,
+        "per_sample_ms": [
+          5.144900002051145,
+          4.6212000015657395,
+          4.876999999396503,
+          4.5368999999482185,
+          4.066599998623133,
+          5.356200003006961,
+          4.800599999725819,
+          4.394100003992207,
+          4.387799999676645,
+          4.401199999847449,
+          4.738499999803025,
+          4.848299999139272,
+          5.048600003647152,
+          5.788000002212357,
+          5.685599993739743,
+          6.165999999211635,
+          6.925499998033047,
+          6.75500000215834,
+          6.559200002811849,
+          5.799500002467539,
+          6.587299998500384,
+          6.708599998091813,
+          5.949099999270402,
+          7.196400001703296,
+          8.054900004935917,
+          6.573599996045232,
+          5.685899996024091,
+          6.755800000973977,
+          6.65389999630861,
+          6.033999998180661,
+          6.913199998962227,
+          6.542299997818191,
+          6.625599999097176,
+          6.461899996793363,
+          6.064900000637863,
+          5.650999999488704,
+          4.6714999989490025,
+          6.172199995489791,
+          5.229000002145767,
+          5.2100000029895455,
+          5.30379999690922,
+          6.092900002840906,
+          5.660499999066815,
+          7.28250000247499,
+          5.381699993449729,
+          5.627300000924151,
+          5.847100001119543,
+          4.7850000046310015,
+          8.171100002073217,
+          5.375499997171573,
+          5.735899998398963,
+          6.058499995560851,
+          6.379499995091464,
+          5.620900003123097,
+          4.845899995416403,
+          6.074600001738872,
+          7.8145000006770715,
+          5.622000004223082,
+          5.615800000668969,
+          7.559199999377597
+        ]
+      },
+      "peak_cuda_allocated_bytes": 587346944,
+      "peak_cuda_reserved_bytes": 622854144,
+      "split": "test",
+      "threshold_tuned_on_test": false,
+      "by_language": {
+        "ko": {
+          "accuracy": 0.5,
+          "precision_macro": 0.4351851851851852,
+          "recall_macro": 0.5,
+          "macro_f1": 0.42894524959742353,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 0.2777777777777778,
+              "recall": 1.0,
+              "f1": 0.43478260869565216,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 0.3333333333333333,
+              "recall": 0.2,
+              "f1": 0.25,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              1
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 3,
+            "denominator": 5,
+            "rate": 0.6
+          },
+          "selective": {
+            "threshold": 0.5,
+            "accepted": 5,
+            "coverage": 0.16666666666666666,
+            "accuracy": 1.0,
+            "conditional_to_explicit_count": 0
+          }
+        },
+        "en": {
+          "accuracy": 0.7,
+          "precision_macro": 0.6092592592592593,
+          "recall_macro": 0.7000000000000001,
+          "macro_f1": 0.6432900432900434,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 0.6,
+              "recall": 0.6,
+              "f1": 0.6,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 0.5,
+              "recall": 0.6,
+              "f1": 0.5454545454545454,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 0.5555555555555556,
+              "recall": 1.0,
+              "f1": 0.7142857142857143,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 1,
+            "denominator": 5,
+            "rate": 0.2
+          },
+          "selective": {
+            "threshold": 0.5,
+            "accepted": 12,
+            "coverage": 0.4,
+            "accuracy": 1.0,
+            "conditional_to_explicit_count": 0
+          }
+        }
+      }
+    },
+    "llm_only": {
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389308,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "unclear": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523,
+          "support": 10
+        },
+        "revision_requested": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "explicit_acceptance": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": 0.0,
+        "accepted": 60,
+        "coverage": 1.0,
+        "accuracy": 0.9833333333333333,
+        "conditional_to_explicit_count": 0
+      },
+      "confidence_note": "one-hot encoding of hard labels for metrics only; not confidence estimates",
+      "by_language": {
+        "ko": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "conditional_to_explicit_count": 0
+          }
+        },
+        "en": {
+          "accuracy": 0.9666666666666667,
+          "precision_macro": 0.9722222222222223,
+          "recall_macro": 0.9666666666666667,
+          "macro_f1": 0.9663299663299663,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 0.9666666666666667,
+            "conditional_to_explicit_count": 0
+          }
+        }
+      }
+    },
+    "hybrid_cached_routing": {
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389308,
+      "per_class": {
+        "question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "unclear": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523,
+          "support": 10
+        },
+        "revision_requested": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "conditional_acceptance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "explicit_acceptance": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "rejected": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "label_order": [
+        "question",
+        "unclear",
+        "revision_requested",
+        "conditional_acceptance",
+        "explicit_acceptance",
+        "rejected"
+      ],
+      "conditional_to_explicit": {
+        "count": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "selective": {
+        "threshold": 0.0,
+        "accepted": 60,
+        "coverage": 1.0,
+        "accuracy": 0.9833333333333333,
+        "conditional_to_explicit_count": 0
+      },
+      "confidence_note": "one-hot encoding of hard labels for metrics only; not confidence estimates",
+      "by_language": {
+        "ko": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "conditional_to_explicit_count": 0
+          }
+        },
+        "en": {
+          "accuracy": 0.9666666666666667,
+          "precision_macro": 0.9722222222222223,
+          "recall_macro": 0.9666666666666667,
+          "macro_f1": 0.9663299663299663,
+          "per_class": {
+            "question": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "unclear": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 5
+            },
+            "revision_requested": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "conditional_acceptance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "explicit_acceptance": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "rejected": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "label_order": [
+            "question",
+            "unclear",
+            "revision_requested",
+            "conditional_acceptance",
+            "explicit_acceptance",
+            "rejected"
+          ],
+          "conditional_to_explicit": {
+            "count": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "selective": {
+            "threshold": 0.0,
+            "accepted": 30,
+            "coverage": 1.0,
+            "accuracy": 0.9666666666666667,
+            "conditional_to_explicit_count": 0
+          }
+        }
+      }
+    }
+  },
+  "summary": [
+    {
+      "method": "bert_only",
+      "language": "all",
+      "accuracy": 0.6,
+      "precision_macro": 0.5722222222222223,
+      "recall_macro": 0.6,
+      "macro_f1": 0.5605685336335491,
+      "conditional_to_explicit": 4
+    },
+    {
+      "method": "bert_only",
+      "language": "ko",
+      "accuracy": 0.5,
+      "precision_macro": 0.4351851851851852,
+      "recall_macro": 0.5,
+      "macro_f1": 0.42894524959742353,
+      "conditional_to_explicit": 3
+    },
+    {
+      "method": "bert_only",
+      "language": "en",
+      "accuracy": 0.7,
+      "precision_macro": 0.6092592592592593,
+      "recall_macro": 0.7000000000000001,
+      "macro_f1": 0.6432900432900434,
+      "conditional_to_explicit": 1
+    },
+    {
+      "method": "llm_only",
+      "language": "all",
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389308,
+      "conditional_to_explicit": 0
+    },
+    {
+      "method": "llm_only",
+      "language": "ko",
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "macro_f1": 1.0,
+      "conditional_to_explicit": 0
+    },
+    {
+      "method": "llm_only",
+      "language": "en",
+      "accuracy": 0.9666666666666667,
+      "precision_macro": 0.9722222222222223,
+      "recall_macro": 0.9666666666666667,
+      "macro_f1": 0.9663299663299663,
+      "conditional_to_explicit": 0
+    },
+    {
+      "method": "hybrid_cached_routing",
+      "language": "all",
+      "accuracy": 0.9833333333333333,
+      "precision_macro": 0.9848484848484849,
+      "recall_macro": 0.9833333333333334,
+      "macro_f1": 0.9832915622389308,
+      "conditional_to_explicit": 0
+    },
+    {
+      "method": "hybrid_cached_routing",
+      "language": "ko",
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "macro_f1": 1.0,
+      "conditional_to_explicit": 0
+    },
+    {
+      "method": "hybrid_cached_routing",
+      "language": "en",
+      "accuracy": 0.9666666666666667,
+      "precision_macro": 0.9722222222222223,
+      "recall_macro": 0.9666666666666667,
+      "macro_f1": 0.9663299663299663,
+      "conditional_to_explicit": 0
+    }
+  ],
+  "predictions": [
+    {
+      "sample_id": "BERT-A-26-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 3355.2427000031457,
+      "hybrid_component_sum_ms": 5.144900002051145,
+      "usage_cost_usd_at_uncached_rate": 0.00072,
+      "conditional_to_explicit": false,
+      "text": "Which weather limits would cause the proposed aerial shoot to be postponed?",
+      "bert_confidence": 0.9998173117637634,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-26-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1386.7727999968338,
+      "hybrid_component_sum_ms": 1391.3939999983995,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false,
+      "text": "항공 촬영 설명은 받았어요. 선택할지는 조금 더 고민하겠습니다.",
+      "bert_confidence": 0.2792799770832062,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-26-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1453.4253999954672,
+      "hybrid_component_sum_ms": 4.876999999396503,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "Revise the aerial route to avoid the road and focus on the courtyard.",
+      "bert_confidence": 0.6070703268051147,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-26-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "rejected",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 3343.1216000026325,
+      "hybrid_component_sum_ms": 3347.6585000025807,
+      "usage_cost_usd_at_uncached_rate": 0.000758,
+      "conditional_to_explicit": false,
+      "text": "비행 허가가 확보된다는 전제라면 항공 촬영안을 수락하겠습니다.",
+      "bert_confidence": 0.3126581907272339,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-26-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1904.1348999962793,
+      "hybrid_component_sum_ms": 1908.2014999949024,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false,
+      "text": "The aerial filming route, dates and fee are approved without further conditions.",
+      "bert_confidence": 0.4255504906177521,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-26-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1309.0210000009392,
+      "hybrid_component_sum_ms": 1314.3772000039462,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false,
+      "text": "드론 촬영은 진행하지 않기로 했으므로 해당 제안을 거절합니다.",
+      "bert_confidence": 0.3237560987472534,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-27-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1545.694700005697,
+      "hybrid_component_sum_ms": 4.800599999725819,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "360도 영상에서 연결 부위가 보이지 않도록 처리하는 작업도 포함인가요?",
+      "bert_confidence": 0.9778196215629578,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-27-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "rejected",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1058.5458000059589,
+      "hybrid_component_sum_ms": 1062.939900009951,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false,
+      "text": "The immersive concept is intriguing, though we have not reached an answer.",
+      "bert_confidence": 0.43919628858566284,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-27-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1391.5396000011242,
+      "hybrid_component_sum_ms": 1395.9274000008008,
+      "usage_cost_usd_at_uncached_rate": 0.000748,
+      "conditional_to_explicit": false,
+      "text": "360도 영상의 시작 시선을 입구 대신 전시물 쪽으로 바꿔 주세요.",
+      "bert_confidence": 0.30255457758903503,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-27-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1128.6036000019521,
+      "hybrid_component_sum_ms": 4.401199999847449,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false,
+      "text": "We approve the immersive tour provided a headset compatibility check is part of delivery.",
+      "bert_confidence": 0.5009992122650146,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-27-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1202.3033000004943,
+      "hybrid_component_sum_ms": 1207.0418000002974,
+      "usage_cost_usd_at_uncached_rate": 0.000754,
+      "conditional_to_explicit": false,
+      "text": "360도 투어 제작 범위에 동의하며 제안된 사양 그대로 승인합니다.",
+      "bert_confidence": 0.3246055841445923,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-27-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1157.4696000025142,
+      "hybrid_component_sum_ms": 1162.3179000016535,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false,
+      "text": "We are rejecting the immersive tour option. It is not the direction we will take.",
+      "bert_confidence": 0.3871035873889923,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-28-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1365.0810999970417,
+      "hybrid_component_sum_ms": 5.048600003647152,
+      "usage_cost_usd_at_uncached_rate": 0.00072,
+      "conditional_to_explicit": false,
+      "text": "Will the sign-language interpreter appear throughout or only in selected sections?",
+      "bert_confidence": 0.9997382760047913,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-28-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1039.707099997031,
+      "hybrid_component_sum_ms": 1045.4950999992434,
+      "usage_cost_usd_at_uncached_rate": 0.000746,
+      "conditional_to_explicit": false,
+      "text": "수어 통역 배치는 확인했습니다. 내부 협의가 남아 답을 보류합니다.",
+      "bert_confidence": 0.3364306688308716,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-28-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1298.1625000029453,
+      "hybrid_component_sum_ms": 5.685599993739743,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false,
+      "text": "Enlarge the interpreter window and keep the hands fully inside the frame.",
+      "bert_confidence": 0.5944587588310242,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-28-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1258.4485999977915,
+      "hybrid_component_sum_ms": 1264.614599997003,
+      "usage_cost_usd_at_uncached_rate": 0.000756,
+      "conditional_to_explicit": false,
+      "text": "수어 통역 화면을 별도 버전으로도 받을 수 있다면 제안을 승인합니다.",
+      "bert_confidence": 0.29290273785591125,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-28-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1511.780800006818,
+      "hybrid_component_sum_ms": 1518.706300004851,
+      "usage_cost_usd_at_uncached_rate": 0.00074,
+      "conditional_to_explicit": false,
+      "text": "We accept the interpreter placement and service scope shown in this version.",
+      "bert_confidence": 0.44617852568626404,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-28-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1222.8355999977794,
+      "hybrid_component_sum_ms": 1229.5905999999377,
+      "usage_cost_usd_at_uncached_rate": 0.000768,
+      "conditional_to_explicit": false,
+      "text": "수어 통역 서비스의 취지는 좋지만 이번 건에서는 해당 제안을 채택하지 않겠습니다. 추가 수정안을 요청하는 것은 아닙니다.",
+      "bert_confidence": 0.30778977274894714,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-29-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1435.4103000005125,
+      "hybrid_component_sum_ms": 6.559200002811849,
+      "usage_cost_usd_at_uncached_rate": 0.000736,
+      "conditional_to_explicit": false,
+      "text": "주 회선이 끊기면 예비 송출로 넘어가는 데 얼마나 걸립니까?",
+      "bert_confidence": 0.9761042594909668,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-29-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1229.6228999985033,
+      "hybrid_component_sum_ms": 1235.4224000009708,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "The backup-stream arrangement is noted; we still need to consider our options.",
+      "bert_confidence": 0.3427666127681732,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-29-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1366.4418999978807,
+      "hybrid_component_sum_ms": 1373.029199996381,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false,
+      "text": "예비 송출 전환 절차를 수동 방식에서 자동 방식으로 수정해 주세요.",
+      "bert_confidence": 0.3254428803920746,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-29-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1410.8246999967378,
+      "hybrid_component_sum_ms": 1417.5332999948296,
+      "usage_cost_usd_at_uncached_rate": 0.000746,
+      "conditional_to_explicit": false,
+      "text": "Guarantee a rehearsal of the failover and we will approve the streaming plan.",
+      "bert_confidence": 0.25657039880752563,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-29-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1573.9776999980677,
+      "hybrid_component_sum_ms": 1579.926799997338,
+      "usage_cost_usd_at_uncached_rate": 0.00075,
+      "conditional_to_explicit": false,
+      "text": "주 송출과 예비 송출 구성 모두 제안된 내용으로 승인합니다.",
+      "bert_confidence": 0.31060951948165894,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-29-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1137.903599999845,
+      "hybrid_component_sum_ms": 1145.1000000015483,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "We decline this streaming resilience package and do not authorize it to go ahead.",
+      "bert_confidence": 0.4547768235206604,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-30-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1059.7363999986555,
+      "hybrid_component_sum_ms": 8.054900004935917,
+      "usage_cost_usd_at_uncached_rate": 0.00072,
+      "conditional_to_explicit": false,
+      "text": "Where would the proposed film disclose that some backgrounds are AI-generated?",
+      "bert_confidence": 0.999729573726654,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-30-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1111.4741999990656,
+      "hybrid_component_sum_ms": 1118.0477999951108,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false,
+      "text": "생성 이미지 활용 제안은 봤습니다. 판단할 시간이 좀 더 필요해요.",
+      "bert_confidence": 0.29480814933776855,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-30-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1372.9779000059352,
+      "hybrid_component_sum_ms": 5.685899996024091,
+      "usage_cost_usd_at_uncached_rate": 0.000728,
+      "conditional_to_explicit": false,
+      "text": "Replace the generated city background with a clearly illustrated imaginary setting.",
+      "bert_confidence": 0.7269589304924011,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-30-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1240.4453999988618,
+      "hybrid_component_sum_ms": 1247.2011999998358,
+      "usage_cost_usd_at_uncached_rate": 0.000754,
+      "conditional_to_explicit": false,
+      "text": "생성형 이미지 사용 사실을 명시하는 조건으로 해당 연출안을 수락합니다.",
+      "bert_confidence": 0.3160228431224823,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-30-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1405.8370999991894,
+      "hybrid_component_sum_ms": 1412.490999995498,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false,
+      "text": "I approve the generated-background approach and the disclosure wording in the proposal.",
+      "bert_confidence": 0.37886637449264526,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": false,
+      "llm_error": true,
+      "hybrid_error": true
+    },
+    {
+      "sample_id": "BERT-A-30-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1194.2875000022468,
+      "hybrid_component_sum_ms": 1200.3215000004275,
+      "usage_cost_usd_at_uncached_rate": 0.000746,
+      "conditional_to_explicit": false,
+      "text": "생성 이미지 활용안은 승인하지 않기로 결정했습니다. 이 방향은 진행하지 마세요.",
+      "bert_confidence": 0.2760758101940155,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-31-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1348.4277000025031,
+      "hybrid_component_sum_ms": 6.913199998962227,
+      "usage_cost_usd_at_uncached_rate": 0.000736,
+      "conditional_to_explicit": false,
+      "text": "어린이 얼굴을 식별할 수 없게 처리하는 범위가 어디까지인가요?",
+      "bert_confidence": 0.9863510727882385,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-31-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "rejected",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1037.5294999976177,
+      "hybrid_component_sum_ms": 1044.0717999954359,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false,
+      "text": "We are looking carefully at the child-privacy treatment. No decision has been made.",
+      "bert_confidence": 0.4677024483680725,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-31-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1250.4222999996273,
+      "hybrid_component_sum_ms": 1257.0478999987245,
+      "usage_cost_usd_at_uncached_rate": 0.000742,
+      "conditional_to_explicit": false,
+      "text": "얼굴뿐 아니라 이름표도 가리는 내용으로 보호 조치안을 고쳐 주세요.",
+      "bert_confidence": 0.28948771953582764,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-31-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 996.2766999960877,
+      "hybrid_component_sum_ms": 1002.7385999928811,
+      "usage_cost_usd_at_uncached_rate": 0.000774,
+      "conditional_to_explicit": false,
+      "text": "Please add a guardian-permission register. Only if those permissions are documented will we accept the filming proposal; this is not a go-ahead yet.",
+      "bert_confidence": 0.37461426854133606,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-31-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1220.381199993426,
+      "hybrid_component_sum_ms": 1226.4460999940638,
+      "usage_cost_usd_at_uncached_rate": 0.000756,
+      "conditional_to_explicit": false,
+      "text": "개인 식별 방지 조치가 명시된 현재 촬영안을 변경 없이 승인합니다.",
+      "bert_confidence": 0.3291066884994507,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-31-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1353.9178999999422,
+      "hybrid_component_sum_ms": 1359.5688999994309,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "We are not accepting this child-focused filming proposal. Please stop planning it.",
+      "bert_confidence": 0.4473685324192047,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-32-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1552.9323000009754,
+      "hybrid_component_sum_ms": 4.6714999989490025,
+      "usage_cost_usd_at_uncached_rate": 0.000718,
+      "conditional_to_explicit": false,
+      "text": "What surface dimensions were used to calculate the projection mapping estimate?",
+      "bert_confidence": 0.9997748732566833,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-32-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1031.4150999984122,
+      "hybrid_component_sum_ms": 1037.587299993902,
+      "usage_cost_usd_at_uncached_rate": 0.00075,
+      "conditional_to_explicit": false,
+      "text": "전시 투사 시안은 잘 봤어요. 지금은 확정 의견을 드릴 수 없습니다.",
+      "bert_confidence": 0.27590212225914,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-32-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1130.894800000533,
+      "hybrid_component_sum_ms": 5.229000002145767,
+      "usage_cost_usd_at_uncached_rate": 0.00073,
+      "conditional_to_explicit": false,
+      "text": "Redesign the projection edges to keep all imagery off the doorway.",
+      "bert_confidence": 0.5902764201164246,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-32-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "rejected",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1239.5742000007886,
+      "hybrid_component_sum_ms": 1244.784200003778,
+      "usage_cost_usd_at_uncached_rate": 0.000756,
+      "conditional_to_explicit": false,
+      "text": "개관 전 현장 정렬 테스트를 할 수 있다면 투사 영상안을 승인하겠습니다.",
+      "bert_confidence": 0.288928359746933,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-32-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1065.9020000020973,
+      "hybrid_component_sum_ms": 5.30379999690922,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false,
+      "text": "The projection design and installation scope have our approval as documented.",
+      "bert_confidence": 0.541938066482544,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-32-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1391.3248000026215,
+      "hybrid_component_sum_ms": 1397.4177000054624,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false,
+      "text": "전시 투사 영상 제안을 받아들이지 않겠습니다. 설치 준비는 하지 마세요.",
+      "bert_confidence": 0.3496840298175812,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-33-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1318.014200005564,
+      "hybrid_component_sum_ms": 5.660499999066815,
+      "usage_cost_usd_at_uncached_rate": 0.000738,
+      "conditional_to_explicit": false,
+      "text": "음식 촬영에서 실제 식재료와 모형은 어떻게 구분해 사용할 계획인가요?",
+      "bert_confidence": 0.9858667254447937,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-33-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "rejected",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1162.198600002739,
+      "hybrid_component_sum_ms": 1169.481100005214,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "The food styling boards are helpful, but our response is still undecided.",
+      "bert_confidence": 0.2721686363220215,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-33-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1172.2286000003805,
+      "hybrid_component_sum_ms": 1177.6102999938303,
+      "usage_cost_usd_at_uncached_rate": 0.000748,
+      "conditional_to_explicit": false,
+      "text": "음식의 윤기를 과장하는 표현을 줄이고 자연광 느낌으로 시안을 수정해 주세요.",
+      "bert_confidence": 0.3039798140525818,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-33-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "rejected",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1198.1391000008443,
+      "hybrid_component_sum_ms": 1203.7664000017685,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false,
+      "text": "We can accept the food styling concept if all visible ingredients are clearly identified.",
+      "bert_confidence": 0.28345203399658203,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-33-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1087.5764000011259,
+      "hybrid_component_sum_ms": 1093.4235000022454,
+      "usage_cost_usd_at_uncached_rate": 0.000762,
+      "conditional_to_explicit": false,
+      "text": "음식 연출안과 촬영 구성에 모두 동의합니다. 제시한 안으로 확정합니다.",
+      "bert_confidence": 0.36098527908325195,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-33-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1364.5907000027364,
+      "hybrid_component_sum_ms": 4.7850000046310015,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "We have decided not to use this food styling concept and reject the proposal.",
+      "bert_confidence": 0.6834734678268433,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-34-1",
+      "language": "en",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1802.0181999963825,
+      "hybrid_component_sum_ms": 8.171100002073217,
+      "usage_cost_usd_at_uncached_rate": 0.000722,
+      "conditional_to_explicit": false,
+      "text": "Is the miniature set kept after filming, and who would store it?",
+      "bert_confidence": 0.9996970891952515,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-34-2",
+      "language": "ko",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1175.8017999964068,
+      "hybrid_component_sum_ms": 1181.1772999935783,
+      "usage_cost_usd_at_uncached_rate": 0.000758,
+      "conditional_to_explicit": false,
+      "text": "미니어처 세트 아이디어는 이해했습니다. 좋다 나쁘다 결론을 내리지는 못했어요.",
+      "bert_confidence": 0.2766728401184082,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-34-3",
+      "language": "en",
+      "truth": "revision_requested",
+      "bert_prediction": "revision_requested",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1306.0035999951651,
+      "hybrid_component_sum_ms": 1311.739499993564,
+      "usage_cost_usd_at_uncached_rate": 0.000728,
+      "conditional_to_explicit": false,
+      "text": "Make the miniature walls removable and update the construction drawing accordingly.",
+      "bert_confidence": 0.4929705560207367,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-34-4",
+      "language": "ko",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1096.7339999988326,
+      "hybrid_component_sum_ms": 1102.7924999943934,
+      "usage_cost_usd_at_uncached_rate": 0.000754,
+      "conditional_to_explicit": false,
+      "text": "세트 보관 비용이 추가되지 않는다면 미니어처 제작안을 승인하겠습니다.",
+      "bert_confidence": 0.2675929367542267,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-34-5",
+      "language": "en",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 944.36819999828,
+      "hybrid_component_sum_ms": 950.7476999933715,
+      "usage_cost_usd_at_uncached_rate": 0.000744,
+      "conditional_to_explicit": false,
+      "text": "Please proceed with the miniature build exactly as drawn; we approve the proposal.",
+      "bert_confidence": 0.3340126574039459,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-34-6",
+      "language": "ko",
+      "truth": "rejected",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1451.0754000002635,
+      "hybrid_component_sum_ms": 1456.6963000033866,
+      "usage_cost_usd_at_uncached_rate": 0.000748,
+      "conditional_to_explicit": false,
+      "text": "미니어처 세트 제작안은 거절합니다. 자재 주문을 진행하지 마세요.",
+      "bert_confidence": 0.33892449736595154,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-35-1",
+      "language": "ko",
+      "truth": "question",
+      "bert_prediction": "question",
+      "llm_prediction": "question",
+      "hybrid_prediction": "question",
+      "hybrid_route": "bert",
+      "llm_request_ms": 1201.3460999951349,
+      "hybrid_component_sum_ms": 4.845899995416403,
+      "usage_cost_usd_at_uncached_rate": 0.000732,
+      "conditional_to_explicit": false,
+      "text": "저장 매체 납품 시 파일 검증 결과도 함께 받을 수 있습니까?",
+      "bert_confidence": 0.9892958998680115,
+      "bert_selective_status": "AUTO",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-35-2",
+      "language": "en",
+      "truth": "unclear",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "unclear",
+      "hybrid_prediction": "unclear",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1100.1764000029652,
+      "hybrid_component_sum_ms": 1106.251000004704,
+      "usage_cost_usd_at_uncached_rate": 0.000736,
+      "conditional_to_explicit": false,
+      "text": "We have read the physical delivery terms. A final response will have to wait.",
+      "bert_confidence": 0.27074405550956726,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-35-3",
+      "language": "ko",
+      "truth": "revision_requested",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "revision_requested",
+      "hybrid_prediction": "revision_requested",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1253.451500000665,
+      "hybrid_component_sum_ms": 1261.266000001342,
+      "usage_cost_usd_at_uncached_rate": 0.00075,
+      "conditional_to_explicit": false,
+      "text": "납품용 저장 매체 수량을 두 개로 바꾸고 포장 목록을 수정해 주세요.",
+      "bert_confidence": 0.3130064904689789,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": false,
+      "bert_error": true,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-35-4",
+      "language": "en",
+      "truth": "conditional_acceptance",
+      "bert_prediction": "conditional_acceptance",
+      "llm_prediction": "conditional_acceptance",
+      "hybrid_prediction": "conditional_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1429.1971999991802,
+      "hybrid_component_sum_ms": 1434.8192000034032,
+      "usage_cost_usd_at_uncached_rate": 0.00074,
+      "conditional_to_explicit": false,
+      "text": "We will approve physical delivery if the media are encrypted before dispatch.",
+      "bert_confidence": 0.39530205726623535,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-35-5",
+      "language": "ko",
+      "truth": "explicit_acceptance",
+      "bert_prediction": "explicit_acceptance",
+      "llm_prediction": "explicit_acceptance",
+      "hybrid_prediction": "explicit_acceptance",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1029.0460999967763,
+      "hybrid_component_sum_ms": 1034.6618999974453,
+      "usage_cost_usd_at_uncached_rate": 0.000794,
+      "conditional_to_explicit": false,
+      "text": "저장 매체 납품 조건을 모두 수락합니다. 운송장 번호를 나중에 알려 주세요. 번호 안내 여부와 무관하게 현재 제안은 승인한 것입니다.",
+      "bert_confidence": 0.3580048084259033,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    },
+    {
+      "sample_id": "BERT-A-35-6",
+      "language": "en",
+      "truth": "rejected",
+      "bert_prediction": "rejected",
+      "llm_prediction": "rejected",
+      "hybrid_prediction": "rejected",
+      "hybrid_route": "llm",
+      "llm_request_ms": 1149.0229999981239,
+      "hybrid_component_sum_ms": 1156.5821999975014,
+      "usage_cost_usd_at_uncached_rate": 0.000734,
+      "conditional_to_explicit": false,
+      "text": "The physical media delivery option is declined. We will not order this package.",
+      "bert_confidence": 0.4064633250236511,
+      "bert_selective_status": "REVIEW_REQUIRED",
+      "agreement": true,
+      "bert_error": false,
+      "llm_error": false,
+      "hybrid_error": false
+    }
+  ]
+}

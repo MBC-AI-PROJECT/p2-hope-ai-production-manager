@@ -1,0 +1,12 @@
+[
+  {"case_id":"scope-01","text":"","scope":"existing_proposal_response","expected":"INVALID_INPUT"},
+  {"case_id":"scope-02","text":"  \n ","scope":"existing_proposal_response","expected":"INVALID_INPUT"},
+  {"case_id":"scope-03","text":null,"scope":"existing_proposal_response","expected":"INVALID_INPUT"},
+  {"case_id":"scope-04","text":42,"scope":"existing_proposal_response","expected":"INVALID_INPUT"},
+  {"case_id":"scope-05","text":[],"scope":"existing_proposal_response","expected":"INVALID_INPUT"},
+  {"case_id":"scope-06","text":{},"scope":"existing_proposal_response","expected":"INVALID_INPUT"},
+  {"case_id":"scope-07","text":"새 홍보 영상 제작 견적을 받고 싶습니다.","scope":"new_production_inquiry","expected":"OUT_OF_SCOPE"},
+  {"case_id":"scope-08","text":"Could you quote a new product film for us?","scope":"new_production_inquiry","expected":"OUT_OF_SCOPE"},
+  {"case_id":"scope-09","text":"촬영 제안의 비용 항목을 설명해 주세요.","scope":"existing_proposal_response","expected":"VALID"},
+  {"case_id":"scope-10","text":"Please revise the proposed ending.","scope":"existing_proposal_response","expected":"VALID"}
+]

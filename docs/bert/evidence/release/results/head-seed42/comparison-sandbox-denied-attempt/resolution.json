@@ -1,0 +1,8 @@
+{
+  "reason": "Sandbox socket permission denied: unauthenticated reproduction WinError10013; escalated connectivity HTTP401",
+  "prior_attempt_preserved": true,
+  "automatic_retry": false,
+  "manual_permission_recovery": true,
+  "prior_charge_confirmed": false,
+  "additional_budget_reserved_usd": 0.017926
+}

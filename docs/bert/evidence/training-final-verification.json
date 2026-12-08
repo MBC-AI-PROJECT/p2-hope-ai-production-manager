@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "checks": {
+    "human_bulk_approved_210": true,
+    "completed_training_and_evaluation_integrity": true,
+    "frozen_manifest_integrity": true,
+    "test_reopen_blocked": true,
+    "accelerated_default_guard_exit_2": true,
+    "compare_default_guard_exit_2": true,
+    "syntax": true,
+    "svg_xml_valid": true,
+    "offline_pass": true,
+    "test_predictions_60": true
+  },
+  "previous_52_tests": "historical PASS retained, not rerun",
+  "historical_evidence_sha256": {
+    "docs\\bert\\evidence\\step06-10-tests.txt": "92dfc988b0ed717fe3de89aaeb2baa5bc9de082052034102b5215e2e04f3f536",
+    "docs\\bert\\evidence\\tests-final.txt": "a77062743af1f1f3fd45a0c748fcf9adaa4df656ceb07048a71c54dc813f6949",
+    "docs\\bert\\evidence\\protection-after.json": "158702aab7bc58435cdfbd6554570be0c1e18cc3d985a40bd863c9c59cc4ede5"
+  },
+  "artifacts": {
+    "outputs\\bert\\head-seed42\\history.json": {
+      "bytes": 24579,
+      "sha256": "e6e3de360892cc4a7f389507a7d6f87d54f12b8567ea123cf7273c857741aa0b"
+    },
+    "outputs\\bert\\head-seed42\\manifest.json": {
+      "bytes": 2191,
+      "sha256": "c3a685f9e06991beae1b6e0765099dd8ef0f05209b50d279eb24af72b3d46dff"
+    },
+    "outputs\\bert\\head-seed42\\run-status.json": {
+      "bytes": 143,
+      "sha256": "875c9aba2ce42c00a758bb5c9deaa7ec15c60645cd109b538b9af5513c0b445b"
+    },
+    "outputs\\bert\\head-seed42\\validation-error-analysis.csv": {
+      "bytes": 5890,
+      "sha256": "6707a698345c5ba8d6e9ac575262e62d79d3654284a290c6a5667880f39890ae"
+    },
+    "outputs\\bert\\head-seed42\\validation-metrics.json": {
+      "bytes": 1843,
+      "sha256": "3258b79130131ed405323d3a9908c0d07807f6fda816725e5d50ae89f31cc144"
+    },
+    "outputs\\bert\\head-seed42\\best\\config.json": {
+      "bytes": 976,
+      "sha256": "5dfc560d1dd7a829f6d87d89d7df63f455976996620898377ab0eb140a4fdab9"
+    },
+    "outputs\\bert\\head-seed42\\best\\model.safetensors": {
+      "bytes": 541329680,
+      "sha256": "20ec03fcd1c55dcb951de284a75fef79dea34ef8e13f2264c6306a96b08c4d16"
+    },
+    "outputs\\bert\\head-seed42\\best\\special_tokens_map.json": {
+      "bytes": 132,
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6"
+    },
+    "outputs\\bert\\head-seed42\\best\\tokenizer.json": {
+      "bytes": 2919615,
+      "sha256": "2559494e39f3b9db569650f75dd5cee79571a63950be9f4d52bafb453fe6e793"
+    },
+    "outputs\\bert\\head-seed42\\best\\tokenizer_config.json": {
+      "bytes": 1315,
+      "sha256": "6a719cc4fca8e1dde201ed9e5e907e56b5d1b97f6ab0de7f4df0715465c3723f"
+    },
+    "outputs\\bert\\head-seed42\\best\\vocab.txt": {
+      "bytes": 995526,
+      "sha256": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\confusion_matrix.csv": {
+      "bytes": 270,
+      "sha256": "a325aff965023771e69e82395c32c9760b819b4a8e72b0039d796a1525218e2f"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\confusion_matrix.html": {
+      "bytes": 955,
+      "sha256": "d88120b89ebe230bb3c73b79b2bfc8bd16c7ca6eff3acf1d9138f0edc1fe947e"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\confusion_matrix.svg": {
+      "bytes": 4590,
+      "sha256": "f1bbedcce7b0cf4ab36fc4b99b3fa1bb6e75ea575ff8a73cd0d0da40a93203b7"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\dashboard.json": {
+      "bytes": 10593,
+      "sha256": "13768add6a69eecc506dc30f73d0ebed56412ffcd8385660c00436d4e1f9671c"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\index.html": {
+      "bytes": 475,
+      "sha256": "19d9bcd4d949bdb0cc6799fcbfe62d89c72195ec66cdfc6d78fc9c684b877ddb"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\language_performance.svg": {
+      "bytes": 1223,
+      "sha256": "8d44185f266cb42673bee16182fd86ca1bccfb7a896767a0c96845ff48c5acdd"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\predictions.csv": {
+      "bytes": 11667,
+      "sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\summary.csv": {
+      "bytes": 376,
+      "sha256": "c744daebda562f33490f06492d6b69cd6b8a244ec186ffeae8cfc07a0ab8ff83"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\supplementary-metrics.json": {
+      "bytes": 573,
+      "sha256": "e4da9c3721c9de84610c98fcd8dcd55722c5033b4b8f766d108ab65f14f72324"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\training_history.csv": {
+      "bytes": 579,
+      "sha256": "eba90f4286578ebef8150b38131d0289f1192f0d0849d3628c80e7290045ad37"
+    },
+    "outputs\\bert\\head-seed42\\dashboard\\validation_curve.svg": {
+      "bytes": 2036,
+      "sha256": "1319d562228960b79eedd3c13a5a598c471a20a86cac311ed31741dbe939ef4d"
+    },
+    "outputs\\bert\\head-seed42\\final-test\\completed.json": {
+      "bytes": 302,
+      "sha256": "18c0ac53a92b1668ab64e6256f50db66ab87a646923c069ed6ec1d67f7685b06"
+    },
+    "outputs\\bert\\head-seed42\\final-test\\error-analysis.csv": {
+      "bytes": 11667,
+      "sha256": "668364bb70da2b074f153e9e99db9b953ec3003cff682fe5693a2fcd1a20a11d"
+    },
+    "outputs\\bert\\head-seed42\\final-test\\metrics.json": {
+      "bytes": 8417,
+      "sha256": "801db6f7e9f087815c0efae3d82908c069bb172c47018b8eeb515d2e19ab86fc"
+    },
+    "outputs\\bert\\head-seed42\\final-test\\opened.json": {
+      "bytes": 131,
+      "sha256": "861a13c1faac66ce2eb1ba984433fd91f76bad5e1faa5ff245b70689d7e58ec4"
+    }
+  },
+  "paid_api_calls": 0,
+  "training_repeated": false,
+  "test_selection_used": false
+}
