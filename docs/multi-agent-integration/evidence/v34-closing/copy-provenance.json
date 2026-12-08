@@ -1,0 +1,139 @@
+[
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/HANDOVER.md",
+    "published_copy": "HANDOVER.md",
+    "source_sha256": "93c2396bad28ffb761476be135fcd9b9793b6c334fccba89b70ebeb6a35f157f",
+    "copy_sha256": "93c2396bad28ffb761476be135fcd9b9793b6c334fccba89b70ebeb6a35f157f",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/frontend-review.patch",
+    "published_copy": "frontend-review.patch",
+    "source_sha256": "e7e8c7cb1584d6218a64847a6447db527346e5ffc23137e5a8fb6c749b9aa9bb",
+    "copy_sha256": "e7e8c7cb1584d6218a64847a6447db527346e5ffc23137e5a8fb6c749b9aa9bb",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/agent-projection-review.patch",
+    "published_copy": "agent-projection-review.patch",
+    "source_sha256": "65eb50156cbc67b42d8550c9f59c824cd2b5ab95c839a386abff96387e510be3",
+    "copy_sha256": "65eb50156cbc67b42d8550c9f59c824cd2b5ab95c839a386abff96387e510be3",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/patch-base-sha256.json",
+    "published_copy": "patch-base-sha256.json",
+    "source_sha256": "6a0fe5b1722d3189b437ff6c20a23db236a435934f281e8be062bb358b562956",
+    "copy_sha256": "6a0fe5b1722d3189b437ff6c20a23db236a435934f281e8be062bb358b562956",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/static-compatibility.json",
+    "published_copy": "static-compatibility.json",
+    "source_sha256": "894aaaa3534990306da4b1f06fd2bfdfd7908652dcdfa64df332164e4def4c1f",
+    "copy_sha256": "894aaaa3534990306da4b1f06fd2bfdfd7908652dcdfa64df332164e4def4c1f",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/fresh-readonly-summary.json",
+    "published_copy": "fresh-readonly-summary.json",
+    "source_sha256": "4c6fe47ea9b30291804e26fb9e9aa6adb535a6a26518c100f7453ddcc106af1c",
+    "copy_sha256": "4c6fe47ea9b30291804e26fb9e9aa6adb535a6a26518c100f7453ddcc106af1c",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/existing-8010-response-summary.json",
+    "published_copy": "existing-8010-response-summary.json",
+    "source_sha256": "44f723fda1bf7b15563629bbbcb4901c85ab19956038afd47be4e53cea4976c0",
+    "copy_sha256": "44f723fda1bf7b15563629bbbcb4901c85ab19956038afd47be4e53cea4976c0",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/focused-check-results.json",
+    "published_copy": "focused-check-results.json",
+    "source_sha256": "946d4de25cc8c7948dd858ef880069a9fd28dae2ae17e2542c864b4f6a2ea12b",
+    "copy_sha256": "946d4de25cc8c7948dd858ef880069a9fd28dae2ae17e2542c864b4f6a2ea12b",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/projection-check-results.json",
+    "published_copy": "projection-check-results.json",
+    "source_sha256": "fd5de79ee83e3f01f1ecbb7c5041d5beb044c32a2f15823e2bc4829f3bd8f1f4",
+    "copy_sha256": "fd5de79ee83e3f01f1ecbb7c5041d5beb044c32a2f15823e2bc4829f3bd8f1f4",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/final-preservation-check.json",
+    "published_copy": "final-preservation-check.json",
+    "source_sha256": "934a5600cb670b9e2283328c65922300715e1a25ddbf605b10556b88b0f62667",
+    "copy_sha256": "934a5600cb670b9e2283328c65922300715e1a25ddbf605b10556b88b0f62667",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/projection-review/MINIMUM_SCOPE_REVIEW.md",
+    "published_copy": "projection/MINIMUM_SCOPE_REVIEW.md",
+    "source_sha256": "34030a4a59fb3850bf4282784a92fbc43ac3329c2ed94863b111e60f28a1c7db",
+    "copy_sha256": "34030a4a59fb3850bf4282784a92fbc43ac3329c2ed94863b111e60f28a1c7db",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/v34/projection-review/serialization-results.json",
+    "published_copy": "projection/serialization-results.json",
+    "source_sha256": "98bfdda55ad979b1e8927cb51506cd673aaa776903408cea707fc8742713154c",
+    "copy_sha256": "98bfdda55ad979b1e8927cb51506cd673aaa776903408cea707fc8742713154c",
+    "links_adapted": false
+  },
+  {
+    "source": "artifacts/frontend-e2e-20261208/README.md",
+    "published_copy": "BROWSER_BASELINE.md",
+    "source_sha256": "ad9f6281a295697e86b7b1232cf4ed92575a685ae4aa907dbbd29146aec94a52",
+    "copy_sha256": "4636e71177b3d91ac01f5f4b09f5f6aa1e9bab537ffd8b6d556ff11fac6b56e7",
+    "links_adapted": true
+  },
+  {
+    "source": "17_SYSTEM_QA_TEST_CASES/P2_QA_V34_Latest_Summary_20261208.md",
+    "published_copy": "qa/P2_QA_V34_Latest_Summary_20261208.md",
+    "source_sha256": "bbb3dcdac58d9e5e5346ec4e86c80b2db2d89c3cd531ee3f99b731ce825041bc",
+    "copy_sha256": "32412437f72cb1f8818b5516736b0529ffe58f50e2423fad45a5c35c4903a1cf",
+    "links_adapted": true
+  },
+  {
+    "source": "17_SYSTEM_QA_TEST_CASES/P2_QA_V34_Latest_Summary_20261208.json",
+    "published_copy": "qa/P2_QA_V34_Latest_Summary_20261208.json",
+    "source_sha256": "cb76b4e640f34728e2008e37d4261474b425d8e92464e4f2604144e90f3a1484",
+    "copy_sha256": "cb76b4e640f34728e2008e37d4261474b425d8e92464e4f2604144e90f3a1484",
+    "links_adapted": false
+  },
+  {
+    "source": "18_PRELIMINARY_PRESENTATION/V34_PRESENTATION_HANDOVER.md",
+    "published_copy": "presentation/V34_PRESENTATION_HANDOVER.md",
+    "source_sha256": "038f5f47f74ebe64da8a249333b4c462a5fa62b6c24ef24abe72cacb68aa311e",
+    "copy_sha256": "0d25b5dba410737dbb4bdfacb2ad51ddef2d0b4be518dcc23e37c3e6743cb00f",
+    "links_adapted": true
+  },
+  {
+    "source": "14_MULTI_AGENT_INTEGRATION/docs/multi-agent-integration/evidence/v32-flow/readonly-flow-result.json",
+    "summary": "flow-evidence-summary.json",
+    "source_sha256": "914be33eb1238489dd0695c0878d50665de895917c6df969fed7149353ad4275"
+  },
+  {
+    "source": "14_MULTI_AGENT_INTEGRATION/docs/multi-agent-integration/evidence/v32-flow/live-service-result.json",
+    "summary": "flow-evidence-summary.json",
+    "source_sha256": "3871555cb5cdd4a6428eb89ec67d6bc2e5af6e2f5d6653af06f8583f566f368b"
+  },
+  {
+    "source": "14_MULTI_AGENT_INTEGRATION/docs/multi-agent-integration/evidence/v32-flow/paired-final-http-results.json",
+    "summary": "flow-evidence-summary.json",
+    "source_sha256": "848e5e2c3b728a372e380b40d40aa60b083d272e24aadbabb7e774b1f93de4a8"
+  },
+  {
+    "source": "14_MULTI_AGENT_INTEGRATION/docs/multi-agent-integration/evidence/v30-verification/actual-verification-result.json",
+    "summary": "flow-evidence-summary.json",
+    "source_sha256": "9719b8b3950ffb1dbac3f1487751ade88ba25f4242268fd0ea2c6f736042ba56"
+  },
+  {
+    "source": "14_MULTI_AGENT_INTEGRATION/docs/multi-agent-integration/evidence/v31-handoff/approved-handoff.json",
+    "summary": "flow-evidence-summary.json",
+    "source_sha256": "6d6c2eaf720d6c9337a7de23d9622f8c815ed35c71b2eceacb150ab9c27395ee"
+  }
+]

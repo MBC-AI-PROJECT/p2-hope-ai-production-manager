@@ -1,0 +1,23 @@
+{
+  "scope": "ISOLATED_MOCK_FETCH_ACTUAL_PROXY_NOT_BROWSER_ERROR_RENDERING",
+  "FE_R04": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "PROJECT_NOT_FOUND"
+      }
+    }
+  },
+  "FE_R05": {
+    "status": 502,
+    "body": {
+      "error": {
+        "message": "The local Backend is unavailable."
+      }
+    }
+  },
+  "mocked_fetch_calls": 2,
+  "network_calls": 0,
+  "business_writes": 0,
+  "verdict": "PASS"
+}

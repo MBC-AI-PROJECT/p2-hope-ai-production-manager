@@ -1,0 +1,59 @@
+{
+  "scope": "HISTORICAL_RECORDED_EVIDENCE_NOT_NEW_EXECUTION",
+  "original_sources": [
+    "v32-flow/readonly-flow-result.json",
+    "v32-flow/live-service-result.json",
+    "v32-flow/paired-final-http-results.json",
+    "v30-verification/actual-verification-result.json",
+    "v31-handoff/approved-handoff.json"
+  ],
+  "pm_mode": "integration_fixture",
+  "state": "REVIEW_REQUIRED",
+  "business_api_calls": 0,
+  "live_pm_workflow_supported": false,
+  "historical_stages": {
+    "communication": {
+      "scope": "PRIOR_ACTUAL_RECEIPT_REUSED",
+      "new_execution": false,
+      "reference": "B08 prior saved draft; no send"
+    },
+    "producer": {
+      "scope": "PRIOR_ACTUAL_RECEIPT_REUSED",
+      "new_execution": false,
+      "reference": "v29-business/plan-save-result.json"
+    },
+    "estimator": {
+      "scope": "PRIOR_ACTUAL_RECEIPT_REUSED",
+      "new_execution": false,
+      "reference": "v29-business/estimate-execution-result.json"
+    }
+  },
+  "verification": {
+    "diagnostic_status": "PASS",
+    "latest_validation_proven": false,
+    "execution_enabled": false,
+    "total_krw": 4912600
+  },
+  "negotiator": {
+    "state": "PREPARED_READ_ONLY",
+    "customer_acceptance": false,
+    "execution_enabled": false
+  },
+  "finance": {
+    "status": "CANDIDATE_ONLY",
+    "customer_acceptance": false,
+    "ready_for_native_live_runtime": false,
+    "execution_enabled": false
+  },
+  "historical_http_diagnostic": {
+    "scope": "ACTUAL_TCP_SERVICE_AND_BACKEND_READONLY",
+    "fresh_gets": [
+      "B04",
+      "B17",
+      "B21",
+      "B16"
+    ],
+    "state": "REVIEW_REQUIRED",
+    "business_writes": 0
+  }
+}

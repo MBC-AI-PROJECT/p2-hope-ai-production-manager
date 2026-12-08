@@ -1,0 +1,7 @@
+{
+  "scope": "FINAL_ALLOWLIST_TEXT_PATTERN_SCAN_NOT_FULL_SECRET_AUDIT",
+  "files_reviewed": 68,
+  "findings": [],
+  "redacted_pngs": 4,
+  "credential_or_db_files": 0
+}

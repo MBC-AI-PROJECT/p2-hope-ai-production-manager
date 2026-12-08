@@ -16,6 +16,7 @@ import AgentLogPage, {
   AgentRunDetailPage,
 } from '../features/agentLog/AgentLogPage'
 import RoutePlaceholderPage from '../shared/ui/RoutePlaceholderPage'
+import ReaderPreflightPage from '../features/agentLog/ReaderPreflightPage'
 
 export const appRouter = createBrowserRouter([
   {
@@ -65,6 +66,10 @@ export const appRouter = createBrowserRouter([
       {
         path: 'invoices/draft',
         element: <InvoiceDraftPage />,
+      },
+      {
+        path: 'agent-log/reader-preflight',
+        element: <ReaderPreflightPage />,
       },
       {
         path: 'agent-log',

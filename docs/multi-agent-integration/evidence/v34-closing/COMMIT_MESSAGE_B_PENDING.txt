@@ -1,0 +1,26 @@
+DRAFT ONLY — NOT AN EXECUTABLE OR APPROVED COMMIT MESSAGE
+
+Proposed title after owner approval and actual implementation:
+fix(frontend): separate internal approval from estimate status and expose readonly handoffs
+
+Intended changes, currently NOT APPLIED:
+- Register Reader Preflight in the common Header title map and retain clear
+  INTEGRATION DEMO versus UI MOCK boundaries.
+- Read the existing B20 decision through scoped B21 GET and validate the original
+  approval/document/version/hash/Validation binding.
+- Display estimate draft and internal Approval approved as separate states;
+  unknown/read failures must not be rendered as rejection or missing approval.
+- Allowlist current-run diagnostic fields through the existing Agent result
+  serializer and render optional PM/Verification/Negotiator/Finance preparation.
+- Keep missing handoff responses visibly unavailable, without synthetic fallback.
+
+Must replace this section with actual post-approval evidence:
+- Exact files/hashes applied after Frontend/Agent owner coordination.
+- Focused browser observations in the dedicated local Frontend Chrome window.
+- B17 amount/document status, B21 approval, scope labels and current-run handoff.
+- New redacted captures stored separately from the preserved original six files.
+- Any failed/blocked checks and remaining runtime limitations.
+
+Do not claim seven live agents completed business, current/latest B18 validation,
+customer acceptance, contract/payment/invoice execution or V0.16 runtime success.
+No commit/push/merge is authorized by this draft. Freeze at 15:00 KST.
