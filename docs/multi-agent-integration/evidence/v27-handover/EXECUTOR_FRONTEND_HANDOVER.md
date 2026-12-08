@@ -1,10 +1,34 @@
 # Frontend 단일 인계 — 실제 Reader Preflight와 업무 연결 경계
 
+**V3.1 최신 인계:** 실제B20 APR-58498eae90a5497ab43f51eef514670c approved 재조회PASS. Projectestimating/r4, EstimateVersion1 총4,912,600원, 문서draft/별도승인approved. 기존 Plan/Estimate/Hash 보존. Negotiator 읽기전용handoff + 기존합성응답분류/수정요청3메서드PASS, Finance 후보handoff + 기존PRJ-003 Mock4workflow/오류차단5메서드PASS. 이는 실제고객수락/계약/입금/청구완료가 아니다. UI는 internal_approval_verified와customer_acceptance·actual_business_execution을 분리한다. 실제계약ID/잔금은null이며0이나합성값으로대체하지 않는다.
+
+후속source의 테스트 의존: Negotiator09 checkout HEAD7c8380854dafb1fa92fbb06900572ea18e5b9d4d 및 Finance11 checkout HEAD285e1edfb75a894744d179dffef8dcce17b77b23. Finance P2_FINANCE_SOURCE_ROOT는 기존finance package디렉터리로 지정한다. 원본/근거없음은fail-closed, 자동fallback없음. 후속게시후보15파일은 v31-handoff/followup-stage-manifest.txt이며 아직미게시. Frontend 제품패치적용·브라우저E2E는여전히담당자미검증,8010은Reader전용유지.
+
+**V3.0 최신 검증(로컬 미커밋):** 별도 `integration.verification_actual.verify_actual_estimate`가 실제견적/B18/Plan·Review/단가·정책근거/canonical hash를 대조해 PASS/HUMAN_APPROVAL_REQUIRED 반환. 집중 unittest3메서드(정상1·불일치17·누락2 subcases)PASS. 기존Native MockRuntime FAIL 기록은 보존되며 해당Runtime의live전환이나8010전체업무연결 성공으로 표시하지 않는다. latest_validation_proven=false이고 B19/B20 Backend재검증이 필요하다. 현재pending승인0건, B19제출과 사람B20은 미실행. 신규어댑터·helper는 게시8bfb76d에 포함되지 않는다. B19/B20은 별도 사람직접스크립트이며 브라우저/8010에 Agent·Approver Token을 전달하지 않는다.
+
+**최신 업무 결과(로컬 미커밋 보충):** 사람 PlanReview accepted 및 B29 estimating 후 PRJ-001 estimating/revision4. 실제 B14 견적201: `EST-4c86ef57811845148386cd5f47691321` Version1, 문서 `DOC-35aeb5273f3b467a8ef678f3b37bfb10`, Hash `c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2`, 총4,912,600원(예상일치). 실제 B18 passed/errors=[] 및 B17 재조회 일치. Native Verification은 실제 입력에 FAIL/LIVE_EXECUTION_DISABLED/VER_UNKNOWN_FIXTURE로 차단됨(Mock 전용, mock_calls0); Backend 검증과 구분한다. B20 미실행. 아래 견적 미실행/PlanReview 대기 문구는 이전 이력이다. 이 실행은 scoped Host 경로이며8010이 전체 업무를 수행한 것이 아니다. FE E2E NOT_TESTED는 유지한다.
+
+**최신 전달 기준 — 게시 완료:** 사용자가 일반 PowerShell에서 직접 Push했고, 중앙 Chat의 독립 GitHub 대조도 PASS라고 보고했다. Local/Remote SHA는 `8bfb76d8df687af710c3175ff078745bfd09d06f`, Branch는 `feature/ai-multi-agent-integration`이다. [게시된 Branch](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/feature/ai-multi-agent-integration) / [실행 기준 Commit](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/commit/8bfb76d8df687af710c3175ff078745bfd09d06f). 아래 인증차단·미게시 문단은 이전 이력이며 현재 Blocker가 아니다. Agent가 재Push하거나 다시 원격검증했다고 주장하지 않는다. 이 머리말 및 후속 baseline 기록은 로컬 미커밋 전달 보충이다.
+
+강신영 담당 인계: 게시된 commit checkout → 본문 고정 Python 환경 준비 → 기존 검토용 FE patch 확인·적용 → server-only Client 인증 공동 주입 → 기존 UI에 G01/G02/result 연결. 8010은 Reader preflight이며 FE E2E는 아직 NOT_TESTED. 실제 업무 쓰기나 사람 승인 기능을 연결 완료로 표시하지 않는다.
+
+김형석 담당 다음 단계: 실제 PlanVersion1 `PLANV-6ca5c764cd96438e9c25914bc546eafb` / Hash `73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18`의 OptionA 사람 검토. 로컬 `evidence/v29-business/human_plan_review.py`가 실제 승인 내용을 표시하고 직접 입력으로 Review만 실행한다. 이 helper는 게시 commit에 포함되지 않으며 Frontend에 Approver Token을 전달하지 않는다. B29 estimating과 B20은 이 helper에서 실행하지 않는다.
+
 2026-12-08 · TEAM HOPE · 전달 대상 강신영 / Integration 김형석 / Backend 이진욱.
 
 이 문서는 기존 V2.7 인계 파일을 V2.9 현재 소스·증거로 갱신한 단일 전달자료다. **8010은 실제 Backend B04를 읽는 서비스이며, 제작계획 생성·견적·검증·승인을 실행하는 전체 업무 서비스가 아니다.** Frontend 패치는 검토용으로만 준비했고 적용하지 않았다. 이 인계 작성에서는 제품 코드·패키지·서비스·업무 데이터·Git을 변경하거나 기존 QA를 재실행하지 않았다.
 
+**게시 후속 기록:** 사용자 승인으로107개 변경 파일을 커밋했다. 실행 기준 Local Commit은 `8bfb76d8df687af710c3175ff078745bfd09d06f`. 지정 Branch Push는 로컬 Git 인증 정보 부재(`Cannot prompt because user interactivity has been disabled; unable to get password from user`)로 실패하여 아직 원격 게시·Local/Remote 일치를 확인하지 못했다. 원격 checkout 안내는 Push 성공 후에만 사용할 수 있다. 이 후속 문단은 해당 commit 생성 뒤의 로컬 전달 보충 기록이며 커밋 자체에 포함된 내용이라고 주장하지 않는다.
+
 ## 1. 지금 연결할 수 있는 범위
+
+### DAY06 Backend baseline 추가 확인 — PC별 출처 분리
+
+이진욱 담당자 PC 결과(사용자가 전달): main `fb8a846ba473ba1e15b145883145fc4e97ffeb97`, Python3.12.10, Backend127.0.0.1:8000, B41 HTTP200, SUPABASE, GET9/9·전체API10/10 PASS, B12 실제 정책2건/10.58초, PRJ-001 planning/revision3. 이는 김형석 PC에서 새로 실행한 QA가 아니다.
+
+김형석 PC 이번 집중 재조회: B41 HTTP200/status=ok, 서버 로그 `DB health check passed | target=SUPABASE`, PRJ-001 planning/revision3, 기존 Plan Version1의 ID/Hash·input_current=true·review=null 및 기존 B08 내용 보존을 확인했다. B41 응답의 mode=demo는 합성 모드 표시이며 DB가 Mock이라는 뜻이 아니다. B12는 이미 검증된 POL-01/POL-02 실제HTTP200·공식모델캐시 근거를 재사용했다. 새로운 B12·설치·다운로드·전체 QA 실행0. 이번 조회 증거는 로컬 `evidence/v29-business/baseline-readback.json`이다.
+
+게시 상태는 아직 BLOCKED: local commit `8bfb76d8df687af710c3175ff078745bfd09d06f`, 지정 branch Push는 인증부재로 실패. GitHub 연결의 실제 branch조회에서도 미게시 확인. Local/Remote SHA 일치는 확인할 수 없으며 강신영 PC 원격 checkout 실행 가능 상태라고 보고하지 않는다. Git Credential Manager 로그인 대기는 유지한다. 기존 실제 Run ID는 아래 V2.8 관측값만 사용하며 새 업무 Run 또는 승인된 Plan Review Run을 발급했다고 주장하지 않는다.
 
 | 영역 | 확인된 범위 | 제한 |
 |---|---|---|
@@ -291,3 +315,38 @@ Reference Catalog는 Backend 프로세스의 `P2_REFERENCE_CATALOG=1`로 활성�
 이 문서의 raw evidence 링크는 로컬 감사 자료다. 이번 게시108경로에는 실행 receipt나 사람 실행 스크립트를 넣지 않으므로 원격에서 일부 증거 링크는 열리지 않는다. 핵심 비밀제거 관측 및 실행 조건은 본문에 포함했고, 원본은 소유자가 별도 승인된 경로로 공유한다.
 
 V2.7의 [업무 승인 준비 JSON](business-approval-preparation.json)과 [PR 준비](PR_PREPARATION.md)는 당시 준비 기록이다. null을 실제 요청으로 전송하지 않는다. 현재 승인된 일정/Option/실제 Plan 정보는 위 V2.9 증거가 우선한다. 기존 business.py 가격일자 점검은 확정 결함이 아니었고 제품 수정 없이 기존 집중 메서드1 PASS였다([기존 로그](business-existing-focused.txt)). 이번 인계에서 시험을 반복하거나 기존 PASS를 새 결과로 합산하지 않았다.
+
+## 10. V3.0 — Negotiator / Finance 후속 통합 준비
+
+2026-12-08, 기존 독립 구현을 읽어 확인한 연결 경계다. 이 절 작성에서 모듈 복사·설치·실행·전체 QA·업무 쓰기·Git 작업은 하지 않았다. 두 모듈은 현재 Integration `agent-service`에 포함되어 있지 않으며, 8010 Reader Preflight의 실행 대상으로 등록되지 않았다. **B20이 완료되더라도 고객 수락·계약·지급 확인을 대신하지 않으므로 두 Agent가 자동 활성화되는 조건이 아니다.**
+
+### Negotiator: 고객 응답 분석·검토 후보
+
+- 기존 소스: `09_NEGOTIATOR_AGENT/agent-service/negotiator/src/negotiator/`.
+- 기존 진입점: `negotiation_engine.analyze_offline(request_json, context_json, run_context, manifest, synthetic_test_anchor=..., source_root=..., diagnostic_id=...)`. Journal 연결은 `workflow.Workflow(journal).analyze_case(case, expected)` → 실제 검토 기록을 받는 `review(...)` → `finalize(...)`; `offer(...)`는 **로컬 Mock 수신**이며 다른 Agent에 실제 dispatch하지 않는다.
+- 현재 Engine은 `approval_reference_id=SYNTH-TEST-ONLY` 등 합성 TrustAnchor를 명시적으로 요구한다. 운영 응답에 합성 Anchor를 붙여 live 분석으로 보고할 수 없다. Journal은 별도 로컬 SQLite 기록이며 Backend 업무 DB와 다르다.
+- 필수 입력: 고객 응답 원문/종류·관측 시점, 현재 Project Revision, 기준 견적의 document_version_id/target_version/content_hash, 최신 계획·견적·이메일·승인 목록의 완전한 페이지/출처 연결, source manifest/hash, run context, 검토 대상 binding/subject hash, 실제 사람 review 기록. `schemas/input.schema.json`, `context.schema.json`, `run-context.schema.json`, `review-binding.schema.json`을 사용한다.
+- 기존 context validator가 참조하는 Backend 응답은 B04, B16, candidateProductionPlanList, B06, B21, B17이다. **입력으로 받은 응답을 대조하는 코드이지 현재 live HTTP 수집 Adapter가 아니다.** 여러 페이지 누락과 최신 문서 불명은 검토·차단으로 남긴다.
+- 출력은 WAIT/CLARIFY_CUSTOMER/REVIEW_POLICY 또는 Producer 재계획·Estimator 재견적 검토 제안이다. explicit_acceptance도 REVIEW_ACCEPTANCE 후보이며 계약 확정이 아니다. 침묵·조건부 수락을 승인으로 바꾸지 않는다. 고객 수락/내부 승인/실행 권한 플래그는 false를 유지한다.
+
+실행 가능한 다음 준비는 **Integration+Backend 담당**이 위 GET 응답·최신성·출처 바인딩을 매핑하는 read-only 계약을 정하고, **Negotiator 담당**이 운영 TrustAnchor/사람 Review 인증 계약을 검토하는 것이다. 그 전에는 기존 합성 데모 범위만 지원한다고 표시한다. **PM 담당**은 Handoff ack/중복·재시도/원 run 연결 계약을 확정하고, **Frontend 담당**은 제안을 승인/발송과 구분해 표시한다. 원본 release의 운영 TrustAnchor·MASTER 감사 Hash 문제와 실제 통합 NOT_TESTED를 유지한다.
+
+### Finance: 계약·청구·정산 검토 후보
+
+- 기존 소스: `11_FINANCE_AGENT/agent-service/finance/`.
+- 기존 진입점: `finance.workflow_engine.FinanceRuntime(adapter, principal, journal=None).run(request)`. Runtime과 Adapter가 각각 Principal을 검사한다. 현재 `schemas/input.json`의 mode는 **mock 고정**이며 Runtime은 `adapter.bundle`의 epoch·근거를 사용한다. 실제 Backend 응답을 단순히 Mock bundle에 넣어 live로 명명하지 않는다.
+- 지원 workflow: contract_review, billing_review, draft_invoice, revise_invoice, settlement_review, allocation_review. 필수 입력은 schema_version/run_id/business_key/project_id/contract_id/workflow/mode/expected_project_revision/invoice_reference/source_references/request_context/revision_reason/allocation_reference이며, 선택적 의미의 값도 스키마에 맞춰 null 여부를 검증한다. Principal은 trusted host가 주입하며 requested_by는 권한 근거가 아니다.
+- 기존 **Mock READ**: B04/B24/B27/B31/B32/B21. **Mock mutation**: draft_invoice의 B30, revise_invoice의 B33. B18/B19는 인계 후보만, executed=false다. B20/B25/B26/B28/B29/B34는 DENIED이고 B35~B39는 공동 mapping 미구현이다. 실제 금융 API 권한을 이 목록으로 승인한 것이 아니다.
+- 문서 tuple은 target_id(논리그룹)와 document_version_id(특정버전), target_version, content_hash, payment_snapshot_hash를 구분한다. B32/B33의 path에는 document_version_id를 쓴다. 최신 전체 목록·상세 일치, 승인/검증의 같은 버전·Hash, 현재 잔액과 과거 청구액, 확정 지급과 pending/배분을 구분한다. null을0으로 채우지 않는다.
+- 출력은 finance.output.v0.2의 financial_snapshot/blockers/evidence_ids/frontend_summary와 CANDIDATE_ONLY Handoff다. 현재 frontend_summary의 simulation=true를 유지한다. Receipt replay는 과거 결과이며 새 Handoff/승인 후보를 만들지 않는다. Unknown mutation과 재시작 후 무근거 재호출은 차단한다.
+
+다음 연결 준비는 **Backend+Finance 담당**이 실제 contract_id·명시적 고객 수락·확정 지급 근거, actor registry/TrustAnchor, read_epoch 및 다중 GET 원자 snapshot 계약을 합의하는 것이다. **Integration 담당**은 실제 HTTP Reader Adapter와 mode/Schema 확장 여부를 별도 검토해야 하며 기존 mock gate를 제거하지 않는다. **Verification 담당**은 최신 Invoice tuple에 묶인 검증 응답 계약, **PM 담당**은 Run/Event·후보 ack·중복 처리, **Frontend 담당**은 과거 청구액/현재 잔액·simulation·미확인 표시를 맡는다. 실제 청구·입금·배분·세금계산서 실행은 이 준비 범위가 아니다.
+
+### 현재 우선순위와 공통 중단 조건
+
+1. Root의 현재 견적/Verification/B20 경계를 먼저 사실대로 기록한다. 내부 B20과 고객 수락·계약 생성은 분리한다.
+2. 위 기존 모듈·Reference를 새로 개발하지 않고, 승인된 통합 source manifest/패키징 범위를 확정한다. 공통 런타임에 필요한 의존성은 별도 확인 전 설치하지 않는다.
+3. 실제 고객 응답이 없으면 Negotiator에 가짜 수락을 넣지 않는다. 실제 계약·지급 근거가 없으면 Finance에 계약 ID/확정 입금/잔액을 합성해 넣지 않는다.
+4. 현재 8010 API/Frontend 패치는 Reader preflight만 유지한다. Negotiator/Finance 업무 실행 버튼이나 성공 상태를 추가하지 않는다. 후속 업무 API·권한·신뢰 입력이 확정된 범위만 별도 집중 검증한다.
+
+근거: Negotiator `README.md`, `src/negotiator/workflow.py`, `negotiation_engine.py`, `context_validator.py`, `proposal_builder.py`; Finance `workflow_engine.py`, `schemas/input.json`, `CONTRACT_BOUNDARIES.md`, `HANDOFF.md`. 이번 결과는 소스 연결 준비이며 새로운 QA PASS가 아니다.
