@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import { demoAgentRuns, demoProjects } from '../../mocks/ui-demo/demoData'
+import { preflightEnabled } from '../../shared/api/agentPreflightApi'
 import type { AgentExecutionStatus } from '../../shared/ui/StatusLabel'
 import Button from '../../shared/ui/Button'
 import Card from '../../shared/ui/Card'
@@ -13,6 +14,7 @@ import DemoBadge from '../../shared/ui/DemoBadge'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import StatePanel from '../../shared/ui/StatePanel'
 import StatusLabel from '../../shared/ui/StatusLabel'
+import AgentPreflightPanel from './AgentPreflightPanel'
 
 const statusOptions: { value: 'all' | AgentExecutionStatus; label: string }[] = [
   { value: 'all', label: '전체 상태' },
@@ -79,6 +81,7 @@ function AgentLogPage() {
       description="Agent 실행 상태와 단계별 오류 표시를 검토합니다. 목록은 UI 시나리오이며 실제 실행 기록이나 산출물을 포함하지 않습니다."
       breadcrumb={['Agent Logs']}
     >
+      {preflightEnabled && <AgentPreflightPanel />}
       <Card className="col-span-full p-5">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <label className="grid gap-2 font-medium text-text">
