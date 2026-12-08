@@ -337,7 +337,11 @@ $env:TRANSFORMERS_OFFLINE = '1'
 
 Health → 프로젝트 목록 → 상세 순서로 확인한다. 스크립트는 Operator·Approver 인증을 실행 중 제외하므로 사람이 가진 권한이 필요한 시연은 10.2의 LOCAL `.env` 방식으로 실행한다. Swagger 화면 리소스는 인터넷이 필요한 경우가 있어 오프라인에서는 PowerShell의 `Invoke-RestMethod` 등 HTTP 클라이언트를 사용한다. 전체 Frontend·Agent 오프라인 통합은 별도 검증 대상이다.
 
-### 10.5 주요 오류
+### 10.5 내부 Analytics 후보
+
+기본값은 비활성이다. 승인된 서버만 `P2_ANALYTICS_DATA=1`과 별도의 `P2_ANALYTICS_READ_TOKEN`을 설정한다. 토큰은 Frontend 서버 프록시 또는 Agent 서버 어댑터에서 관리한다. [격리 검증·공동 DB 인계](docs/step10b5-analytics.md)
+
+### 10.6 주요 오류
 
 | 증상 | 확인 방법 |
 | --- | --- |
