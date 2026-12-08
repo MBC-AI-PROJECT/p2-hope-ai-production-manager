@@ -1,0 +1,99 @@
+# Integration changes
+
+## 2026-12-07 — STEP03
+
+- Main 31f0501 기준으로 승인된 Communication/PM/Producer 제품 파일과 필수 합성 fixture만 선별 반영. 원본·유효 hash는 STEP03 Manifest에 기록.
+- 독립 Worker, Host, Common Context/Handoff, Native 호출, process-local 중복 방지와 timeout/cancel 구현.
+- PM의 Mock 기본 모드는 유지하고 integration_fixture Interface를 추가. 접수와 완료 분리, Review/Blocked/Unknown 보존, 사람의 A/B 선택 전달, 완료 체크포인트 보호.
+- Main V0.14 기준 Mock HTTP Adapter 및 역할·요청/응답·버전·Hash·오류 계약 검사 구현.
+- 집중 합성 QA 28개 PASS. 실제 Backend/Live LLM/전체 E2E 및 재시작 영속성 미검증.
+- Communication·Negotiator의 기존 CHANGES.md를 합치거나 덮어쓰지 않음. 별도 공식 PR에서 두 변경 이력 모두 보존 필요.
+
+
+## 2026-12-07 STEP04 / V1.6
+- Added isolated Estimator/Verification Native workers and explicit synthetic A/B review/B29 boundary.
+- Preserved original Preview review gate and Native schemas; added receipt and evidence binding.
+- Extended Mock-only Backend contracts, scoped document cache, rehydration guard.
+- Added display-only Frontend projection and focused 22-test evidence (19 new, 3 affected).
+- Added STEP05 connection plan and consolidated implementation/audit/QA handover.
+- No live services, DB, LLM, package or Git mutations.
+
+
+## 2026-12-07 SPRINT02 / V1.7
+- Added explicit HTTP activation, scoped health/estimate reads and durable write-reservation integration; canonicalized origins for recovery identity.
+- Added reviewed Backend candidate mapping and B14/B17/B18 business boundary using returned IDs; original Native Producer policy remains blocked.
+- Added authenticated business ASGI injection, owner-scoped G01/G02, guarded G03 and project-bound result projection.
+- Added conservative file reservation ledger and focused 29-test evidence; no live server/API/DB/LLM execution.
+- Consolidated implementation, QA, Gemini audit, coordination and next approvals in SPRINT02 report.
+
+
+## 2026-12-07 SPRINT03 / V1.8 (documentation only)
+- Recorded central-reported Main e520d535; no local baseline synchronization.
+- Added Frontend API/state mapping, G03 limitations, proxy/auth coordination and owner request draft.
+- Completed approval-gated 5173/8000/8010 startup guide; no commands executed.
+- Kept Producer eligibility blocker and existing QA evidence; actual connection NOT_TESTED.
+
+
+## 2026-12-07 V1.9 - actual Offline service execution
+- Fixed ignored optional offline authorize callback; enforce project permissions/run ownership when configured.
+- Added loopback-only service verification runner with startup/HTTP/native evidence and guaranteed own-server shutdown.
+- Actual HTTP13/13 PASS and affected service9/9 PASS; external Backend/DB/LLM0; no full QA rerun.
+
+
+## 2026-12-07 V2.2 Reader-only execution preparation
+- Confirmed local e520 commit object and seven-file delta; no Agent/API contract delta.
+- Observed Backend runtime Exit103, no8000 listener, missing shared.env at five checked locations and missing process Reader token.
+- Added fixed PRJ-001 GET-only probe reusing existing HTTP Adapter; absent credentials stop before network.
+- Actual Backend/PRJ-001 reads remain NOT_TESTED. No Git/environment/DB/business mutation.
+
+
+## 2026-12-07 V2.3/V2.4
+- Recorded actual approved PRJ-001 Reader7/7 HTTP200 and response evidence.
+- Prepared real-response Communication/PM context; preserved inquiry/planning human gate.
+- Prepared concrete B08/B12 approval payloads without executing them.
+- Verified V0.15 static path/schema/dependency delta; prepared separate worktree/flag/server approval, no switch.
+- Existing server, environments, Native code, Git and business data preserved.
+
+## V2.5 actual execution ? 2026-12-07
+
+B08 draft saved and reread PASS; B12 HTTP 503, no retry. Backend now runs pinned fb8a846 on localhost:8000 (server PID 24556), existing venv, P2_REFERENCE_CATALOG=1 process flag. Focused actual Reader/Reference checks 13/13 PASS; B08 and B13 preserved. PRJ-001 inquiry/revision 1; Producer candidate blocked pending valid RAG Evidence and human policy/review gates. See existing SPRINT02 implementation report V2.5 section and evidence/v25-server-transition. Do not start a duplicate server. No full QA rerun, package installation, migration or human gate execution.
+
+## V2.6 · 2026-12-08
+
+B12 local diagnosis confirmed missing RAG dependencies and model snapshot; recovery awaits scoped provisioning approval. Backend restarted from existing fb8a846/env on 8000; six GET observations confirm PRJ-001 inquiry/revision1 and unchanged B08 draft, no plans/estimates/approvals. No new business writes. Safe Host blocking codes now survive /result; new focused tests5 PASS, affected service regression9 PASS, counted separately. STEP06 LOCAL MOCK four existing IDs PASS; full live/Frontend E2E remains NOT_TESTED. See consolidated SPRINT02 report V2.6 and evidence/v26-recovery/BACKEND_REQUEST.md. GitHub main fb8a846 verified; seven Agent PRs absent from complete six-PR collection. No Git mutations or Drive upload. Earlier dated sections are historical.
+
+## V2.8 · 2026-12-08 — authenticated Reader preflight service
+
+- Added `service_business_preflight.py` factory reusing existing IntegrationService and CommonBackendAdapter. Fixed PRJ-001/B04 GET-only grant and loopback8000; no Agent credential, write grant, paid model, .env loading or mutation executor. Existing business.py and Native Agent code unchanged.
+- Separate generated local client Bearer protects G01/G02/result. Missing/wrong/duplicate Authorization fails401; project scope is PRJ-001 only. A new G01 key obtains fresh B04 data; replay retains existing process-local idempotency. Stale revisions/non-synthetic data fail closed. Inquiry returns BACKEND_PLANNING_REQUIRED; other states still require human review. No automatic state transition or workflow completion.
+- `X-P2-Execution-Scope: PRJ-001-B04-READONLY-PREFLIGHT` distinguishes the real Reader connection from a complete business workflow without changing G01/G02 JSON schemas.
+- Existing common Python startup from agent-service: `python -B -m uvicorn integration.service_business_preflight:from_env --factory --host 127.0.0.1 --port 8010 --no-access-log`. Trusted launcher must inject P2_READ_TOKEN, separately generated P2_AGENT_SERVICE_CLIENT_TOKEN (token_urlsafe32 or stronger), and P2_PREFLIGHT_APPROVAL_REFERENCE=USER_MASTER_V2.8_READONLY_PREFLIGHT. Never write tokens into evidence or browser VITE variables. Do not start a duplicate listener.
+- New focused wiring tests7 PASS using ASGI/MockTransport. Evidence: `docs/multi-agent-integration/evidence/v28-service-wiring/focused-tests.txt`. These are new local wiring checks, not actual HTTP/Backend/Frontend E2E. Actual startup/HTTP results belong to the root V2.8 execution evidence. No full suite rerun or package installation.
+
+V2.8 actual POL-01 lookup HTTP200/validated; A/B actual-rate draft prepared using unchanged Backend pure calculator (4,912,600 / 4,743,200 KRW incl policy fee/VAT). Human schedule/scope/exclusions/Option pending; NO-GO preserved. Read-only8010 actual boundary9 PASS, two full QA IDs REVIEW_REQUIRED. See consolidated report V2.8 and evidence/v28-business. No business workflow writes.
+
+## V2.9 · 2026-12-08 — Frontend owner review patch, not applied
+
+- Prepared `docs/multi-agent-integration/evidence/v29/frontend-readonly-preflight-review.patch` against actual `frontend/vite.config.ts` SHA256 `199facab37c8bfefd09385a262ffa78da1eab82e2ecdd988c6180ad4674af4c4`. Three-file candidate adds a separate opt-in same-origin Agent Proxy and typed preflight client; existing Frontend product files were not changed.
+- Scope is existing 8010 Reader preflight only: POST G01 and GET G02/result; fixed PRJ-001, no G03/approval/state-transition endpoints. Server-only separately generated client token, no browser Authorization forwarding or Backend credential. Both proxy and client require actual `X-P2-Execution-Scope: PRJ-001-B04-READONLY-PREFLIGHT`; no whole-workflow or approval success claim. Client retains one explicit attempt key and does not retry automatically.
+- Read-only `git apply --check` PASS. Both proposed TypeScript modules parsed/imported in-memory through existing Node24 stripTypeScriptTypes without installs, files or HTTP calls. This is syntax preparation only: TypeScript typecheck, Vite build, proxy behavior and browser E2E are NOT_TESTED. Frontend `node_modules/vite/bin/vite.js` remains absent. No completed QA repeated, no server restart or Git mutation.
+- Remaining Frontend owner action: review/apply the patch to the agreed Frontend branch; use owner-approved dependencies; inject P2_ENABLE_AGENT_PREFLIGHT=1 and the same existing 8010 P2_AGENT_SERVICE_CLIENT_TOKEN into the Vite server process only (never VITE_*); wire existing AgentLog UI to prepare/start/read functions with fresh PRJ-001 revision, retained key/run_id and a Reader-preflight label; validate auth/origin/timeout/error branches, typecheck/build and 5173->8010->8000 flow. Human Option A and cost/schedule decisions do not authorize the Agent Proxy to invoke B29, Review or B20.
+
+## V2.9 · 2026-12-08 — approved requirements and Option A preparation
+
+- B07 single authorized PATCH HTTP200; actual reread confirms PRJ-001 inquiry/revision2 and internal synthetic schedule/scope/cost amendment. Original EML-001 is context only, not customer acceptance. Existing B08 preserved. Raw whole-object comparison false is resolved by matching every B07 receipt field to B04 (extra contract fields); no replay.
+- Option A p0-synthetic-candidate prepared GO/blockers0 with explicit human decisions, genuine POL-01/POL-02 chunks and actual rate basket. Provisional 4,912,600 KRW incl10% fee/VAT; actual saved estimate not generated. Independent provenance/schema/cost audit passes locally, no whole QA ID newly counted PASS.
+- Human-only B29 planning execution is pending. Prepared interactive human_planning.py binds PRJ-001/revision2 and performs one transition plus reread only after direct human confirmation. Agent has not executed it. Actual Plan Version/Hash absent; Plan Review, estimating transition, B14 and Verification remain gated. Final B20 separate.
+- See consolidated report V2.9 and evidence/v29-business. No RAG rebuild, repeated suite, unauthorized business writes, Git mutations, paid LLM or email sending.
+
+V2.9 continuation: verified actual human B29 HTTP200 planning/revision3. Saved Option A only through authorized Agent PlanSave exactly once, HTTP201. Actual detail/list reread matches Version1 PLANV-6ca5c764cd96438e9c25914bc546eafb, Plan PLAN-89da2380baca4478853a96ebbb873824, hash73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18. input_current=true/review=null; project and B08 unchanged. Initial rates GET422 (missing as_of) occurred before any write; corrected read, no repeated POST. Exact unapproved human Review proposal saved in evidence/v29-business/plan-save-result.json. Plan Review/B20/B14/Verification not executed. Existing frontend candidate already supports latest revision and review-required state; no duplicate changes/tests.
+
+## 2026-12-08 — approved Integration publication and Frontend handover
+
+- Purpose: publish the existing local runtime and a reproducible Reader preflight handover for the Frontend owner, preserving all prior implementation and QA evidence.
+- Included functionality: common Backend adapter, seven-role source dependencies, existing integration workflow and safety boundaries, authenticated PRJ-001 B04-only ASGI service on8010, unapplied Frontend Proxy/Client review patch, pinned existing Common Runtime requirements, safe process-env example, README and consolidated handover/report.
+- Documentation fixes: distinguish long-running service from self-terminating test runner, current BackendV0.15 from adapter pinnedV0.14, live Backend reads from paid LLM/whole business execution, and actual saved Plan from preflight's empty document view. Corrected missing optional legacy write-mode dependency claim; that mode is unsupported in this handover.
+- Actual prior validation: service wiring7 local checks; actual HTTP boundary9 observations; B08 store/readback and preservation; B12 real POL-01/POL-02 retrieval; B07 requirements200, humanB29 planning200, OptionA PlanSave201/readback and independent receipt/detail/list comparison. Whole QA IDs are not newly counted PASS. No existing suite rerun for publication.
+- Publishing checks: exact108-path allowlist, no actual .env/runtime cache/binary/receipt/human-execution scripts, staged scope and secret-pattern inspection before commit. Publication authorization is the user's DAY06 Integration Publish instruction; no main merge/force push.
+- Limitations: source-only local Reader preflight, no complete Agent business executor, human Plan Review and Estimator/Verification pending, full seven-Agent and Frontend E2E unverified, UI patch unapplied; shared database/customer acceptance boundaries unchanged. Raw local evidence is intentionally excluded from the publish manifest.
+- Commit policy from this approval onward: append dated purpose/features/fixes/tests/limitations to CHANGES; use a Conventional Commit title plus truthful implementation, verification, documentation and limitation details in every development-branch commit.

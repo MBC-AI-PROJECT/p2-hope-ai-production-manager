@@ -1,0 +1,166 @@
+{
+  "evidence": "EXPECTED",
+  "examples": {
+    "B14": {
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-003/estimates",
+      "status": 201,
+      "request": {
+        "items": [
+          {
+            "rate_id": "RATE-P-03",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 1
+          },
+          {
+            "rate_id": "RATE-E-01",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 1
+          }
+        ],
+        "fee_bps": 1000,
+        "tax_bps": 1000,
+        "evidence_ids": [
+          "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+        ]
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-EST-EXAMPLE-1",
+          "project_id": "PRJ-003",
+          "target_type": "ESTIMATE",
+          "target_id": "EST-EXAMPLE",
+          "target_version": 1,
+          "content_hash": "886fcc03d0cdbb12136df2c36adda260ba0af5e946d45dada2f2e81d2094d830",
+          "status": "draft",
+          "materialization_status": "ready",
+          "pricing_date": "2026-12-02",
+          "currency": "KRW",
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "subtotal_krw": 1600000,
+          "fee_krw": 160000,
+          "taxable_krw": 1760000,
+          "tax_krw": 176000,
+          "total_krw": 1936000
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B15": {
+      "method": "POST",
+      "path": "/api/v1/estimates/DOC-EST-EXAMPLE-1/versions",
+      "status": 201,
+      "request": {
+        "items": [
+          {
+            "rate_id": "RATE-P-03",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 1
+          },
+          {
+            "rate_id": "RATE-E-01",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 1
+          }
+        ],
+        "fee_bps": 1000,
+        "tax_bps": 1000,
+        "evidence_ids": [
+          "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+        ],
+        "expected_target_version": 1,
+        "change_reason": "Synthetic example revision"
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-EST-EXAMPLE-2",
+          "project_id": "PRJ-003",
+          "target_type": "ESTIMATE",
+          "target_id": "EST-EXAMPLE",
+          "target_version": 2,
+          "content_hash": "7b218037ad0c4ef6e620f8fbb33204dd7d91e95ee1327cadac7420f5ba2be010",
+          "status": "draft",
+          "materialization_status": "ready",
+          "pricing_date": "2026-12-02",
+          "currency": "KRW",
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "subtotal_krw": 1600000,
+          "fee_krw": 160000,
+          "taxable_krw": 1760000,
+          "tax_krw": 176000,
+          "total_krw": 1936000
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  },
+  "errors": {
+    "INVALID_INPUT": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request parameters.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "VALIDATION_FAILED": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "STALE_VERSION": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "The current revision differs from the expected revision.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "INVALID_TRANSITION": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "IDEMPOTENCY_CONFLICT": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "message": "This key was used with a different request.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    }
+  }
+}

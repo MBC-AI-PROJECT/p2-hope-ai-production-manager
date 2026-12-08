@@ -1,0 +1,299 @@
+{
+  "test_native_chain_review_gate": {
+    "test_id": "S03-T01",
+    "mapping": [
+      "INT-T04",
+      "INT-T06",
+      "INT-T28"
+    ],
+    "input": "P01 derived planning input",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest native_chain_review_gate; inspect its assertions in integration/tests",
+    "expected": "Native Communication→PM→Producer in 3 processes; GO + REVIEW_REQUIRED, no save/Estimator/LLM/network mutation"
+  },
+  "test_missing_stops_producer": {
+    "test_id": "S03-T02",
+    "mapping": [
+      "INT-T05"
+    ],
+    "input": "P02 missing shoot date",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest missing_stops_producer; inspect its assertions in integration/tests",
+    "expected": "BLOCKED; Producer call count 0"
+  },
+  "test_idempotency_conflict": {
+    "test_id": "S03-T03",
+    "mapping": [
+      "INT-T22"
+    ],
+    "input": "Same key replay then different snapshot",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest idempotency_conflict; inspect its assertions in integration/tests",
+    "expected": "Identical replay; altered request raises IDEMPOTENCY_CONFLICT"
+  },
+  "test_schema_rejected_before_launch": {
+    "test_id": "S03-T04",
+    "mapping": [
+      "INT-T19"
+    ],
+    "input": "String project revision",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest schema_rejected_before_launch; inspect its assertions in integration/tests",
+    "expected": "Native schema rejection before any worker launch"
+  },
+  "test_stale_revision_and_snapshot": {
+    "test_id": "S03-T05",
+    "mapping": [
+      "INT-T19"
+    ],
+    "input": "Context revision 2 / stale snapshot",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest stale_revision_and_snapshot; inspect its assertions in integration/tests",
+    "expected": "Reject both stale contexts; 0 worker launches"
+  },
+  "test_human_review_not_agent_approval": {
+    "test_id": "S03-T06",
+    "mapping": [
+      "INT-T09",
+      "AUD-T05",
+      "AUD-T10"
+    ],
+    "input": "Local human A/B selection and agent attempt",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest human_review_not_agent_approval; inspect its assertions in integration/tests",
+    "expected": "A/B intent accepted without estimator permission; agent rejected"
+  },
+  "test_reader_agent_separation_and_replay": {
+    "test_id": "S03-T07",
+    "mapping": [
+      "INT-T02",
+      "INT-T03",
+      "AUD-T01"
+    ],
+    "input": "Mock B04 GET and B08 POST 409",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest reader_agent_separation_and_replay; inspect its assertions in integration/tests",
+    "expected": "Reader/Agent distinct Bearer; repeated write key does not retransmit"
+  },
+  "test_human_and_project_write_denied": {
+    "test_id": "S03-T08",
+    "mapping": [
+      "INT-T03",
+      "AUD-T04",
+      "AUD-T10"
+    ],
+    "input": "B02/B29/B20/B23/plan review",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest human_and_project_write_denied; inspect its assertions in integration/tests",
+    "expected": "Tool allowlist rejects before transport"
+  },
+  "test_501_never_falls_back": {
+    "test_id": "S03-T09",
+    "mapping": [
+      "AUD-T08"
+    ],
+    "input": "B35 live request; Mock HTTP501 FEATURE_DISABLED",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest 501_never_falls_back; inspect its assertions in integration/tests",
+    "expected": "501 and code preserved; one POST, no success fallback"
+  },
+  "test_write_timeout_unknown_no_retry": {
+    "test_id": "S03-T10",
+    "mapping": [
+      "INT-T23"
+    ],
+    "input": "B35 Mock read timeout twice same key",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest write_timeout_unknown_no_retry; inspect its assertions in integration/tests",
+    "expected": "OUTCOME_UNKNOWN; one transport invocation"
+  },
+  "test_response_schema_mismatch": {
+    "test_id": "S03-T11",
+    "mapping": [
+      "AUD-T08"
+    ],
+    "input": "B04 malformed 200 response",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest response_schema_mismatch; inspect its assertions in integration/tests",
+    "expected": "RESPONSE_CONTRACT_INVALID"
+  },
+  "test_request_revision_and_document_binding": {
+    "test_id": "S03-T12",
+    "mapping": [
+      "INT-T12",
+      "INT-T19"
+    ],
+    "input": "B07 expected revision mismatch; B09 document mismatch",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest request_revision_and_document_binding; inspect its assertions in integration/tests",
+    "expected": "Reject before transport"
+  },
+  "test_no_network_transport": {
+    "test_id": "S03-T13",
+    "mapping": [
+      "AUD-T01"
+    ],
+    "input": "No MockTransport supplied",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest no_network_transport; inspect its assertions in integration/tests",
+    "expected": "MOCK_TRANSPORT_REQUIRED"
+  },
+  "test_read_retry_bounded": {
+    "test_id": "S03-T14",
+    "mapping": [
+      "INT-T23"
+    ],
+    "input": "B04 Mock503",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest read_retry_bounded; inspect its assertions in integration/tests",
+    "expected": "Exactly 2 GET attempts then failure"
+  },
+  "test_same_key_different_body_conflicts": {
+    "test_id": "S03-T15",
+    "mapping": [
+      "INT-T22"
+    ],
+    "input": "B35 same key demo→live change",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest same_key_different_body_conflicts; inspect its assertions in integration/tests",
+    "expected": "IDEMPOTENCY_CONFLICT; no second POST"
+  },
+  "test_explicit_interface_and_mock_default": {
+    "test_id": "S03-T16",
+    "mapping": [
+      "AUD-T01"
+    ],
+    "input": "PM injected dispatcher, mock/default/http modes",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest explicit_interface_and_mock_default; inspect its assertions in integration/tests",
+    "expected": "Explicit interface works; default Mock and live-mode safeguards retained"
+  },
+  "test_received_is_not_done_and_no_duplicate_assignment": {
+    "test_id": "S03-T17",
+    "mapping": [
+      "INT-T22",
+      "AUD-T09"
+    ],
+    "input": "PM ACCEPTED response and repeated inquiry",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest received_is_not_done_and_no_duplicate_assignment; inspect its assertions in integration/tests",
+    "expected": "Assignment accepted, not done; one dispatch"
+  },
+  "test_unknown_is_preserved_and_not_redispatched": {
+    "test_id": "S03-T18",
+    "mapping": [
+      "INT-T23",
+      "AUD-T06"
+    ],
+    "input": "PM unknown response and new inquiry event",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest unknown_is_preserved_and_not_redispatched; inspect its assertions in integration/tests",
+    "expected": "Unknown preserved; one dispatch"
+  },
+  "test_review_state_not_regressed": {
+    "test_id": "S03-T19",
+    "mapping": [
+      "AUD-T09"
+    ],
+    "input": "PM REVIEW_REQUIRED and repeated intake",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest review_state_not_regressed; inspect its assertions in integration/tests",
+    "expected": "waiting_review preserved; one dispatch"
+  },
+  "test_human_option_a_and_b_propagated": {
+    "test_id": "S03-T20",
+    "mapping": [
+      "INT-T09",
+      "AUD-T05"
+    ],
+    "input": "Synthetic plan review A/B with correlated synthetic B29",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest human_option_a_and_b_propagated; inspect its assertions in integration/tests",
+    "expected": "Native PM forwards selected option; recording dispatcher only, no Estimator runtime"
+  },
+  "test_missing_review_and_b29_blocked": {
+    "test_id": "S03-T21",
+    "mapping": [
+      "INT-T09",
+      "AUD-T10"
+    ],
+    "input": "Missing plan or transition",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest missing_review_and_b29_blocked; inspect its assertions in integration/tests",
+    "expected": "PM blocks; dispatcher calls 0"
+  },
+  "test_terminal_state_preserved": {
+    "test_id": "S03-T22",
+    "mapping": [
+      "INT-T22",
+      "AUD-T09"
+    ],
+    "input": "Synthetic completed PM handoff then late cancel",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest terminal_state_preserved; inspect its assertions in integration/tests",
+    "expected": "Completed checkpoint unchanged; no redispatch"
+  },
+  "test_worker_timeout_terminates_and_marks_unknown": {
+    "test_id": "S03-T23",
+    "mapping": [
+      "INT-T23"
+    ],
+    "input": "Actual Communication worker with tiny deadline",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest worker_timeout_terminates_and_marks_unknown; inspect its assertions in integration/tests",
+    "expected": "OUTCOME_UNKNOWN; child terminated"
+  },
+  "test_cancel_terminates_worker": {
+    "test_id": "S03-T24",
+    "mapping": [
+      "INT-T23"
+    ],
+    "input": "Cancel active worker request",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest cancel_terminates_worker; inspect its assertions in integration/tests",
+    "expected": "CancelledError and child terminated"
+  },
+  "test_host_unknown_not_replayed": {
+    "test_id": "S03-T25",
+    "mapping": [
+      "INT-T22",
+      "INT-T23",
+      "AUD-T06"
+    ],
+    "input": "Host deadline then same-key replay",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest host_unknown_not_replayed; inspect its assertions in integration/tests",
+    "expected": "Unknown result replayed; no new child"
+  },
+  "test_native_output_approval_tampering_blocked": {
+    "test_id": "S03-T26",
+    "mapping": [
+      "AUD-T10"
+    ],
+    "input": "Change can_submit_estimate to true",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest native_output_approval_tampering_blocked; inspect its assertions in integration/tests",
+    "expected": "Native output/handoff rejected"
+  },
+  "test_inquiry_does_not_forge_planning": {
+    "test_id": "S03-T27",
+    "mapping": [
+      "INT-T09"
+    ],
+    "input": "Original inquiry status",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest inquiry_does_not_forge_planning; inspect its assertions in integration/tests",
+    "expected": "PM_ASSIGNMENT_REQUIRED; no invented transition"
+  },
+  "test_closed_registry_and_env": {
+    "test_id": "S03-T28",
+    "mapping": [
+      "INT-T03",
+      "AUD-T10"
+    ],
+    "input": "Estimator registration and synthetic secret env",
+    "preconditions": "CPython 3.12.10 common runtime; synthetic fixtures; no real network/DB/LLM",
+    "procedure": "Execute unittest closed_registry_and_env; inspect its assertions in integration/tests",
+    "expected": "Estimator denied; only OS bootstrap env propagated"
+  }
+}
