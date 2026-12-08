@@ -1,0 +1,488 @@
+{
+  "fixture_origin": "synthetic_demo",
+  "request": {
+    "schema_version": "negotiator.input.v0.2",
+    "trace": {
+      "project_id": "SYNTH-A",
+      "run_id": "RUN1-A",
+      "request_id": "REQ1-A",
+      "analysis_id": "AN1-A",
+      "response_event_id": "EVENT1",
+      "project_revision": 1,
+      "baseline_estimate": {
+        "document_version_id": "DOC-E1",
+        "target_id": "E1",
+        "target_version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "baseline_plan": null
+    },
+    "mode": "offline_mock",
+    "synthetic": true,
+    "idempotency_key": "KEY1-A",
+    "run_context_id": "RUN1-A",
+    "response": {
+      "kind": "message",
+      "email_id": "MAIL1",
+      "source_message_id": "SYNTH-REPLY:SEND1:one",
+      "body": "예산을 350만원으로 줄여 주세요.",
+      "body_hash": "6d4eb72486f353af4f52a326e34e184c2180184846747479af782234e980d8c5",
+      "received_at": "2026-12-04T00:00:00Z",
+      "observation_ref": null,
+      "reply_evidence_ref": {
+        "ref_id": "reply",
+        "record_hash": "9719c74cd86900d54af9e3081ee6fda2e4abfe04d17181ba93a283639084411c",
+        "pointer": "/data"
+      },
+      "referenced_estimate": {
+        "document_version_id": "DOC-E1",
+        "target_id": "E1",
+        "target_version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "requested_changes": [],
+    "context_bundle": {
+      "bundle_id": "BUNDLE1",
+      "bundle_hash": "c5af694cc275490c992d78c7d0eba690663b3bf03f9621287dd943eb5b3b2243"
+    },
+    "reference_manifest": {
+      "manifest_id": "SYNTH-ENGINE-M",
+      "manifest_hash": "eef1bafef3509ad10683b82b25eec3f2211a55f07b1350cb738f54b84e7b1ad8",
+      "trust_anchor_id": "SYNTH-ENGINE-A"
+    },
+    "ruleset_version": "negotiator.rules.v0.2",
+    "prompt_version": "negotiator.system.v0.2",
+    "as_of": "2026-12-04T01:00:00Z"
+  },
+  "context": {
+    "schema_version": "negotiator.context.v0.2",
+    "bundle_id": "BUNDLE1",
+    "project_id": "SYNTH-A",
+    "synthetic": true,
+    "captured_at": "2026-12-04T00:00:00Z",
+    "backend_contract_version": "0.12-candidate",
+    "manifest_ref": {
+      "manifest_id": "SYNTH-ENGINE-M",
+      "manifest_hash": "eef1bafef3509ad10683b82b25eec3f2211a55f07b1350cb738f54b84e7b1ad8",
+      "trust_anchor_id": "SYNTH-ENGINE-A"
+    },
+    "snapshot_index": {
+      "project_record_ref": {
+        "ref_id": "project",
+        "record_hash": "2e9de7ce723ce48e8c2100923b222a870d5e3521da24bfe7587226346744297a",
+        "pointer": "/payload/data"
+      },
+      "estimate_list_record_refs": [
+        {
+          "ref_id": "est-list",
+          "record_hash": "60f30099c0bd9de18d10176ac51114d68d018ee1b101b90d80089ca35ad8d8a5",
+          "pointer": "/payload/data"
+        }
+      ],
+      "latest_estimate_record_ref": {
+        "ref_id": "est-detail",
+        "record_hash": "d394eafec3679e19a54d6340d92098921a817a222f6a1759c4815247aaa5c49c",
+        "pointer": "/payload/data"
+      },
+      "plan_list_record_refs": [
+        {
+          "ref_id": "plans",
+          "record_hash": "615edbc7ed19729e6366586f4c589cc79488555631ca6c2ff1e91f0ac8d5d553",
+          "pointer": "/payload/data"
+        }
+      ],
+      "latest_plan_record_ref": null,
+      "email_record_refs": [
+        {
+          "ref_id": "emails",
+          "record_hash": "8b83ecf78d0a4a4e260f864ac2ac1a36431918c54277b8f6356fac0dc0bfb09d",
+          "pointer": "/payload/data"
+        }
+      ],
+      "approval_record_refs": [
+        {
+          "ref_id": "approvals",
+          "record_hash": "e0495f1b7fc6ee5798f5c597909c57bb7e9414a84d0fc841e4ec6d31e468fba3",
+          "pointer": "/payload/data"
+        }
+      ],
+      "condition_record_refs": [],
+      "policy_record_refs": [],
+      "collection_status": {
+        "estimates": "complete",
+        "plans": "complete",
+        "emails": "complete",
+        "approvals": "complete",
+        "conditions": "complete",
+        "response_events": "complete"
+      },
+      "response_order_ref": {
+        "ref_id": "order",
+        "record_hash": "44d15fcc540ecc683af1d2f29a4121eee67d1cb60ecde6efa2abef26a4b19e1e",
+        "pointer": "/data"
+      }
+    },
+    "backend_records": [
+      {
+        "ref_id": "project",
+        "project_id": "SYNTH-A",
+        "origin": "synthetic_fixture",
+        "operation_id": "B04",
+        "response_schema": "#/components/schemas/Success_ProjectDetail_",
+        "captured_at": "2026-12-04T00:00:00Z",
+        "payload": {
+          "data": {
+            "project_id": "SYNTH-A",
+            "client_id": "C1",
+            "project_family_id": "F1",
+            "title": "합성 프로젝트",
+            "status": "awaiting_client",
+            "revision": 1,
+            "requirements": {
+              "video_type": null,
+              "budget_krw": 5000000,
+              "shoot_date": null,
+              "location_label": "서울",
+              "delivery_date": "2026-12-20",
+              "deliverable_spec": null,
+              "missing_fields": []
+            },
+            "synthetic": true,
+            "contract_id": null,
+            "contract": null
+          },
+          "meta": {
+            "request_id": "fixture",
+            "schema_version": "1.1"
+          }
+        },
+        "payload_canonical_hash": "a7970f9f9f2950a29f59abca8bb164eefd087ffd7e6146493aede2c49dc9fafd"
+      },
+      {
+        "ref_id": "est-list",
+        "project_id": "SYNTH-A",
+        "origin": "synthetic_fixture",
+        "operation_id": "B16",
+        "response_schema": "#/components/schemas/Success_Page_Estimate__",
+        "captured_at": "2026-12-04T00:00:00Z",
+        "payload": {
+          "data": {
+            "items": [
+              {
+                "document_version_id": "DOC-E1",
+                "target_id": "E1",
+                "target_version": 1,
+                "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "project_id": "SYNTH-A",
+                "target_type": "ESTIMATE",
+                "status": "approved",
+                "materialization_status": "ready",
+                "created_at": "2026-12-04T00:00:00Z",
+                "currency": "KRW",
+                "subtotal_krw": 5000000,
+                "fee_krw": 0,
+                "taxable_krw": 5000000,
+                "tax_krw": 0,
+                "total_krw": 5000000
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "fixture",
+            "schema_version": "1.1"
+          }
+        },
+        "payload_canonical_hash": "73d125c3a28a8c94d883585e6665a1c5add2e394f7cd482315822df5d5d94c83"
+      },
+      {
+        "ref_id": "est-detail",
+        "project_id": "SYNTH-A",
+        "origin": "synthetic_fixture",
+        "operation_id": "B17",
+        "response_schema": "#/components/schemas/Success_EstimateDetail_",
+        "captured_at": "2026-12-04T00:00:00Z",
+        "payload": {
+          "data": {
+            "document_version_id": "DOC-E1",
+            "target_id": "E1",
+            "target_version": 1,
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "project_id": "SYNTH-A",
+            "target_type": "ESTIMATE",
+            "status": "approved",
+            "materialization_status": "ready",
+            "created_at": "2026-12-04T00:00:00Z",
+            "currency": "KRW",
+            "subtotal_krw": 5000000,
+            "fee_krw": 0,
+            "taxable_krw": 5000000,
+            "tax_krw": 0,
+            "total_krw": 5000000,
+            "items": [],
+            "fee_bps": 0,
+            "tax_bps": 0,
+            "pricing_date": "2026-12-04",
+            "scope": {
+              "shoot_days": 2,
+              "crew": 3,
+              "equipment": "기본 장비",
+              "camera_count": 1,
+              "deliverables": "홍보영상 1편",
+              "revision_rounds": 1,
+              "production_scope": "홍보영상 제작",
+              "discount_basis_points": 0
+            },
+            "evidence_refs": []
+          },
+          "meta": {
+            "request_id": "fixture",
+            "schema_version": "1.1"
+          }
+        },
+        "payload_canonical_hash": "0f8a03736788008d0c5b8e5d4ac33b953bf726872e20349ca4ad4a1f3f1b7486"
+      },
+      {
+        "ref_id": "emails",
+        "project_id": "SYNTH-A",
+        "origin": "synthetic_fixture",
+        "operation_id": "B06",
+        "response_schema": "#/components/schemas/Success_Page_Email__",
+        "captured_at": "2026-12-04T00:00:00Z",
+        "payload": {
+          "data": {
+            "items": [
+              {
+                "email_id": "MAIL1",
+                "project_id": "SYNTH-A",
+                "source_message_id": "SYNTH-REPLY:SEND1:one",
+                "sender": "client@example.invalid",
+                "received_at": "2026-12-04T00:00:00Z",
+                "subject": "합성 문의",
+                "body": "예산을 350만원으로 줄여 주세요.",
+                "synthetic": true
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "fixture",
+            "schema_version": "1.1"
+          }
+        },
+        "payload_canonical_hash": "fb6bc0338b8fe2848a0cbbe59379c655dab0d11a5fa291a370eee4fe620327e7"
+      },
+      {
+        "ref_id": "plans",
+        "project_id": "SYNTH-A",
+        "origin": "synthetic_fixture",
+        "operation_id": "candidateProductionPlanList",
+        "response_schema": "#/components/schemas/Success_Page_PlanReceipt__",
+        "captured_at": "2026-12-04T00:00:00Z",
+        "payload": {
+          "data": {
+            "items": [],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "fixture",
+            "schema_version": "1.1"
+          }
+        },
+        "payload_canonical_hash": "6270efb6a992e01e1b1bf3c4a8e6dea1629eea57e555045625455354db1f3519"
+      },
+      {
+        "ref_id": "approvals",
+        "project_id": "SYNTH-A",
+        "origin": "synthetic_fixture",
+        "operation_id": "B21",
+        "response_schema": "#/components/schemas/Success_Page_Approval__",
+        "captured_at": "2026-12-04T00:00:00Z",
+        "payload": {
+          "data": {
+            "items": [
+              {
+                "target_type": "EMAIL",
+                "document_version_id": "DOC-M1",
+                "target_id": "M1",
+                "target_version": 1,
+                "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "approval_id": "APR1",
+                "project_id": "SYNTH-A",
+                "validation_id": "VAL1",
+                "approval_status": "approved",
+                "requested_by": "HUMAN1",
+                "approved_by": "HUMAN1",
+                "approved_at": "2026-12-04T00:00:00Z",
+                "decided_by": "HUMAN1",
+                "decided_at": "2026-12-04T00:00:00Z",
+                "comment": "합성",
+                "created_at": "2026-12-04T00:00:00Z"
+              }
+            ],
+            "next_cursor": null
+          },
+          "meta": {
+            "request_id": "fixture",
+            "schema_version": "1.1"
+          }
+        },
+        "payload_canonical_hash": "c386ba81708239d3780b6b5995be3d97ca4fb16c446969a8cd93f675b18fdffd"
+      }
+    ],
+    "supporting_records": [
+      {
+        "ref_id": "validation",
+        "project_id": "SYNTH-A",
+        "kind": "validation_proof",
+        "origin": "synthetic_fixture",
+        "source_refs": [],
+        "record_hash": "3cf6222b0763b160660534d4dde8692674cf1b08cbde7267e83511a5ec708b29",
+        "data": {
+          "validation_id": "VAL1",
+          "target": {
+            "target_type": "EMAIL",
+            "document_version_id": "DOC-M1",
+            "target_id": "M1",
+            "target_version": 1,
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "result": "passed",
+          "validated_at": "2026-12-04T00:00:00Z",
+          "issue_codes": []
+        }
+      },
+      {
+        "ref_id": "approval",
+        "project_id": "SYNTH-A",
+        "kind": "approval_proof",
+        "origin": "synthetic_fixture",
+        "source_refs": [],
+        "record_hash": "8344c4f1071478d28bbef945c674f1d9f262375e597de2a7ce8d012e42df59fa",
+        "data": {
+          "approval_id": "APR1",
+          "target": {
+            "target_type": "EMAIL",
+            "document_version_id": "DOC-M1",
+            "target_id": "M1",
+            "target_version": 1,
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "validation_ref": {
+            "ref_id": "validation",
+            "record_hash": "3cf6222b0763b160660534d4dde8692674cf1b08cbde7267e83511a5ec708b29",
+            "pointer": "/data"
+          },
+          "status": "approved",
+          "decided_by": "HUMAN1",
+          "decided_at": "2026-12-04T00:00:00Z",
+          "source_approval_ref": {
+            "ref_id": "approvals",
+            "record_hash": "e0495f1b7fc6ee5798f5c597909c57bb7e9414a84d0fc841e4ec6d31e468fba3",
+            "pointer": "/payload/data/items/0"
+          }
+        }
+      },
+      {
+        "ref_id": "delivery",
+        "project_id": "SYNTH-A",
+        "kind": "delivery_proof",
+        "origin": "synthetic_fixture",
+        "source_refs": [],
+        "record_hash": "91a4da49f45d6101741f25163f5a565271128745f40ec58cef986298babf2fc2",
+        "data": {
+          "send_record_id": "SEND1",
+          "estimate": {
+            "document_version_id": "DOC-E1",
+            "target_id": "E1",
+            "target_version": 1,
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "email_document": {
+            "target_type": "EMAIL",
+            "document_version_id": "DOC-M1",
+            "target_id": "M1",
+            "target_version": 1,
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "email_approval_ref": {
+            "ref_id": "approval",
+            "record_hash": "8344c4f1071478d28bbef945c674f1d9f262375e597de2a7ce8d012e42df59fa",
+            "pointer": "/data"
+          },
+          "email_validation_ref": {
+            "ref_id": "validation",
+            "record_hash": "3cf6222b0763b160660534d4dde8692674cf1b08cbde7267e83511a5ec708b29",
+            "pointer": "/data"
+          },
+          "recipient_client_id": "C1",
+          "recipient_address": "client@example.invalid",
+          "sent_at": "2026-12-04T00:00:00Z",
+          "mode": "demo",
+          "status": "simulated_sent"
+        }
+      },
+      {
+        "ref_id": "reply",
+        "project_id": "SYNTH-A",
+        "kind": "reply_evidence",
+        "origin": "synthetic_fixture",
+        "source_refs": [],
+        "record_hash": "9719c74cd86900d54af9e3081ee6fda2e4abfe04d17181ba93a283639084411c",
+        "data": {
+          "evidence_id": "EVID1",
+          "response_event_id": "EVENT1",
+          "email_id": "MAIL1",
+          "source_message_id": "SYNTH-REPLY:SEND1:one",
+          "body_hash": "6d4eb72486f353af4f52a326e34e184c2180184846747479af782234e980d8c5",
+          "send_record_id": "SEND1",
+          "estimate": {
+            "document_version_id": "DOC-E1",
+            "target_id": "E1",
+            "target_version": 1,
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "observed_at": "2026-12-04T00:00:00Z"
+        }
+      },
+      {
+        "ref_id": "order",
+        "project_id": "SYNTH-A",
+        "kind": "response_order",
+        "origin": "synthetic_fixture",
+        "source_refs": [],
+        "record_hash": "44d15fcc540ecc683af1d2f29a4121eee67d1cb60ecde6efa2abef26a4b19e1e",
+        "data": {
+          "as_of": "2026-12-04T01:00:00Z",
+          "completeness": "complete",
+          "events": [
+            {
+              "response_event_id": "EVENT1",
+              "email_id": "MAIL1",
+              "source_message_id": "SYNTH-REPLY:SEND1:one",
+              "body_hash": "6d4eb72486f353af4f52a326e34e184c2180184846747479af782234e980d8c5",
+              "observed_at": "2026-12-04T00:00:00Z",
+              "referenced_estimate": {
+                "document_version_id": "DOC-E1",
+                "target_id": "E1",
+                "target_version": 1,
+                "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "supersedes_event_id": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "run_context": {
+    "run_id": "RUN1-A",
+    "request_id": "REQ1-A",
+    "analysis_id": "AN1-A",
+    "project_id": "SYNTH-A",
+    "mode": "offline_mock",
+    "synthetic": true,
+    "created_at": "2026-12-04T00:00:00Z"
+  }
+}

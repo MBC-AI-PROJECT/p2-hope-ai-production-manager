@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-08T03:34:10.334695+00:00",
+  "methods": [
+    "GET B04",
+    "GET B17",
+    "GET B21"
+  ],
+  "project_status": "estimating",
+  "revision": 4,
+  "total_krw": 4912600,
+  "document_status": "draft",
+  "approval_status": "approved",
+  "approval_binding_matches_estimate": true,
+  "approval_matches_preserved_record": true,
+  "project_matches_preserved_record": true,
+  "estimate_matches_preserved_record": true,
+  "business_mutation_requests": 0
+}

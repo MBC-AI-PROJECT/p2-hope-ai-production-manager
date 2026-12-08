@@ -1,0 +1,1030 @@
+{
+  "kind": "SYNTHETIC_T18",
+  "cases": {
+    "v2_t18_days": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-V2"
+        ]
+      },
+      "facts": {
+        "revision": 1,
+        "snapshot": "snapshot-1",
+        "plan_version": 1,
+        "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "selected_option": "option-a",
+        "human_review": {
+          "actor": "human_fixture",
+          "scope": "plan",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_request": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_result": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "success"
+        },
+        "unresolved": [],
+        "cost_review": "reviewed_fixture",
+        "availability": "reviewed_fixture",
+        "producer_status": "GO",
+        "estimate_version": 1,
+        "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recipients": [
+          "client@example.invalid"
+        ],
+        "email_body": "Synthetic document",
+        "email_approval": {
+          "recipients": [
+            "client@example.invalid"
+          ],
+          "body": "Synthetic document"
+        },
+        "claim": {
+          "delivery_days": 2
+        },
+        "rate_refs": [
+          "crew",
+          "camera"
+        ],
+        "resources": {
+          "crew": {
+            "quantity": 1,
+            "days": 2
+          },
+          "camera": {
+            "quantity": 1,
+            "days": 3
+          }
+        },
+        "costs": [
+          "crew",
+          "camera"
+        ],
+        "policies": {
+          "fee": "policy-fee-1",
+          "tax": "policy-tax-1"
+        },
+        "backend_amount": 1200,
+        "customer_type": "explicit_acceptance",
+        "dispatch": {
+          "project_id": "PRJ-VER-001",
+          "email_id": "DOC-EMAIL-001",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "internal_approval": {
+          "kind": "human_fixture",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_id": "SRC-VER-V2",
+        "contract_id": "CONTRACT-1",
+        "contract_total": 1200,
+        "payment_terms": "advance-300",
+        "advance_required": true,
+        "payments": [
+          {
+            "id": "PAY-1",
+            "reference": "REF-1",
+            "status": "confirmed",
+            "contract_id": "CONTRACT-1"
+          }
+        ],
+        "deductions": [
+          "PAY-1"
+        ],
+        "delivery": {
+          "completed": true,
+          "approval": "human_fixture",
+          "contract_id": "CONTRACT-1"
+        },
+        "invoice_stage": "draft",
+        "payment_snapshot": "snapshot-payment-1",
+        "invoice_key": "INV-1",
+        "existing_invoice_keys": [],
+        "existing_contract_keys": [],
+        "contract_key": "CONTRACT-1",
+        "validation_version": 1,
+        "validation_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+        "rule_version": "p2-document-validation-v1",
+        "pages": {
+          "start": "first",
+          "scope": "PRJ-VER-001",
+          "records": {
+            "first": {
+              "scope": "PRJ-VER-001",
+              "next": "last",
+              "items": []
+            },
+            "last": {
+              "scope": "PRJ-VER-001",
+              "next": null,
+              "items": []
+            }
+          }
+        }
+      },
+      "registry": {
+        "SRC-VER-V2": {
+          "project_id": "PRJ-VER-001",
+          "source_text": "Delivery needs two days.",
+          "source_hash": "047e0895775585e8494c74b4f454fb7c8d136ebaa0cb26957c07779aa57b20ca",
+          "chunk_id": "CHUNK-1",
+          "chunk_source_id": "SRC-VER-V2",
+          "chunk_text": "two days",
+          "chunk_hash": "cfa6fe1496b47141a8ea0cfa278cceae32ac135cf982e311345d5ea1c68a8d26",
+          "review_scope": "mock_only",
+          "claim": {
+            "delivery_days": 2
+          }
+        }
+      },
+      "origin": "constructed_mock",
+      "b18": {
+        "input": {
+          "target": "ESTIMATE",
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "content": {
+            "text": "Synthetic document",
+            "recipients": [
+              "client@example.invalid"
+            ]
+          },
+          "evidence_ids": [
+            "SRC-VER-V2"
+          ]
+        },
+        "status": 200,
+        "response": {
+          "data": {
+            "validation_id": "VAL-SYNTHETIC-001",
+            "result": "passed",
+            "errors": []
+          },
+          "meta": {
+            "request_id": "req_synthetic_001",
+            "schema_version": "1.1"
+          }
+        },
+        "origin": "constructed_mock",
+        "binding": {
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "validation_id": "VAL-SYNTHETIC-001"
+        },
+        "backend_checks": [
+          "backend_integrity"
+        ],
+        "approval": null,
+        "validation_binding_mode": "CURRENT_VALIDATION"
+      },
+      "resource_reference_id": "equipment-standard"
+    },
+    "v2_t18_quantity": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-V2"
+        ]
+      },
+      "facts": {
+        "revision": 1,
+        "snapshot": "snapshot-1",
+        "plan_version": 1,
+        "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "selected_option": "option-a",
+        "human_review": {
+          "actor": "human_fixture",
+          "scope": "plan",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_request": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_result": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "success"
+        },
+        "unresolved": [],
+        "cost_review": "reviewed_fixture",
+        "availability": "reviewed_fixture",
+        "producer_status": "GO",
+        "estimate_version": 1,
+        "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recipients": [
+          "client@example.invalid"
+        ],
+        "email_body": "Synthetic document",
+        "email_approval": {
+          "recipients": [
+            "client@example.invalid"
+          ],
+          "body": "Synthetic document"
+        },
+        "claim": {
+          "delivery_days": 2
+        },
+        "rate_refs": [
+          "crew",
+          "camera"
+        ],
+        "resources": {
+          "crew": {
+            "quantity": 1,
+            "days": 2
+          },
+          "camera": {
+            "quantity": 2,
+            "days": 2
+          }
+        },
+        "costs": [
+          "crew",
+          "camera"
+        ],
+        "policies": {
+          "fee": "policy-fee-1",
+          "tax": "policy-tax-1"
+        },
+        "backend_amount": 1200,
+        "customer_type": "explicit_acceptance",
+        "dispatch": {
+          "project_id": "PRJ-VER-001",
+          "email_id": "DOC-EMAIL-001",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "internal_approval": {
+          "kind": "human_fixture",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_id": "SRC-VER-V2",
+        "contract_id": "CONTRACT-1",
+        "contract_total": 1200,
+        "payment_terms": "advance-300",
+        "advance_required": true,
+        "payments": [
+          {
+            "id": "PAY-1",
+            "reference": "REF-1",
+            "status": "confirmed",
+            "contract_id": "CONTRACT-1"
+          }
+        ],
+        "deductions": [
+          "PAY-1"
+        ],
+        "delivery": {
+          "completed": true,
+          "approval": "human_fixture",
+          "contract_id": "CONTRACT-1"
+        },
+        "invoice_stage": "draft",
+        "payment_snapshot": "snapshot-payment-1",
+        "invoice_key": "INV-1",
+        "existing_invoice_keys": [],
+        "existing_contract_keys": [],
+        "contract_key": "CONTRACT-1",
+        "validation_version": 1,
+        "validation_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+        "rule_version": "p2-document-validation-v1",
+        "pages": {
+          "start": "first",
+          "scope": "PRJ-VER-001",
+          "records": {
+            "first": {
+              "scope": "PRJ-VER-001",
+              "next": "last",
+              "items": []
+            },
+            "last": {
+              "scope": "PRJ-VER-001",
+              "next": null,
+              "items": []
+            }
+          }
+        }
+      },
+      "registry": {
+        "SRC-VER-V2": {
+          "project_id": "PRJ-VER-001",
+          "source_text": "Delivery needs two days.",
+          "source_hash": "047e0895775585e8494c74b4f454fb7c8d136ebaa0cb26957c07779aa57b20ca",
+          "chunk_id": "CHUNK-1",
+          "chunk_source_id": "SRC-VER-V2",
+          "chunk_text": "two days",
+          "chunk_hash": "cfa6fe1496b47141a8ea0cfa278cceae32ac135cf982e311345d5ea1c68a8d26",
+          "review_scope": "mock_only",
+          "claim": {
+            "delivery_days": 2
+          }
+        }
+      },
+      "origin": "constructed_mock",
+      "b18": {
+        "input": {
+          "target": "ESTIMATE",
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "content": {
+            "text": "Synthetic document",
+            "recipients": [
+              "client@example.invalid"
+            ]
+          },
+          "evidence_ids": [
+            "SRC-VER-V2"
+          ]
+        },
+        "status": 200,
+        "response": {
+          "data": {
+            "validation_id": "VAL-SYNTHETIC-001",
+            "result": "passed",
+            "errors": []
+          },
+          "meta": {
+            "request_id": "req_synthetic_001",
+            "schema_version": "1.1"
+          }
+        },
+        "origin": "constructed_mock",
+        "binding": {
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "validation_id": "VAL-SYNTHETIC-001"
+        },
+        "backend_checks": [
+          "backend_integrity"
+        ],
+        "approval": null,
+        "validation_binding_mode": "CURRENT_VALIDATION"
+      },
+      "resource_reference_id": "equipment-standard"
+    },
+    "v2_t18_normal": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-V2"
+        ]
+      },
+      "facts": {
+        "revision": 1,
+        "snapshot": "snapshot-1",
+        "plan_version": 1,
+        "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "selected_option": "option-a",
+        "human_review": {
+          "actor": "human_fixture",
+          "scope": "plan",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_request": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_result": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "success"
+        },
+        "unresolved": [],
+        "cost_review": "reviewed_fixture",
+        "availability": "reviewed_fixture",
+        "producer_status": "GO",
+        "estimate_version": 1,
+        "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recipients": [
+          "client@example.invalid"
+        ],
+        "email_body": "Synthetic document",
+        "email_approval": {
+          "recipients": [
+            "client@example.invalid"
+          ],
+          "body": "Synthetic document"
+        },
+        "claim": {
+          "delivery_days": 2
+        },
+        "rate_refs": [
+          "crew",
+          "camera"
+        ],
+        "resources": {
+          "crew": {
+            "quantity": 1,
+            "days": 2
+          },
+          "camera": {
+            "quantity": 1,
+            "days": 2
+          }
+        },
+        "costs": [
+          "crew",
+          "camera"
+        ],
+        "policies": {
+          "fee": "policy-fee-1",
+          "tax": "policy-tax-1"
+        },
+        "backend_amount": 1200,
+        "customer_type": "explicit_acceptance",
+        "dispatch": {
+          "project_id": "PRJ-VER-001",
+          "email_id": "DOC-EMAIL-001",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "internal_approval": {
+          "kind": "human_fixture",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_id": "SRC-VER-V2",
+        "contract_id": "CONTRACT-1",
+        "contract_total": 1200,
+        "payment_terms": "advance-300",
+        "advance_required": true,
+        "payments": [
+          {
+            "id": "PAY-1",
+            "reference": "REF-1",
+            "status": "confirmed",
+            "contract_id": "CONTRACT-1"
+          }
+        ],
+        "deductions": [
+          "PAY-1"
+        ],
+        "delivery": {
+          "completed": true,
+          "approval": "human_fixture",
+          "contract_id": "CONTRACT-1"
+        },
+        "invoice_stage": "draft",
+        "payment_snapshot": "snapshot-payment-1",
+        "invoice_key": "INV-1",
+        "existing_invoice_keys": [],
+        "existing_contract_keys": [],
+        "contract_key": "CONTRACT-1",
+        "validation_version": 1,
+        "validation_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+        "rule_version": "p2-document-validation-v1",
+        "pages": {
+          "start": "first",
+          "scope": "PRJ-VER-001",
+          "records": {
+            "first": {
+              "scope": "PRJ-VER-001",
+              "next": "last",
+              "items": []
+            },
+            "last": {
+              "scope": "PRJ-VER-001",
+              "next": null,
+              "items": []
+            }
+          }
+        }
+      },
+      "registry": {
+        "SRC-VER-V2": {
+          "project_id": "PRJ-VER-001",
+          "source_text": "Delivery needs two days.",
+          "source_hash": "047e0895775585e8494c74b4f454fb7c8d136ebaa0cb26957c07779aa57b20ca",
+          "chunk_id": "CHUNK-1",
+          "chunk_source_id": "SRC-VER-V2",
+          "chunk_text": "two days",
+          "chunk_hash": "cfa6fe1496b47141a8ea0cfa278cceae32ac135cf982e311345d5ea1c68a8d26",
+          "review_scope": "mock_only",
+          "claim": {
+            "delivery_days": 2
+          }
+        }
+      },
+      "origin": "constructed_mock",
+      "b18": {
+        "input": {
+          "target": "ESTIMATE",
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "content": {
+            "text": "Synthetic document",
+            "recipients": [
+              "client@example.invalid"
+            ]
+          },
+          "evidence_ids": [
+            "SRC-VER-V2"
+          ]
+        },
+        "status": 200,
+        "response": {
+          "data": {
+            "validation_id": "VAL-SYNTHETIC-001",
+            "result": "passed",
+            "errors": []
+          },
+          "meta": {
+            "request_id": "req_synthetic_001",
+            "schema_version": "1.1"
+          }
+        },
+        "origin": "constructed_mock",
+        "binding": {
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "validation_id": "VAL-SYNTHETIC-001"
+        },
+        "backend_checks": [
+          "backend_integrity"
+        ],
+        "approval": null,
+        "validation_binding_mode": "CURRENT_VALIDATION"
+      },
+      "resource_reference_id": "equipment-standard"
+    },
+    "v2_t18_preparation_return": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-V2"
+        ]
+      },
+      "facts": {
+        "revision": 1,
+        "snapshot": "snapshot-1",
+        "plan_version": 1,
+        "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "selected_option": "option-a",
+        "human_review": {
+          "actor": "human_fixture",
+          "scope": "plan",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_request": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_result": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "success"
+        },
+        "unresolved": [],
+        "cost_review": "reviewed_fixture",
+        "availability": "reviewed_fixture",
+        "producer_status": "GO",
+        "estimate_version": 1,
+        "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recipients": [
+          "client@example.invalid"
+        ],
+        "email_body": "Synthetic document",
+        "email_approval": {
+          "recipients": [
+            "client@example.invalid"
+          ],
+          "body": "Synthetic document"
+        },
+        "claim": {
+          "delivery_days": 2
+        },
+        "rate_refs": [
+          "crew",
+          "camera"
+        ],
+        "resources": {
+          "crew": {
+            "quantity": 1,
+            "days": 2
+          },
+          "camera": {
+            "quantity": 1,
+            "days": 4
+          }
+        },
+        "costs": [
+          "crew",
+          "camera"
+        ],
+        "policies": {
+          "fee": "policy-fee-1",
+          "tax": "policy-tax-1"
+        },
+        "backend_amount": 1200,
+        "customer_type": "explicit_acceptance",
+        "dispatch": {
+          "project_id": "PRJ-VER-001",
+          "email_id": "DOC-EMAIL-001",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "internal_approval": {
+          "kind": "human_fixture",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_id": "SRC-VER-V2",
+        "contract_id": "CONTRACT-1",
+        "contract_total": 1200,
+        "payment_terms": "advance-300",
+        "advance_required": true,
+        "payments": [
+          {
+            "id": "PAY-1",
+            "reference": "REF-1",
+            "status": "confirmed",
+            "contract_id": "CONTRACT-1"
+          }
+        ],
+        "deductions": [
+          "PAY-1"
+        ],
+        "delivery": {
+          "completed": true,
+          "approval": "human_fixture",
+          "contract_id": "CONTRACT-1"
+        },
+        "invoice_stage": "draft",
+        "payment_snapshot": "snapshot-payment-1",
+        "invoice_key": "INV-1",
+        "existing_invoice_keys": [],
+        "existing_contract_keys": [],
+        "contract_key": "CONTRACT-1",
+        "validation_version": 1,
+        "validation_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+        "rule_version": "p2-document-validation-v1",
+        "pages": {
+          "start": "first",
+          "scope": "PRJ-VER-001",
+          "records": {
+            "first": {
+              "scope": "PRJ-VER-001",
+              "next": "last",
+              "items": []
+            },
+            "last": {
+              "scope": "PRJ-VER-001",
+              "next": null,
+              "items": []
+            }
+          }
+        }
+      },
+      "registry": {
+        "SRC-VER-V2": {
+          "project_id": "PRJ-VER-001",
+          "source_text": "Delivery needs two days.",
+          "source_hash": "047e0895775585e8494c74b4f454fb7c8d136ebaa0cb26957c07779aa57b20ca",
+          "chunk_id": "CHUNK-1",
+          "chunk_source_id": "SRC-VER-V2",
+          "chunk_text": "two days",
+          "chunk_hash": "cfa6fe1496b47141a8ea0cfa278cceae32ac135cf982e311345d5ea1c68a8d26",
+          "review_scope": "mock_only",
+          "claim": {
+            "delivery_days": 2
+          }
+        }
+      },
+      "origin": "constructed_mock",
+      "b18": {
+        "input": {
+          "target": "ESTIMATE",
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "content": {
+            "text": "Synthetic document",
+            "recipients": [
+              "client@example.invalid"
+            ]
+          },
+          "evidence_ids": [
+            "SRC-VER-V2"
+          ]
+        },
+        "status": 200,
+        "response": {
+          "data": {
+            "validation_id": "VAL-SYNTHETIC-001",
+            "result": "passed",
+            "errors": []
+          },
+          "meta": {
+            "request_id": "req_synthetic_001",
+            "schema_version": "1.1"
+          }
+        },
+        "origin": "constructed_mock",
+        "binding": {
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "validation_id": "VAL-SYNTHETIC-001"
+        },
+        "backend_checks": [
+          "backend_integrity"
+        ],
+        "approval": null,
+        "validation_binding_mode": "CURRENT_VALIDATION"
+      },
+      "resource_reference_id": "equipment-preparation-return"
+    },
+    "v2_t18_reference_missing": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-V2"
+        ]
+      },
+      "facts": {
+        "revision": 1,
+        "snapshot": "snapshot-1",
+        "plan_version": 1,
+        "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "selected_option": "option-a",
+        "human_review": {
+          "actor": "human_fixture",
+          "scope": "plan",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_request": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "b29_result": {
+          "revision": 1,
+          "snapshot": "snapshot-1",
+          "version": 1,
+          "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "success"
+        },
+        "unresolved": [],
+        "cost_review": "reviewed_fixture",
+        "availability": "reviewed_fixture",
+        "producer_status": "GO",
+        "estimate_version": 1,
+        "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recipients": [
+          "client@example.invalid"
+        ],
+        "email_body": "Synthetic document",
+        "email_approval": {
+          "recipients": [
+            "client@example.invalid"
+          ],
+          "body": "Synthetic document"
+        },
+        "claim": {
+          "delivery_days": 2
+        },
+        "rate_refs": [
+          "crew",
+          "camera"
+        ],
+        "resources": {
+          "crew": {
+            "quantity": 1,
+            "days": 2
+          },
+          "camera": {
+            "quantity": 1,
+            "days": 2
+          }
+        },
+        "costs": [
+          "crew",
+          "camera"
+        ],
+        "policies": {
+          "fee": "policy-fee-1",
+          "tax": "policy-tax-1"
+        },
+        "backend_amount": 1200,
+        "customer_type": "explicit_acceptance",
+        "dispatch": {
+          "project_id": "PRJ-VER-001",
+          "email_id": "DOC-EMAIL-001",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "internal_approval": {
+          "kind": "human_fixture",
+          "estimate_version": 1,
+          "estimate_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_id": "SRC-VER-V2",
+        "contract_id": "CONTRACT-1",
+        "contract_total": 1200,
+        "payment_terms": "advance-300",
+        "advance_required": true,
+        "payments": [
+          {
+            "id": "PAY-1",
+            "reference": "REF-1",
+            "status": "confirmed",
+            "contract_id": "CONTRACT-1"
+          }
+        ],
+        "deductions": [
+          "PAY-1"
+        ],
+        "delivery": {
+          "completed": true,
+          "approval": "human_fixture",
+          "contract_id": "CONTRACT-1"
+        },
+        "invoice_stage": "draft",
+        "payment_snapshot": "snapshot-payment-1",
+        "invoice_key": "INV-1",
+        "existing_invoice_keys": [],
+        "existing_contract_keys": [],
+        "contract_key": "CONTRACT-1",
+        "validation_version": 1,
+        "validation_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "backend_commit": "17b7b321f34accadadea7c224f43067bd6352c89",
+        "rule_version": "p2-document-validation-v1",
+        "pages": {
+          "start": "first",
+          "scope": "PRJ-VER-001",
+          "records": {
+            "first": {
+              "scope": "PRJ-VER-001",
+              "next": "last",
+              "items": []
+            },
+            "last": {
+              "scope": "PRJ-VER-001",
+              "next": null,
+              "items": []
+            }
+          }
+        }
+      },
+      "registry": {
+        "SRC-VER-V2": {
+          "project_id": "PRJ-VER-001",
+          "source_text": "Delivery needs two days.",
+          "source_hash": "047e0895775585e8494c74b4f454fb7c8d136ebaa0cb26957c07779aa57b20ca",
+          "chunk_id": "CHUNK-1",
+          "chunk_source_id": "SRC-VER-V2",
+          "chunk_text": "two days",
+          "chunk_hash": "cfa6fe1496b47141a8ea0cfa278cceae32ac135cf982e311345d5ea1c68a8d26",
+          "review_scope": "mock_only",
+          "claim": {
+            "delivery_days": 2
+          }
+        }
+      },
+      "origin": "constructed_mock",
+      "b18": {
+        "input": {
+          "target": "ESTIMATE",
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "content": {
+            "text": "Synthetic document",
+            "recipients": [
+              "client@example.invalid"
+            ]
+          },
+          "evidence_ids": [
+            "SRC-VER-V2"
+          ]
+        },
+        "status": 200,
+        "response": {
+          "data": {
+            "validation_id": "VAL-SYNTHETIC-001",
+            "result": "passed",
+            "errors": []
+          },
+          "meta": {
+            "request_id": "req_synthetic_001",
+            "schema_version": "1.1"
+          }
+        },
+        "origin": "constructed_mock",
+        "binding": {
+          "project_id": "PRJ-VER-001",
+          "document_id": "DOC-ESTIMATE-001",
+          "version": 1,
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "validation_id": "VAL-SYNTHETIC-001"
+        },
+        "backend_checks": [
+          "backend_integrity"
+        ],
+        "approval": null,
+        "validation_binding_mode": "CURRENT_VALIDATION"
+      },
+      "resource_reference_id": "unavailable"
+    }
+  }
+}

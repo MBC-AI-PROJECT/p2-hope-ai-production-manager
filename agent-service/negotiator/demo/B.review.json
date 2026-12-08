@@ -1,0 +1,85 @@
+{
+  "review_id": "SYNTH-REVIEW-B",
+  "review_version": 1,
+  "target_trace": {
+    "project_id": "SYNTH-B",
+    "run_id": "RUN1-B",
+    "request_id": "REQ1-B",
+    "analysis_id": "AN1-B",
+    "response_event_id": "EVENT1",
+    "project_revision": 1,
+    "baseline_estimate": {
+      "document_version_id": "DOC-E1",
+      "target_id": "E1",
+      "target_version": 1,
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "baseline_plan": null
+  },
+  "binding": {
+    "schema_version": "negotiator.review-binding.v0.2",
+    "project_id": "SYNTH-B",
+    "project_revision": 1,
+    "latest_estimate": {
+      "document_version_id": "DOC-E1",
+      "target_id": "E1",
+      "target_version": 1,
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "latest_plan": null,
+    "response_event_id": "EVENT1",
+    "response_body_hash": "31437d05d40a13b848a024290dc233e1b59d7947efba06710da9f2a28c87babc",
+    "absence_observation_ref": null,
+    "context_bundle": {
+      "bundle_id": "BUNDLE1",
+      "bundle_hash": "127124bdc9ea0fa6448cdca7fb2ddff79095805255f75a6f2464e536b1fecaf1"
+    },
+    "evidence_refs": [
+      {
+        "ref_id": "reply",
+        "record_hash": "9b8cd5a0877a30fb0093eac02cf2c5a6bb830a689bb8b95a77c762b3710b0615",
+        "pointer": "/data"
+      }
+    ],
+    "delivery_refs": [
+      {
+        "ref_id": "delivery",
+        "record_hash": "6e2a1d4f25f2f415a01e6af59d40795e7788960925500b1729296089e41d3c71",
+        "pointer": "/data"
+      }
+    ],
+    "approval_refs": [
+      {
+        "ref_id": "approval",
+        "record_hash": "56c4d1996a9d9c50dd2f62c1107eea7197ea51e859f44133af2b9cec34ee8d49",
+        "pointer": "/data"
+      }
+    ],
+    "validation_refs": [
+      {
+        "ref_id": "validation",
+        "record_hash": "ad1f3f8cab22ce52a83318ab7b13a85d66da88ca1ed79327d64e78442b601fcd",
+        "pointer": "/data"
+      }
+    ],
+    "condition_refs": [],
+    "policy_refs": [],
+    "unresolved_condition_ids": [],
+    "reference_manifest": {
+      "manifest_id": "SYNTH-ENGINE-M",
+      "manifest_hash": "eef1bafef3509ad10683b82b25eec3f2211a55f07b1350cb738f54b84e7b1ad8",
+      "trust_anchor_id": "SYNTH-ENGINE-A"
+    },
+    "ruleset_version": "negotiator.rules.v0.2",
+    "prompt_version": "negotiator.system.v0.2",
+    "review_subject_hash": "b8fbd40591dd511c7f12207d4f00e2a77c046d4896405c67fdb9d9d7ba2244bd"
+  },
+  "binding_hash": "cd70f57fcde5846cf641be82c8ab6d77b30400d7e61483d6a2109d52cd6ca0e4",
+  "decision": "accepted",
+  "reviewer_id": "SYNTH-TEST-HUMAN",
+  "reviewed_at": "2026-12-04T01:00:00Z",
+  "reason": "사전 검토용 합성 fixture",
+  "origin": "human_review_fixture",
+  "authority": "analysis_review_only",
+  "execution_authorized": false
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "ACTUAL_FRONTEND_BUILD_AFTER_APPROVED_PATCH",
+  "command": "npm.cmd run build",
+  "scripts": "tsc -b && vite build",
+  "exit_code": 0,
+  "vite_version": "8.4.1",
+  "modules_transformed": 2293,
+  "configuration": {
+    "P2_PREFLIGHT_SCOPE_MODE": "final_readonly",
+    "P2_ENABLE_PROJECT_READ": "1"
+  },
+  "source": "observed exec_command completed output; not a repeated build",
+  "dist_files": {
+    "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+    "icons.svg": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d",
+    "index.html": "4288fe7e06f0f98307434d2b79472b0885911aa21861ac014e47d5ce1c9810d1",
+    "assets/index-BAtF462W.css": "be589e7e9179de129c3abdebfdc7fdaedc7aad93f52c987320e720e0c9535de6",
+    "assets/index-MXZCLYWw.js": "02d2e2896d0f49d571d4e4a0d0787abf8a51e2beee0681ab3d348627ad22042c"
+  }
+}

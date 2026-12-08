@@ -1,0 +1,25 @@
+{
+  "evidence": "EXPECTED_MOCK",
+  "description": "PM-local synthetic B29 response, not an actual server execution",
+  "response": {
+    "data": {
+      "project_id": "PRJ-003",
+      "client_id": "SYNTH-CLIENT",
+      "project_family_id": "SYNTH-FAMILY",
+      "title": "Synthetic concert filming",
+      "status": "estimating",
+      "revision": 2,
+      "requirements": {
+        "video_type": "concert",
+        "budget_krw": 5000000,
+        "shoot_date": "2026-12-10",
+        "location_label": "SYNTH-STAGE",
+        "delivery_date": "2026-12-15",
+        "deliverable_spec": "4K concert recording",
+        "missing_fields": []
+      },
+      "synthetic": true
+    },
+    "meta": {"request_id": "SYNTH-B29-REQUEST", "schema_version": "1.1"}
+  }
+}

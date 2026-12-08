@@ -1,0 +1,51 @@
+{
+  "equipment-standard": {
+    "project_id": "PRJ-VER-001",
+    "plan_version": 1,
+    "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "shooting_days": 2,
+    "resources": {
+      "crew": {
+        "quantity": 1,
+        "days": 2
+      },
+      "camera": {
+        "quantity": 1,
+        "days": 2
+      }
+    },
+    "conditions_approval": null
+  },
+  "equipment-preparation-return": {
+    "project_id": "PRJ-VER-001",
+    "plan_version": 1,
+    "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "shooting_days": 2,
+    "resources": {
+      "crew": {
+        "quantity": 1,
+        "days": 2
+      },
+      "camera": {
+        "quantity": 1,
+        "days": 4
+      }
+    },
+    "conditions_approval": {
+      "actor_kind": "human_fixture",
+      "scope": "preparation_return",
+      "plan_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "equipment": "camera",
+      "rental_days": 4,
+      "quantity": 1
+    },
+    "schedule": {
+      "preparation": "2026-12-05",
+      "shooting": [
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "return": "2026-12-08"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+--- a/frontend/src/shared/ui/Header.tsx
++++ b/frontend/src/shared/ui/Header.tsx
+@@ -15,6 +15,7 @@
+   '/approvals/review': 'Approval Review',
+   '/invoices/draft': 'Invoice Draft',
+   '/agent-log/details': 'Agent Run Detail',
++  '/agent-log/reader-preflight': 'Reader Preflight',
+ }
+ 
+ function getPageTitle(pathname: string) {
+@@ -40,8 +41,8 @@
+   const { pathname, search } = useLocation()
+   const projects = useMatch('/projects')
+   const project = useMatch('/projects/:projectKey')
+-  const integrationDemo = (projects || project) &&
+-    usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey)
++  const integrationDemo = pathname === '/agent-log/reader-preflight' || ((projects || project) &&
++    usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey))
+   const title = getPageTitle(pathname)
+ 
+   return (
+--- a/frontend/src/shared/api/agentPreflightApi.ts
++++ b/frontend/src/shared/api/agentPreflightApi.ts
+@@ -125,3 +125,43 @@
+     blockingReasons: data.blocking_reasons as string[], workspace, executionScope: scope }
+ }
+ 
++
++// B21 GET reads the existing B20 decision; it never requests/decides approval.
++export const boundApprovalPath = '/api/v1/approvals?project_id=PRJ-001&limit=100'
++export function validateBoundApprovalPage(value: unknown): Record<string, unknown> {
++  const page = record(value)
++  if (!Array.isArray(page.items) || page.next_cursor != null) throw new Error('Incomplete approval list.')
++  const matches = page.items.map(record).filter(a => a.approval_id === 'APR-58498eae90a5497ab43f51eef514670c')
++  if (matches.length !== 1) throw new Error('Approval record unavailable.')
++  const a = matches[0]
++  if (a.project_id !== 'PRJ-001' || a.target_type !== 'ESTIMATE' ||
++      a.target_id !== 'EST-4c86ef57811845148386cd5f47691321' || a.target_version !== 1 ||
++      a.content_hash !== 'c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2' ||
++      a.validation_id !== 'VAL-3889231e7a5242f1a16f64eaa1329a6b' ||
++      !['pending', 'approved', 'rejected'].includes(String(a.approval_status))) {
++    throw new Error('Approval document binding mismatch.')
++  }
++  return { approval_status: a.approval_status, target_version: a.target_version }
++}
++export async function readBoundApproval(): Promise<Record<string, unknown>> {
++  const response = await fetch(boundApprovalPath, { credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(12_000) })
++  if (!response.ok) throw new Error('Approval read unavailable.')
++  const envelope = record(await response.json())
++  if (record(envelope.meta).schema_version !== '1.1') throw new Error('Unknown approval schema.')
++  return validateBoundApprovalPage(envelope.data)
++}
++
++export type DiagnosticHandoff = { verification: string; negotiator: string; finance: string }
++export function validateDiagnosticHandoff(value: unknown): DiagnosticHandoff | null {
++  if (value === undefined || value === null) return null
++  const d = record(value)
++  if (d.scope !== 'LOCAL_READ_ONLY_DIAGNOSTIC' || d.pm_mode !== 'integration_fixture' ||
++      d.input_mode !== 'FRESH_GET_BASELINE_THEN_LOCAL_SNAPSHOT_REPLAY' ||
++      d.execution_enabled !== false || d.customer_acceptance !== false || d.business_api_calls !== 0 ||
++      !['PASS', 'FAIL', 'BLOCKED', 'NOT_AVAILABLE'].includes(String(d.verification)) ||
++      !['PREPARED_READ_ONLY', 'BLOCKED', 'NOT_AVAILABLE'].includes(String(d.negotiator)) ||
++      !['CANDIDATE_ONLY', 'BLOCKED', 'NOT_AVAILABLE'].includes(String(d.finance))) {
++    throw new Error('Unknown diagnostic handoff projection.')
++  }
++  return { verification: String(d.verification), negotiator: String(d.negotiator), finance: String(d.finance) }
++}
+--- a/frontend/vite.config.ts
++++ b/frontend/vite.config.ts
+@@ -3,7 +3,7 @@
+ import type { ServerResponse } from 'node:http'
+ import { defineConfig, type Plugin } from 'vite'
+ import { agentPreflightProxy } from './agentPreflightProxy.js'
+-import { approvedEstimatePath, validateBoundEstimate } from './src/shared/api/agentPreflightApi.js'
++import { approvedEstimatePath, validateBoundEstimate, boundApprovalPath, validateBoundApprovalPage } from './src/shared/api/agentPreflightApi.js'
+ import { resolvePreflightScope } from './src/shared/api/preflightScope.js'
+ 
+ const apiPrefix = '/api/v1'
+@@ -62,10 +62,11 @@
+ 
+         const isHealth = path === healthPath
+         const isBoundEstimate = target === approvedEstimatePath
++        const isBoundApproval = target === boundApprovalPath
+         const isDetail =
+           path.startsWith(detailPrefix) &&
+           projectIdFormat.test(path.slice(detailPrefix.length).replace(/%3a/gi, ':'))
+-        if (!isHealth && path !== projectsPath && !isDetail && !isBoundEstimate) {
++        if (!isHealth && path !== projectsPath && !isDetail && !isBoundEstimate && !isBoundApproval) {
+           sendProxyError(response, 404, 'This path is outside the local project read API.')
+           return
+         }
+@@ -90,6 +91,10 @@
+           })
+           const body = await upstream.text()
+           if (response.destroyed) return
++          if (isBoundApproval && upstream.ok) {
++            try { validateBoundApprovalPage(JSON.parse(body).data) }
++            catch { sendProxyError(response, 502, 'Approval binding unavailable.'); return }
++          }
+           if (isBoundEstimate && upstream.ok) {
+             try { validateBoundEstimate(JSON.parse(body).data) }
+             catch { sendProxyError(response, 502, 'Estimate document binding mismatch.'); return }
+--- a/frontend/src/features/agentLog/ReaderPreflightPage.tsx
++++ b/frontend/src/features/agentLog/ReaderPreflightPage.tsx
+@@ -1,7 +1,7 @@
+ import { useState } from 'react'
+ import { preflightConfiguration } from '../../shared/api/preflightScope'
+ import { getProject, projectReadEnabled, type ProjectDetailDto } from '../../shared/api/projectReadApi'
+-import { preparePreflight, startPreflight, readPreflightSnapshot, readPreflightResult, readBoundEstimate,
++import { preparePreflight, startPreflight, readPreflightSnapshot, readPreflightResult, readBoundEstimate, readBoundApproval, validateDiagnosticHandoff,
+   type PreflightAttempt, type PreflightResult, type PreflightSnapshot } from '../../shared/api/agentPreflightApi'
+ 
+ export default function ReaderPreflightPage() {
+@@ -14,6 +14,18 @@
+   const [error, setError] = useState('')
+   const [estimate, setEstimate] = useState<Record<string, unknown> | null>(null)
+   const [estimateError, setEstimateError] = useState('')
++  const [approval, setApproval] = useState<Record<string, unknown> | null>(null)
++  const [approvalError, setApprovalError] = useState('')
++  async function loadApproval() {
++    setBusy(true); setApproval(null); setApprovalError('')
++    try { setApproval(await readBoundApproval()) }
++    catch { setApprovalError('내부 승인 조회 미확인: 연결·페이지 완전성·문서 결합을 확인하세요. 미승인으로 판정하지 않습니다.') }
++    finally { setBusy(false) }
++  }
++  let handoff = null
++  let handoffError = ''
++  try { handoff = validateDiagnosticHandoff(result?.workspace?.diagnostic_handoff) }
++  catch { handoffError = 'Handoff 응답 형식 미확인. 실행 성공으로 표시하지 않습니다.' }
+   async function loadEstimate() {
+     setBusy(true); setEstimateError(''); setEstimate(null)
+     try { setEstimate(await readBoundEstimate()) }
+@@ -68,9 +80,29 @@
+       <p>Source: Backend B17 · 총액 {Number(estimate.total_krw).toLocaleString('ko-KR')} KRW</p>
+       <p>Document: {String(estimate.document_version_id)} · version {String(estimate.target_version)}</p>
+       <p className="break-all">Content hash: {String(estimate.content_hash)}</p>
+-      <p>문서 상태: {String(estimate.status)}. 내부 승인 기록은 별도이며 이 화면에서 실시간 조회하지 않습니다.</p>
++      <p>문서 상태: {String(estimate.status)}. 내부 승인 상태는 아래 별도 B21 조회 결과를 확인하세요.</p>
+       <p>고객 수락·계약·결제 완료를 의미하지 않습니다.</p>
+     </section>}
++    <section aria-label="Actual internal approval" className="space-y-2 rounded border p-4">
++      <h2 className="text-xl font-bold">내부 승인 기록 · 견적 문서 상태와 별개</h2>
++      <button className="rounded border px-4 py-2" disabled={busy || !projectReadEnabled}
++        onClick={() => void loadApproval()}>기존 B20 승인 기록 조회 · B21 GET</button>
++      {approval ? <p>Approval 상태: {String(approval.approval_status)} · 대상 version {String(approval.target_version)} · 문서/hash/Validation 결합 확인</p>
++        : <p>Approval 상태: 미조회 또는 미확인</p>}
++      {approvalError && <p role="alert">{approvalError}</p>}
++      <p>기존 내부 승인 조회이며 고객 수락·계약·결제 승인 또는 새 승인 실행이 아닙니다.</p>
++    </section>
++    <section aria-label="Actual diagnostic agent handoff" className="space-y-2 rounded border p-4">
++      <h2 className="text-xl font-bold">PM → Verification → Negotiator → Finance</h2>
++      {handoff ? <>
++        <p>8010 현재 run 응답 · PM integration_fixture · fresh GET 기준 확인 후 local snapshot replay</p>
++        <p>Verification: {handoff.verification} · Negotiator: {handoff.negotiator} · Finance: {handoff.finance}</p>
++        <p>읽기 전용 진단·인계 준비 결과입니다. 7개 Agent live 업무 완료가 아닙니다.</p>
++        <p>제작계획·정책·B18 Validation은 기존 자료 재사용이며 최신 Validation 입증이 아닙니다.</p>
++        <p>고객 수락 없음 · 업무 실행 비활성 · 업무 API 호출 0</p>
++      </> : <p>Handoff 응답 미제공 · 현재 8010 공개 응답에 단계별 결과가 없습니다. 기존 합성 시연으로 대체하지 않습니다.</p>}
++      {handoffError && <p role="alert">{handoffError}</p>}
++    </section>
+     {project && <p>PRJ-001 · revision {project.revision} · {project.status} · synthetic</p>}
+     {attempt && <p className="break-all">Idempotency key: {attempt.idempotencyKey}</p>}
+     {runId && <p className="break-all">Run ID: {runId}</p>}

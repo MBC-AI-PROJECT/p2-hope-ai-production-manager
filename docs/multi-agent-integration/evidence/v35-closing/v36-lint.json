@@ -1,0 +1,6 @@
+{
+  "command": "npm.cmd run lint",
+  "exit_code": 0,
+  "product_changes": 0,
+  "build_reused": "build-result.json"
+}

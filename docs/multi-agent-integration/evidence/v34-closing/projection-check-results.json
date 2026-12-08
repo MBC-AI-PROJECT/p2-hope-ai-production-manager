@@ -1,0 +1,8 @@
+{
+  "scope": "PURE_CANDIDATE_PROJECTION_NOT_AGENT_EXECUTION",
+  "allowlist": "PASS",
+  "extra_payload_removed": "PASS",
+  "invalid_or_missing_inputs_omitted": "PASS",
+  "bool_not_accepted_as_count": "PASS",
+  "candidate_syntax": "PASS"
+}

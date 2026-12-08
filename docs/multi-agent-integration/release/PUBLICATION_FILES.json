@@ -1,0 +1,1150 @@
+{
+  "count": 286,
+  "baseline": "0d2fcdbce97a7cf49b9746dea494cdac114427c3",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "7696c5be787e8e15ae6d66eeafec6fc73ecc5e02c5c4d597352e84290f935f23"
+    },
+    {
+      "path": "README.md",
+      "sha256": "aac49406d1e4e73adc9998e84fc406e0eb7e123a74f9946e8a1915a782e35c81"
+    },
+    {
+      "path": "agent-service/agent_runtime.py",
+      "sha256": "3e91b536f0aaee32ec304c5e73fd929fabf33dc9646c16dbffad2bd3718925d7"
+    },
+    {
+      "path": "agent-service/agent_service.py",
+      "sha256": "c26ce6137208b4cab123239638471d3dd6835a37a43d5cef5eb3e1cc4c262290"
+    },
+    {
+      "path": "agent-service/backend_adapter.py",
+      "sha256": "225267ed128e542c0728a9a2bcc65c62329019004ae6b3abad276b1e78b093b5"
+    },
+    {
+      "path": "agent-service/backend_registry.py",
+      "sha256": "1364ffe8a1f3771c1d57e465e8781f97717034a3e131a599a7212c0aad0ba31d"
+    },
+    {
+      "path": "agent-service/communication_agent.py",
+      "sha256": "d8740e4084fc7a0d11bce4eac9406bf4b211e71abb25f62e8a4a97792713aa34"
+    },
+    {
+      "path": "agent-service/communication_harness.py",
+      "sha256": "5c14822166addc17e8f7bf80762dc7bcf718127bc7a26f33901f8bc89da36fd7"
+    },
+    {
+      "path": "agent-service/estimator/__init__.py",
+      "sha256": "09d046d521506df36d2505f2f808a4eeb4341714fbad76cf699b49d1858f409a"
+    },
+    {
+      "path": "agent-service/estimator/contracts.py",
+      "sha256": "3a6aa2ac5f3f6bd0a21cdf4946b6ff23efd66133303f8a43489e89c4c6c1d49b"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/derived-responses.json",
+      "sha256": "a750f57c1f4ec94468313eda6447f14baf0efbde053a93354a300132763ae7cd"
+    },
+    {
+      "path": "agent-service/estimator/fixtures/initial.json",
+      "sha256": "02055091e20d593885e28070554d3e7b595c37c9826d1d2d0547ae347eb43985"
+    },
+    {
+      "path": "agent-service/estimator/mock_backend.py",
+      "sha256": "a2a6e777e0729f0a8f835b1063c132106e316804698985cc2a511dca2989945b"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-01.md",
+      "sha256": "1cb148afa08e1eec38c4c6146da11f5d48bf71edd662c649c63940d5ddd9974c"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-02.md",
+      "sha256": "fadc4534ef74aacc9f958c2f65702b3e7f4ffefe2c58e8b6730160b2fc0a11e4"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-03.md",
+      "sha256": "61820b76470cb9d42fc4e74c9dc602d76fcef24647e00b009382dd322f10ba6a"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-04.md",
+      "sha256": "7e31aca4b7d6785895c07097b598886a4e8747f7e99ccc89d2b394d70a6de07b"
+    },
+    {
+      "path": "agent-service/estimator/references/POL-05.md",
+      "sha256": "551e44eae34315ad9161cdc60a730909f414c6f128dc671498f25a0381009f9f"
+    },
+    {
+      "path": "agent-service/estimator/references/estimate-source.json",
+      "sha256": "237f683efad5031dac0fb7d9f1f957743d75c5ae31fbf319f6c23f574845215a"
+    },
+    {
+      "path": "agent-service/estimator/references/openapi-v0.7.json",
+      "sha256": "f4169f047a52e8bca108850a414b7ccbf0d161be8f527f11689d55d8c9a15878"
+    },
+    {
+      "path": "agent-service/estimator/references/policy-loader-source.txt",
+      "sha256": "38303d303383f8dfefe60db1503f19d1c732241dc94691e695bddc56a6b199fa"
+    },
+    {
+      "path": "agent-service/estimator/references/producer-source.json",
+      "sha256": "b85427289e1571fee5b047ad8fa0bd037d787d42fd7fc3c162faddcb07085c0d"
+    },
+    {
+      "path": "agent-service/estimator/references/rates-source.csv",
+      "sha256": "3f1933098abd93e0049ba25d67794e673fdbdee2dbae989a60b07dadcc2414fc"
+    },
+    {
+      "path": "agent-service/estimator/schemas/context.json",
+      "sha256": "df5694a4f35d158f9cd84161fd43a400f64711479693d0eb0af28d2de1b9d328"
+    },
+    {
+      "path": "agent-service/estimator/schemas/raw-plan.json",
+      "sha256": "8dccb3406534a82aa469cea3fb75dc448719fa3be4664ca96adbc6aabd0df94a"
+    },
+    {
+      "path": "agent-service/estimator/schemas/result.json",
+      "sha256": "b3e94125192f10153ba23b0abd2e510eb6b9dec858b7927d5cd110363f9ed41d"
+    },
+    {
+      "path": "agent-service/estimator/workflow.py",
+      "sha256": "124cbfce37d52636d985ef4e140b9c34f457d83557aebfa78d124303b7ca8c99"
+    },
+    {
+      "path": "agent-service/finance/__init__.py",
+      "sha256": "82866520615cb005cbe742741b8b9dc1eca701883c3bf4010ecb99f3bbb6fb9f"
+    },
+    {
+      "path": "agent-service/finance/__main__.py",
+      "sha256": "8f393468fccbf8aae37f74f43b8fa3af35996a2cd7f0711dce0a46e8c0da0dfe"
+    },
+    {
+      "path": "agent-service/finance/context_reader.py",
+      "sha256": "ea05015af7ba96602d46555058d0e15074809aa6150a56e9071d6436d4702091"
+    },
+    {
+      "path": "agent-service/finance/evidence_validator.py",
+      "sha256": "9913689c3664614a844f8be93fc0873bf9989f8db81b1d39c5e1bc7b643dcfbd"
+    },
+    {
+      "path": "agent-service/finance/fixtures/allocation.json",
+      "sha256": "21f8ace462b04465d6f2c09b37d5b0f0c15ac6c81117ec6b04678920f4440972"
+    },
+    {
+      "path": "agent-service/finance/fixtures/draft.json",
+      "sha256": "296c89269dd337f971f8a7f060ec7620959bb73f2c116e097312673c9df3ee59"
+    },
+    {
+      "path": "agent-service/finance/fixtures/manifest.json",
+      "sha256": "89f11fc14b85baed4e3cd29e40728f3ffccb1981aef64be29ba9eb3d35afb219"
+    },
+    {
+      "path": "agent-service/finance/fixtures/revision.json",
+      "sha256": "7d408e35d9e032bd7eb17ff3cf24a99ab102fdaa3210c9248fcfa75d73559e08"
+    },
+    {
+      "path": "agent-service/finance/fixtures/settled.json",
+      "sha256": "38a36f72ea471435c9c8636ad9b289415bc85442a3c027fcced1f1c924f6c4b5"
+    },
+    {
+      "path": "agent-service/finance/handoff.py",
+      "sha256": "fb41763c73c69fdafc6de319c571919a1b486faab2312068299b8cf2c368f82c"
+    },
+    {
+      "path": "agent-service/finance/journal.py",
+      "sha256": "a5ec3bb1931bfbb50488563fc5bba8bb1797d2a72ff0a2c0699456ef51cf8791"
+    },
+    {
+      "path": "agent-service/finance/mock_adapter.py",
+      "sha256": "b554fe8b7b15123dc2be572446f80ffdabe3b0e53598bf2112cdc9717b408340"
+    },
+    {
+      "path": "agent-service/finance/output_mapper.py",
+      "sha256": "0d62217b0da00b18d4ab96962ce855dad21f70a7c01221d21a9fd8de5b3acf17"
+    },
+    {
+      "path": "agent-service/finance/permission_gate.py",
+      "sha256": "a6ea9910bc9b7c067cd08c7f0dd7a9d6733e496f98b7a9942ac70f713da7df95"
+    },
+    {
+      "path": "agent-service/finance/reference_integrity.py",
+      "sha256": "21b5c14d7d5f48f6545f757347728626d0d0d896792684ed450d97dd81060ada"
+    },
+    {
+      "path": "agent-service/finance/references/design-manifest.json",
+      "sha256": "603d39fde17ddf2cad953c755f6440472d49f8a1e168c92578e4ba28ba35be9a"
+    },
+    {
+      "path": "agent-service/finance/references/manifest.json",
+      "sha256": "7727d6881fbcc07f92a3bbedc21bfd95a212c9a5defa82fe895865edd32d4ee3"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_AgentRun_EXPECTED_20261204_v0.1.json",
+      "sha256": "72709bc0783ea9dd955a03839df0d35eaadac62ec6006808a971c2cb54b72e75"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_Fulfillment_EXPECTED_20261204_v0.1.json",
+      "sha256": "d1a788f8f29ebc368d81692bb57d366932fc6999d183599ba536dff760b1e5f8"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_Invoice_EXPECTED_20261204_v0.1.json",
+      "sha256": "cd21a1c286a685ce3a70da3d0e90039c7dfdf090c3395c21ffc9ad73cd6a80fe"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_OpenAPI_20261204_v0.13-candidate.json",
+      "sha256": "2db4eac67e0f6f72320b038ee2802e4896099a7df26d3fa883246bab94fe6573"
+    },
+    {
+      "path": "agent-service/finance/references/official/P2_BE_OpenAPI_20261204_v0.14-candidate.json",
+      "sha256": "b36d4c26c9ceb114c58d84c567874668a314f32b9e02144cebce0ff3b6f30710"
+    },
+    {
+      "path": "agent-service/finance/requirements.txt",
+      "sha256": "e102d491d462e547b4e88c402ee4f3b5857322f63d0f9c6fd1d07ebf36c5c07b"
+    },
+    {
+      "path": "agent-service/finance/schema_guard.py",
+      "sha256": "406d2176fd48e2535d00e6dd28457c04065534fe29a1438fb7fddb8c9fe0db87"
+    },
+    {
+      "path": "agent-service/finance/schemas/input.json",
+      "sha256": "4fe5554524cd7d9a313ca46858e699a1cef57ce8be2a792ca907d518f4bae3b2"
+    },
+    {
+      "path": "agent-service/finance/schemas/output.json",
+      "sha256": "a208460def1b20266230004a641e512ca828e296187d658259e6ffe6c0b4ca40"
+    },
+    {
+      "path": "agent-service/finance/synthetic.py",
+      "sha256": "43b14afd82046abda2495617ed555b8795cb233d3e21105fcd9ab486adebc1a0"
+    },
+    {
+      "path": "agent-service/finance/workflow_engine.py",
+      "sha256": "0fbfb3393604cd6115708f9c5fee28b6b07103f6974dd35b11feee9b60489faa"
+    },
+    {
+      "path": "agent-service/harness_context.py",
+      "sha256": "bb3cf9e3624452a22ed64faf048b523b92456bbde5b576855d3a6573b327be1b"
+    },
+    {
+      "path": "agent-service/integration/.env.example",
+      "sha256": "787fbe45438efc1fc76d8cf61447be872dbe72cd480fda7fcac465c94c47eb96"
+    },
+    {
+      "path": "agent-service/integration/CHANGES.md",
+      "sha256": "3bbf7c161da597dea8cd4f6f864ecf3fd105b1a328f955c0f811d10b8178418d"
+    },
+    {
+      "path": "agent-service/integration/README.md",
+      "sha256": "97f70150d9de242757b3efb4d65a9d5d02662cd00934337d2801156382e87fb1"
+    },
+    {
+      "path": "agent-service/integration/__init__.py",
+      "sha256": "0a0eaadd4c602317ed803a74cd972564257082ed6173b62b1ec96fcdb3580981"
+    },
+    {
+      "path": "agent-service/integration/__main__.py",
+      "sha256": "150cbdb5bdb4003ce886bf7d7f2ce5545eb5e7a9bb0aef35575d24744efb063a"
+    },
+    {
+      "path": "agent-service/integration/backend.py",
+      "sha256": "5415f881481f4df3aed38206a9eb111137beec01d983d1e61b171c470495f338"
+    },
+    {
+      "path": "agent-service/integration/business.py",
+      "sha256": "9d9af338b7a51ea8a44df11405e22aced14fcd5f3dbbb339fc36d914f714d181"
+    },
+    {
+      "path": "agent-service/integration/business_handoff.py",
+      "sha256": "e32348e40b73e6f9add16981b14852c6b6281f2d5529f990b307c4dc07026d80"
+    },
+    {
+      "path": "agent-service/integration/contracts.py",
+      "sha256": "18e7b3dab4e4f712cc71f12fa9b60d2f2cb72610ddacbec2212ab7f114a7f419"
+    },
+    {
+      "path": "agent-service/integration/extended_native.py",
+      "sha256": "5954fb8dc6d11463fc53e2c926832d015793fb355fafadb271a90b9e28606303"
+    },
+    {
+      "path": "agent-service/integration/final_readonly_flow.py",
+      "sha256": "8fdd01aabe9d8c2b507470da92078596e6cb91225829c7547b7bec8496b24dd4"
+    },
+    {
+      "path": "agent-service/integration/finance_handoff.py",
+      "sha256": "f1d80f11ee871dcc22bfc9d81d69dc10ad389dda551da279ccf0b7cf022a990e"
+    },
+    {
+      "path": "agent-service/integration/fixtures/approved_estimator_contexts.json",
+      "sha256": "94646081b444f82ee1d49eb460367c4698a95ee0478908b43ba5f85642387538"
+    },
+    {
+      "path": "agent-service/integration/frontend.py",
+      "sha256": "9e9d2b6c7164a4b4081bcad372224b171d7df20cc53cce519e4a7615572e4d03"
+    },
+    {
+      "path": "agent-service/integration/host.py",
+      "sha256": "a6fded69f690ce8399177b64a441e267318db6cbffa06fe437d4182504b7c729"
+    },
+    {
+      "path": "agent-service/integration/native.py",
+      "sha256": "4b58ed1efff036cb85617933e728b945f702459d37375ef6fab0a70b05ec6068"
+    },
+    {
+      "path": "agent-service/integration/negotiator_handoff.py",
+      "sha256": "02077666ab673bf82254e9614cb554cc126043ffcbb3fc0ef8fc9c5f4b853ee1"
+    },
+    {
+      "path": "agent-service/integration/pm_review.py",
+      "sha256": "3c6636b17d0ab916841954a3aaeec80735f2e569f137adab9e9a998cc0ab2435"
+    },
+    {
+      "path": "agent-service/integration/process.py",
+      "sha256": "3f8d3706e7ab236b90afb4b48d9594d10d6b9be3b4834af550fff2e18c373f72"
+    },
+    {
+      "path": "agent-service/integration/qa_catalog.json",
+      "sha256": "77bc051e7ffadfef9643148fb7f73d6508959deb920a570541852f0904b9f839"
+    },
+    {
+      "path": "agent-service/integration/recovery.py",
+      "sha256": "abcfea994dc630fdd8955e51a7fc7ac0abc388349942a3b02cc0c8f57330b4b4"
+    },
+    {
+      "path": "agent-service/integration/registry.py",
+      "sha256": "f9a4c8a4cbd76437982592bce2b6ce1827717e36ce2f1f9daf0f8cae153b00de"
+    },
+    {
+      "path": "agent-service/integration/requirements-preflight.txt",
+      "sha256": "fb9aaa02611a8b3ddaf309d33b224d733fbbbe9138d00d2004bdc62bde263d7f"
+    },
+    {
+      "path": "agent-service/integration/run_backend_reader_check.py",
+      "sha256": "53dfb8e72414c4ac1b28b33a855f32b7efb44824ac424ca903180bdbe521c24b"
+    },
+    {
+      "path": "agent-service/integration/run_local_service_check.py",
+      "sha256": "f423f6fec31737a5a0f0c861d0983d47632f1ce2707e57669a1d69d612fe79b3"
+    },
+    {
+      "path": "agent-service/integration/run_qa.py",
+      "sha256": "81494050299db70a586c43a6642b4a4afbf2cfb679ec6e3a5c0df8b9875a0cf6"
+    },
+    {
+      "path": "agent-service/integration/run_sprint02_qa.py",
+      "sha256": "16715b5099f44ece6229094acb478a36959673259a3d8c15c6933e82e81fdd3e"
+    },
+    {
+      "path": "agent-service/integration/run_sprint_qa.py",
+      "sha256": "8c41365c774598edeb01b276f0c788b8a423b9772a97963f705fb7a013961809"
+    },
+    {
+      "path": "agent-service/integration/service.py",
+      "sha256": "421fd31df6bb10d280d1a953577b3ec9fb873ed3a0e1614e1cad04fa4abbcabb"
+    },
+    {
+      "path": "agent-service/integration/service_business_preflight.py",
+      "sha256": "8f63fd85fd715dc53d754011d312383ea6446641b557764849a5700fa54e0192"
+    },
+    {
+      "path": "agent-service/integration/service_final_readonly.py",
+      "sha256": "fab6c33511492b192160d1f8969cf71c6d90d4ded1a4fa3d6462afd640bd1d41"
+    },
+    {
+      "path": "agent-service/integration/sprint_host.py",
+      "sha256": "ec040751a760f6866e8aa3524e56ecbd0bc4f0c6df14d3f45363743e6dcd3f74"
+    },
+    {
+      "path": "agent-service/integration/tests/test_backend.py",
+      "sha256": "fb6c5aae40cb47da117941451162a7a00c58416be4d9f0a0b54221fb278891ac"
+    },
+    {
+      "path": "agent-service/integration/tests/test_backend_sprint02.py",
+      "sha256": "80db8945de36907768f6eae1a1bbcac984a89a17f731cd8fabd8631746a046fa"
+    },
+    {
+      "path": "agent-service/integration/tests/test_backend_step04.py",
+      "sha256": "45c03153674ad473595678a0cdf7259ac4bdcf3ce76cace2c0baa17b7143ca17"
+    },
+    {
+      "path": "agent-service/integration/tests/test_business_handoff.py",
+      "sha256": "84114c4800cf0f01fa8a63538fa968bc645f7b5998cff332c57c833a83a3af2b"
+    },
+    {
+      "path": "agent-service/integration/tests/test_business_workflow.py",
+      "sha256": "d994b79b9d91898f91cad590b6b6aed5724febca51800ad8b70506ec2441434e"
+    },
+    {
+      "path": "agent-service/integration/tests/test_chain.py",
+      "sha256": "6b92f434fdc20fe5ad76ca7c9295c98a4692fb121c34ca46a13b5bb593a6f5a2"
+    },
+    {
+      "path": "agent-service/integration/tests/test_extended_native.py",
+      "sha256": "3df7e1fee9ce86e800448fd3d0aa56d5128d002a8dd17e31f94b9ac2d08cbc4b"
+    },
+    {
+      "path": "agent-service/integration/tests/test_pm.py",
+      "sha256": "4853345a6249463660c2edba1f3a18bec8376e1ed1aa9ea85a7fee6c9fc5a5ea"
+    },
+    {
+      "path": "agent-service/integration/tests/test_recovery_sprint02.py",
+      "sha256": "556e4ff89d073496f02e696e0275fadc7c50e0969cb790ba2ed2c3260d0b21bc"
+    },
+    {
+      "path": "agent-service/integration/tests/test_safety.py",
+      "sha256": "6b799f91e5f39ca45406355112960a636f5f584251ad77e76afb762c4465b14b"
+    },
+    {
+      "path": "agent-service/integration/tests/test_service_business_preflight.py",
+      "sha256": "cb29ebe8bad0092c25f420e69631fd9544dc6d992d9789ca9eac3d50e74c8720"
+    },
+    {
+      "path": "agent-service/integration/tests/test_service_sprint02.py",
+      "sha256": "0c5694ef1ccf9c77e23de2e2af40ba412c318572aa9338bb77b76c2b0065f6b4"
+    },
+    {
+      "path": "agent-service/integration/tests/test_service_v26.py",
+      "sha256": "2cdd2ce4b1d752bd5f86ec3fdabb2f2e687a44c4a3060082d21e8bd104c8c1ac"
+    },
+    {
+      "path": "agent-service/integration/tests/test_sprint_host.py",
+      "sha256": "8122bc753867b97c732464ae871600feaeebc54a79c8845d8c50a54bf563e939"
+    },
+    {
+      "path": "agent-service/integration/verification_actual.py",
+      "sha256": "5a9be34a3e2253ebfedd2e111a8784808e291fb71b9ceac659726ddc9c6133d0"
+    },
+    {
+      "path": "agent-service/integration/worker.py",
+      "sha256": "d2fd8cf2aa2bd88f2e25202821bc098e86c7174aefd2e105a0640892fc174662"
+    },
+    {
+      "path": "agent-service/mock_backend.py",
+      "sha256": "eae6b0272fe6a063a18b72ccba828dfd129e87d7af472ebff56b199948ddeda9"
+    },
+    {
+      "path": "agent-service/model_adapter.py",
+      "sha256": "853ab0e7943f11ae7b6993990d628fba820c3a844e43a96131ec3c5ce5f8b41c"
+    },
+    {
+      "path": "agent-service/negotiator/demo/A.input.json",
+      "sha256": "727fd6d854e9c08bd799549b33b58553c88ad4dc55e5bfdf8cc5ff79a285f944"
+    },
+    {
+      "path": "agent-service/negotiator/demo/A.review.json",
+      "sha256": "264cec5ba569882a06d3e4c8a38fbbdf54ec54cbf8b043cf9353a8000ddaef9f"
+    },
+    {
+      "path": "agent-service/negotiator/demo/B.input.json",
+      "sha256": "d18f9c05431710f3c2fffc2d591718bd2259112a5f75c137b4d206b677f155ea"
+    },
+    {
+      "path": "agent-service/negotiator/demo/B.review.json",
+      "sha256": "d8875f6f4ae61e27797f00f7bf4912985baaedddc0477b501b2672983a183fdf"
+    },
+    {
+      "path": "agent-service/negotiator/demo/C.input.json",
+      "sha256": "d4ab0a03de6f48ff7058794ea21026379f8166b240f3a0be31e94268082280e2"
+    },
+    {
+      "path": "agent-service/negotiator/demo/C.review.json",
+      "sha256": "e8ca559c966f683772793dd9ef42d8d8aa1f6c4b1eaa1c9ed69c2869626979e8"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D1.input.json",
+      "sha256": "19622fd97a7206eb9325b02a9614be642f1ef086de7e5dcb5ffb6265ba6cfe26"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D1.review.json",
+      "sha256": "1864f1ae8894b243e41bef872fd4aa3f24dccfa4a986c3bab6309da48936731c"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D2.input.json",
+      "sha256": "48ea6a1596d3eb02534ed1c76f42c32bc5bb1a9e7b87d4f54e985e6b8294c6a7"
+    },
+    {
+      "path": "agent-service/negotiator/demo/D2.review.json",
+      "sha256": "b5e540730f70b18096f4f470f827c53a459a1663b36fb52f27763b5c7aeb4ed4"
+    },
+    {
+      "path": "agent-service/negotiator/demo/E.input.json",
+      "sha256": "7f5e94aa20601f28ad16cb18a4f7ff7db117769fde6e2bebe290bc7ec7396d51"
+    },
+    {
+      "path": "agent-service/negotiator/demo/E.review.json",
+      "sha256": "fdaa437313cc0427b1b48b7842f310c1213e669bf9735ee90162bebb9a4b3ec4"
+    },
+    {
+      "path": "agent-service/negotiator/demo/F.input.json",
+      "sha256": "757284b1830983c1b22676cab22c6bc7f064e838c4eb57e352773846306cd114"
+    },
+    {
+      "path": "agent-service/negotiator/demo/F.review.json",
+      "sha256": "2aa5b18e70185c37943953a1b35f87689957c695aa6b923ad4245d49fab1c957"
+    },
+    {
+      "path": "agent-service/negotiator/demo/G.input.json",
+      "sha256": "0e7295a5abf680bd2ae4ea907ee41618bd3b781e70cd9b8dff9117decc0a4c92"
+    },
+    {
+      "path": "agent-service/negotiator/demo/G.review.json",
+      "sha256": "3cb9f217b5045e2614e67c1cd9278c8f8c1897a3e0adb7540582eed887ca571a"
+    },
+    {
+      "path": "agent-service/negotiator/demo/H.input.json",
+      "sha256": "1d1da1827acb0eb65bc4669617e305a2afa319f6d29890ffb5301e981097fe7a"
+    },
+    {
+      "path": "agent-service/negotiator/demo/config.json",
+      "sha256": "ea032deea05822a860bc365fbf254923e6a05fb6b196232d77d0936d656fba3b"
+    },
+    {
+      "path": "agent-service/negotiator/evidence/reference_inventory.json",
+      "sha256": "c59ae55de3df4cfd84248670e5db2d93049c76beaed39860904fb2a2eba8e7b5"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_CustomerWorkflow_EXPECTED_20261203_v0.2.json",
+      "sha256": "18cb0d87aee664afe04a9093f610ef90a2f731d14c2cbd32d66671e343f8801b"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_EmailWorkflow_EXPECTED_20261203_v0.1.json",
+      "sha256": "8aac3a116e8810ac01e55340ad9365b41c3b5d541040066145578cc527f5b2ce"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_OpenAPI_20261204_v0.12-candidate.json",
+      "sha256": "7c93c40d85dbbf4ad2bbb2c7b478513a90c9a8435ac8e044a5fa56a43b5dc7b8"
+    },
+    {
+      "path": "agent-service/negotiator/references/P2_BE_ProductionPlan_EXPECTED_20261203_v0.2.json",
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/context.schema.json",
+      "sha256": "f692bb8518d3eabed99d55302f20955f00068034f86e72d56228d4ad3578bacc"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/defs.schema.json",
+      "sha256": "a9ef1e4e96ebbe1ea1e3894feed5181f3f742ec6321c6842ff2e3cb421a9ef08"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/handoff.schema.json",
+      "sha256": "dea959b280392bb9846944f942f702710fd1b79ef47849ebb6908ff8fbe4a10d"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/input.schema.json",
+      "sha256": "26281e691e7f49ccf559c8737763b0ffb7a9c45fc3394691fa5352bcb71d2d9a"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/journal.schema.json",
+      "sha256": "b0af26a0abaafffd4b4308f9f5a421d6e20f87a6318953dc0a4b936816dd3693"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/manifest.schema.json",
+      "sha256": "d849200a61f734892fd2689d56ea54976396423f1a9492e19c009f321c9ae25f"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/output.schema.json",
+      "sha256": "7044e995c48bc040185b74bc0b3d78e3282159ad3c99a5d82cb4155de81e77a7"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/review-binding.schema.json",
+      "sha256": "b20b51aec1cdff0f2a7f28105508aa5746c27804cf4a16e8b4e3b2f6d864e4dd"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/review.schema.json",
+      "sha256": "003a1fcc957f0a675844098bee727e6a5fe157465a77e6c727e77654195c163b"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/run-context.schema.json",
+      "sha256": "340152df82ce2439cb40fbd9a3fe66324bec582c6169cf6bae6faa3897dbdd73"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/supporting-record.schema.json",
+      "sha256": "9ea2a21f045118513d6b340bd5c8d6e19c6095f90ee780242ae6e026ddf36b57"
+    },
+    {
+      "path": "agent-service/negotiator/schemas/trust-anchor.schema.json",
+      "sha256": "6ecb5aa429d4b5dfcce232fa6379728adf2187ae3386bd75d4710555b97c5ed7"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/__init__.py",
+      "sha256": "49a0c99612f8797e58e7a6954f9d8e8536212030403e9339a7187f2e5de10f67"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/canonical_hash.py",
+      "sha256": "6501e8361b34d1779d092f045c790bdd19225c105b9bac173d394a9bba3976f3"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/change_analyzer.py",
+      "sha256": "84f810065b008bf8c5275da807d074406117a8b233e017ce6d630b651c09f29d"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/classifier.py",
+      "sha256": "d8c9477eaa9f7687e549edc82a2f22aa538a25c5e147854d78dbdf3a367d0f9b"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/context_validator.py",
+      "sha256": "5ed7045d7e629b070bbb99f8cc45452d87dfa00540d7d4cec623e593c98968f5"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/foundation.py",
+      "sha256": "2f5ed7d133d97a00ce77d2d63db4f845b913fb657307963ea031f044e49954c9"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/impact_analyzer.py",
+      "sha256": "c5d82f855d4c8f3da47728a76b1fa8699be6a797177025da69914276bf431da2"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/journal.py",
+      "sha256": "ccea460a5774c89bb2275e14b7820faeab0b3373b3a0cc5c8e6b9513ae77e230"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/negotiation_engine.py",
+      "sha256": "ff720b7c2ae5689cc0d7900174a011960425bece7d2c22fd2f18e497823f986b"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/offline_guard.py",
+      "sha256": "0da4fa85713e7cf6ed5d0714f71bb48a089305e007693eed7bb3e32a573605f6"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/proposal_builder.py",
+      "sha256": "f68c12c09f6182aa497cae55b89d015ab20fa1113f46da766361510f37a91b4f"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/proposal_journal.py",
+      "sha256": "2da7097d1d07ee233da215b4fd9a89f058ba41669b2a35a37167c628c309476d"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/references.py",
+      "sha256": "063220c4c280bbe4e706f03018e432cb26419eea7ef77f062b42e1e86f8bd1a5"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/review_binding.py",
+      "sha256": "ab7dd93b888bc362bd983d9f863dc5ce497f20e13975d0e7ca7518dec0b37111"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/review_journal.py",
+      "sha256": "b6fab69441333b44384887eb159cd363c7a2a9c93d609765b812b6472567f662"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/schema_validation.py",
+      "sha256": "0d70a8c73f47e40c3775afab40b5b8adcee1f7a8a367c311cc218e3cff033a5c"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/strategy_engine.py",
+      "sha256": "446018826b7e911e7fa10b404c51d758edc7c6057a40faf27fb5507e6900f7e3"
+    },
+    {
+      "path": "agent-service/negotiator/src/negotiator/workflow.py",
+      "sha256": "c62e22085f2b72029ee3910bbf61a6a4e75019b021463df29e7d32397ccea2d6"
+    },
+    {
+      "path": "agent-service/negotiator/tests/context_fixtures.py",
+      "sha256": "519ad4f6e30ac0bbd57afba5414e961685f30ee9b928ed2b70632498154ba208"
+    },
+    {
+      "path": "agent-service/negotiator/tests/engine_fixtures.py",
+      "sha256": "4bf1727b76ccf3ca2c1cc6a1bc1315c38f1383a69302edf243206d79303b45a0"
+    },
+    {
+      "path": "agent-service/negotiator/tools/negotiator_cli.py",
+      "sha256": "dd20a7bce13d83523572ec60a7091621d61a7892dccb1c7dc25cf18a2c7a170f"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/__init__.py",
+      "sha256": "b878968748d140c33180bd59fd3268d1936af42293da0c2f933694cd3a595898"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/adapters.py",
+      "sha256": "7372da73c386c79cb7b0c2decce1c6c8928ae23df7e61d8e37a1fbb56c7365a4"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/contracts.py",
+      "sha256": "8c75b558b09ee4f6b19d700c86550f803e2adb20a042942ecb3f708fd002981c"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/fixtures/b29_success_synthetic.json",
+      "sha256": "73cdec841d9666449a60808dcddfafa0cf7d526d257494367c5e4b63d1d96bd4"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/fixtures/openapi.json",
+      "sha256": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/fixtures/plan_expected.json",
+      "sha256": "a9ed3b172368abb5d03745438e2fb896d6280c58835d5fd4f4c1e27290660037"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/interfaces.py",
+      "sha256": "3306bad752b262b615a669aa4d359dde60daa64aabf53604b252b6fa219ea02a"
+    },
+    {
+      "path": "agent-service/pm_orchestrator/orchestrator.py",
+      "sha256": "3554c6e8c5cd6e63b74daba412f4cb086dd4a3ff7b6fd380d3fd03e4cf5add4c"
+    },
+    {
+      "path": "agent-service/producer_plan_mapper.py",
+      "sha256": "c5d154ced41ac455ec793fd6f1e409039e2d39e6d9cfbe1aff3a508e510e7834"
+    },
+    {
+      "path": "agent-service/producer_references/openapi-v0.8-candidate.json",
+      "sha256": "206d488a2808245bd2744624d5d1ffcfbf65fabefa650831c1f94f586ea42380"
+    },
+    {
+      "path": "agent-service/producer_references/producer-original.json",
+      "sha256": "b85427289e1571fee5b047ad8fa0bd037d787d42fd7fc3c162faddcb07085c0d"
+    },
+    {
+      "path": "agent-service/producer_runtime.py",
+      "sha256": "3be5a0b89c41cb21d1ecdbc0b32a7dc7c73b33cc279daf7c94244cea5c810e37"
+    },
+    {
+      "path": "agent-service/producer_runtime_fixtures.py",
+      "sha256": "c16ee48636ba7472da3622d389321764a8b920be4876929ef01a656222948b3f"
+    },
+    {
+      "path": "agent-service/producer_runtime_policy.json",
+      "sha256": "3b48eafca2a90032d3a17fab8f41bb061d7e32cc58db87f056825161ff0ae147"
+    },
+    {
+      "path": "agent-service/producer_runtime_tools.py",
+      "sha256": "764cf4bfa0f2087c04e8d9441d8cb5f31368fe38ca9fd1e45caed064dc7bfa24"
+    },
+    {
+      "path": "agent-service/prompts/communication_v0.1.md",
+      "sha256": "1b2d2a485dfe2b64d3841e427af7f50e4e0a47a4a9ca8310070a8cc515517006"
+    },
+    {
+      "path": "agent-service/requirements-negotiator-step02a.txt",
+      "sha256": "5d0c20d7d51a223dee572dc9a04b3ed576a1d74d841ec644f3b35dfb17bb58f1"
+    },
+    {
+      "path": "agent-service/tests/test_final_readonly_flow.py",
+      "sha256": "84fbc1a0aca557427d3e1ebf1ae44cbfc4ae10c9815e5d299ce12557884226f7"
+    },
+    {
+      "path": "agent-service/tests/test_finance_handoff.py",
+      "sha256": "24869690294c77fca934f97f8927dc31c3b1112ebdc440dd6c0502135c3b221f"
+    },
+    {
+      "path": "agent-service/tests/test_negotiator_handoff.py",
+      "sha256": "f8725f349199fda32102c3907120f45d9787d6bf93415a3b9181b0b1ee28d625"
+    },
+    {
+      "path": "agent-service/tests/test_release_reproduction.py",
+      "sha256": "9ee0d7eba9ac91d8d918dbf2bab6ee379b95444e6fab445c50c7db5b2261480b"
+    },
+    {
+      "path": "agent-service/tests/test_service_final_readonly.py",
+      "sha256": "188e1c87680a9d70d624ac817acc7da5e927f90d2cb88e2b43d31c2bf6ee5755"
+    },
+    {
+      "path": "agent-service/tests/test_verification_actual.py",
+      "sha256": "c5748d979741aad16ccc87c5314d0c5be0d52c09a62eaf9046b3b899fcb66710"
+    },
+    {
+      "path": "agent-service/verification/__init__.py",
+      "sha256": "5c7241aeda65d3b1ac75d423a3c1e6fe43190dfabb000dda58bbe07584d2ab4d"
+    },
+    {
+      "path": "agent-service/verification/contracts.py",
+      "sha256": "969965445632ba1557a5908019df027bd2a8fd7c4755561bb97eadcee9e4b23f"
+    },
+    {
+      "path": "agent-service/verification/explanations.py",
+      "sha256": "f3360b47bbe7f6b0eb48ad9db8e0f8038088e1730b93361b038a7b622966e9dc"
+    },
+    {
+      "path": "agent-service/verification/fixtures/cases.json",
+      "sha256": "fad7c392bba8371f45eed44fa4de398fbf2be44fdde5601201425b92046678c9"
+    },
+    {
+      "path": "agent-service/verification/fixtures/hardening_v03.json",
+      "sha256": "47aba8a1d59b10050e752b7f81f3bb343295d00413c47387ca0274108fc91b1b"
+    },
+    {
+      "path": "agent-service/verification/fixtures/multi_target_v02.json",
+      "sha256": "7cea1f4af8fbbe4872e13c9301925da0fb53dc0770980711fb0a20a555a1a1f8"
+    },
+    {
+      "path": "agent-service/verification/fixtures/t18_closure.json",
+      "sha256": "52b8a488f823904c6fcf5b94f3f90cd4673c826fac97fcba3875213283145460"
+    },
+    {
+      "path": "agent-service/verification/mock_adapter.py",
+      "sha256": "ab5bc658421686625b7af5c697ec2f18fb8f56f9ece628ce4e25648a2e555d77"
+    },
+    {
+      "path": "agent-service/verification/multi_target.py",
+      "sha256": "0d272ef754b50a866c3f5ea955db7a247dfe4bf20f768092ee21de8c01b47ab6"
+    },
+    {
+      "path": "agent-service/verification/pins.py",
+      "sha256": "8d724bfd2f1b0df8af4e938be9766636683bd1be54b09821164c1d8d4eaa29b6"
+    },
+    {
+      "path": "agent-service/verification/pins_hardening.py",
+      "sha256": "0058334f3f481ba20ee7ef3815864beb975bc057de7dfa81cbfdd003f2525b68"
+    },
+    {
+      "path": "agent-service/verification/pins_t18.py",
+      "sha256": "7e51ec94aa930d38e7b5150f9911cf024316a913f1755e2ef3e0f5fd50c04787"
+    },
+    {
+      "path": "agent-service/verification/pins_v02.py",
+      "sha256": "e3b05507992aa59b43f0d78e8f99d3f01f38ffa83a801ea39252345407f551fd"
+    },
+    {
+      "path": "agent-service/verification/references.py",
+      "sha256": "a4c32723e44cf069c5c8db5c6f15f22d10b78440b74697d1cf26da25b7048d78"
+    },
+    {
+      "path": "agent-service/verification/references/diagnostic_reference_v02.json",
+      "sha256": "4fa2217efd49fc89bc3f29fa56226050006aed56f6c37783508e6fe4d7338621"
+    },
+    {
+      "path": "agent-service/verification/references/equipment_t18.json",
+      "sha256": "8da2983bb576abedbe8a139f7519f515cf39edb04f1b4acf601641f85afdab9d"
+    },
+    {
+      "path": "agent-service/verification/references/invoice-workflow-expected.json",
+      "sha256": "cd21a1c286a685ce3a70da3d0e90039c7dfdf090c3395c21ffc9ad73cd6a80fe"
+    },
+    {
+      "path": "agent-service/verification/references/manifest.json",
+      "sha256": "9a0c3401a8a9b9b6b8e7390c2db137f99043d671496dfa4ee60c96cfc4b0944b"
+    },
+    {
+      "path": "agent-service/verification/references/manifest_t18.json",
+      "sha256": "53c50b0cac749b1e00e8e932c91dc2ad07dc4478b473c9efcb9a2c08e431dcfe"
+    },
+    {
+      "path": "agent-service/verification/references/manifest_v02.json",
+      "sha256": "e417e0b0aa5d6987752f66a4f3b0fd7d080f47d88e621ea44acf4324afa51f5f"
+    },
+    {
+      "path": "agent-service/verification/references/openapi-v0.13-candidate.json",
+      "sha256": "2db4eac67e0f6f72320b038ee2802e4896099a7df26d3fa883246bab94fe6573"
+    },
+    {
+      "path": "agent-service/verification/references/registry.json",
+      "sha256": "b6ca7ec42b98eb0431d80ab4d67b3a24a9e57ce8535be6ec1a788c12bf5d6ab7"
+    },
+    {
+      "path": "agent-service/verification/runtime.py",
+      "sha256": "0a14180f14e7589e4c4bfc8f9b198c4cb679390d0f07965f625b38fffbc0635f"
+    },
+    {
+      "path": "agent-service/verification/schemas/input.json",
+      "sha256": "3710bd0b4953afd1a6525d61cfc43ee92e7c53523b88ff46ae5bf7420a7ec6cb"
+    },
+    {
+      "path": "agent-service/verification/schemas/output.json",
+      "sha256": "51842bdadc9f9b331e36fddc50c1cbd1516cc0033bc00e3e87ff381a6325b1fa"
+    },
+    {
+      "path": "docs/communication-agent/P2_AI_Communication_Agent_FE_Mock_김형석_20261202_v0.2.json",
+      "sha256": "7618181bb89430a61bf6db575d3514af549f9e33c6292a5df355c160fbc6ba95"
+    },
+    {
+      "path": "docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md",
+      "sha256": "56664df423be437535a68024018ada0e4b6c460967ad3d3b97fa09595fe16aa6"
+    },
+    {
+      "path": "docs/multi-agent-integration/V34_CLOSING_REPORT_20261208.md",
+      "sha256": "7578ecbac74d4b6e9715daefcefda43acf637c70136b61067fd73688a786d095"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md",
+      "sha256": "e64ec0fca161d411d88dd57836fe81920f3767b31b02e70f662925b85a8334a2"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v27-handover/PRESENTATION_GUIDE.md",
+      "sha256": "4de7d926169fc02de09b5b842b9d3f8a0cc318768d9220cd86e420e6f1af59e5"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v29/frontend-readonly-preflight-review.patch",
+      "sha256": "316823ef835d5af4c42a950f5652336389e3ce965e76fbe03936ae368b2640d2"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v29/frontend-stage-manifest.txt",
+      "sha256": "b1ea51030860dfb2c6518d7345cca89fb22aa47939a843df63f7f9c9669e8b02"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v30-verification/actual-verification-input.json",
+      "sha256": "6c6a8bed783d08baeee6489afba8b085767f736af66c3824493dad111a2957b2"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v31-handoff/approved-handoff.json",
+      "sha256": "6d6c2eaf720d6c9337a7de23d9622f8c815ed35c71b2eceacb150ab9c27395ee"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v31-handoff/followup-commit-message.txt",
+      "sha256": "bfab2abdfe3a694d1e0ef15c52598d4999646d84157ca9804961f5034976f530"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v31-handoff/followup-stage-manifest.txt",
+      "sha256": "7d74f9a572874ed6277462e73f5620b7205fad6e1d277d69d21adbd72dd99a90"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/BROWSER_BASELINE.md",
+      "sha256": "4636e71177b3d91ac01f5f4b09f5f6aa1e9bab537ffd8b6d556ff11fac6b56e7"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/COMMIT_MESSAGE_A.txt",
+      "sha256": "c42a589d422837406bce4ac1e1d63bf91b801c4c2d14088d6cdd71a238b7d692"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/COMMIT_MESSAGE_B_PENDING.txt",
+      "sha256": "6f0ceb982c0255f9d93b0dc18a1ec656876f70751cb2af4e342d50816e5b6d67"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/COMMIT_MESSAGE_FINAL.txt",
+      "sha256": "2aca93266fb6f1757e798e704076cd3b9a6ad157c946695ed582a6d95d581b7f"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/FLOW_EVIDENCE_SUMMARY.md",
+      "sha256": "56008a08804cdc49e6e20af459d4346dbeea2ba9b4037f5098627a2e32d96395"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/HANDOVER.md",
+      "sha256": "9f4fd7358e382b971e6bd0157f83dfc41316ee99a9f8a1917905393444446f61"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/PUBLICATION_PLAN.md",
+      "sha256": "a9fb0fbd150a11e20ec3458741dd0fa096deb79c54fca594dbcabf615283b1ba"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/agent-projection-review.patch",
+      "sha256": "65eb50156cbc67b42d8550c9f59c824cd2b5ab95c839a386abff96387e510be3"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/copy-provenance.json",
+      "sha256": "2b7ef62379958df17f6a2323f4f12c2d3041b1af03e432481c30820d0de31343"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/existing-8010-response-summary.json",
+      "sha256": "44f723fda1bf7b15563629bbbcb4901c85ab19956038afd47be4e53cea4976c0"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/final-preservation-check.json",
+      "sha256": "934a5600cb670b9e2283328c65922300715e1a25ddbf605b10556b88b0f62667"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/flow-evidence-summary.json",
+      "sha256": "81ff39af0ca707afe364456dbf926a064b92ffabb6e2c30c400ed791fd31ed59"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/focused-check-results.json",
+      "sha256": "4f15952ba6d4053c0b5a63d126b4e7fc6ad753ba72b0118f97cba1fd5f5b8247"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/fresh-readonly-summary.json",
+      "sha256": "4c6fe47ea9b30291804e26fb9e9aa6adb535a6a26518c100f7453ddcc106af1c"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/frontend-review.patch",
+      "sha256": "e7e8c7cb1584d6218a64847a6447db527346e5ffc23137e5a8fb6c749b9aa9bb"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/package-link-check.json",
+      "sha256": "74aa958dfdb48fa2d02076798fe86bc8e8450e76345ddbedbac1cc55fef48acb"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/patch-base-sha256.json",
+      "sha256": "6a0fe5b1722d3189b437ff6c20a23db236a435934f281e8be062bb358b562956"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/presentation/V34_PRESENTATION_HANDOVER.md",
+      "sha256": "0d25b5dba410737dbb4bdfacb2ad51ddef2d0b4be518dcc23e37c3e6743cb00f"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/projection-check-results.json",
+      "sha256": "fd5de79ee83e3f01f1ecbb7c5041d5beb044c32a2f15823e2bc4829f3bd8f1f4"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/projection/MINIMUM_SCOPE_REVIEW.md",
+      "sha256": "8b273882eef17d5a5ddc5bd73708d553f6c74b2ac4b1a902db8997ac6c8f2fad"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/projection/serialization-results.json",
+      "sha256": "98bfdda55ad979b1e8927cb51506cd673aaa776903408cea707fc8742713154c"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/publication-delta.json",
+      "sha256": "38465d54b9d9984807e6af98e98320c90e239b224e16ee0548ffd3d77c05a469"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/publish-candidate-files.txt",
+      "sha256": "bf7d92f1a2900855e97618001650d2f72e421823ae2146fd564a646b87b3b3ea"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/publish-candidate-manifest.json",
+      "sha256": "7e0d10958e6670baf618fd980bace49730c3023a44ba1b53632c26caedc4857c"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/qa/P2_QA_V34_Latest_Summary_20261208.json",
+      "sha256": "cb76b4e640f34728e2008e37d4261474b425d8e92464e4f2604144e90f3a1484"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/qa/P2_QA_V34_Latest_Summary_20261208.md",
+      "sha256": "32412437f72cb1f8818b5516736b0529ffe58f50e2423fad45a5c35c4903a1cf"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/qa/QA_BASELINE_NOTE.md",
+      "sha256": "61026488835827c682953203f564d5ce85497acf1521faec86e45c39b227a498"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/selected-text-review.json",
+      "sha256": "47b49c2ab4c8473f782ca89dcceb205a66cc7b7c1436ffc0b1299bcdd0e0c25b"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v34-closing/static-compatibility.json",
+      "sha256": "894aaaa3534990306da4b1f06fd2bfdfd7908652dcdfa64df332164e4def4c1f"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/DRIVE_AND_GITHUB_HANDOVER.md",
+      "sha256": "3eddc6ff9af9726be21093a3b80732bbcd0d451c3094ca3233ec2bbbb231fc08"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/FE_R01_13_FINAL.md",
+      "sha256": "907302041b40868be50a7bc27468e817cd1307a8c624d303805d9cf864dbba88"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/FINAL_RESULT.md",
+      "sha256": "e27b80c6a7c872773d6b9f6360a9871605c16fb1b471c1deb425ab3956371c70"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/PRESENTATION_FINAL_ADDENDUM.md",
+      "sha256": "3dd247aff63ab0d9bcca08fab4ab0ae0cb01173bc49cdac81240f029671dfd40"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/QA_FINAL_ADDENDUM.md",
+      "sha256": "f0af9493df6672902a2ada7f1580e0d91df88aeab32dad99de7601621bfa1d01"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/agent-applied.json",
+      "sha256": "e8ee26d823b0876eb5dfd131897fa2ba50d8541ca60fa6e20a1391dd7e033d8b"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/applied-factory-check.json",
+      "sha256": "8dd04e6f672f756c9398fda7da6d3b0460d079b518c2a2ddf7e28bdf8ead6e3f"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/browser-observation.json",
+      "sha256": "af70c4e5353ad95d2e2887fe11cf9a37ea48b4d4838a0eaaa0e4b9be7d877608"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/build-result.json",
+      "sha256": "90cb2da52c9adc09e4a9b2dc2535945092d683bd5cde8a18be61c5f3dfc42d1b"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/capture-manifest.json",
+      "sha256": "11ada3c9727d6337cefa6dc2d5caed2c54dec4758486effd44079821747d124b"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/01-reader-title-and-scope.png",
+      "sha256": "e38c8a9aed7841099393958a6d88a66ef3d94fa9b9c974ec09fe6135a1940f7a"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/02-actual-estimate-total.png",
+      "sha256": "292fd3217c324a75427d742cd7882fa5eeb04d8511796f82d9adacc5fdec9096"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/03-draft-approved-and-handoff.png",
+      "sha256": "af14f8302d56b2dbf49e367f32602626011ba804f4f3596f6f86aecc3fa4a08f"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/final-captures/04-review-required-boundary.png",
+      "sha256": "54a41d4bac453e81f36810c9a27f64f55ec7f5bf1de1fb545ea19a74b67c6a5c"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/freeze-manifest.json",
+      "sha256": "c0397ffc1560f39ec63cd87e010b75415d9df7a27891c30d0840119e35c07873"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/frontend-applied.json",
+      "sha256": "2de6c81e96f2e3734117f7fdca0c268c34e5a57c1abbc9ae0cf1b5d3d340b009"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/isolated-errors.json",
+      "sha256": "008582086b0ee537b8c540eb400bfc86846ab4bc46f3ae06902c8afb95593881"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/live-display-readback.json",
+      "sha256": "798a2f5329e5ddbd599bb502609e5e94ffbea4c01581ced57077272cdd8ebe9a"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/v36-lint.json",
+      "sha256": "04f03219f6cae5d801862e1ae5fb1bf8fc55f2f81c8c4989b8dacc1c1bf67334"
+    },
+    {
+      "path": "docs/multi-agent-integration/evidence/v35-closing/v36-navigation.json",
+      "sha256": "ba883440b8fd2ef210d6dcf4a1fd639d6de9413f39ad86c95697e2608cd0ac85"
+    },
+    {
+      "path": "docs/multi-agent-integration/release/COMMIT_MESSAGE_DRAFT.txt",
+      "sha256": "8503e69a379038b87025d61020a5e982d6c035c9847aa342d8c37a300cd69cd6"
+    },
+    {
+      "path": "docs/multi-agent-integration/release/FOCUSED_RESULTS.json",
+      "sha256": "1628ef5787435b88a09fe4e043655b80bbec40c4c63cd649f99bdc9f5d72e797"
+    },
+    {
+      "path": "docs/multi-agent-integration/release/PUBLICATION_FILES.json",
+      "sha256": null
+    },
+    {
+      "path": "docs/multi-agent-integration/release/PUBLICATION_PLAN.md",
+      "sha256": "89fc97b651e73c7bb163d1f199490164375a67b48e0a566437d118f4745035cd"
+    },
+    {
+      "path": "docs/multi-agent-integration/release/REPRODUCTION.md",
+      "sha256": "cf49751c7c2dd8b13682c42411c966296f2afeb050243bd23c055627745cc315"
+    },
+    {
+      "path": "docs/multi-agent-integration/release/SECRET_REVIEW.json",
+      "sha256": "4147338eaf0249bd50baed042187da3ab8a08b36ebabb71bf88a3f28b45ee20d"
+    },
+    {
+      "path": "docs/multi-agent-integration/release/SOURCE_ADDITIONS.json",
+      "sha256": "6ba4cb4cebc2e03b2327b23cd038304283869333533f267af86cc59fdb037d3b"
+    },
+    {
+      "path": "frontend/agentPreflightProxy.ts",
+      "sha256": "31def1b475bc63fadc1499ede699e31ecc99d2b178b65a98af97ff67e02cba35"
+    },
+    {
+      "path": "frontend/src/app/router.tsx",
+      "sha256": "292b00bc00adecf46327f94d3701733b8ec6285a8e2f78428a16212f5e56ab1f"
+    },
+    {
+      "path": "frontend/src/features/agentLog/AgentLogPage.tsx",
+      "sha256": "0b5f3bd7f1e5904afefd14041c8a4b6933d81c43fc13bd9ddd04199f635c4aa5"
+    },
+    {
+      "path": "frontend/src/features/agentLog/ReaderPreflightPage.tsx",
+      "sha256": "98f1855e5db130ab787dc595846f19db75452e2bffd238069817da9dc04bb2ad"
+    },
+    {
+      "path": "frontend/src/shared/api/agentPreflightApi.ts",
+      "sha256": "0847c5bb827ac86ae7abeed04add8ae1907e6a7fb79a8ea5a69f904bb1f05898"
+    },
+    {
+      "path": "frontend/src/shared/api/preflightScope.ts",
+      "sha256": "47840d5ec3b55bf529114ef76ed4f3d6e445b638986ff4f727bf54fd86f1d344"
+    },
+    {
+      "path": "frontend/src/shared/ui/Header.tsx",
+      "sha256": "9dc0aeb6e3bc356bc3f8c59be88c737b6641a7df51f90560effebaf3645d4a47"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "655557035d092b9acc56d108b1f90664bee846e02fc8f5dae4232ed44f353999"
+    },
+    {
+      "path": "scripts/prepare_readonly_snapshot.py",
+      "sha256": "f7db7d719e84173995f69809952e58555fea8417b38b99a224f912f5fea9c4b0"
+    }
+  ]
+}

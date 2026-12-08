@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "result_version": {
+      "const": "estimator-raw-fixture-0.1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "project_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Option"
+      },
+      "minItems": 1,
+      "maxItems": 2
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {},
+      "maxItems": 100
+    },
+    "clarification_questions": {
+      "type": "array",
+      "items": {},
+      "maxItems": 100
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {},
+      "maxItems": 100
+    },
+    "decision": {
+      "enum": [
+        "GO",
+        "REVIEW",
+        "NO-GO"
+      ]
+    },
+    "handoff": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "preview_only",
+            "blocked"
+          ]
+        },
+        "can_submit_estimate": {
+          "const": false
+        }
+      },
+      "required": [
+        "status",
+        "can_submit_estimate"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "result_version",
+    "project_id",
+    "project_revision",
+    "snapshot_id",
+    "options",
+    "missing_information",
+    "clarification_questions",
+    "conflicts",
+    "decision",
+    "handoff",
+    "evidence_ids"
+  ],
+  "additionalProperties": false
+}

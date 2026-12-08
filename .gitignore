@@ -53,3 +53,7 @@ Desktop.ini
 # LOCAL IDE SETTINGS
 .idea/
 .vscode/
+
+# Isolated release reproduction output (never credentials or business receipts)
+.release-local/
+.venv-release/

@@ -1,0 +1,254 @@
+diff --git a/frontend/vite.config.ts b/frontend/vite.config.ts
+--- a/frontend/vite.config.ts
++++ b/frontend/vite.config.ts
+@@ -2,6 +2,7 @@
+ import react from '@vitejs/plugin-react'
+ import type { ServerResponse } from 'node:http'
+ import { defineConfig, type Plugin } from 'vite'
++import { agentPreflightProxy } from './agentPreflightProxy'
+ 
+ const apiPrefix = '/api/v1'
+ const healthPath = `${apiPrefix}/health`
+@@ -115,6 +116,8 @@
+       react(),
+       tailwindcss(),
+       projectReadEnabled && projectReadProxy(readToken?.trim()),
++      command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' &&
++        agentPreflightProxy(process.env.P2_AGENT_SERVICE_CLIENT_TOKEN),
+     ],
+     define: {
+       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
+diff --git a/frontend/agentPreflightProxy.ts b/frontend/agentPreflightProxy.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/agentPreflightProxy.ts
+@@ -0,0 +1,132 @@
++import type { Plugin } from 'vite'
++import type { ServerResponse } from 'node:http'
++
++const prefix = '/agent/v1/'
++const runs = '/agent/v1/runs'
++const runRead = /^\/agent\/v1\/runs\/run_[a-f0-9]{32}(?:\/result)?$/
++const executionScope = 'PRJ-001-B04-READONLY-PREFLIGHT'
++const localAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1'])
++
++function reject(response: ServerResponse, status: number, code: string) {
++  response.writeHead(status, {
++    'Content-Type': 'application/json; charset=utf-8',
++    'Cache-Control': 'no-store',
++    'X-Content-Type-Options': 'nosniff',
++  })
++  response.end(JSON.stringify({ error: { code } }))
++}
++
++// Owner-reviewed candidate only. Backend credentials never enter this proxy.
++// Launcher supplies the SAME separate client credential held by the 8010 app.
++export function agentPreflightProxy(clientCredential: string | undefined): Plugin {
++  return {
++    name: 'p2-agent-readonly-preflight-proxy',
++    configureServer(server) {
++      server.middlewares.use(async (request, response, next) => {
++        const path = request.url ?? ''
++        if (!path.startsWith(prefix) && path !== '/agent/v1') {
++          next()
++          return
++        }
++        const { host, origin, 'sec-fetch-site': site } = request.headers
++        if (!host || !/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host) ||
++            !localAddresses.has(request.socket.remoteAddress ?? '') ||
++            (origin !== undefined && origin !== `http://${host}`) ||
++            (site !== undefined && site !== 'same-origin' && site !== 'none')) {
++          reject(response, 403, 'LOCAL_ORIGIN_REQUIRED')
++          return
++        }
++        const isStart = path === runs && request.method === 'POST'
++        const isRead = runRead.test(path) && request.method === 'GET'
++        if (!isStart && !isRead) {
++          // No retry, approval, arbitrary route/query, or project-list forwarding.
++          reject(response, 404, 'PREFLIGHT_ROUTE_NOT_ALLOWED')
++          return
++        }
++        if (!clientCredential || !/^[A-Za-z0-9_-]{32,256}$/.test(clientCredential)) {
++          reject(response, 503, 'PREFLIGHT_CLIENT_NOT_CONFIGURED')
++          return
++        }
++        if (isRead && (request.headers['transfer-encoding'] ||
++            (request.headers['content-length'] !== undefined && request.headers['content-length'] !== '0'))) {
++          reject(response, 400, 'GET_BODY_NOT_ALLOWED')
++          return
++        }
++        const disconnect = new AbortController()
++        response.once('close', () => disconnect.abort())
++        const timeout = AbortSignal.timeout(15_000)
++        // A body timeout also breaks an incomplete incoming POST stream.
++        const stopBody = () => request.destroy()
++        timeout.addEventListener('abort', stopBody, { once: true })
++        let body: string | undefined
++        const headers = new Headers({ Accept: 'application/json',
++          Authorization: `Bearer ${clientCredential}` })
++        try {
++          if (isStart) {
++            const key = request.headers['idempotency-key']
++            if (typeof key !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(key) ||
++                !/^application\/json(?:\s*;.*)?$/i.test(request.headers['content-type'] ?? '')) {
++              reject(response, 422, 'PREFLIGHT_REQUEST_INVALID')
++              return
++            }
++            const chunks: Buffer[] = []
++            let size = 0
++            for await (const chunk of request) {
++              const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
++              size += bytes.length
++              if (size > 65_536) {
++                reject(response, 413, 'REQUEST_TOO_LARGE')
++                return
++              }
++              chunks.push(bytes)
++            }
++            const text = Buffer.concat(chunks).toString('utf8')
++            let input: unknown
++            try { input = JSON.parse(text) } catch {
++              reject(response, 422, 'PREFLIGHT_REQUEST_INVALID')
++              return
++            }
++            if (typeof input !== 'object' || input === null || Array.isArray(input)) {
++              reject(response, 422, 'PREFLIGHT_REQUEST_INVALID')
++              return
++            }
++            const value = input as Record<string, unknown>
++            if (Object.keys(value).sort().join(',') !== 'expected_project_revision,mode,project_id,workflow' ||
++                value.project_id !== 'PRJ-001' || value.workflow !== 'intake' || value.mode !== 'live' ||
++                typeof value.expected_project_revision !== 'number' ||
++                !Number.isInteger(value.expected_project_revision) ||
++                value.expected_project_revision < 1 || value.expected_project_revision > 2147483647) {
++              reject(response, 422, 'PREFLIGHT_REQUEST_INVALID')
++              return
++            }
++            // Preserve original JSON for service duplicate-field rejection.
++            body = text
++            headers.set('Content-Type', 'application/json')
++            headers.set('Idempotency-Key', key)
++          }
++          const upstream = await fetch(`http://127.0.0.1:8010${path}`, {
++            method: request.method, headers, body, redirect: 'error',
++            signal: AbortSignal.any([disconnect.signal, timeout]),
++          })
++          if (upstream.headers.get('x-p2-execution-scope') !== executionScope) {
++            reject(response, 502, 'UPSTREAM_PREFLIGHT_SCOPE_MISMATCH')
++            return
++          }
++          const text = await upstream.text()
++          if (response.destroyed) return
++          response.writeHead(upstream.status, {
++            'Content-Type': 'application/json; charset=utf-8',
++            'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
++            'X-P2-Execution-Scope': executionScope,
++          })
++          response.end(text)
++        } catch {
++          if (!response.destroyed) reject(response, timeout.aborted ? 504 : 502,
++            timeout.aborted ? 'PREFLIGHT_OUTCOME_REQUIRES_LOOKUP' : 'PREFLIGHT_UPSTREAM_UNAVAILABLE')
++        } finally {
++          timeout.removeEventListener('abort', stopBody)
++        }
++      })
++    },
++  }
++}
+diff --git a/frontend/src/shared/api/agentPreflightApi.ts b/frontend/src/shared/api/agentPreflightApi.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/shared/api/agentPreflightApi.ts
+@@ -0,0 +1,92 @@
++// Explicit PRJ-001 read-only preflight client. No approval or mutation APIs.
++// UI owner must label it "Reader preflight", not whole-workflow execution.
++const scope = 'PRJ-001-B04-READONLY-PREFLIGHT'
++const runIdPattern = /^run_[a-f0-9]{32}$/
++
++type RecordValue = Record<string, unknown>
++function record(value: unknown): RecordValue {
++  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
++    throw new Error('Invalid preflight response.')
++  }
++  return value as RecordValue
++}
++function validRunId(value: unknown): string {
++  if (typeof value !== 'string' || !runIdPattern.test(value)) {
++    throw new Error('Invalid preflight run ID.')
++  }
++  return value
++}
++
++async function request(path: string, init: RequestInit, signal?: AbortSignal): Promise<RecordValue> {
++  // Never retry automatically, even on timeout. Never send a browser credential.
++  const response = await fetch(path, { ...init, credentials: 'omit', redirect: 'error',
++    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(17_000)]) : AbortSignal.timeout(17_000) })
++  if (response.headers.get('x-p2-execution-scope') !== scope || !response.ok) {
++    throw new Error('Preflight unavailable. Preserve the existing key/run ID; do not automatically restart.')
++  }
++  const envelope = record(await response.json())
++  const meta = record(envelope.meta)
++  if (meta.schema_version !== '1.1') throw new Error('Unknown preflight response schema.')
++  return record(envelope.data)
++}
++
++export type PreflightAttempt = Readonly<{ revision: number; idempotencyKey: string }>
++
++// Create once per deliberate operator click, retain until outcome reconciled.
++export function preparePreflight(revision: number): PreflightAttempt {
++  if (!Number.isInteger(revision) || revision < 1 || revision > 2147483647) {
++    throw new Error('Use the freshly read PRJ-001 revision.')
++  }
++  return Object.freeze({ revision, idempotencyKey: `preflight-${crypto.randomUUID()}` })
++}
++
++export async function startPreflight(attempt: PreflightAttempt, signal?: AbortSignal): Promise<string> {
++  const data = await request('/agent/v1/runs', {
++    method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.idempotencyKey },
++    body: JSON.stringify({ project_id: 'PRJ-001', workflow: 'intake', mode: 'live',
++      expected_project_revision: attempt.revision }),
++  }, signal)
++  const runId = validRunId(data.run_id)
++  if (data.status !== 'queued' || data.poll_path !== `/agent/v1/runs/${runId}`) {
++    throw new Error('Invalid preflight acceptance response.')
++  }
++  return runId
++}
++
++export async function readPreflightSnapshot(runId: string, signal?: AbortSignal): Promise<RecordValue> {
++  const id = validRunId(runId)
++  const data = await request(`/agent/v1/runs/${id}`, { method: 'GET' }, signal)
++  if (data.run_id !== id || data.project_id !== 'PRJ-001' || data.mode !== 'live' || data.status !== 'failed') {
++    throw new Error('Unexpected preflight snapshot; no workflow completion is inferred.')
++  }
++  // G02 failed is an envelope convention. Read /result for the actual review gate.
++  return data
++}
++
++export type PreflightResult = {
++  runId: string
++  state: 'BLOCKED' | 'REVIEW_REQUIRED' | 'OUTCOME_UNKNOWN' | 'HUMAN_APPROVAL_REQUIRED'
++  blockingReasons: string[]
++  workspace: RecordValue | null
++  executionScope: typeof scope
++}
++
++export async function readPreflightResult(runId: string, signal?: AbortSignal): Promise<PreflightResult> {
++  const id = validRunId(runId)
++  const data = await request(`/agent/v1/runs/${id}/result`, { method: 'GET' }, signal)
++  if (data.run_id !== id || data.durability !== 'PROCESS_LOCAL_ONLY' ||
++      !['BLOCKED', 'REVIEW_REQUIRED', 'OUTCOME_UNKNOWN', 'HUMAN_APPROVAL_REQUIRED'].includes(String(data.state)) ||
++      !Array.isArray(data.blocking_reasons) ||
++      !data.blocking_reasons.every(value => typeof value === 'string' && /^[A-Z0-9_]{1,100}$/.test(value))) {
++    throw new Error('Invalid preflight result.')
++  }
++  const workspace = data.workspace === null ? null : record(data.workspace)
++  if (workspace) {
++    const approval = record(workspace.human_approval)
++    if (workspace.mode !== 'business' || approval.approved !== false || approval.execution_enabled !== false) {
++      throw new Error('Unexpected preflight approval state.')
++    }
++  }
++  return { runId: id, state: data.state as PreflightResult['state'],
++    blockingReasons: data.blocking_reasons as string[], workspace, executionScope: scope }
++}

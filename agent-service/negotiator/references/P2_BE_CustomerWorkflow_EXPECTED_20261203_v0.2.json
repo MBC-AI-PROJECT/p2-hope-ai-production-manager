@@ -1,0 +1,317 @@
+{
+  "evidence": "EXPECTED",
+  "contract_status": "candidate",
+  "examples": {
+    "B22": {
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-003/customer-responses",
+      "status": 201,
+      "request": {
+        "estimate_document_id": "DOC-EST-EXAMPLE",
+        "email_id": "EML-EXAMPLE",
+        "response_type": "explicit_acceptance",
+        "evidence_id": "SRC-CORRESPONDENCE-EXAMPLE",
+        "unresolved_conditions": []
+      },
+      "response": {
+        "data": {
+          "response_id": "RESP-EXAMPLE",
+          "response_type": "explicit_acceptance"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B23": {
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-003/client-acceptances",
+      "status": 201,
+      "request": {
+        "customer_response_id": "RESP-EXAMPLE",
+        "estimate_document_id": "DOC-EST-EXAMPLE",
+        "internal_approval_id": "APR-EST-EXAMPLE",
+        "content_hash": "047c995afb863384985390132106cb1e0a13096d521153024d5bc89f713d6c63",
+        "expected_project_revision": 6,
+        "payment_terms": {
+          "currency": "KRW",
+          "deposit_due_krw": 500000,
+          "deposit_required_before_start": true,
+          "final_trigger": "delivery_accepted"
+        }
+      },
+      "response": {
+        "data": {
+          "contract_id": "CONTRACT-EXAMPLE",
+          "project_status": "confirmed",
+          "currency": "KRW",
+          "total_krw": 1936000,
+          "deposit_due_krw": 500000,
+          "confirmed_deposit_krw": 0,
+          "confirmed_paid_krw": 0,
+          "remaining_balance_krw": 1936000
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "candidateCustomerReplyEvidence": {
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-003/customer-reply-evidence",
+      "status": 201,
+      "request": {
+        "email_id": "EML-EXAMPLE",
+        "send_record_id": "SEND-11111111111111111111111111111111"
+      },
+      "response": {
+        "data": {
+          "evidence_id": "SRC-CORRESPONDENCE-EXAMPLE",
+          "email_id": "EML-EXAMPLE",
+          "send_record_id": "SEND-11111111111111111111111111111111",
+          "estimate_document_id": "DOC-EST-EXAMPLE",
+          "observed_at": "2026-12-03T03:02:00Z"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  },
+  "errors": {
+    "UNAUTHENTICATED": {
+      "status": 401,
+      "response": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "A valid DEMO Bearer token is required.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "FORBIDDEN": {
+      "status": 403,
+      "response": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Access denied.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "NOT_FOUND": {
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Resource not found.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "CUSTOMER_ACCEPTANCE_REQUIRED": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "CUSTOMER_ACCEPTANCE_REQUIRED",
+          "message": "An explicit customer acceptance without unresolved conditions is required.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "STALE_VERSION": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "The current revision differs from the expected revision.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "APPROVAL_REQUIRED": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "APPROVAL_REQUIRED",
+          "message": "An approved decision for this email version is required.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "REVIEW_REQUIRED": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "The stored data requires review.",
+          "details": {
+            "reason": "unverified_correspondence"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "INVALID_TRANSITION": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {
+            "reason": "project_not_ready_for_acceptance"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "DUPLICATE_RESOURCE": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "DUPLICATE_RESOURCE",
+          "message": "The resource already exists.",
+          "details": {
+            "reason": "project_contract_exists"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "IDEMPOTENCY_CONFLICT": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "message": "This key was used with a different request.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "INVALID_INPUT": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request parameters.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "VALIDATION_FAILED": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "invalid_customer_evidence"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "wrong_reply_thread": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "synthetic_reply_reference_mismatch"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "wrong_delivery": {
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "The supplied references do not match.",
+          "details": {
+            "reason": "reply_delivery_mismatch"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "missing_simulated_delivery": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "The stored data requires review.",
+          "details": {
+            "reason": "approved_simulated_delivery_required"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "missing_current_validation": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "The stored data requires review.",
+          "details": {
+            "reason": "passed_estimate_validation_required"
+          }
+        },
+        "request_id": "req_example"
+      }
+    }
+  },
+  "reply_intake": {
+    "method": "POST",
+    "path": "/api/v1/emails",
+    "request": {
+      "project_id": "PRJ-003",
+      "sender": "client-003@example.invalid",
+      "subject": "Synthetic reply",
+      "body": "I explicitly accept the sent synthetic estimate.",
+      "source_message_id": "SYNTH-REPLY:SEND-11111111111111111111111111111111:demo-reply-1"
+    }
+  },
+  "offer_transitions": [
+    {
+      "from": "estimating",
+      "to": "awaiting_internal_approval",
+      "requires": "unique latest estimate with current passed validation",
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-003/transitions",
+      "status": 200,
+      "request": {
+        "expected_revision": 4,
+        "to_status": "awaiting_internal_approval",
+        "reason": "Synthetic workflow"
+      }
+    },
+    {
+      "from": "awaiting_internal_approval",
+      "to": "awaiting_client",
+      "requires": "bound latest estimate approval and approved simulated delivery to the synthetic customer",
+      "method": "POST",
+      "path": "/api/v1/projects/PRJ-003/transitions",
+      "status": 200,
+      "request": {
+        "expected_revision": 5,
+        "to_status": "awaiting_client",
+        "reason": "Synthetic workflow"
+      }
+    }
+  ]
+}
