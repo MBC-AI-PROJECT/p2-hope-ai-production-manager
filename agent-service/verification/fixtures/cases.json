@@ -1,0 +1,909 @@
+{
+  "evidence": "SYNTHETIC_EXPECTED_NOT_BACKEND_EXECUTION",
+  "cases": {
+    "email": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "estimate": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "invoice": {
+      "input": {
+        "target": "INVOICE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-INVOICE-001",
+        "version": 1,
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-INVOICE-001",
+        "version": 1,
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "backend_failed": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "failed",
+          "errors": [
+            {
+              "code": "email_payload_missing"
+            }
+          ]
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "stale_version": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "Synthetic error",
+          "details": {
+            "reason": "stale_version"
+          }
+        },
+        "request_id": "req_synthetic_001"
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "hash_conflict": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "Synthetic error",
+          "details": {
+            "reason": "content_hash_mismatch"
+          }
+        },
+        "request_id": "req_synthetic_001"
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "wrong_validation": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-OTHER",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "old_approval": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": {
+        "approval_id": "APR-SYNTHETIC-001",
+        "document_id": "DOC-EMAIL-001",
+        "project_id": "PRJ-VER-001",
+        "version": 2,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001",
+        "decision": "approved",
+        "actor_kind": "human_fixture"
+      },
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "unauthorized": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 401,
+      "response": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "Synthetic error",
+          "details": {
+            "reason": "bearer_required"
+          }
+        },
+        "request_id": "req_synthetic_001"
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "forbidden": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 403,
+      "response": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Synthetic error",
+          "details": {
+            "reason": "forbidden"
+          }
+        },
+        "request_id": "req_synthetic_001"
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "timeout": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": null,
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION",
+      "fault": "timeout"
+    },
+    "malformed": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "missing_meta": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "bad_result": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "PASS",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "missing_binding": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": null,
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "missing_check": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "unknown_error": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "failed",
+          "errors": [
+            {
+              "code": "future_backend_code"
+            }
+          ]
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "promoted": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "backend_read",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "contradictory": {
+      "input": {
+        "target": "EMAIL",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "passed",
+          "errors": [
+            {
+              "code": "email_payload_missing"
+            }
+          ]
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-EMAIL-001",
+        "version": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "estimate_failed": {
+      "input": {
+        "target": "ESTIMATE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-001",
+          "result": "failed",
+          "errors": [
+            {
+              "code": "estimate_calculation_mismatch"
+            }
+          ]
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-ESTIMATE-001",
+        "version": 1,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "validation_id": "VAL-SYNTHETIC-001"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": null,
+      "validation_binding_mode": "CURRENT_VALIDATION"
+    },
+    "approved_invoice": {
+      "input": {
+        "target": "INVOICE",
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-INVOICE-001",
+        "version": 1,
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "content": {
+          "text": "Synthetic document",
+          "recipients": [
+            "client@example.invalid"
+          ]
+        },
+        "evidence_ids": [
+          "SRC-VER-001"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "validation_id": "VAL-SYNTHETIC-FIXED",
+          "result": "passed",
+          "errors": []
+        },
+        "meta": {
+          "request_id": "req_synthetic_001",
+          "schema_version": "1.1"
+        }
+      },
+      "origin": "constructed_mock",
+      "binding": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-INVOICE-001",
+        "version": 1,
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "validation_id": "VAL-SYNTHETIC-FIXED"
+      },
+      "backend_checks": [
+        "backend_integrity"
+      ],
+      "approval": {
+        "project_id": "PRJ-VER-001",
+        "document_id": "DOC-INVOICE-001",
+        "version": 1,
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "validation_id": "VAL-SYNTHETIC-FIXED",
+        "approval_id": "APR-SYNTHETIC-FIXED",
+        "decision": "approved",
+        "actor_kind": "human_fixture"
+      },
+      "validation_binding_mode": "APPROVED_INVOICE_FIXED_VALIDATION"
+    }
+  }
+}

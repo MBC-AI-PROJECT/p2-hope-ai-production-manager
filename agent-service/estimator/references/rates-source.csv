@@ -1,0 +1,21 @@
+﻿rate_id,version,kind,name,unit,unit_price_krw,valid_from,valid_until,currency,synthetic
+RATE-P-01,v0.1,personnel,감독,person/day,800000,2026-12-01,2026-12-31,KRW,true
+RATE-P-02,v0.1,personnel,프로듀서,person/day,600000,2026-12-01,2026-12-31,KRW,true
+RATE-P-03,v0.1,personnel,촬영감독,person/day,600000,2026-12-01,2026-12-31,KRW,true
+RATE-P-04,v0.1,personnel,촬영 보조,person/day,300000,2026-12-01,2026-12-31,KRW,true
+RATE-P-05,v0.1,personnel,조명감독,person/day,500000,2026-12-01,2026-12-31,KRW,true
+RATE-P-06,v0.1,personnel,조명 보조,person/day,250000,2026-12-01,2026-12-31,KRW,true
+RATE-P-07,v0.1,personnel,동시녹음,person/day,400000,2026-12-01,2026-12-31,KRW,true
+RATE-P-08,v0.1,personnel,편집자,person/day,400000,2026-12-01,2026-12-31,KRW,true
+RATE-P-09,v0.1,personnel,색보정 담당,person/day,450000,2026-12-01,2026-12-31,KRW,true
+RATE-P-10,v0.1,personnel,모션그래픽 담당,person/day,500000,2026-12-01,2026-12-31,KRW,true
+RATE-E-01,v0.1,equipment,카메라,device/day,200000,2026-12-01,2026-12-31,KRW,true
+RATE-E-02,v0.1,equipment,렌즈 세트,set/day,100000,2026-12-01,2026-12-31,KRW,true
+RATE-E-03,v0.1,equipment,삼각대,device/day,30000,2026-12-01,2026-12-31,KRW,true
+RATE-E-04,v0.1,equipment,짐벌,device/day,80000,2026-12-01,2026-12-31,KRW,true
+RATE-E-05,v0.1,equipment,드론,device/day,150000,2026-12-01,2026-12-31,KRW,true
+RATE-E-06,v0.1,equipment,조명 세트,set/day,150000,2026-12-01,2026-12-31,KRW,true
+RATE-E-07,v0.1,equipment,무선 마이크 세트,set/day,50000,2026-12-01,2026-12-31,KRW,true
+RATE-E-08,v0.1,equipment,오디오 레코더,device/day,50000,2026-12-01,2026-12-31,KRW,true
+RATE-E-09,v0.1,equipment,모니터,device/day,40000,2026-12-01,2026-12-31,KRW,true
+RATE-E-10,v0.1,equipment,그립 장비 세트,set/day,100000,2026-12-01,2026-12-31,KRW,true

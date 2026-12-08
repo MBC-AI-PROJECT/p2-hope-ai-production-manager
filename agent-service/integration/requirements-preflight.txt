@@ -1,0 +1,20 @@
+# Approved STEP03 candidate; CPython 3.12.10 / Windows AMD64
+jsonschema==4.25.1
+referencing==0.37.0
+rfc8785==0.1.4
+httpx2==2.17.0
+uvicorn==0.55.0
+tzdata==2026.6; sys_platform == "win32"
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+rpds-py==2026.9.1
+typing_extensions==4.16.0
+anyio==4.16.0
+httpcore2==2.17.0
+h11==0.16.0
+idna==3.20
+truststore==0.10.5
+click==8.5.1
+rfc3339-validator==0.1.4
+rfc3986-validator==0.1.1
+six==1.17.0

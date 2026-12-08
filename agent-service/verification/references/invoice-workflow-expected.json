@@ -1,0 +1,207 @@
+{
+  "evidence": "EXPECTED",
+  "contract_status": "candidate",
+  "examples": {
+    "B30": {
+      "method": "POST",
+      "path": "/api/v1/invoices",
+      "status": 201,
+      "request": {
+        "contract_id": "CONTRACT-EXAMPLE",
+        "kind": "final"
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-INVOICE-1",
+          "project_id": "PRJ-003",
+          "target_type": "INVOICE",
+          "target_id": "INVOICE-EXAMPLE",
+          "target_version": 1,
+          "content_hash": "9942317a3ff2ae7d98eb6b260f0599675944d76e0ef6839b6da5cc72510b9bf0",
+          "status": "draft",
+          "materialization_status": "ready",
+          "created_at": "2026-12-04T04:00:00Z",
+          "contract_id": "CONTRACT-EXAMPLE",
+          "kind": "final",
+          "currency": "KRW",
+          "contract_total_krw": 1936000,
+          "credited_paid_snapshot_krw": 500000,
+          "amount_due_krw": 1436000,
+          "payment_snapshot_hash": "2355c26b4f5a7eeb96eb31a3a2259fcb2dec53bd585f978a4856025412311799"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B33": {
+      "method": "POST",
+      "path": "/api/v1/invoices/DOC-INVOICE-1/versions",
+      "status": 201,
+      "request": {
+        "expected_target_version": 1,
+        "reason": "A new partial payment was confirmed"
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-INVOICE-2",
+          "project_id": "PRJ-003",
+          "target_type": "INVOICE",
+          "target_id": "INVOICE-EXAMPLE",
+          "target_version": 2,
+          "content_hash": "1545fd251304257b0b421649b85217dc6c27d0add0b0410ec6123ee5c01e3039",
+          "status": "draft",
+          "materialization_status": "ready",
+          "created_at": "2026-12-04T04:00:00Z",
+          "contract_id": "CONTRACT-EXAMPLE",
+          "kind": "final",
+          "currency": "KRW",
+          "contract_total_krw": 1936000,
+          "credited_paid_snapshot_krw": 600000,
+          "amount_due_krw": 1336000,
+          "payment_snapshot_hash": "f232659fb5830f19f90f1182b496f515805db22cacb2733e9d1742d27a93a553"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "B34": {
+      "method": "POST",
+      "path": "/api/v1/invoices/DOC-INVOICE-2/payment-allocations",
+      "status": 201,
+      "request": {
+        "payment_id": "PAY-DEPOSIT-EXAMPLE",
+        "amount_krw": 500000
+      },
+      "response": {
+        "data": {
+          "allocation_id": "ALLOC-EXAMPLE"
+        },
+        "meta": {
+          "request_id": "req_example",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  },
+  "errors": {
+    "duplicate_final_invoice": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "DUPLICATE_RESOURCE",
+          "message": "The resource already exists.",
+          "details": {
+            "reason": "final_invoice_already_exists"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "stale_invoice": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "STALE_VERSION",
+          "message": "The current revision differs from the expected revision.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "payment_snapshot_changed": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "PAYMENT_SNAPSHOT_STALE",
+          "message": "Confirmed payments changed after this invoice version was created.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "unapproved_invoice": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "The stored data requires review.",
+          "details": {
+            "reason": "approved_invoice_required"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "unconfirmed_payment": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "PAYMENT_NOT_CONFIRMED",
+          "message": "The payment must be confirmed before allocation.",
+          "details": {}
+        },
+        "request_id": "req_example"
+      }
+    },
+    "allocation_exceeds_amount": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "ALLOCATION_CONFLICT",
+          "message": "The payment allocation conflicts with the available amount or an existing allocation.",
+          "details": {
+            "reason": "allocation_exceeds_available_amount"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "pending_payment": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "CLOSE_CONDITIONS_NOT_MET",
+          "message": "The project settlement is not ready for closure.",
+          "details": {
+            "reason": "pending_payment_exists"
+          }
+        },
+        "request_id": "req_example"
+      }
+    },
+    "closed_project": {
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "message": "The current project state does not allow this change.",
+          "details": {
+            "reason": "project_closed"
+          }
+        },
+        "request_id": "req_example"
+      }
+    }
+  },
+  "transitions": [
+    {
+      "from": "delivered",
+      "to": "invoicing",
+      "requires": "billable delivery and current ready draft"
+    },
+    {
+      "from": "invoicing",
+      "to": "awaiting_payment",
+      "requires": "latest invoice with linked human approval"
+    },
+    {
+      "from": "awaiting_payment",
+      "to": "closed",
+      "requires": "approved invoice, accepted delivery, zero balance and no known blockers"
+    }
+  ]
+}

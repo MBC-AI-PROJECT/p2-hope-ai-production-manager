@@ -553,3 +553,13 @@ Google Drive는 기획, 기술 문서, 테스트 증거,
 **DOCUMENTATION FIRST.**
 
 **NO DOCUMENTATION, NO COMPLETION.**
+
+## Integration DAY06 V2.9 — Frontend 인계
+
+강신영님 및 BRAINSTORM #06 전달 자료는 [Frontend 실행·API·게시 인계](docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md) 한 문서에 정리한다. [통합 보고서](docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md)는 실제 업무 증거와 승인 경계를 유지한다.
+
+- 로컬 branch `feature/ai-multi-agent-integration`, HEAD `31f0501d5ec910eb5283b518d8107d46458c52c9`. Agent 소스는 로컬에 있으나 대부분 untracked이며 이 HEAD에 포함되지 않는다. 중앙 확인상 원격 integration branch 미게시; 이번 직접 원격 조회는 인증 불가로 완료하지 못했다. 사용자 제공 최신 main은 `fb8a846ba473ba1e15b145883145fc4e97ffeb97`이다. 현재 HEAD만 checkout해서 동일 실행을 기대하면 안 된다.
+- 현재 장기 실행 가능한 8010 factory는 `integration.service_business_preflight:from_env`: 실제 Backend B04 Reader 연결만 수행한다. 전체 Producer–Estimator 업무 Executor 연결 완료가 아니다. G03는 차단되며 사람 승인 API가 아니다.
+- 저장소 루트의 `agent-service`를 Working Directory로 사용한다. 별도 승인 환경에 [고정 의존성](agent-service/integration/requirements-preflight.txt)을 준비하고 `python -B -m uvicorn integration.service_business_preflight:from_env --factory --host 127.0.0.1 --port 8010 --no-access-log`로 실행한다. 필수 process env와 frontend paired launch는 위 인계문서 참조. [.env.example](agent-service/integration/.env.example)은 비밀값 없는 템플릿이며 자동 로드되지 않는다.
+- RAG 복구와 POL-01/POL-02 실제 검색 검증 완료. PRJ-001 planning/revision3, Option A Plan Version1 실제 저장·재조회 완료, 사람 Plan Review 대기. 견적/최종승인 미실행. Frontend 패치 미적용, 5173 E2E NOT_TESTED. 통합 상태 REVIEW_REQUIRED.
+- 게시 승인 대상은 [정확한 stage 파일 목록](docs/multi-agent-integration/evidence/v29/frontend-stage-manifest.txt). DAY06 사용자 승인으로108경로를 확인했고 변경 없는 tracked OpenAPI1개를 제외한107개 파일을 Stage했다. 위 HEAD·untracked 설명은 게시 전 기준 기록이다. 게시 후 실행 기준은 이 문서를 포함한 Integration commit이며 최종 원격 SHA 대조 결과를 따른다. main으로 임의 rebase/merge하지 않는다.
