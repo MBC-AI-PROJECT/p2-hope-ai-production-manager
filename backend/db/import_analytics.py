@@ -21,6 +21,7 @@ BATCH = "STEP10A-20261208-V02"
 SOURCE = "STEP10A-COHORT-20261208"
 APPROVED_PROJECT = "rpttezfaefshyjqcnnnu"
 ZIP_SHA256 = "3860fdacce9e3cb5adda0653839c17fa722786f1dae9715fe0b511e5bf25eaf6"
+APPROVAL_REVISION = "0006_analytics_approval"
 STATE_KEYS = {"PARSED", "EXACT_DUPLICATE", "INVALID_OFFICE_CONTAINER", "PDF_READ_ERROR", "POSSIBLE_CONTRACT"}
 TYPES = {"estimate", "unclassified", "invoice", "budget"}
 
@@ -97,17 +98,18 @@ def load(engine, payload, *, port=None, directory=None, apply=False, hosted=Fals
             db.exec_driver_sql("SET LOCAL lock_timeout = '5s'")
             db.exec_driver_sql("SELECT pg_advisory_xact_lock(18428, 10)")
         revisions = db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalars().all()
-        require(revisions in (["0004_reference_items"], [REVISION]), "Unexpected migration")
+        require(revisions in (["0004_reference_items"], [REVISION], [APPROVAL_REVISION]), "Unexpected migration")
         if revisions == ["0004_reference_items"]:
             require(not inspect(db).has_schema("analytics_data"), "Unexpected pre-existing analytics schema")
             if not apply:
                 return len(rows)
             require(migrate, "Applying from 0004 requires --migrate")
+        if apply and migrate and revisions != [APPROVAL_REVISION]:
             from alembic import command
             from alembic.config import Config
             config = Config(str(ROOT / "alembic.ini"))
             config.attributes.update(connection=db, hosted_analytics=hosted)
-            command.upgrade(config, REVISION)
+            command.upgrade(config, APPROVAL_REVISION)
         inspector = inspect(db)
         for table in (batch, metric):
             columns = inspector.get_columns(table.name, schema=table.schema)
@@ -126,13 +128,20 @@ def load(engine, payload, *, port=None, directory=None, apply=False, hosted=Fals
         if prior is not None:
             saved = db.execute(select(metric).where(metric.c.batch_id == record["batch_id"])
                                .order_by(metric.c.metric_key)).mappings().all()
-            require(dict(prior) == record and list(map(dict, saved)) == rows, "Analytics batch conflict")
+            require(matches_payload(prior, saved, payload), "Analytics batch conflict")
             return 0
         require(db.scalar(select(batch.c.batch_id).where(batch.c.source_key == record["source_key"])) is None,
                 "Overlapping cohort already registered")
         if apply:
             seed(db, ((batch, [record]), (metric, rows)))
     return len(rows)
+
+
+def matches_payload(prior, saved, payload):
+    record, rows = payload
+    return ({k: v for k, v in prior.items() if k != "review_status"}
+            == {k: v for k, v in record.items() if k != "review_status"}
+            and list(map(dict, saved)) == rows)
 
 
 def main():
@@ -180,7 +189,7 @@ def main():
                                              "sslmode": "disable", "connect_timeout": 5}, hide_parameters=True)
         added = load(engine, payload, port=args.port, directory=args.data_directory, apply=args.apply,
                      hosted=hosted, migrate=args.migrate)
-        print(f"Batch {BATCH}, content hash {digest}, review status {payload[0]['review_status']}")
+        print(f"Batch {BATCH}, content hash {digest}")
         print(f"{'inserted' if args.apply else 'planned'} metrics: {added}")
     except ImportErrorDetail as exc:
         parser.exit(1, f"Analytics import rejected: {exc}\n")

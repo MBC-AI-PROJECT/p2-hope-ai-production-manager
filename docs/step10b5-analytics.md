@@ -55,7 +55,7 @@ JSON Schema는 [v0.16 후보](openapi-v0.16-candidate.json)의 `components.schem
 1. Supabase Backups/PITR에서 최신 일시와 적용 직전 복구 지점을 기록한다. 별도 격리 DB로 복원하여 0004, 참조 293건, 운영 단가 및 PRJ-001을 확인한다. 사용 중인 공동 DB를 복구 시험 대상으로 삼지 않는다. 최신 복구 증거가 확보되기 전에는 적용하지 않는다.
 2. 승인된 유지보수 역할과 CA 인증서로 dry-run을 실행한다. PRJ-001의 존재를 확인하며 특정 revision을 고정하거나 팀원 작업을 잠그지 않는다. 적용 직전 보호 기준과 이후 대조 결과에는 팀원의 정상 업무 변경을 별도로 기록한다.
 3. 최종 승인 후에만 같은 명령에 적용 옵션을 붙인다. 0004에서 신규 migration과 삽입은 단일 트랜잭션이다. 실패하면 전체를 롤백한다. 0005에서는 기존 구조와 키를 대조하며 동일 배치는 건너뛴다.
-4. 적용 직후 같은 dry-run에서 예정 추가 0건을 확인한다. B03/B04/B13, 참조 데이터, Analytics의 미검수 비노출을 확인한다. 이 작업의 hosted 적용은 항상 `review_required`다. 실제 공개 승인과 상태 변경은 별도 절차이며, 아직 준비되지 않았다. 서버 측 조회 허용 전 백엔드 DB 역할에 analytics 스키마 USAGE 및 SELECT 권한을 검토하고 공개 Data API 노출 목록에서 제외한다.
+4. 적용 직후 같은 dry-run에서 예정 추가 0건을 확인한다. B03/B04/B13, 참조 데이터, Analytics의 미검수 비노출을 확인한다. hosted 적재는 `review_required`다. 운영 조회와 권한 부여는 [별도 승인 가이드](step10b6d-analytics-approval.md)를 따른다.
 
 ```powershell
 $zip = '<공식 STEP 10-A ZIP 절대 경로>'

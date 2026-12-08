@@ -339,7 +339,7 @@ Health → 프로젝트 목록 → 상세 순서로 확인한다. 스크립트�
 
 ### 10.5 내부 Analytics 후보
 
-기본값은 비활성이다. 승인된 서버만 `P2_ANALYTICS_DATA=1`과 별도의 `P2_ANALYTICS_READ_TOKEN`을 설정한다. 토큰은 Frontend 서버 프록시 또는 Agent 서버 어댑터에서 관리한다. [격리 검증·공동 DB 인계](docs/step10b5-analytics.md)
+기본값은 비활성이다. 승인된 서버만 `P2_ANALYTICS_DATA=1`과 별도의 `P2_ANALYTICS_READ_TOKEN`을 설정한다. 운영 조회는 사람이 승인한 배치를 대상으로 한다. 토큰은 Frontend 서버 프록시 또는 Agent 서버 어댑터에서 관리한다. [운영 승인 및 권한 설정](docs/step10b6d-analytics-approval.md)
 
 ### 10.6 주요 오류
 

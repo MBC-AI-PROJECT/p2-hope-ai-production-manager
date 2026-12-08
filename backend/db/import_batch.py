@@ -193,7 +193,8 @@ def import_batch(engine, batches, *, apply, port, data_directory):
                 and schema == "public" and Path(directory).resolve() == data_directory.resolve(),
                 "Connection is not the specified isolated LOCAL TEST cluster")
         revisions = db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalars().all()
-        require(revisions in (["0003_production_plan"], ["0004_reference_items"], ["0005_analytics"]),
+        require(revisions in (["0003_production_plan"], ["0004_reference_items"], ["0005_analytics"],
+                              ["0006_analytics_approval"]),
                 "Unexpected TEST migration")
         if apply:
             db.exec_driver_sql("LOCK TABLE public.client, public.project, public.rate IN SHARE ROW EXCLUSIVE MODE")
