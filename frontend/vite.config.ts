@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import type { ServerResponse } from 'node:http'
 import { defineConfig, type Plugin } from 'vite'
+import { agentPreflightProxy } from './agentPreflightProxy.ts'
 
 const apiPrefix = '/api/v1'
 const healthPath = `${apiPrefix}/health`
@@ -109,15 +110,19 @@ export default defineConfig(({ command, isPreview }) => {
   const projectReadEnabled =
     command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
   const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
+  const preflightEnabled =
+    command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1'
 
   return {
     plugins: [
       react(),
       tailwindcss(),
       projectReadEnabled && projectReadProxy(readToken?.trim()),
+      preflightEnabled && agentPreflightProxy(process.env.P2_AGENT_SERVICE_CLIENT_TOKEN),
     ],
     define: {
       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
+      ...(preflightEnabled && { 'import.meta.env.P2_AGENT_PREFLIGHT_ENABLED': 'true' }),
     },
   }
 })

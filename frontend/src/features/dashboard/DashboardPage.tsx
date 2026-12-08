@@ -19,6 +19,7 @@ import DemoNotice from '../../shared/ui/DemoNotice'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import MetricCard from '../../shared/ui/MetricCard'
 import PortfolioShowcase from './PortfolioShowcase'
+import Step10aAnalysis from './Step10aAnalysis'
 import StatePanel from '../../shared/ui/StatePanel'
 import StatusLabel from '../../shared/ui/StatusLabel'
 
@@ -66,10 +67,15 @@ function DashboardPage() {
   return (
     <FeaturePage
       title="Dashboard"
-      description="샘플 프로젝트 현황, 사람 확인 대기, 고정 합성 수치를 한눈에 검토합니다."
+      description={
+        import.meta.env.DEV && import.meta.env.MODE === 'step10a'
+          ? '프로젝트와 승인 시연을 확인하고 STEP 10-A 문서 분석 결과를 살펴봅니다.'
+          : '샘플 프로젝트 현황과 승인 대기 상태를 확인합니다.'
+      }
       showDemoNotice={false}
     >
       <PortfolioShowcase />
+      <Step10aAnalysis />
       <DemoNotice />
       <MetricCard
         label="프로젝트 현황"

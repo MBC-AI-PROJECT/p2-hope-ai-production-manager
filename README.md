@@ -6,6 +6,20 @@ MBC AI Data Journalism Project 2 | TEAM HOPE
 
 **ONE HUMAN. MULTIPLE AI AGENTS. ONE COMPANY.**
 
+### GitHub에서 Frontend 미리보기
+
+[GitHub Codespaces에서 Frontend 열기](https://codespaces.new/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/main)
+
+저장소 접근 권한과 Codespaces 사용 권한이 필요합니다. Codespace를 만든 뒤 **Codespaces 안의 Bash 터미널**을 열고 저장소 루트에서 실행하세요.
+
+```bash
+npm --prefix frontend ci
+__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="${CODESPACE_NAME}-5173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}" \
+  npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173 --strictPort
+```
+
+**Ports** 탭에서 **5173 → Open in Browser**를 선택하면 Dashboard가 열립니다. 포트 공개 범위는 **Private**로 유지하세요. 기본 화면은 **UI MOCK** 모드이며 합성 데이터로 동작합니다. 실제 Backend 조회 설정은 [Frontend 실행 가이드](frontend/README.md#projects-read-only-integration)를 참고하세요.
+
 ---
 
 ## 01. PROJECT OVERVIEW — 프로젝트 개요
