@@ -13,8 +13,9 @@ provided = config.attributes.get("connection")
 
 
 def migrate(connection):
-    hosted_reference = provided is not None and config.attributes.get("hosted_reference") is True
-    verify_target(connection, name, hosted=hosted_reference)
+    hosted = provided is not None and any(config.attributes.get(key) is True
+                                         for key in ("hosted_reference", "hosted_analytics"))
+    verify_target(connection, name, hosted=hosted)
     tables = set(inspect(connection).get_table_names(schema="public"))
     if tables and "alembic_version" not in tables:
         raise RuntimeError("Expected an empty public schema for initial migration")

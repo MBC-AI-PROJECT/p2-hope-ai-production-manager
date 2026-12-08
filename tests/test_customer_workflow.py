@@ -327,7 +327,7 @@ def test_candidate_reply_evidence_auth_and_payload(credentials, approver):
 ])
 def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(database, credentials, approver,
                                                                           monkeypatch, deposit_required, settlement):
-    from datetime import date
+    from datetime import date, datetime, timedelta
     from test_fulfillment import exercise_fulfillment, fulfillment_sources
     from test_invoice_workflow import exercise_invoice, seed_invoice_sources
     from test_production_plan import REQUIREMENTS, plan_body, review_body, review_path
@@ -366,8 +366,22 @@ def test_postgres_tcp_contract_concurrency_rollback_and_read_compatibility(datab
         receipt = deliver(client, agent, approver, estimate)
         waiting = check(transition(internal["revision"], "awaiting_client"), 200)["data"]
         assert waiting["status"] == "awaiting_client"
-        unrelated = incoming(client, agent, "Unrelated synthetic message.")
-        email = incoming(client, agent, receipt=receipt)
+        with engine.connect() as db:
+            sent_at = db.scalar(select(m.audit_log.c.occurred_at).where(
+                m.audit_log.c.target_id == receipt["send_record_id"],
+                m.audit_log.c.action == "email_draft.simulate_send"))
+        # Each B05 request reads the clock for both the email and its audit event.
+        times = iter(sent_at + timedelta(microseconds=offset) for offset in range(1, 5))
+
+        class OrderedEmailClock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return next(times).astimezone(tz)
+
+        with monkeypatch.context() as patch:
+            patch.setattr("backend.api.write_service.datetime", OrderedEmailClock)
+            unrelated = incoming(client, agent, "Unrelated synthetic message.")
+            email = incoming(client, agent, receipt=receipt)
         reply = dict(email_id=email, send_record_id=receipt["send_record_id"])
         check(post(client, agent, REGISTER, reply), 403, "FORBIDDEN")
         check(post(client, operator, REGISTER, dict(reply, email_id="EML-002")), 422, "VALIDATION_FAILED")

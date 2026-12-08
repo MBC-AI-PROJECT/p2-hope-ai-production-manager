@@ -13,6 +13,7 @@ def protect_application_database(monkeypatch):
 
     monkeypatch.delenv("P2_DB_PASSWORD", raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("P2_ANALYTICS_DATA", raising=False)
     monkeypatch.delenv("P2_REFERENCE_CATALOG", raising=False)
     monkeypatch.setenv("P2_DB_TARGET", "local")
     monkeypatch.delenv("P2_READ_TOKEN", raising=False)

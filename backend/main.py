@@ -32,7 +32,7 @@ def database_target_label(host: str | None) -> str:
     return "OTHER"
 
 
-def create_app(*, reference_catalog: bool | None = None):
+def create_app(*, reference_catalog: bool | None = None, analytics_data: bool | None = None):
     @asynccontextmanager
     async def lifespan(application):
         state = application.state
@@ -59,6 +59,11 @@ def create_app(*, reference_catalog: bool | None = None):
         reference_catalog = os.getenv("P2_REFERENCE_CATALOG") == "1"
     if reference_catalog:
         application.include_router(reference_router)
+    if analytics_data is None:
+        analytics_data = os.getenv("P2_ANALYTICS_DATA") == "1"
+    if analytics_data:
+        from backend.api.analytics import router as analytics_router
+        application.include_router(analytics_router)
     return application
 
 
