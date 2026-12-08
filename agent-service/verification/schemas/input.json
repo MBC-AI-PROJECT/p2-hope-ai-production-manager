@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target",
+    "project_id",
+    "document_id",
+    "version",
+    "content_hash",
+    "content",
+    "evidence_ids"
+  ],
+  "properties": {
+    "target": {
+      "type": "string",
+      "enum": [
+        "EMAIL",
+        "ESTIMATE",
+        "INVOICE",
+        "AUTOMATION_ACTION",
+        "PRODUCTION_PLAN",
+        "CUSTOMER_RESPONSE",
+        "CONTRACT",
+        "PAYMENT",
+        "DELIVERY"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "content": {
+      "type": "object",
+      "required": [
+        "text",
+        "recipients"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "uniqueItems": true,
+      "maxItems": 50
+    }
+  }
+}

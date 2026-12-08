@@ -15,6 +15,7 @@ const pageTitles: Record<string, string> = {
   '/approvals/review': 'Approval Review',
   '/invoices/draft': 'Invoice Draft',
   '/agent-log/details': 'Agent Run Detail',
+  '/agent-log/reader-preflight': 'Reader Preflight',
 }
 
 function getPageTitle(pathname: string) {
@@ -40,8 +41,8 @@ function Header({
   const { pathname, search } = useLocation()
   const projects = useMatch('/projects')
   const project = useMatch('/projects/:projectKey')
-  const integrationDemo = (projects || project) &&
-    usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey)
+  const integrationDemo = pathname === '/agent-log/reader-preflight' || ((projects || project) &&
+    usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey))
   const title = getPageTitle(pathname)
 
   return (

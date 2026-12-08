@@ -1,0 +1,29 @@
+feat(integration): finalize frontend workflow integration and presentation readiness
+
+Implemented:
+- Bind existing approval and same-run readonly agent projection to Reader Preflight.
+
+Fixed:
+- Map Reader Preflight header and separate document draft from B20 approved.
+- Display actual diagnostic handoff without synthetic completion fallback.
+
+Verified:
+- FE-R01-03 and FE-R06-13 PASS within recorded display/regression scope.
+- FE-R04-05 REVIEW_REQUIRED: isolated proxy assertions PASS; browser error rendering not verified.
+- Frontend lint exit 0; same-source build exit 0 reused; projection six groups reused.
+
+Preserved:
+- Existing Frontend design and local integration changes.
+- PRJ-001, estimate v1 KRW 4,912,600, content hash and existing B20 approval.
+- Original six captures; four redacted actual screenshots retained.
+
+Documentation:
+- Update README, CHANGES, closing report, QA17 and presentation18 handover evidence.
+- Include exact publication allowlist and official FE-R evidence matrix.
+
+Known limitations:
+- Main merge and official Drive publication remain separate.
+- Full seven-agent live business E2E REVIEW_REQUIRED.
+- PM integration_fixture replays local snapshots after fresh GET baseline checks.
+- Negotiator PREPARED_READ_ONLY / Finance CANDIDATE_ONLY are not business completion.
+- Process-local runs; no latest B18 validation, customer acceptance or business writes.

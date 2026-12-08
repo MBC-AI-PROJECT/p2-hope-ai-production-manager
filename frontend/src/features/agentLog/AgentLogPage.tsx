@@ -79,6 +79,9 @@ function AgentLogPage() {
       description="Agent 실행 상태와 단계별 오류 표시를 검토합니다. 목록은 UI 시나리오이며 실제 실행 기록이나 산출물을 포함하지 않습니다."
       breadcrumb={['Agent Logs']}
     >
+      <Link to="/agent-log/reader-preflight" className="col-span-full underline">
+        실제 Reader preflight · PRJ-001 읽기 전용 연결
+      </Link>
       <Card className="col-span-full p-5">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <label className="grid gap-2 font-medium text-text">

@@ -1,0 +1,10 @@
+# STEP 02-A 실제 설치 버전. Python 3.12.10 / Windows AMD64.
+# pip 25.0.1은 환경 도구이며 아래 업무 의존성 목록에는 포함하지 않는다.
+# rfc8785 외 신규 패키지 설치 없음. Extras 미사용.
+attrs==26.1.0
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rfc8785==0.1.4
+rpds-py==2026.9.1
+typing_extensions==4.16.0

@@ -1,0 +1,36 @@
+fix(release): bundle native agent sources and reproduce readonly candidate
+
+Implemented:
+- Integrate pinned Main 0d2fcdb and Integration Freeze 244164a in the isolated release branch.
+- Bundle 11 Verification, 57 Negotiator and 28 Finance pinned source assets.
+- Resolve Negotiator tests inside the repository; retain strict Finance source-root checks.
+- Assemble hash-checked recorded five-key Snapshot without new receipts or business calls.
+
+Fixed:
+- Preserve exact pinned source blobs during staging and document newline-safe clone configuration.
+- Missing Verification delayed imports and pinned reference closure.
+- Independent Negotiator/Finance Worktree requirements for focused Mock reproduction.
+
+Verified:
+- No-commit merge of Integration 244164a onto Main 0d2fcdb; no unresolved conflicts.
+- Fresh local clone plus uncommitted candidate overlay: 20 Agent tests PASS.
+- PR9 helper unit tests: 6 PASS, not 30 live instructor cases.
+- Seven Agent imports, Frontend Lint and Build PASS.
+- Static V0.14 to V0.16: 38 existing paths and common schemas unchanged.
+
+Preserved:
+- Original Freeze HEAD/status/worktrees and 1767 protected file hashes.
+- Existing 5173/8000/8010 listener PIDs and previous evidence/captures.
+- Main PR9 README, ENV and instructor test plan; Analytics remains disabled.
+
+Documentation:
+- Append existing integration closing report and CHANGES.
+- Map instructor T01-30; distinguish external Backend port8001 evidence and clipped administrator-screen observations from Release tests.
+- Integrate README and empty ENV guidance; add source provenance, reproduction guide, focused evidence and exact publication manifest.
+
+Known limitations:
+- V0.16 live Backend and full seven-agent business E2E remain REVIEW_REQUIRED.
+- Full business-write permission compatibility and ACL recovery remain unverified.
+- FE-R04/05 browser error displays remain REVIEW_REQUIRED.
+- Fresh dependency installation and published-commit clone reproduction are not verified.
+- No DB writes, B20 rerun, paid LLM, Commit, Push, PR or actual Main merge in STEP02.

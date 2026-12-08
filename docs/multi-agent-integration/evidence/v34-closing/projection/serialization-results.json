@@ -1,0 +1,14 @@
+{
+  "scope": "IN_MEMORY_SERVICE_SERIALIZATION_ONLY_SYNTHETIC_EXECUTOR",
+  "results": {
+    "existing_host_workspace_unchanged": "PASS",
+    "existing_result_serialization_and_allowlist": "PASS",
+    "facade_approval_and_host_payload_unchanged": "PASS",
+    "run_snapshot_isolation_and_owner_guard": "PASS",
+    "invalid_bool_count_omitted_without_host_state_change": "PASS",
+    "existing_document_project_guard": "PASS"
+  },
+  "live_http": false,
+  "database": false,
+  "real_readonly_flow_executed": false
+}
