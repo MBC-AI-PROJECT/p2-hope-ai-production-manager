@@ -1,0 +1,53 @@
+feat(integration): add readonly PM diagnostic service and scoped closing evidence
+
+Problem and resulting scope:
+- Existing approved estimate evidence was not connected to a scoped post-approval
+  PM diagnostic service in the published Integration baseline.
+- Add the existing local readonly flow and explicit service factory while keeping
+  customer acceptance, contracts, payments and all business writes gated.
+- Publish closing evidence and owner-review patches without applying Frontend or
+  Agent projection candidates to the running products.
+
+Implementation included:
+- Reuse bundled PM dispatch/state machinery in integration_fixture mode.
+- Check project, estimate, existing approval and latest-estimate list through
+  B04/B17/B21/B16 GET before local snapshot replay.
+- Keep Verification, Negotiator and Finance outputs at diagnostic/preparation
+  scope; reuse prior Communication/Producer/Estimator receipts explicitly.
+- Retain separate client and reader credentials, explicit scope headers,
+  process-local results, no automatic retry and no business mutation authority.
+- Include existing focused flow/service test sources and reviewed documentation.
+
+Evidence and validation:
+- Preserve prior focused flow/service results; do not rerun completed suites or
+  add assertion counts to the existing 88 system Test IDs.
+- Preserve actual local HTTP and partial browser evidence as separate scopes.
+- B04/B17/B21 readback: estimating/revision 4, KRW 4,912,600, document draft,
+  internal Approval approved; preserved project/estimate/approval objects match.
+- Candidate TypeScript/noEmit and binding/projection checks are recorded only as
+  candidate validation, not applied UI or live E2E success.
+- Six new in-memory serialization assertion groups cover response equivalence,
+  allowlisted fields, approval preservation, run/owner isolation, strict bool/count
+  handling and existing project mismatch guards; no live PM flow or DB was run.
+- Main V0.16 static comparison preserves V0.15's 40 paths/155 schemas and
+  Integration V0.14's 38 paths/150 schemas. This is not V0.16 runtime validation.
+- Backend-owner 245 PASS and isolated restoration remain separate-environment
+  reports and are not added to local QA totals.
+
+Handover and limitations:
+- Add 17-system-QA and 18-presentation selected snapshots with source provenance.
+- Prepare two minimal review patches: Frontend title/approval/handoff display and
+  Agent run-local diagnostic projection. Neither patch is applied by this commit.
+- Frontend owner coordination and post-change browser E2E/final captures remain
+  pending; retain the original six local presentation captures.
+- Current public 8010 result lacks per-stage handoff fields. Do not populate it
+  from synthetic UI or historical outputs.
+- PM live business execution, durable Run/Event, native Negotiator/Finance live
+  adapters and customer/financial stages remain incomplete.
+- Preserve Backend V0.15 and existing Integration worktree changes; no migration,
+  seed, Analytics activation, shared DB change or main synchronization.
+
+Publication boundary:
+- This message applies only to publish-candidate-files.txt after human review.
+- Frontend product modifications and pending projection application are excluded.
+- Commit and normal branch push require separate user authorization.

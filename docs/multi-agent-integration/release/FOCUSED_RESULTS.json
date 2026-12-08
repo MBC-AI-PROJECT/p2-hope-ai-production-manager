@@ -1,0 +1,73 @@
+{
+  "scope": "fresh local clone of pinned Main plus exact uncommitted candidate overlay; shared Python dependency environment reused",
+  "overlay_files": 578,
+  "commands": [
+    {
+      "command": "python -B scripts/prepare_readonly_snapshot.py",
+      "cwd": ".release-local\\fresh-clone",
+      "exit_code": 0,
+      "output": "{\"scope\": \"RECORDED_INPUT_ASSEMBLY_ONLY\", \"keys\": [\"approved\", \"expected_target\", \"historical_receipts\", \"offline_records\", \"verification_bundle\"], \"output_sha256\": \"2f4c2d859704f2f7754b370b16b7844e1d8d8c92a0bc6d26af8464ade0047012\", \"business_calls\": 0, \"new_receipts\": 0}\n"
+    },
+    {
+      "command": "python -B -m unittest test_release_reproduction test_negotiator_handoff test_finance_handoff test_final_readonly_flow test_service_final_readonly -v",
+      "cwd": ".release-local\\fresh-clone\\agent-service",
+      "exit_code": 0,
+      "output": "test_bundled_native_imports (test_release_reproduction.ReleaseReproductionTests.test_bundled_native_imports) ... ok\ntest_from_env_factory_and_required_configuration_fail_closed (test_release_reproduction.ReleaseReproductionTests.test_from_env_factory_and_required_configuration_fail_closed) ... ok\ntest_snapshot_matches_existing_input_structure (test_release_reproduction.ReleaseReproductionTests.test_snapshot_matches_existing_input_structure) ... ok\ntest_tampered_record_is_rejected_without_replacement (test_release_reproduction.ReleaseReproductionTests.test_tampered_record_is_rejected_without_replacement) ... ok\ntest_verification_delayed_import_and_reference_closure (test_release_reproduction.ReleaseReproductionTests.test_verification_delayed_import_and_reference_closure) ... ok\ntest_actual_internal_approval_reference (test_negotiator_handoff.NegotiatorHandoffTests.test_actual_internal_approval_reference) ... ok\ntest_original_offline_classification_and_stale_block (test_negotiator_handoff.NegotiatorHandoffTests.test_original_offline_classification_and_stale_block) ... ok\ntest_stale_and_unapproved_binding_blocked (test_negotiator_handoff.NegotiatorHandoffTests.test_stale_and_unapproved_binding_blocked) ... ok\ntest_approval_document_tuple_mismatch_is_rejected (test_finance_handoff.FinanceHandoffTests.test_approval_document_tuple_mismatch_is_rejected) ... ok\ntest_handoff_and_original_runtime_permission_denial (test_finance_handoff.FinanceHandoffTests.test_handoff_and_original_runtime_permission_denial) ... ok\ntest_missing_human_evidence_and_unattested_acceptance_fail_closed (test_finance_handoff.FinanceHandoffTests.test_missing_human_evidence_and_unattested_acceptance_fail_closed) ... ok\ntest_missing_original_runtime_never_returns_mock_success (test_finance_handoff.FinanceHandoffTests.test_missing_original_runtime_never_returns_mock_success) ... ok\ntest_normal_actual_binding_and_separate_original_mock_stages (test_finance_handoff.FinanceHandoffTests.test_normal_actual_binding_and_separate_original_mock_stages) ... ok\ntest_normal_bundled_pm_dispatch_and_human_gate (test_final_readonly_flow.FinalReadonlyFlowTests.test_normal_bundled_pm_dispatch_and_human_gate) ... ok\ntest_stale_approval_stops_finance (test_final_readonly_flow.FinalReadonlyFlowTests.test_stale_approval_stops_finance) ... ok\ntest_timeout_stops_later_dispatches_without_retry (test_final_readonly_flow.FinalReadonlyFlowTests.test_timeout_stops_later_dispatches_without_retry) ... ok\ntest_g01_fresh_reads_local_flow_and_scoped_result (test_service_final_readonly.FinalServiceTests.test_g01_fresh_reads_local_flow_and_scoped_result) ... ok\ntest_stale_approval_blocks_before_pm (test_service_final_readonly.FinalServiceTests.test_stale_approval_blocks_before_pm) ... ok\ntest_timeout_blocks_no_write (test_service_final_readonly.FinalServiceTests.test_timeout_blocks_no_write) ... ok\ntest_unauthorized_no_backend_calls (test_service_final_readonly.FinalServiceTests.test_unauthorized_no_backend_calls) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 2.833s\n\nOK\n"
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_verify_shared_api.py -v",
+      "cwd": ".release-local\\fresh-clone",
+      "exit_code": 0,
+      "output": "test_batch (test_verify_shared_api.SmokeHelperTests.test_batch) ... ok\ntest_error_envelope (test_verify_shared_api.SmokeHelperTests.test_error_envelope) ... ok\ntest_loopback_gate (test_verify_shared_api.SmokeHelperTests.test_loopback_gate) ... ok\ntest_missing_meta (test_verify_shared_api.SmokeHelperTests.test_missing_meta) ... ok\ntest_success (test_verify_shared_api.SmokeHelperTests.test_success) ... ok\ntest_wrong_status (test_verify_shared_api.SmokeHelperTests.test_wrong_status) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+    }
+  ],
+  "static_contract": {
+    "existing_paths": 38,
+    "changed_paths": [],
+    "changed_common_schemas": []
+  },
+  "source_hash_mismatches": [],
+  "protection": {
+    "checked_files": 1767,
+    "changed_files": [],
+    "freeze_head_unchanged": true,
+    "freeze_status_unchanged": true,
+    "freeze_worktrees_unchanged": true
+  },
+  "merge": {
+    "HEAD": "0d2fcdbce97a7cf49b9746dea494cdac114427c3",
+    "MERGE_HEAD": "244164a5665069cebaeb45ee238b8ab827ed07b7",
+    "unmerged_paths": []
+  },
+  "frontend": {
+    "lint": {
+      "exit_code": 0,
+      "output": "\n> frontend@0.0.0 lint\n> eslint .\n\n"
+    },
+    "build": {
+      "exit_code": 0,
+      "output": "\n> frontend@0.0.0 build\n> tsc -b && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 2293 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.47 kB │ gzip:   0.30 kB\ndist/assets/index-BAtF462W.css   33.97 kB │ gzip:   7.21 kB\ndist/assets/index-MXZCLYWw.js   492.98 kB │ gzip: 143.71 kB\n\n✓ built in 744ms\n"
+    }
+  },
+  "all_seven_agent_imports": {
+    "verdict": "PASS",
+    "environment": ".release-local/fresh-clone with candidate overlay",
+    "modules": [
+      "communication_agent",
+      "producer_runtime",
+      "estimator.workflow",
+      "pm_orchestrator.orchestrator",
+      "verification.runtime",
+      "negotiator.workflow",
+      "finance.workflow_engine"
+    ],
+    "workflows_executed": false
+  },
+  "presentation_listeners": {
+    "5173": 21592,
+    "8000": 33228,
+    "8010": 36324,
+    "same_as_before": true,
+    "method": "netstat -ano -p tcp; LISTENING rows only"
+  }
+}

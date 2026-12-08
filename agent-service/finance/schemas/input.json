@@ -1,0 +1,819 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "finance.input.v0.2"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "business_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "contract_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "workflow": {
+      "$ref": "#/$defs/Workflow"
+    },
+    "mode": {
+      "const": "mock"
+    },
+    "expected_project_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "invoice_reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Document"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "maxItems": 100
+    },
+    "request_context": {
+      "type": "object",
+      "properties": {
+        "requested_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "fixture_bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "read_epoch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      },
+      "required": [
+        "requested_by",
+        "purpose",
+        "fixture_bundle_id",
+        "read_epoch"
+      ],
+      "additionalProperties": false
+    },
+    "revision_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^\\x00]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "allocation_reference": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "payment_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "invoice_target_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "description": "\ub17c\ub9ac invoice \ucc38\uc870. invoice_reference.target_id\uc640 \uc77c\uce58. B34 path\uc5d0 \uc0ac\uc6a9 \uae08\uc9c0."
+            },
+            "allocation_evidence_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "invoice_document_version_id": {
+              "$ref": "#/$defs/Id",
+              "description": "\ubc30\ubd84 \uac80\ud1a0 \ub300\uc0c1 \ubb38\uc11c ID. invoice_reference.document_version_id \ubc0f \uc2b9\uc778 evidence\uc758 invoice_document_id\uc640 \uc77c\uce58. Finance\uac00 B34\ub97c \ud638\ucd9c\ud55c\ub2e4\ub294 \uc758\ubbf8\uac00 \uc544\ub2c8\ub2e4."
+            }
+          },
+          "required": [
+            "payment_id",
+            "invoice_target_id",
+            "allocation_evidence_ref",
+            "invoice_document_version_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "business_key",
+    "project_id",
+    "contract_id",
+    "workflow",
+    "mode",
+    "expected_project_revision",
+    "invoice_reference",
+    "source_references",
+    "request_context",
+    "revision_reason",
+    "allocation_reference"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "workflow": {
+            "const": "revise_invoice"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "invoice_reference": {
+            "$ref": "#/$defs/Document"
+          },
+          "revision_reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\x00]+$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow": {
+            "const": "allocation_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "allocation_reference": {
+            "type": "object",
+            "properties": {
+              "payment_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "invoice_target_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                "description": "\ub17c\ub9ac invoice \ucc38\uc870. invoice_reference.target_id\uc640 \uc77c\uce58. B34 path\uc5d0 \uc0ac\uc6a9 \uae08\uc9c0."
+              },
+              "allocation_evidence_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "invoice_document_version_id": {
+                "$ref": "#/$defs/Id",
+                "description": "\ubc30\ubd84 \uac80\ud1a0 \ub300\uc0c1 \ubb38\uc11c ID. invoice_reference.document_version_id \ubc0f \uc2b9\uc778 evidence\uc758 invoice_document_id\uc640 \uc77c\uce58. Finance\uac00 B34\ub97c \ud638\ucd9c\ud55c\ub2e4\ub294 \uc758\ubbf8\uac00 \uc544\ub2c8\ub2e4."
+              }
+            },
+            "required": [
+              "payment_id",
+              "invoice_target_id",
+              "allocation_evidence_ref",
+              "invoice_document_version_id"
+            ],
+            "additionalProperties": false
+          },
+          "invoice_reference": {
+            "$ref": "#/$defs/Document"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow": {
+            "const": "draft_invoice"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "invoice_reference": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hope:finance:input:v0.2",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Money": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Workflow": {
+      "enum": [
+        "contract_review",
+        "billing_review",
+        "draft_invoice",
+        "revise_invoice",
+        "settlement_review",
+        "allocation_review"
+      ]
+    },
+    "Document": {
+      "type": "object",
+      "properties": {
+        "document_version_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "description": "\ud2b9\uc815 \ubb38\uc11c \ubc84\uc804 ID. B32/B33/B18/B34 path\uc758 id. target_id\ub85c \ub300\uccb4\ud558\uac70\ub098 prefix \ubcc0\ud658\ud558\uc9c0 \uc54a\ub294\ub2e4."
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "description": "\ubc84\uc804 \uac04 \uc720\uc9c0\ub418\ub294 \ub17c\ub9ac invoice ID. \uadf8\ub8f9\ud654/dedupe/\uad50\ucc28 \uac80\uc99d\uc6a9\uc774\uba70 \ubb38\uc11c API path \uac12\uc774 \uc544\ub2c8\ub2e4."
+        },
+        "target_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "description": "\ub3d9\uc77c \ubb38\uc11c tuple\uc758 \uc815\uc218 \ubc84\uc804. B33/B18 expected_target_version\uc73c\ub85c \uc804\ub2ec. document_version_id\uc640 \ub3c5\ub9bd\uc801\uc73c\ub85c \ubc14\uafc0 \uc218 \uc5c6\ub2e4."
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "payment_snapshot_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "document_version_id",
+        "target_id",
+        "target_version",
+        "content_hash",
+        "payment_snapshot_hash"
+      ],
+      "additionalProperties": false,
+      "description": "\ub3d9\uc77c\ud55c Backend \ubb38\uc11c\uc5d0\uc11c \uc5bb\uc740 \ubd88\ubcc0 \ucc38\uc870 tuple. \ubb38\uc790\uc5f4 \ud615\uc2dd \uac80\uc99d \uc678\uc5d0 fixture provenance, project/contract, \ucd5c\uc2e0\uc131 \uac80\uc0ac\uac00 \ud544\uc218."
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "fixture_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "response_pointer": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "read_epoch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      },
+      "required": [
+        "ref_id",
+        "fixture_id",
+        "response_pointer",
+        "sha256",
+        "read_epoch"
+      ],
+      "additionalProperties": false
+    },
+    "Issue": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 1000
+        },
+        "affected_function": {
+          "type": "string",
+          "pattern": "^FIN-(0[1-9]|1[0-2])$"
+        },
+        "required_reviewer": {
+          "enum": [
+            "HUMAN_OPERATOR",
+            "HUMAN_APPROVER",
+            "PM",
+            "VERIFICATION",
+            "BACKEND_OWNER"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "evidence_refs",
+        "affected_function",
+        "required_reviewer"
+      ],
+      "additionalProperties": false
+    },
+    "Readiness": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "READY_FOR_MOCK_ONLY",
+            "READY_FOR_HUMAN_REVIEW",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "evidence_complete": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "status",
+        "evidence_complete",
+        "reasons"
+      ],
+      "additionalProperties": false
+    },
+    "Amount": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "source_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Validation": {
+      "type": "object",
+      "properties": {
+        "validation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "document_reference": {
+          "$ref": "#/$defs/Document"
+        },
+        "result": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      },
+      "required": [
+        "validation_id",
+        "document_reference",
+        "result",
+        "source_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Handoff": {
+      "type": "object",
+      "properties": {
+        "handoff_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "business_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "contract_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "kind": {
+          "enum": [
+            "PM",
+            "VERIFICATION",
+            "HUMAN_APPROVAL_REVIEW",
+            "HUMAN_EVIDENCE_REVIEW"
+          ]
+        },
+        "status": {
+          "const": "CANDIDATE_ONLY"
+        },
+        "document_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Document"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 1000
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "maxItems": 1000
+        },
+        "recommended_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "observed_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "read_epoch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "maxItems": 1000
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "maxItems": 1000
+        },
+        "blocked_work": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "handoff_id",
+        "run_id",
+        "business_key",
+        "project_id",
+        "contract_id",
+        "kind",
+        "status",
+        "document_reference",
+        "evidence_refs",
+        "blockers",
+        "recommended_action",
+        "observed_revision",
+        "read_epoch",
+        "facts",
+        "unknowns",
+        "blocked_work"
+      ],
+      "additionalProperties": false
+    },
+    "BackendError": {
+      "type": "object",
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "pattern": "^B[0-9]{2}$"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_response_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "details_projection": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "redacted": {
+          "type": "boolean"
+        },
+        "disposition": {
+          "enum": [
+            "STOP",
+            "REVIEW_REQUIRED",
+            "OUTCOME_UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "http_status",
+        "code",
+        "request_id",
+        "raw_response_ref",
+        "details_projection",
+        "redacted",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "Call": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "decision": {
+          "enum": [
+            "MOCK_READ",
+            "MOCK_MUTATION",
+            "DENIED"
+          ]
+        },
+        "request_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "idempotency_key": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "enum": [
+            "SUCCEEDED",
+            "FAILED_KNOWN",
+            "OUTCOME_UNKNOWN",
+            "NOT_CALLED",
+            "REPLAYED"
+          ]
+        },
+        "response_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "external_call": {
+          "const": false
+        },
+        "request_document_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "\uac80\uc99d\ub41c \uc694\uccad path\uc758 \ubb38\uc11c ID. B32/B33\uc740 \ud544\uc218 non-null; B30 \ub4f1 \ubb38\uc11c path \uc5c6\ub294 \ub3c4\uad6c\ub294 null. DENIED\uc758 \ubbf8\uac80\uc99d \uc0ac\uc6a9\uc790\uac12\uc740 \uc774 \ud544\ub4dc\uc5d0 \ucc44\ud0dd\ud558\uc9c0 \uc54a\uace0 issue \ucc38\uc870\uc5d0 \uae30\ub85d."
+        },
+        "request_target_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "\uac80\uc99d\ub41c \uc694\uccad \ubb38\uc11c tuple\uc758 \ubc84\uc804. B33\uc740 non-null; \uc2e4\uc81c body.expected_target_version\uacfc \ub3d9\uc77c."
+        }
+      },
+      "required": [
+        "sequence",
+        "operation_id",
+        "decision",
+        "request_hash",
+        "idempotency_key",
+        "result",
+        "response_ref",
+        "external_call",
+        "request_document_version_id",
+        "request_target_version"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

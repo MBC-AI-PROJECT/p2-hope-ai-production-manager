@@ -1,0 +1,742 @@
+{
+  "estimate": {
+    "document_version_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+    "project_id": "PRJ-001",
+    "target_type": "ESTIMATE",
+    "target_id": "EST-4c86ef57811845148386cd5f47691321",
+    "target_version": 1,
+    "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2",
+    "status": "draft",
+    "materialization_status": "ready",
+    "created_at": "2026-12-08T02:33:49.380084Z",
+    "currency": "KRW",
+    "subtotal_krw": 4060000,
+    "fee_krw": 406000,
+    "taxable_krw": 4466000,
+    "tax_krw": 446600,
+    "total_krw": 4912600,
+    "items": [
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-001",
+        "rate_id": "RATE-P-03",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 600000,
+        "amount_krw": 1200000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-002",
+        "rate_id": "RATE-P-04",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 300000,
+        "amount_krw": 600000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-003",
+        "rate_id": "RATE-P-07",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 1,
+        "unit_price_krw": 400000,
+        "amount_krw": 400000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-004",
+        "rate_id": "RATE-P-08",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 400000,
+        "amount_krw": 800000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-005",
+        "rate_id": "RATE-E-01",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 200000,
+        "amount_krw": 400000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-006",
+        "rate_id": "RATE-E-02",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 100000,
+        "amount_krw": 200000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-007",
+        "rate_id": "RATE-E-03",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 30000,
+        "amount_krw": 60000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-008",
+        "rate_id": "RATE-E-06",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 150000,
+        "amount_krw": 300000
+      },
+      {
+        "item_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-009",
+        "rate_id": "RATE-E-07",
+        "rate_version": 1,
+        "quantity": 1,
+        "days": 2,
+        "unit_price_krw": 50000,
+        "amount_krw": 100000
+      }
+    ],
+    "fee_bps": 1000,
+    "tax_bps": 1000,
+    "pricing_date": "2026-12-08",
+    "scope": {
+      "rate_units": {
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-001": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-002": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-003": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-004": "person/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-005": "device/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-006": "set/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-007": "device/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-008": "set/day",
+        "DOC-35aeb5273f3b467a8ef678f3b37bfb10-ITEM-009": "set/day"
+      },
+      "evidence_usage": "reference_only",
+      "production_plan": {
+        "option_id": "A",
+        "plan_hash": "73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18",
+        "review_id": "PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b",
+        "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb"
+      },
+      "evidence_text_hashes": {
+        "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      "evidence_source_hashes": {
+        "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      "pricing_policy_source_id": "POL-01",
+      "pricing_policy_source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+    },
+    "evidence_refs": [
+      {
+        "evidence_link_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-REF-001",
+        "chunk_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "claim": "reference_only"
+      },
+      {
+        "evidence_link_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10-REF-002",
+        "chunk_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "claim": "reference_only"
+      }
+    ]
+  },
+  "plan_detail": {
+    "plan_id": "PLAN-89da2380baca4478853a96ebbb873824",
+    "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb",
+    "version": 1,
+    "content_hash": "73dd11f6443cc12554acf0a9a3bf93519b0f031a0f211d644b8fbe76685aed18",
+    "project_id": "PRJ-001",
+    "synthetic": true,
+    "input_project_revision": 3,
+    "snapshot_id": "SNAP-V29-1922012dc7bf67d7f823327c",
+    "producer_result": {
+      "schema_version": "p0-synthetic-candidate",
+      "decision": "GO",
+      "can_submit_estimate": false,
+      "blockers": [],
+      "source_refs": [
+        "REF-V28-A-0-POL-01",
+        "REF-V28-A-0-POL-02",
+        "REF-V28-A-1-POL-01",
+        "REF-V28-A-1-POL-02",
+        "REF-V28-A-2-POL-01",
+        "REF-V28-A-2-POL-02",
+        "REF-V28-A-3-POL-01",
+        "REF-V28-A-3-POL-02",
+        "REF-V28-A-4-POL-01",
+        "REF-V28-A-4-POL-02",
+        "REF-V28-A-5-POL-01",
+        "REF-V28-A-5-POL-02",
+        "REF-V28-A-6-POL-01",
+        "REF-V28-A-6-POL-02",
+        "REF-V28-A-7-POL-01",
+        "REF-V28-A-7-POL-02",
+        "REF-V28-A-8-POL-01",
+        "REF-V28-A-8-POL-02"
+      ],
+      "options": [
+        {
+          "option_id": "A",
+          "items": [
+            {
+              "rate_id": "RATE-P-03",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-P-04",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-P-07",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 1
+            },
+            {
+              "rate_id": "RATE-P-08",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-01",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-02",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-03",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-06",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            },
+            {
+              "rate_id": "RATE-E-07",
+              "rate_version": 1,
+              "quantity": 1,
+              "days": 2
+            }
+          ],
+          "producer_fee": "not_required",
+          "contingency": "not_required"
+        }
+      ]
+    },
+    "source_refs": [
+      {
+        "ref_id": "REF-V28-A-0-POL-01",
+        "claim_path": "/options/0/items/0",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-0-POL-02",
+        "claim_path": "/options/0/items/0",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-1-POL-01",
+        "claim_path": "/options/0/items/1",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-1-POL-02",
+        "claim_path": "/options/0/items/1",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-2-POL-01",
+        "claim_path": "/options/0/items/2",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-2-POL-02",
+        "claim_path": "/options/0/items/2",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-3-POL-01",
+        "claim_path": "/options/0/items/3",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-3-POL-02",
+        "claim_path": "/options/0/items/3",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-4-POL-01",
+        "claim_path": "/options/0/items/4",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-4-POL-02",
+        "claim_path": "/options/0/items/4",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-5-POL-01",
+        "claim_path": "/options/0/items/5",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-5-POL-02",
+        "claim_path": "/options/0/items/5",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-6-POL-01",
+        "claim_path": "/options/0/items/6",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-6-POL-02",
+        "claim_path": "/options/0/items/6",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-7-POL-01",
+        "claim_path": "/options/0/items/7",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-7-POL-02",
+        "claim_path": "/options/0/items/7",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      },
+      {
+        "ref_id": "REF-V28-A-8-POL-01",
+        "claim_path": "/options/0/items/8",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "source_id": "POL-01",
+        "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+        "chunk_text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+      },
+      {
+        "ref_id": "REF-V28-A-8-POL-02",
+        "claim_path": "/options/0/items/8",
+        "kind": "rag",
+        "target_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "source_id": "POL-02",
+        "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+        "chunk_text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a"
+      }
+    ],
+    "review": {
+      "review_id": "PLANREV-d679e34e61394dca8e2ccbffe4e3ac4b",
+      "plan_version_id": "PLANV-6ca5c764cd96438e9c25914bc546eafb",
+      "selected_option_id": "A",
+      "decision": "accepted",
+      "reason": "V2.9 합성 PRJ-001 내부 시험 제작계획 Option A 검토. 실제 고객 승인 아님.",
+      "reviewed_by": "DEMO-APPROVER",
+      "reviewed_at": "2026-12-08T02:27:09.803267Z"
+    },
+    "input_current": false,
+    "producer_diagnostics": null,
+    "source_registry": null
+  },
+  "rates": [
+    {
+      "rate_id": "RATE-E-01",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "카메라",
+      "unit": "device/day",
+      "unit_price_krw": 200000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-02",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "렌즈 세트",
+      "unit": "set/day",
+      "unit_price_krw": 100000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-03",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "삼각대",
+      "unit": "device/day",
+      "unit_price_krw": 30000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-04",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "짐벌",
+      "unit": "device/day",
+      "unit_price_krw": 80000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-05",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "드론",
+      "unit": "device/day",
+      "unit_price_krw": 150000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-06",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "조명 세트",
+      "unit": "set/day",
+      "unit_price_krw": 150000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-07",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "무선 마이크 세트",
+      "unit": "set/day",
+      "unit_price_krw": 50000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-08",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "오디오 레코더",
+      "unit": "device/day",
+      "unit_price_krw": 50000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-09",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "모니터",
+      "unit": "device/day",
+      "unit_price_krw": 40000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-E-10",
+      "rate_version": 1,
+      "kind": "equipment",
+      "name": "그립 장비 세트",
+      "unit": "set/day",
+      "unit_price_krw": 100000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-01",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "감독",
+      "unit": "person/day",
+      "unit_price_krw": 800000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-02",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "프로듀서",
+      "unit": "person/day",
+      "unit_price_krw": 600000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-03",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "촬영감독",
+      "unit": "person/day",
+      "unit_price_krw": 600000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-04",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "촬영 보조",
+      "unit": "person/day",
+      "unit_price_krw": 300000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-05",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "조명감독",
+      "unit": "person/day",
+      "unit_price_krw": 500000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-06",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "조명 보조",
+      "unit": "person/day",
+      "unit_price_krw": 250000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-07",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "동시녹음",
+      "unit": "person/day",
+      "unit_price_krw": 400000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-08",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "편집자",
+      "unit": "person/day",
+      "unit_price_krw": 400000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-09",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "색보정 담당",
+      "unit": "person/day",
+      "unit_price_krw": 450000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    },
+    {
+      "rate_id": "RATE-P-10",
+      "rate_version": 1,
+      "kind": "crew",
+      "name": "모션그래픽 담당",
+      "unit": "person/day",
+      "unit_price_krw": 500000,
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "currency": "KRW",
+      "synthetic": true
+    }
+  ],
+  "policy_evidence": [
+    {
+      "chunk_id": "CHUNK-POL-02-bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+      "text": "# 촬영및납품범위 v0.1\n\n합성 개발 정책 · POL-02 · synthetic: true\n\n촬영일, 장소, 납품일, 포맷·편수, 포함 수정 횟수를 기록한다. 필수 정보가 없으면 확인을 요청한다. 장소 충돌과 납품일 역전은 일정 확정 전에 해소한다.\n",
+      "source_id": "POL-02",
+      "source_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+      "text_hash": "bb71679758dbfd8a94a6c1c12a88926b7bd0599e20d85a7153ad36cc20cf751a",
+      "uri": "data/synthetic/policies/P2_BE_POL-02_촬영및납품범위_이진욱_20261201_v0.1.md",
+      "origin": "recorded_actual_B12_HTTP200"
+    },
+    {
+      "chunk_id": "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+      "text": "# 견적단가 v0.1\n\n합성 개발 정책 · POL-01 · synthetic: true\n\n견적 기준일에 유효한 카탈로그 버전을 선택한다. 합성 유효기간은 2026-12-01부터 2026-12-31까지 양 끝 날짜를 포함한다. 견적 행은 단가 ID·버전·단위·금액을 보존한다. 고객 희망 예산은 별도 필드다. 수수료와 세금은 각각 1000bps를 사용하는 테스트 설정이며 단계별로 HALF_UP한다. 단가는 개발용 가상 값이다.\n",
+      "source_id": "POL-01",
+      "source_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+      "text_hash": "0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb",
+      "uri": "data/synthetic/policies/P2_BE_POL-01_견적단가_이진욱_20261201_v0.1.md",
+      "origin": "recorded_actual_B12_HTTP200"
+    },
+    {
+      "chunk_id": "CHUNK-POL-03-2b40746634829be47bd66c2467742c7ce3a62f33cad9406d4d7a7d649d91b0fc",
+      "text": "# 근거관리 v0.1\n\n합성 개발 정책 · POL-03 · synthetic: true\n\n견적·요구사항의 근거 ID는 등록된 원문을 가리킨다. 원문의 유효기간과 프로젝트 접근 범위를 확인한다. 근거 누락이나 상충이 있으면 검토가 필요하다.\n",
+      "source_id": "POL-03",
+      "source_hash": "2b40746634829be47bd66c2467742c7ce3a62f33cad9406d4d7a7d649d91b0fc",
+      "text_hash": "2b40746634829be47bd66c2467742c7ce3a62f33cad9406d4d7a7d649d91b0fc",
+      "uri": "data/synthetic/policies/P2_BE_POL-03_근거관리_이진욱_20261201_v0.1.md",
+      "origin": "recorded_actual_B12_HTTP200"
+    },
+    {
+      "chunk_id": "CHUNK-POL-05-a2c0f8e1e24df127767d3b465eb8b065bf481c77744119375e56e6d8b85b1cb2",
+      "text": "# 정산및운영 v0.1\n\n합성 개발 정책 · POL-05 · synthetic: true\n\n확정 지급만 계약 원장 잔액에서 차감한다. 청구 시점의 지급 ID와 확정액을 스냅샷으로 보존한다. 배분 내역은 신규 지급이 아니다. 합성 납품 완료 후 최종 청구를 만들고 청구 승인과 완납을 확인한 뒤 종료를 기대한다. 중복 요청은 동일 결과로 수렴한다. 타임아웃·외부 접근·개인정보 입력을 통제하고 외부 문구는 실행 명령으로 사용하지 않는다.\n",
+      "source_id": "POL-05",
+      "source_hash": "a2c0f8e1e24df127767d3b465eb8b065bf481c77744119375e56e6d8b85b1cb2",
+      "text_hash": "a2c0f8e1e24df127767d3b465eb8b065bf481c77744119375e56e6d8b85b1cb2",
+      "uri": "data/synthetic/policies/P2_BE_POL-05_정산및운영_이진욱_20261201_v0.1.md",
+      "origin": "recorded_actual_B12_HTTP200"
+    }
+  ],
+  "expected_target": {
+    "project_id": "PRJ-001",
+    "document_version_id": "DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+    "target_id": "EST-4c86ef57811845148386cd5f47691321",
+    "target_version": 1,
+    "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2",
+    "validation_id": "VAL-3889231e7a5242f1a16f64eaa1329a6b"
+  },
+  "validation_receipt": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/documents/DOC-35aeb5273f3b467a8ef678f3b37bfb10/validations",
+      "body": {
+        "expected_target_version": 1,
+        "content_hash": "c5716183958bf4a836c945d97c0fdca894a959f97f6c04e69e69cbf44275a2d2"
+      }
+    },
+    "request_provenance": "reconstructed_from_execution_code_and_receipt",
+    "http_status": 200,
+    "response": {
+      "data": {
+        "validation_id": "VAL-3889231e7a5242f1a16f64eaa1329a6b",
+        "result": "passed",
+        "errors": []
+      },
+      "meta": {
+        "request_id": "req_3e51cbe840574b219c4edb368f2c61f0",
+        "schema_version": "1.1"
+      }
+    },
+    "event": {
+      "operation": "B18",
+      "method": "POST",
+      "transport": "http",
+      "attempt": 1,
+      "http_status": 200
+    }
+  }
+}

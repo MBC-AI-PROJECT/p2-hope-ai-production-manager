@@ -1,0 +1,111 @@
+{
+  "evidence": "SYNTHETIC_EXPECTED_NOT_BACKEND_EXECUTION",
+  "examples": {
+    "revised": {
+      "method": "POST",
+      "path": "/api/v1/estimates/DOC-EST-EXAMPLE-1/versions",
+      "status": 201,
+      "request": {
+        "items": [
+          {
+            "rate_id": "RATE-P-03",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 2
+          },
+          {
+            "rate_id": "RATE-E-01",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 2
+          }
+        ],
+        "fee_bps": 1000,
+        "tax_bps": 1000,
+        "evidence_ids": [
+          "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+        ],
+        "expected_target_version": 1,
+        "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed."
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-EST-MOCK-REVISED-2",
+          "project_id": "PRJ-003",
+          "target_type": "ESTIMATE",
+          "target_id": "EST-EXAMPLE",
+          "target_version": 2,
+          "content_hash": "f79d0835de7c6d64f21dd4300d014cfd2dbf428569b9280f5a463d437c8b3112",
+          "status": "draft",
+          "materialization_status": "ready",
+          "pricing_date": "2026-12-02",
+          "currency": "KRW",
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "subtotal_krw": 3200000,
+          "fee_krw": 320000,
+          "taxable_krw": 3520000,
+          "tax_krw": 352000,
+          "total_krw": 3872000
+        },
+        "meta": {
+          "request_id": "mock_revised",
+          "schema_version": "1.1"
+        }
+      }
+    },
+    "covered": {
+      "method": "POST",
+      "path": "/api/v1/estimates/DOC-EST-EXAMPLE-1/versions",
+      "status": 201,
+      "request": {
+        "items": [
+          {
+            "rate_id": "RATE-P-03",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 2
+          },
+          {
+            "rate_id": "RATE-E-01",
+            "rate_version": 1,
+            "quantity": 2,
+            "days": 1
+          }
+        ],
+        "fee_bps": 1000,
+        "tax_bps": 1000,
+        "evidence_ids": [
+          "CHUNK-POL-01-0706bb3e6e1775505d0c3e7f0418a4c5c177f2dd0f7979489f8c1bf55cda74bb"
+        ],
+        "expected_target_version": 1,
+        "change_reason": "Synthetic customer requested one additional shooting day; equipment rental extension confirmed."
+      },
+      "response": {
+        "data": {
+          "document_version_id": "DOC-EST-MOCK-COVERED-2",
+          "project_id": "PRJ-003",
+          "target_type": "ESTIMATE",
+          "target_id": "EST-EXAMPLE",
+          "target_version": 2,
+          "content_hash": "9fea04b88afaa29b3787922aad9527c9c534392000b4edab698037d4cb356bbd",
+          "status": "draft",
+          "materialization_status": "ready",
+          "pricing_date": "2026-12-02",
+          "currency": "KRW",
+          "fee_bps": 1000,
+          "tax_bps": 1000,
+          "subtotal_krw": 2800000,
+          "fee_krw": 280000,
+          "taxable_krw": 3080000,
+          "tax_krw": 308000,
+          "total_krw": 3388000
+        },
+        "meta": {
+          "request_id": "mock_covered",
+          "schema_version": "1.1"
+        }
+      }
+    }
+  }
+}
