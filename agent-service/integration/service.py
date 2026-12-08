@@ -36,6 +36,24 @@ def _blocking_reason(result):
     return 'HOST_BLOCKED_REVIEW_REQUIRED'
 
 
+
+def _diagnostic_projection(value):
+    """Allowlisted display-only fields; never serialize raw host payloads."""
+    if not isinstance(value, dict):
+        return None
+    fixed = {'scope': 'LOCAL_READ_ONLY_DIAGNOSTIC', 'pm_mode': 'integration_fixture',
+             'input_mode': 'FRESH_GET_BASELINE_THEN_LOCAL_SNAPSHOT_REPLAY',
+             'execution_enabled': False, 'customer_acceptance': False, 'business_api_calls': 0}
+    if any(type(value.get(k)) is not type(v) or value.get(k) != v for k, v in fixed.items()):
+        return None
+    allowed = {'verification': ('PASS', 'FAIL', 'BLOCKED', 'NOT_AVAILABLE'),
+               'negotiator': ('PREPARED_READ_ONLY', 'BLOCKED', 'NOT_AVAILABLE'),
+               'finance': ('CANDIDATE_ONLY', 'BLOCKED', 'NOT_AVAILABLE')}
+    if any(value.get(k) not in states for k, states in allowed.items()):
+        return None
+    return {**fixed, **{k: value[k] for k in allowed}}
+
+
 class IntegrationService:
     def __init__(self, *, mode='offline', executor=None, authorized=False, authorize=None, max_runs=100):
         if mode not in ('offline', 'business') or type(max_runs) is not int or max_runs < 1:
@@ -99,6 +117,9 @@ class IntegrationService:
                 # exception messages (which can include secrets) never leave here.
                 view = {k: view[k] for k in ('schema_version', 'human_approval', 'state')}
                 view['mode'] = self.mode
+                diagnostic = _diagnostic_projection(result.get('diagnostic_handoff'))
+                if self.mode == 'business' and diagnostic is not None:
+                    view['diagnostic_handoff'] = diagnostic
                 document = (result.get('document', {}) if self.mode == 'business'
                             else workspace_view(result).get('document', {}))
                 if not isinstance(document, dict):

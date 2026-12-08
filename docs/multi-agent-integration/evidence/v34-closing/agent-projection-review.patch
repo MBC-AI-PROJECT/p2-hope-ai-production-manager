@@ -1,0 +1,60 @@
+--- a/agent-service/integration/service.py
++++ b/agent-service/integration/service.py
+@@ -34,6 +34,24 @@
+         if isinstance(code, str) and code in _PUBLIC_BLOCKING_CODES:
+             return code
+     return 'HOST_BLOCKED_REVIEW_REQUIRED'
++
++
++
++def _diagnostic_projection(value):
++    """Allowlisted display-only fields; never serialize raw host payloads."""
++    if not isinstance(value, dict):
++        return None
++    fixed = {'scope': 'LOCAL_READ_ONLY_DIAGNOSTIC', 'pm_mode': 'integration_fixture',
++             'input_mode': 'FRESH_GET_BASELINE_THEN_LOCAL_SNAPSHOT_REPLAY',
++             'execution_enabled': False, 'customer_acceptance': False, 'business_api_calls': 0}
++    if any(type(value.get(k)) is not type(v) or value.get(k) != v for k, v in fixed.items()):
++        return None
++    allowed = {'verification': ('PASS', 'FAIL', 'BLOCKED', 'NOT_AVAILABLE'),
++               'negotiator': ('PREPARED_READ_ONLY', 'BLOCKED', 'NOT_AVAILABLE'),
++               'finance': ('CANDIDATE_ONLY', 'BLOCKED', 'NOT_AVAILABLE')}
++    if any(value.get(k) not in states for k, states in allowed.items()):
++        return None
++    return {**fixed, **{k: value[k] for k in allowed}}
+ 
+ 
+ class IntegrationService:
+@@ -99,6 +117,9 @@
+                 # exception messages (which can include secrets) never leave here.
+                 view = {k: view[k] for k in ('schema_version', 'human_approval', 'state')}
+                 view['mode'] = self.mode
++                diagnostic = _diagnostic_projection(result.get('diagnostic_handoff'))
++                if self.mode == 'business' and diagnostic is not None:
++                    view['diagnostic_handoff'] = diagnostic
+                 document = (result.get('document', {}) if self.mode == 'business'
+                             else workspace_view(result).get('document', {}))
+                 if not isinstance(document, dict):
+--- a/agent-service/integration/service_final_readonly.py
++++ b/agent-service/integration/service_final_readonly.py
+@@ -108,7 +108,20 @@
+                 observation.update(state=result['state'], flow=result,
+                     freshness='PROJECT_ESTIMATE_APPROVAL_LIST_FRESH_GET; PLAN_POLICY_B18_HISTORICAL',
+                     transport=backend.transport_label)
++                stages = result.get('stages', {})
++                diagnostic = {
++                    'scope': 'LOCAL_READ_ONLY_DIAGNOSTIC',
++                    'pm_mode': result.get('pm_mode'),
++                    'input_mode': 'FRESH_GET_BASELINE_THEN_LOCAL_SNAPSHOT_REPLAY',
++                    'execution_enabled': result.get('execution_enabled'),
++                    'customer_acceptance': result.get('customer_acceptance'),
++                    'business_api_calls': result.get('business_api_calls'),
++                    'verification': stages.get('verification', {}).get('diagnostic_status', 'NOT_AVAILABLE'),
++                    'negotiator': stages.get('negotiator', {}).get('state', 'NOT_AVAILABLE'),
++                    'finance': stages.get('finance', {}).get('status', 'NOT_AVAILABLE'),
++                }
+                 return {'state': result['state'], 'document': estimate,
++                        'diagnostic_handoff': diagnostic,
+                         'project_revision': project['revision'], 'mode': backend.transport_label}
+         except BackendFailure as exc:
+             observation['error'] = exc.code

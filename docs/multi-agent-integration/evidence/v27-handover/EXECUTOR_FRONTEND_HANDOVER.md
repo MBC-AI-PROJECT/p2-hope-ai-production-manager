@@ -1,5 +1,15 @@
 # Frontend 단일 인계 — 실제 Reader Preflight와 업무 연결 경계
 
+## V3.2 current baseline / 2026-12-08
+
+- Published authorized 15-file commit: `f4f1d1108175e0438605cd47476539c2efd5c86f`, branch `feature/ai-multi-agent-integration`. User PowerShell Push completed; independent GitHub branch-ref query confirms Local/Remote SHA MATCH. Older unpublished/8bfb76d notes below are historical.
+- Actual human B20 approval, Estimate Version 1 / content hash / KRW 4,912,600 remain preserved. No actual customer acceptance, contract, payment, invoice or email delivery.
+- New local `integration/final_readonly_flow.py` reuses existing PM dispatch/state methods for Verification -> Negotiator -> Finance read-only handoffs. Input is a previously fetched actual snapshot, not fresh HTTP business execution. Communication/Producer/Estimator reuse historical actual receipts.
+- Three focused methods PASS: normal handoff, stale approval binding block, timeout stop. Result REVIEW_REQUIRED / PM waiting_review / business_api_calls=0. No additional whole-Test-ID PASS counted against the existing 88 designs.
+- 8010 remains Reader Preflight. Full PM live Executor, Negotiator/Finance Backend workflows and seven-agent live E2E remain incomplete. Frontend actual connection evidence will be reported separately.
+- V3.2 PM/Frontend changes and this documentation supplement are local after f4f1d11, NOT included in that published commit.
+
+
 **V3.1 최신 인계:** 실제B20 APR-58498eae90a5497ab43f51eef514670c approved 재조회PASS. Projectestimating/r4, EstimateVersion1 총4,912,600원, 문서draft/별도승인approved. 기존 Plan/Estimate/Hash 보존. Negotiator 읽기전용handoff + 기존합성응답분류/수정요청3메서드PASS, Finance 후보handoff + 기존PRJ-003 Mock4workflow/오류차단5메서드PASS. 이는 실제고객수락/계약/입금/청구완료가 아니다. UI는 internal_approval_verified와customer_acceptance·actual_business_execution을 분리한다. 실제계약ID/잔금은null이며0이나합성값으로대체하지 않는다.
 
 후속source의 테스트 의존: Negotiator09 checkout HEAD7c8380854dafb1fa92fbb06900572ea18e5b9d4d 및 Finance11 checkout HEAD285e1edfb75a894744d179dffef8dcce17b77b23. Finance P2_FINANCE_SOURCE_ROOT는 기존finance package디렉터리로 지정한다. 원본/근거없음은fail-closed, 자동fallback없음. 후속게시후보15파일은 v31-handoff/followup-stage-manifest.txt이며 아직미게시. Frontend 제품패치적용·브라우저E2E는여전히담당자미검증,8010은Reader전용유지.
@@ -118,9 +128,11 @@ try {
     $agentInfo.EnvironmentVariables['P2_AGENT_SERVICE_CLIENT_TOKEN'] = $clientCredential
     $agentInfo.EnvironmentVariables['P2_PREFLIGHT_APPROVAL_REFERENCE'] = 'USER_MASTER_V2.8_READONLY_PREFLIGHT'
     $agentProcess = [Diagnostics.Process]::Start($agentInfo)
-    # Frontend inherits only local client auth, not Reader/Agent/Operator/Approver.
+    # Vite server receives read-only credentials; browser bundle receives none.
     $viteInfo = New-LocalProcessInfo (Get-Command node.exe).Source ('"' + $ViteScript + '" --host 127.0.0.1 --port 5173 --strictPort') (Join-Path $IntegrationRoot 'frontend')
     $viteInfo.EnvironmentVariables['P2_ENABLE_AGENT_PREFLIGHT'] = '1'
+    $viteInfo.EnvironmentVariables['P2_ENABLE_PROJECT_READ'] = '1'
+    $viteInfo.EnvironmentVariables['P2_READ_TOKEN'] = [Net.NetworkCredential]::new('', $readerInput).Password
     $viteInfo.EnvironmentVariables['P2_AGENT_SERVICE_CLIENT_TOKEN'] = $clientCredential
     $viteProcess = [Diagnostics.Process]::Start($viteInfo)
     [pscustomobject]@{AgentPid=$agentProcess.Id; FrontendPid=$viteProcess.Id; Scope='Reader preflight only'}
@@ -350,3 +362,69 @@ V2.7의 [업무 승인 준비 JSON](business-approval-preparation.json)과 [PR �
 4. 현재 8010 API/Frontend 패치는 Reader preflight만 유지한다. Negotiator/Finance 업무 실행 버튼이나 성공 상태를 추가하지 않는다. 후속 업무 API·권한·신뢰 입력이 확정된 범위만 별도 집중 검증한다.
 
 근거: Negotiator `README.md`, `src/negotiator/workflow.py`, `negotiation_engine.py`, `context_validator.py`, `proposal_builder.py`; Finance `workflow_engine.py`, `schemas/input.json`, `CONTRACT_BOUNDARIES.md`, `HANDOFF.md`. 이번 결과는 소스 연결 준비이며 새로운 QA PASS가 아니다.
+
+### V3.2 Frontend actual HTTP evidence
+
+Approved lock-only npm ci completed (180 packages); build PASS, no lock version changes. Existing frontend now exposes `/agent-log/reader-preflight`. Actual 5173 -> 8010 / 8000: B04 200, G01 202, G02 200, result 200, B17 200. Run `run_a133580cef45461c9817f055885bbe76` is process-local Reader preflight, not a business execution run. G02 status is `failed` with `WORKFLOW_REVIEW_REQUIRED`; result is a review boundary, NOT completed business work.
+
+B17 uses the document-version resource `DOC-35aeb5273f3b467a8ef678f3b37bfb10`, not the EST logical target. An initial EST-path 404 was corrected against the existing Backend adapter contract. Actual amount/version/hash match the preserved approved estimate. PRJ-001 remains estimating/revision4. Secrets stay server-process-only; new business writes=0.
+
+HTTP evidence: `docs/multi-agent-integration/evidence/v32-frontend/live-http-results.json`. Browser click/screenshot E2E is pending: browser host unavailable and unrelated existing Chrome window access rejected by automatic approval review. Requested a dedicated local Frontend window. Full Frontend E2E is NOT_TESTED. These frontend source changes remain local/unpublished after f4f1d11.
+
+### V3.2 local follow-up publication candidates (not staged)
+
+The published f4f1d11 is unchanged. Review and separately authorize these later changes before publication: README.md; agent-service/integration/CHANGES.md; integration/final_readonly_flow.py and tests/test_final_readonly_flow.py under agent-service; the existing integration report and this handover and PRESENTATION_GUIDE.md; frontend/vite.config.ts, frontend/agentPreflightProxy.ts, frontend/src/shared/api/agentPreflightApi.ts, frontend/src/features/agentLog/ReaderPreflightPage.tsx, frontend/src/features/agentLog/AgentLogPage.tsx, frontend/src/app/router.tsx; scoped v32-flow and v32-frontend evidence after secret review. Do not stage node_modules, dist, cache, raw .env or unrelated existing untracked reports. External 17/18 documentation remains outside this Integration worktree publication scope.
+
+Suggested next title: `feat(integration): connect readonly PM handoff and frontend preflight`. Body must distinguish snapshot PM flow, actual HTTP Reader/B17, focused 3 PM + 6 Frontend checks, build result and pending browser/full live E2E. No next commit/push is authorized by this candidate list.
+
+## V3.2 final readonly service connection ? 2026-12-08
+
+Current 8010 explicitly selects `integration.service_final_readonly:from_env`; the original B04 Reader factory remains available unchanged. Current 5173 selects `P2_PREFLIGHT_SCOPE_MODE=final_readonly`. New scope is `PRJ-001-FINAL-READONLY-DIAGNOSTIC-NO-BUSINESS-EXECUTION`; input mode is `FRESH-GET-BASELINE-CHECK-THEN-LOCAL-SNAPSHOT-REPLAY`. No automatic fallback or full business execution claim.
+
+Actual TCP diagnostic and actual Backend B04/B17/B21/B16 GETs PASS: latest project/estimate/approval match the preserved baseline and estimate list. Existing PM dispatches local Verification, Negotiator and Finance handoff functions, returning REVIEW_REQUIRED. Historical Communication/Producer/Estimator receipts and Plan/policy/B18 evidence are reused, not freshly executed. Sequential reads are not an atomic snapshot.
+
+Actual 5173 -> 8010/8000 run `run_1d3d324173814f64bfd06406ac92aa86`: B04 200, G01 202, G02 200, result 200, B17 200. Project estimating/revision4, Estimate Version1/hash unchanged, total KRW4,912,600. Existing B20 record matches. Facade human_approval=false means this execution grants no approval; it does not negate the stored approved B20. Backend writes=0, paid calls=0, tokens persisted=false.
+
+New scoped tests: service factory 4 methods PASS (in-process transport, separate from real HTTP evidence); Frontend display 3 checks PASS; explicit mode 9 assertions PASS; final-mode build PASS. Do not add these counts to the original 88 whole cases or repeat prior suites. G02 failed/human_review_boundary and allowed error codes are now displayed with request/observed revision and bound document tuple. Browser click/render E2E remains NOT_TESTED pending the dedicated local window; no screenshot evidence is claimed.
+
+Evidence: `evidence/v32-flow/live-service-result.json`, `paired-final-http-results.json`; `evidence/v32-frontend/display-check-results.json`, `mode-check-results.json`, `build-final-mode.log`. These changes are local after published f4f1d11, with no additional Stage/Commit/Push. Full seven-agent live business E2E, durable Run/Event, original Negotiator/Finance live business adapters and actual customer/financial stages remain incomplete.
+
+### Explicit final-readonly launch configuration (local follow-up source required)
+
+Reuse the secure paired-launch procedure above and the approved existing Python runtime. Before starting, choose the final factory explicitly:
+
+```powershell
+# Integration root; same process-only Reader/client injection as above.
+$env:P2_FINAL_READONLY_APPROVAL_REFERENCE = 'USER_V3.2_FINAL_READONLY_DIAGNOSTIC'
+$env:P2_FINAL_READONLY_INPUT_PATH = (Resolve-Path 'docs/multi-agent-integration/evidence/v32-flow/final-service-input.json').Path
+$env:P2_PREFLIGHT_SCOPE_MODE = 'final_readonly'
+# Agent cwd: agent-service; use the selected CommonPython.
+# python -B -m uvicorn integration.service_final_readonly:from_env --factory --host 127.0.0.1 --port 8010 --no-access-log
+# Frontend cwd: frontend; inherit P2_PREFLIGHT_SCOPE_MODE as well as server-only Reader/client credentials.
+# npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+For the ProcessStartInfo example, explicitly copy these three values into the relevant child environment: both FINAL_READONLY variables to Agent, PREFLIGHT_SCOPE_MODE to Vite. They are not automatically inherited because that example clears child environments. Keep secrets out of VITE_ variables. Foreground servers stop with Ctrl+C; stop only owned background PIDs after checking their identity. Restart loses process-local Run IDs; preserve evidence first. No restart is needed just to view the current page at http://127.0.0.1:5173/agent-log/reader-preflight .
+
+Current follow-up publication candidates additionally include service_final_readonly.py, test_service_final_readonly.py, frontend/preflightScope.ts, final-service-input.json and the focused final-service/mode evidence. They are not present in the published f4f1d11; do not describe another PC as reproducing this newer mode from that commit alone.
+
+
+## V3.4 병렬 마감 보충 — 2026-12-08
+
+[최신 담당자 인계](../v34-closing/HANDOVER.md)가 최신 범위다. 이전 미연결·미게시 기록은 당시 관측으로 보존한다.
+기존 실제 HTTP 및 전용 브라우저 부분 통과 결과를 유지하고, 견적4,912,600원/draft와 B21 조회 내부승인approved를 구분했다. Reader Preflight 제목 오류는 Header 매핑 누락이다. 현재8010 공개응답에는 단계별 Handoff가 없으며 후보패치는 미반영이다.
+사용자 확인에 따라 Frontend 강신영님 협의 전에는 전달용 최소패치만 준비했다. Agent 후보는 기존 응답·run격리·owner검사·승인표시·allowlist·타입경계를 메모리 직렬화6그룹으로 추가 검증했다. 기존 시험/전체88QA 재실행·PASS수 합산0, 실제PM flow/새업무HTTP/서비스재시작0.
+17번 최신QA·18번 발표 인계를 갱신하고 Git게시 allowlist와 상세Commit Message를 준비했다. Stage/Commit/Push0, BackendV0.15·DB·기존제품파일·원본6캡처 보존. 최신MainV0.16은 정적계약확인만이며 Backend담당245PASS/격리복원은 별도환경보고다. Analytics비활성 유지. 수정후집중브라우저E2E·최종캡처와 실제공개Handoff는 대기한다. 15:00 FREEZE 후 미반영 항목은 이월한다.
+
+
+## V3.5 최종 마감 — 2026-12-08
+
+사용자가 Frontend 강신영님 협의 완료를 확인한 뒤 준비된 Frontend4개·Agent Projection2개 파일만 반영했다. Header제목, B21기존B20승인 표시, 현재run Handoff표시의 집중 브라우저E2E를 통과했다. `npm.cmd run build` exit0 및 적용factory→result직렬화 집중검증PASS. 기존전체QA를 반복하지 않았다.
+
+실제 화면: Reader Preflight / INTEGRATION DEMO, 견적4,912,600원·문서draft, 내부Approval approved, PM integration_fixture → Verification PASS → Negotiator PREPARED_READ_ONLY → Finance CANDIDATE_ONLY. 12:59 KST 동일run GET재조회와 B04/B17/B21 기록은 화면 및 기존 저장기준과 일치한다. 이전 'Handoff 미제공/패치 미반영' 문구는 V3.4 당시 이력이며 현재 최종결과로 대체해 해석한다.
+
+Backend8000 PID33228 유지, 로컬8010/5173만 패치반영 재시작. 업무쓰기·B20재실행0, 기존캡처6장hash불변, 추가보안캡처4장확보. 원본비보안임시캡처삭제. Agent재시작 전process-local run은 저장증거로 보존했으며 현재run과 혼용하지 않는다.
+
+전체7-Agent Live업무E2E는 REVIEW_REQUIRED 유지. 과거계획·정책·B18재사용, 고객수락·계약·지급·청구 미완료, 영속Run/Event 및 Native후속live미연결. BackendV0.15유지, Analytics비활성. 정적V0.16호환성과 별도환경245PASS를 현환경실행결과로 합산하지 않는다.
+
+코드변경은종료하고 검증source hash와 캡처로15:00DEVELOPMENT FREEZE대상을고정한다. 최종Stage·Commit·Push는별도일괄승인대기이며 실제Git쓰기0. 공식Drive저장대상·GitHub기준링크를 정리했으나 신규Drive업로드·최종원격게시완료는아니다.

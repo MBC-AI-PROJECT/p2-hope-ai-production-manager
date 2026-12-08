@@ -1,0 +1,37 @@
+{
+  "scope": "APPLIED_FACTORY_AND_SERIALIZER_ASGI_MOCKTRANSPORT_NOT_LIVE_HTTP",
+  "status": "PASS",
+  "diagnostic_handoff": {
+    "scope": "LOCAL_READ_ONLY_DIAGNOSTIC",
+    "pm_mode": "integration_fixture",
+    "input_mode": "FRESH_GET_BASELINE_THEN_LOCAL_SNAPSHOT_REPLAY",
+    "execution_enabled": false,
+    "customer_acceptance": false,
+    "business_api_calls": 0,
+    "verification": "PASS",
+    "negotiator": "PREPARED_READ_ONLY",
+    "finance": "CANDIDATE_ONLY"
+  },
+  "state": "REVIEW_REQUIRED",
+  "read_calls": [
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/estimates/DOC-35aeb5273f3b467a8ef678f3b37bfb10"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approvals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/PRJ-001/estimates"
+    }
+  ],
+  "stored_approval_input_preserved": true,
+  "backend_db_mutations": 0,
+  "listeners_started": 0
+}

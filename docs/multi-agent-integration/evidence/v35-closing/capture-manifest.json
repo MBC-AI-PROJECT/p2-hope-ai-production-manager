@@ -1,0 +1,11 @@
+{
+  "new_redacted_captures": {
+    "01-reader-title-and-scope.png": "e38c8a9aed7841099393958a6d88a66ef3d94fa9b9c974ec09fe6135a1940f7a",
+    "02-actual-estimate-total.png": "292fd3217c324a75427d742cd7882fa5eeb04d8511796f82d9adacc5fdec9096",
+    "03-draft-approved-and-handoff.png": "af14f8302d56b2dbf49e367f32602626011ba804f4f3596f6f86aecc3fa4a08f",
+    "04-review-required-boundary.png": "54a41d4bac453e81f36810c9a27f64f55ec7f5bf1de1fb545ea19a74b67c6a5c"
+  },
+  "original_six_preserved": true,
+  "raw_captures_included": false,
+  "redaction_method": "PIXEL_CROP_NO_GENERATIVE_EDIT"
+}

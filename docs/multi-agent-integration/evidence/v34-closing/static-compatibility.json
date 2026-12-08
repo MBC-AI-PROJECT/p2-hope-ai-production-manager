@@ -1,0 +1,40 @@
+{
+  "scope": "LOCAL_GIT_OBJECT_STATIC_ONLY_NOT_V016_RUNTIME",
+  "main": "4b09f114a77931dd5e5a3f3b1cda16464378aee1",
+  "integration": "f4f1d1108175e0438605cd47476539c2efd5c86f",
+  "merge_base": "31f0501d5ec910eb5283b518d8107d46458c52c9",
+  "unique_counts": "7\t2",
+  "common_changed_paths": [
+    "README.md"
+  ],
+  "comparisons": {
+    "v015": {
+      "existing_paths": 40,
+      "changed_or_removed_paths": [],
+      "existing_schemas": 155,
+      "changed_or_removed_schemas": [],
+      "added_paths": [
+        "/api/v1/analytics/batches",
+        "/api/v1/analytics/batches/{id}"
+      ]
+    },
+    "integration_v014": {
+      "existing_paths": 38,
+      "changed_or_removed_paths": [],
+      "existing_schemas": 150,
+      "changed_or_removed_schemas": [],
+      "added_paths": [
+        "/api/v1/analytics/batches",
+        "/api/v1/analytics/batches/{id}",
+        "/api/v1/reference-items",
+        "/api/v1/reference-items/{id}"
+      ]
+    }
+  },
+  "central_report": {
+    "PR7": "MERGED",
+    "main_CI15": "SUCCESS",
+    "backend_245_PASS": "REPORTED_SEPARATE_ENVIRONMENT_NOT_REEXECUTED",
+    "isolated_restore": "REPORTED_SEPARATE_ENVIRONMENT_NOT_REEXECUTED"
+  }
+}

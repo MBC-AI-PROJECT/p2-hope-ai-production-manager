@@ -1,0 +1,40 @@
+{
+  "state": "VERIFIED_PRESENTATION_CODE_FROZEN_PUBLICATION_APPROVAL_PENDING",
+  "frozen_at_kst": "2026-12-08T13:10:44.495766+09:00",
+  "development_deadline_kst": "2026-12-08T15:00:00+09:00",
+  "head": "f4f1d1108175e0438605cd47476539c2efd5c86f",
+  "branch": "feature/ai-multi-agent-integration",
+  "index_unchanged": true,
+  "only_prepared_six_product_files_changed": true,
+  "source_files": {
+    "agent-service/integration/final_readonly_flow.py": "16609130c44e74a75a6c011f957d11dc3d2d547485be15f195ee602c40675666",
+    "agent-service/integration/service_final_readonly.py": "b3f025b091a38422ad84c22f9b6c739f29d635d9e547208b564b6b7900e48c61",
+    "agent-service/integration/service.py": "421fd31df6bb10d280d1a953577b3ec9fb873ed3a0e1614e1cad04fa4abbcabb",
+    "agent-service/tests/test_final_readonly_flow.py": "2b31924b7476a334b0653de7bbf225a2bfe10d7294949652269a8c2b57b80637",
+    "agent-service/tests/test_service_final_readonly.py": "982e6ba522f78af49e33bd22544a1fe49229000c09fbcfd90a1b0c597227d8c0",
+    "frontend/src/app/router.tsx": "292b00bc00adecf46327f94d3701733b8ec6285a8e2f78428a16212f5e56ab1f",
+    "frontend/src/shared/ui/Header.tsx": "9dc0aeb6e3bc356bc3f8c59be88c737b6641a7df51f90560effebaf3645d4a47",
+    "frontend/src/features/agentLog/AgentLogPage.tsx": "0b5f3bd7f1e5904afefd14041c8a4b6933d81c43fc13bd9ddd04199f635c4aa5",
+    "frontend/vite.config.ts": "655557035d092b9acc56d108b1f90664bee846e02fc8f5dae4232ed44f353999",
+    "frontend/agentPreflightProxy.ts": "31def1b475bc63fadc1499ede699e31ecc99d2b178b65a98af97ff67e02cba35",
+    "frontend/src/features/agentLog/ReaderPreflightPage.tsx": "12b659f24b996b82318a3594444be360755158029a877c860510e073357745e2",
+    "frontend/src/shared/api/agentPreflightApi.ts": "0847c5bb827ac86ae7abeed04add8ae1907e6a7fb79a8ea5a69f904bb1f05898",
+    "frontend/src/shared/api/preflightScope.ts": "cd47471c16f79e386d80b6d273c543d26445aea43dd3b183092bdd09650ae659"
+  },
+  "original_six_capture_hashes": {
+    "01-project-status.png": "c92c84430de053df05888cb9b0cb86242cf37f0286774c745c21245b8f0cab56",
+    "02-estimate-total.png": "9502fef6d240f5bdb905cd189ea4654384fcd74922597268dd62364e459e7cb7",
+    "03-estimate-approval-boundary.png": "eaaa95c334f82db75d7c0001d17f792d0435bc58981b2f6f04ae886270516c3f",
+    "04-review-required.png": "edf2a775919f58d184d7858d74c1eb1e9bc5d8469fdee24d5a371e3bc221c044",
+    "05-approvals-mock.png": "382c9c06a86eeb61affb7fe9c9072272526263016112152eb9a8b853f61f9c8b",
+    "06-agent-human-wait-mock.png": "1900cf3c46f7471364311e7b7a1d0d7ef7e01c1247c8f19b5057965eacb98b44"
+  },
+  "new_redacted_captures": {
+    "01-reader-title-and-scope.png": "e38c8a9aed7841099393958a6d88a66ef3d94fa9b9c974ec09fe6135a1940f7a",
+    "02-actual-estimate-total.png": "292fd3217c324a75427d742cd7882fa5eeb04d8511796f82d9adacc5fdec9096",
+    "03-draft-approved-and-handoff.png": "af14f8302d56b2dbf49e367f32602626011ba804f4f3596f6f86aecc3fa4a08f",
+    "04-review-required-boundary.png": "54a41d4bac453e81f36810c9a27f64f55ec7f5bf1de1fb545ea19a74b67c6a5c"
+  },
+  "full_seven_agent_live_e2e": "REVIEW_REQUIRED",
+  "stage_commit_push_executed": false
+}

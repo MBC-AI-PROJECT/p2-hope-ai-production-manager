@@ -2,6 +2,9 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import type { ServerResponse } from 'node:http'
 import { defineConfig, type Plugin } from 'vite'
+import { agentPreflightProxy } from './agentPreflightProxy.js'
+import { approvedEstimatePath, validateBoundEstimate, boundApprovalPath, validateBoundApprovalPage } from './src/shared/api/agentPreflightApi.js'
+import { resolvePreflightScope } from './src/shared/api/preflightScope.js'
 
 const apiPrefix = '/api/v1'
 const healthPath = `${apiPrefix}/health`
@@ -58,10 +61,12 @@ function projectReadProxy(readToken: string | undefined): Plugin {
         }
 
         const isHealth = path === healthPath
+        const isBoundEstimate = target === approvedEstimatePath
+        const isBoundApproval = target === boundApprovalPath
         const isDetail =
           path.startsWith(detailPrefix) &&
           projectIdFormat.test(path.slice(detailPrefix.length).replace(/%3a/gi, ':'))
-        if (!isHealth && path !== projectsPath && !isDetail) {
+        if (!isHealth && path !== projectsPath && !isDetail && !isBoundEstimate && !isBoundApproval) {
           sendProxyError(response, 404, 'This path is outside the local project read API.')
           return
         }
@@ -86,6 +91,14 @@ function projectReadProxy(readToken: string | undefined): Plugin {
           })
           const body = await upstream.text()
           if (response.destroyed) return
+          if (isBoundApproval && upstream.ok) {
+            try { validateBoundApprovalPage(JSON.parse(body).data) }
+            catch { sendProxyError(response, 502, 'Approval binding unavailable.'); return }
+          }
+          if (isBoundEstimate && upstream.ok) {
+            try { validateBoundEstimate(JSON.parse(body).data) }
+            catch { sendProxyError(response, 502, 'Estimate document binding mismatch.'); return }
+          }
           response.writeHead(upstream.status, {
             'Content-Type': 'application/json; charset=utf-8',
             'Cache-Control': 'no-store',
@@ -106,6 +119,7 @@ function projectReadProxy(readToken: string | undefined): Plugin {
 }
 
 export default defineConfig(({ command, isPreview }) => {
+  const preflightMode = resolvePreflightScope(process.env.P2_PREFLIGHT_SCOPE_MODE).mode
   const projectReadEnabled =
     command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
   const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
@@ -115,9 +129,12 @@ export default defineConfig(({ command, isPreview }) => {
       react(),
       tailwindcss(),
       projectReadEnabled && projectReadProxy(readToken?.trim()),
+      command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' &&
+        agentPreflightProxy(process.env.P2_AGENT_SERVICE_CLIENT_TOKEN, preflightMode),
     ],
     define: {
       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
+      __P2_PREFLIGHT_SCOPE_MODE__: JSON.stringify(preflightMode),
     },
   }
 })

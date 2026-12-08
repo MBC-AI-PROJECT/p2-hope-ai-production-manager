@@ -1,0 +1,23 @@
+{
+  "scope": "EXISTING_RUN_GET_ONLY_5173_TO_8010",
+  "http_status": 200,
+  "execution_scope": "PRJ-001-FINAL-READONLY-DIAGNOSTIC-NO-BUSINESS-EXECUTION",
+  "input_mode": "FRESH-GET-BASELINE-CHECK-THEN-LOCAL-SNAPSHOT-REPLAY",
+  "state": "REVIEW_REQUIRED",
+  "durability": "PROCESS_LOCAL_ONLY",
+  "workspace_fields": [
+    "backend_transport",
+    "blocking_reasons",
+    "document",
+    "human_approval",
+    "mode",
+    "project_revision",
+    "requested_project_revision",
+    "schema_version",
+    "selected_option_id",
+    "state"
+  ],
+  "diagnostic_handoff_present": false,
+  "run_created": false,
+  "no_mutation_requests": true
+}

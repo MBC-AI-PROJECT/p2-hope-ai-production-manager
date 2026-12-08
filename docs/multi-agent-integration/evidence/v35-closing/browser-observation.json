@@ -1,0 +1,19 @@
+{
+  "scope": "DEDICATED_FRONTEND_CHROME_READONLY_UI_E2E",
+  "run_id": "run_66a4470c76474caaa4028e064dc36105",
+  "title": "Reader Preflight",
+  "environment_label": "INTEGRATION DEMO",
+  "total_krw": 4912600,
+  "document_status": "draft",
+  "approval_status": "approved",
+  "verification": "PASS",
+  "negotiator": "PREPARED_READ_ONLY",
+  "finance": "CANDIDATE_ONLY",
+  "state": "REVIEW_REQUIRED",
+  "revision": 4,
+  "initial_missing_data_not_synthetic": true,
+  "backend_business_write_actions": 0,
+  "other_chrome_windows_accessed": false,
+  "new_readonly_run": 1,
+  "full_seven_agent_live_e2e": "REVIEW_REQUIRED"
+}

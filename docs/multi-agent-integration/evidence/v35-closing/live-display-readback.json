@@ -1,0 +1,42 @@
+{
+  "observed_at_utc": "2026-12-08T03:59:07.321764+00:00",
+  "scope": "POST_PATCH_BROWSER_RUN_GET_AND_BOUND_DOCUMENT_READBACK",
+  "http_responses": [
+    {
+      "path": "/agent/v1/runs/run_66a4470c76474caaa4028e064dc36105/result",
+      "http_status": 200
+    },
+    {
+      "path": "/api/v1/projects/PRJ-001",
+      "http_status": 200
+    },
+    {
+      "path": "/api/v1/estimates/DOC-35aeb5273f3b467a8ef678f3b37bfb10",
+      "http_status": 200
+    },
+    {
+      "path": "/api/v1/approvals?project_id=PRJ-001&limit=100",
+      "http_status": 200
+    }
+  ],
+  "diagnostic_handoff": {
+    "scope": "LOCAL_READ_ONLY_DIAGNOSTIC",
+    "pm_mode": "integration_fixture",
+    "input_mode": "FRESH_GET_BASELINE_THEN_LOCAL_SNAPSHOT_REPLAY",
+    "execution_enabled": false,
+    "customer_acceptance": false,
+    "business_api_calls": 0,
+    "verification": "PASS",
+    "negotiator": "PREPARED_READ_ONLY",
+    "finance": "CANDIDATE_ONLY"
+  },
+  "state": "REVIEW_REQUIRED",
+  "project_revision": 4,
+  "total_krw": 4912600,
+  "document_status": "draft",
+  "approval_status": "approved",
+  "project_estimate_approval_equal_preserved_baseline": true,
+  "original_six_captures_unchanged": true,
+  "new_business_write_requests": 0,
+  "full_seven_agent_live_e2e": "REVIEW_REQUIRED"
+}

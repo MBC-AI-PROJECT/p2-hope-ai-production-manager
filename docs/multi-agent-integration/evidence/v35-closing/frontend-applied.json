@@ -1,0 +1,25 @@
+{
+  "scope": "PREPARED_MINIMUM_PATCH_ONLY",
+  "files": [
+    {
+      "path": "frontend/src/shared/ui/Header.tsx",
+      "before_sha256": "044ee73fa0845c3d6132286d0ae8b9d022bd9e5bceb01c5ef2c05fddcff190b7",
+      "after_sha256": "9dc0aeb6e3bc356bc3f8c59be88c737b6641a7df51f90560effebaf3645d4a47"
+    },
+    {
+      "path": "frontend/src/shared/api/agentPreflightApi.ts",
+      "before_sha256": "779fd60ad4495db556d7f44f8ccda06ca14a5fb1f40f20cb5b90aab2aeedad3c",
+      "after_sha256": "0847c5bb827ac86ae7abeed04add8ae1907e6a7fb79a8ea5a69f904bb1f05898"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "before_sha256": "1e6ce6ffcc99b42a0a658878bb6bdbf9f99e3b53750b3647edb4b060ceeb0870",
+      "after_sha256": "655557035d092b9acc56d108b1f90664bee846e02fc8f5dae4232ed44f353999"
+    },
+    {
+      "path": "frontend/src/features/agentLog/ReaderPreflightPage.tsx",
+      "before_sha256": "f451f1784f692b07c5a5e9b652301567d40c3e96fbf3410920ba8149ac915011",
+      "after_sha256": "12b659f24b996b82318a3594444be360755158029a877c860510e073357745e2"
+    }
+  ]
+}

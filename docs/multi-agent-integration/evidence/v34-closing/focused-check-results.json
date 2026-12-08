@@ -1,0 +1,10 @@
+{
+  "scope": "CANDIDATE_ONLY_NOT_BROWSER_E2E",
+  "checks": [
+    "tsconfig.app.json: PASS (candidate overlay, no emit)",
+    "tsconfig.node.json: PASS (candidate overlay, no emit)",
+    "Approval binding, missing/duplicate/incomplete/stale input rejection: PASS",
+    "Diagnostic scope/read-only checks and missing response: PASS",
+    "Reader Preflight header mapping: PASS"
+  ]
+}
