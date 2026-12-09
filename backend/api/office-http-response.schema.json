@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "project_id",
+        "instruction_id",
+        "status",
+        "source",
+        "poll_path",
+        "durability",
+        "human_review_required",
+        "message_id",
+        "project_revision"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "instruction_id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "poll_path": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "QUEUED",
+            "RUNNING",
+            "REVIEW_REQUIRED",
+            "BLOCKED",
+            "UNSUPPORTED",
+            "OUTCOME_UNKNOWN"
+          ]
+        },
+        "durability": {
+          "const": "PROCESS_LOCAL_ONLY"
+        },
+        "human_review_required": {
+          "const": true
+        },
+        "report": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": [
+                "project_id",
+                "instruction_id",
+                "run_id",
+                "task_type",
+                "status",
+                "source",
+                "human_review_required",
+                "customer_delivery",
+                "writes_performed",
+                "errors",
+                "message_ids",
+                "source_message_ids",
+                "document_refs",
+                "source_evidence",
+                "inquiry_summary",
+                "confirmed_conditions",
+                "missing_information",
+                "client_questions_draft",
+                "next_task_suggestions",
+                "message_id",
+                "project_revision",
+                "input_source",
+                "visibility"
+              ],
+              "properties": {
+                "project_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "instruction_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "run_id": {
+                  "type": "string"
+                },
+                "task_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "REVIEW_REQUIRED",
+                    "BLOCKED",
+                    "UNSUPPORTED",
+                    "OUTCOME_UNKNOWN"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "not_executed",
+                    "deterministic_fake",
+                    "fixture_replay",
+                    "openai_sdk_mock",
+                    "openai_live",
+                    "offline_specialist"
+                  ]
+                },
+                "human_review_required": {
+                  "const": true
+                },
+                "customer_delivery": {
+                  "const": "NOT_REQUESTED"
+                },
+                "message_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "source_message_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "document_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "source_evidence": {
+                  "type": "array"
+                },
+                "inquiry_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "confirmed_conditions": {
+                  "type": "object"
+                },
+                "missing_information": {
+                  "type": "array"
+                },
+                "client_questions_draft": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "next_task_suggestions": {
+                  "type": "array"
+                },
+                "writes_performed": {
+                  "const": false
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "message_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                },
+                "project_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "input_source": {
+                  "const": "office_message"
+                },
+                "visibility": {
+                  "const": "ADMIN_INTERNAL"
+                }
+              },
+              "description": "Internal STEP02 offline candidate only; additional report fields are extensible pending joint agreement."
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

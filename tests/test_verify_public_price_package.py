@@ -20,10 +20,11 @@ def bundle(root, change=None):
                        price_max_krw=2000, price_reference_date=None, valid_from=None, valid_until=None)
     queue = dict(observation_id="OBS-01", source_id="S01", state="APPROVAL_PENDING",
                  synthetic=False, load_eligible=False)
+    files: dict[str, str] = {}
     manifest = dict(batch_id="OBS-BATCH", batch_type="PUBLIC_RATE_OBSERVATIONS_NOT_ADDITIVE_SEED",
                     synthetic=False, operational_import_allowed=False, eligible_rate_count=0,
                     source_reference_date="2026-12-07", observation_count=1, counts={"equipment": 1},
-                    approval_pending_equipment=1, files={})
+                    approval_pending_equipment=1, files=files)
     if change:
         change(manifest, observation, queue)
     for stem, rows, fields in (("load_candidate/rates", [], ["id"]),
@@ -38,7 +39,7 @@ def bundle(root, change=None):
             writer.writeheader()
             writer.writerows({k: str(v).lower() if type(v) is bool else v for k, v in row.items()} for row in rows)
         for name in (js, cs):
-            manifest["files"][name] = sha256((root / name).read_bytes()).hexdigest()
+            files[name] = sha256((root / name).read_bytes()).hexdigest()
     (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
 

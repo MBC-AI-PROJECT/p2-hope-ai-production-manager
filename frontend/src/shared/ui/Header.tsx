@@ -5,23 +5,25 @@ import { usesBackendProjectData } from '../../features/projects/projectReadMode'
 import ModeLabel from './ModeLabel'
 
 const pageTitles: Record<string, string> = {
-  '/dashboard': 'Dashboard',
-  '/inbox': 'AI Inbox',
-  '/projects': 'Projects',
-  '/estimates': 'Estimates',
-  '/approvals': 'Approvals',
-  '/invoices': 'Invoices',
-  '/agent-log': 'Agent Logs',
-  '/approvals/review': 'Approval Review',
-  '/invoices/draft': 'Invoice Draft',
-  '/agent-log/details': 'Agent Run Detail',
-  '/agent-log/reader-preflight': 'Reader Preflight',
+  '/dashboard': '오늘의 업무',
+  '/inbox': '고객 상담',
+  '/projects': '프로젝트',
+  '/estimates': '견적',
+  '/approvals': '승인',
+  '/invoices': '인보이스',
+  '/agent-log': 'AI 업무 기록',
+  '/approvals/review': '승인 검토',
+  '/invoices/draft': '인보이스 초안',
+  '/agent-log/details': 'AI 업무 기록 상세',
+  '/agent-log/reader-preflight': '시스템 연결 확인',
+  '/admin/manager': 'AI PROJECT MANAGER',
+  '/admin/center': '관리자 센터',
 }
 
 function getPageTitle(pathname: string) {
   if (pageTitles[pathname]) return pageTitles[pathname]
-  if (pathname.startsWith('/projects/')) return 'Project Detail'
-  if (pathname.startsWith('/estimates/')) return 'Estimate Detail'
+  if (pathname.startsWith('/projects/')) return '프로젝트 상세'
+  if (pathname.startsWith('/estimates/')) return '견적 상세'
   return 'Page not found'
 }
 
@@ -30,6 +32,7 @@ type HeaderProps = {
   onMenuClick: () => void
   menuButtonRef: RefObject<HTMLButtonElement | null>
   actions?: ReactNode
+  office?: boolean
 }
 
 function Header({
@@ -37,6 +40,7 @@ function Header({
   onMenuClick,
   menuButtonRef,
   actions,
+  office,
 }: HeaderProps) {
   const { pathname, search } = useLocation()
   const projects = useMatch('/projects')
@@ -44,6 +48,8 @@ function Header({
   const integrationDemo = pathname === '/agent-log/reader-preflight' || ((projects || project) &&
     usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey))
   const title = getPageTitle(pathname)
+  const dashboardWithAnalysis =
+    pathname === '/dashboard' && import.meta.env.DEV && import.meta.env.MODE === 'step10a'
 
   return (
     <header className="sticky top-0 z-30 flex h-header items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-6">
@@ -61,7 +67,7 @@ function Header({
         </button>
         <div className="min-w-0">
           <p className="hidden text-xs text-muted-text sm:block">
-            HOPE / Workspace
+            {office ? 'HOPE / 격리 관리자' : 'HOPE / 관리자 시연'}
           </p>
           <h1 className="truncate text-base font-semibold text-navigation">
             {title}
@@ -69,7 +75,7 @@ function Header({
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        <ModeLabel mode={integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />
+        {!office && <ModeLabel mode={dashboardWithAnalysis ? '시연 모드' : integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />}
         {actions}
       </div>
     </header>

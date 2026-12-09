@@ -131,7 +131,8 @@ def parse_batch(root, batch_id, prefix):
             and matching[0].get("reference_date") == manifest["reference_date"],
             "Missing or inconsistent source registry metadata")
     counts = manifest.get("row_counts")
-    require(isinstance(counts, dict), "Manifest row counts missing")
+    if not isinstance(counts, dict):
+        raise ImportErrorDetail("Manifest row counts missing")
     batches = []
     for table, basename, adapter in FILES:
         name = f"load_candidate/{basename}.json"
@@ -155,7 +156,8 @@ def parse_batch(root, batch_id, prefix):
                         "Inconsistent project missing_fields")
                 require(req.shoot_start is None or req.shoot_date == req.shoot_start, "Inconsistent shoot start")
                 if req.shoot_end is not None:
-                    require(req.shoot_date is not None and req.shoot_end >= req.shoot_date, "Invalid shoot end")
+                    if req.shoot_date is None or req.shoot_end < req.shoot_date:
+                        raise ImportErrorDetail("Invalid shoot end")
                     require(req.shoot_days is None or req.shoot_days == (req.shoot_end - req.shoot_date).days + 1,
                             "Invalid shoot day count")
             require(row.synthetic and all(value.startswith(prefix) and len(value) > len(prefix)
