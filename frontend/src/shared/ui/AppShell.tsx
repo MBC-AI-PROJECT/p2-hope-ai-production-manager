@@ -6,7 +6,7 @@ import Button from './Button'
 import Header from './Header'
 import Sidebar from './Sidebar'
 
-function AppShell() {
+function AppShell({ logout, error }: { logout?: () => Promise<void>; error?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [evidenceOpen, setEvidenceOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -27,16 +27,19 @@ function AppShell() {
   return (
     <div className="flex min-h-screen bg-background">
       <Sidebar
+        office={Boolean(logout)}
         mobileOpen={mobileMenuOpen}
         onMobileClose={() => setMobileMenuOpen(false)}
       />
       <div className="flex min-w-0 flex-1">
         <div className="min-w-0 flex-1">
           <Header
+            office={Boolean(logout)}
             menuOpen={mobileMenuOpen}
             onMenuClick={() => setMobileMenuOpen(true)}
             menuButtonRef={menuButtonRef}
             actions={
+              <>
               <Button
                 ref={evidenceButtonRef}
                 type="button"
@@ -46,11 +49,14 @@ function AppShell() {
                 className="hidden !bg-slate-100 !text-navigation hover:!bg-slate-200 xl:inline-flex"
               >
                 <BookOpenText aria-hidden="true" className="size-4" />
-                Evidence
+                근거 보기
               </Button>
+              {logout && <Button type="button" onClick={logout}>로그아웃</Button>}
+              </>
             }
           />
           <main id="main-content" className="min-w-0">
+            {error && <p role="alert" className="px-6 py-3">{error}</p>}
             <Outlet />
           </main>
         </div>

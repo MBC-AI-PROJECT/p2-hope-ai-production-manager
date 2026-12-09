@@ -70,7 +70,7 @@ function InboxPage() {
 
   return (
     <FeaturePage
-      title="AI Inbox"
+      title="고객 상담"
       description="합성 문의를 검토하고 요구사항·답변 초안 UI를 확인합니다. Agent 실행과 이메일 발송은 연결되지 않았습니다."
       breadcrumb={['AI Inbox']}
     >
