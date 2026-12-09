@@ -48,6 +48,8 @@ function Header({
   const integrationDemo = pathname === '/agent-log/reader-preflight' || ((projects || project) &&
     usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey))
   const title = getPageTitle(pathname)
+  const dashboardWithAnalysis =
+    pathname === '/dashboard' && import.meta.env.DEV && import.meta.env.MODE === 'step10a'
 
   return (
     <header className="sticky top-0 z-30 flex h-header items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-6">
@@ -73,7 +75,7 @@ function Header({
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {!office && <ModeLabel mode={integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />}
+        {!office && <ModeLabel mode={dashboardWithAnalysis ? '시연 모드' : integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />}
         {actions}
       </div>
     </header>
