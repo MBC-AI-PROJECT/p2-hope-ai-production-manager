@@ -290,7 +290,7 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
             project_id: str = Field(min_length=1, max_length=128)
             message_id: str = Field(min_length=1, max_length=128)
             expected_project_revision: int = Field(strict=True, ge=1)
-            command: Literal["analyze_inquiry", "prepare_client_questions"]
+            command: str = Field(strict=True, min_length=1, max_length=500)
 
         pm = gateway
 

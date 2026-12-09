@@ -3,7 +3,7 @@ import Button from '../../shared/ui/Button'
 import { request, type Message } from './officeApi'
 import { officeErrorMessage } from './officePresentation'
 
-type Task = 'analyze_inquiry' | 'prepare_client_questions'
+const defaultInstruction = '고객 문의를 확인하고 어떤 영상 제작을 원하는지 분석해 줘. 부족한 정보와 고객에게 확인해야 할 질문을 정리해서 나에게 보고해 줘.'
 type Run = {
   run_id: string
   status: 'QUEUED' | 'RUNNING' | 'REVIEW_REQUIRED' | 'BLOCKED' | 'UNSUPPORTED' | 'OUTCOME_UNKNOWN'
@@ -27,7 +27,7 @@ const statusLabels: Record<Run['status'], string> = {
 const waiting = (run: Run) => run.status === 'QUEUED' || run.status === 'RUNNING'
 
 export default function OfficePMCommand({ message, getRequestKey }: {message: Message; getRequestKey: (identity: string) => string}) {
-  const [task, setTask] = useState<Task>('analyze_inquiry')
+  const [task, setTask] = useState(defaultInstruction)
   const [run, setRun] = useState<Run | null>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -57,7 +57,7 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
   }, [poll, project, runId])
 
   async function execute() {
-    if (!enabled || sending.current || poll) return
+    if (!enabled || sending.current || poll || !task.trim() || task.length > 500) return
     sending.current = true
     setPending(true)
     setError('')
@@ -80,16 +80,16 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
 
   return <section className="grid min-w-0 content-start gap-3">
     <label className="grid gap-1">관리자 업무 지시
-      <select className="w-full rounded-input border border-slate-300 bg-white p-3"
+      <textarea rows={5} maxLength={500} className="w-full rounded-input border border-slate-300 bg-white p-3"
         value={task} disabled={pending || poll} onChange={event => {
-          setTask(event.target.value as Task); setRun(null); setError('')
+          setTask(event.target.value); setRun(null); setError('')
         }}>
-        <option value="analyze_inquiry">고객 문의 분석</option>
-        <option value="prepare_client_questions">고객 확인 질문 준비</option>
-      </select>
+
+
+      </textarea>
     </label>
     {!enabled && <p className="text-sm text-muted-text">AI 실행 미연결</p>}
-    <Button type="button" disabled={!enabled || pending || poll} className="justify-self-start" onClick={() => void execute()}>
+    <Button type="button" disabled={!enabled || pending || poll || !task.trim() || task.length > 500} className="justify-self-start" onClick={() => void execute()}>
       {pending ? '요청 중' : error ? '같은 요청 다시 확인' : 'AI 실행'}
     </Button>
     {error && <p role="alert">{error}</p>}
