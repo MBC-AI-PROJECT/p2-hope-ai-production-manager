@@ -8,6 +8,7 @@ import DemoBadge from '../../shared/ui/DemoBadge'
 type PortfolioCardProps = {
   portfolio: Portfolio
   duplicate?: boolean
+  showProjectLinks?: boolean
 }
 
 const thumbnailThemes: Record<Portfolio['thumbnailTheme'], string> = {
@@ -18,9 +19,9 @@ const thumbnailThemes: Record<Portfolio['thumbnailTheme'], string> = {
   documentary: 'from-slate-950 via-amber-950 to-amber-700',
 }
 
-function PortfolioCard({ portfolio, duplicate = false }: PortfolioCardProps) {
+function PortfolioCard({ portfolio, duplicate = false, showProjectLinks = true }: PortfolioCardProps) {
   const [thumbnailFailed, setThumbnailFailed] = useState(false)
-  const project = portfolio.projectKey
+  const project = showProjectLinks && portfolio.projectKey
     ? demoProjects.find((item) => item.key === portfolio.projectKey)
     : undefined
   const showThumbnail = Boolean(portfolio.thumbnailUrl) && !thumbnailFailed
@@ -54,8 +55,8 @@ function PortfolioCard({ portfolio, duplicate = false }: PortfolioCardProps) {
             </span>
             <span className="text-xs text-white/75">
               {thumbnailFailed
-                ? '썸네일 로드 실패 · 대체 화면'
-                : '실제 썸네일 미제공 · 시연용'}
+                ? '이미지 미리보기'
+                : '제작 유형 예시'}
             </span>
           </div>
         )}
@@ -69,7 +70,7 @@ function PortfolioCard({ portfolio, duplicate = false }: PortfolioCardProps) {
           tone="info"
           className="absolute left-3 top-3 border-white/80 bg-white/95 text-navigation"
         >
-          합성 Mock
+          합성 예시
         </DemoBadge>
       </div>
 
@@ -93,11 +94,11 @@ function PortfolioCard({ portfolio, duplicate = false }: PortfolioCardProps) {
               프로젝트 상세
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
-          ) : (
+          ) : showProjectLinks && !duplicate ? (
             <span className="text-xs text-muted-text">
               프로젝트 상세 미연결
             </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>
