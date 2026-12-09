@@ -1,0 +1,31 @@
+{
+  "layer": "AGENT_ASGI_MOCK",
+  "method": "POST",
+  "path": "/agent/v1/pm/commands",
+  "request_body": {
+    "instruction_id": "step08-normal",
+    "project_id": "OFFICE-PRJ-001",
+    "message_id": "OFFICE-MSG-002",
+    "expected_project_revision": 3,
+    "command": "analyze_inquiry"
+  },
+  "idempotency_key": "step08-key",
+  "http_status": 202,
+  "response": {
+    "data": {
+      "run_id": "pmhttp_4addf8d2128649e597aab424e1d6dd86",
+      "project_id": "OFFICE-PRJ-001",
+      "instruction_id": "step08-normal",
+      "status": "QUEUED",
+      "source": "deterministic_fake",
+      "durability": "PROCESS_LOCAL_ONLY",
+      "message_id": "OFFICE-MSG-002",
+      "project_revision": 3,
+      "poll_path": "/agent/v1/pm/runs/pmhttp_4addf8d2128649e597aab424e1d6dd86",
+      "human_review_required": true
+    }
+  },
+  "authentication_values": "OMITTED",
+  "real_backend": false,
+  "model": "deterministic_fake"
+}

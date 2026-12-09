@@ -89,7 +89,7 @@ def main():
         parser.error('Distinct nonempty credentials required')
     results = []
 
-    def run(name, path, expected=200, token=reader, check=lambda d: isinstance(d, dict)):
+    def run(name, path, expected=200, token: str | None = reader, check=lambda d: isinstance(d, dict)):
         try:
             status, body = fetch(args.port, path, token)
             passed = valid_response(status, body, expected, check)

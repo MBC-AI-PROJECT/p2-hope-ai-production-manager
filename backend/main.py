@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import select
+from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend.api import history_schemas as hs, history_service as history
@@ -17,7 +18,7 @@ from backend.api import reference_items as refs
 from backend.api import run_schemas as runs, run_service
 from backend.api.core import Config, RequestConnection, authorize, bearer, connection, install_errors, success
 from backend.api.write_routes import router as writes
-from backend.db.connection import engine_for, engine_for_url
+from backend.db.connection import TEST, engine_for, engine_for_url
 
 
 logger = logging.getLogger("uvicorn.error")
@@ -32,9 +33,13 @@ def database_target_label(host: str | None) -> str:
     return "OTHER"
 
 
-def create_app(*, reference_catalog: bool | None = None, analytics_data: bool | None = None):
+def create_app(*, reference_catalog: bool | None = None, analytics_data: bool | None = None,
+               isolated_engine: Engine | None = None):
     @asynccontextmanager
     async def lifespan(application):
+        if isolated_engine is not None:
+            yield
+            return
         state = application.state
         state.config = Config.from_environment()
         state.engine = None
@@ -53,6 +58,12 @@ def create_app(*, reference_catalog: bool | None = None, analytics_data: bool | 
                 state.engine.dispose()
 
     application = FastAPI(title="P2 AI Production Manager", version="0.3", lifespan=lifespan, debug=False)
+    if isolated_engine is not None:
+        url = isolated_engine.url
+        if url.host != "127.0.0.1" or url.port in (None, 5432) or url.database != TEST:
+            raise ValueError("Business APIs require the verified Office TEST engine")
+        application.state.engine = isolated_engine
+        application.state.config = Config("development", TEST, os.getenv("P2_READ_TOKEN"))
     install_errors(application)
     application.include_router(router)
     if reference_catalog is None:

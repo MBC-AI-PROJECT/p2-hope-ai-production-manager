@@ -5,7 +5,7 @@ import secrets
 
 from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import func, make_url, select
+from sqlalchemy import func, select
 
 from backend.db import import_reference as importer, models as m
 from backend.db.reference_tables import REFERENCE_REVISION, reference_item
@@ -36,11 +36,10 @@ def snapshots(engine):
 def test_hosted_target_requires_matching_project_and_tls(tmp_path, monkeypatch):
     cert = tmp_path / "test.crt"
     cert.touch()
-    monkeypatch.setattr(importer, "engine_for_url", make_url)
     parse = "postgresql://role.project123:fixture@aws-0-example.pooler.supabase.com:5432/postgres?sslmode=disable"
     spec = importer.hosted_engine("project123", cert, "postgres", parse)
-    assert spec.query["sslmode"] == "verify-full"
-    assert spec.query["sslrootcert"] == str(cert.resolve())
+    assert spec.url.query["sslmode"] == "verify-full"
+    assert spec.url.query["sslrootcert"] == str(cert.resolve())
     with pytest.raises(importer.ImportErrorDetail, match="Hosted DB"):
         importer.hosted_engine("otherproject", cert, "postgres", parse)
 
@@ -64,8 +63,8 @@ def test_step08e_real_package_local(tmp_path, postgres_enabled, monkeypatch):
                 migrate(db, "0003_production_plan")
                 seed(db)
             before = snapshots(engine)
-            opts = dict(local=(url.port, tmp_path / "pgdata"))
-            dry = importer.process(engine, sources, items, **opts)
+            local = (url.port, tmp_path / "pgdata")
+            dry = importer.process(engine, sources, items, local=local)
             assert dry["reference_item"] == dict(planned_insert=293, inserted=0, unchanged=0)
             assert dry["source"] == dict(planned_insert=8, inserted=0, unchanged=0)
             assert snapshots(engine) == before
@@ -74,14 +73,14 @@ def test_step08e_real_package_local(tmp_path, postgres_enabled, monkeypatch):
 
             conflict = dict(sources[0], id="POL-01")
             with pytest.raises(importer.ImportErrorDetail, match="Existing source differs"):
-                importer.process(engine, [*sources, conflict], items, apply=True, migrate=True, **opts)
+                importer.process(engine, [*sources, conflict], items, apply=True, migrate=True, local=local)
             with engine.connect() as db:
                 assert db.exec_driver_sql("SELECT to_regclass('reference_data.reference_item')").scalar() is None
                 assert db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalar() == "0003_production_plan"
 
-            applied = importer.process(engine, sources, items, apply=True, migrate=True, **opts)
+            applied = importer.process(engine, sources, items, apply=True, migrate=True, local=local)
             assert applied["reference_item"]["inserted"] == 293 and applied["source"]["inserted"] == 8
-            repeated = importer.process(engine, sources, items, apply=True, **opts)
+            repeated = importer.process(engine, sources, items, apply=True, local=local)
             assert repeated["reference_item"] == dict(planned_insert=0, inserted=0, unchanged=293)
             assert repeated["source"] == dict(planned_insert=0, inserted=0, unchanged=8)
             after = snapshots(engine)

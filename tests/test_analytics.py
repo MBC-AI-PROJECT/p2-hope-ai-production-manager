@@ -73,24 +73,24 @@ def test_actual_step10a_isolated(tmp_path, postgres_enabled, monkeypatch):
         try:
             with engine.begin() as db:
                 migrate(db, "0004_reference_items")
-            opts = dict(port=url.port, directory=tmp_path / "pgdata")
-            assert loader.load(engine, (record, metrics), **opts) == 4
+            directory = tmp_path / "pgdata"
+            assert loader.load(engine, (record, metrics), port=url.port, directory=directory) == 4
             with engine.connect() as db:
                 assert db.exec_driver_sql("SELECT to_regnamespace('analytics_data')").scalar() is None
             with pytest.raises(ImportErrorDetail, match="requires --migrate"):
-                loader.load(engine, (record, metrics), apply=True, **opts)
+                loader.load(engine, (record, metrics), apply=True, port=url.port, directory=directory)
             with pytest.raises(IntegrityError):
-                loader.load(engine, (record, [dict(metrics[0], value=1)]), apply=True, migrate=True, **opts)
+                loader.load(engine, (record, [dict(metrics[0], value=1)]), apply=True, migrate=True, port=url.port, directory=directory)
             with engine.connect() as db:
                 assert db.exec_driver_sql("SELECT to_regnamespace('analytics_data')").scalar() is None
-            assert loader.load(engine, (record, metrics), apply=True, migrate=True, **opts) == 4
-            assert loader.load(engine, (record, metrics), apply=True, **opts) == 0
+            assert loader.load(engine, (record, metrics), apply=True, migrate=True, port=url.port, directory=directory) == 4
+            assert loader.load(engine, (record, metrics), apply=True, port=url.port, directory=directory) == 0
             with pytest.raises(ImportErrorDetail, match="conflict"):
-                loader.load(engine, (dict(record, content_hash="b" * 64), metrics), apply=True, **opts)
+                loader.load(engine, (dict(record, content_hash="b" * 64), metrics), apply=True, port=url.port, directory=directory)
             corrupt = deepcopy(metrics)
             corrupt[-1]["value"] = 1
             with pytest.raises(ImportErrorDetail, match="conflict"):
-                loader.load(engine, (record, corrupt), apply=True, **opts)
+                loader.load(engine, (record, corrupt), apply=True, port=url.port, directory=directory)
             with engine.begin() as db:
                 assert db.scalar(select(func.count()).select_from(metric)) == 4
                 for changes in ({"id": "test-bad", "value": 1},
@@ -103,7 +103,7 @@ def test_actual_step10a_isolated(tmp_path, postgres_enabled, monkeypatch):
             monkeypatch.setenv("APP_MODE", "development")
             monkeypatch.setenv("P2_API_DATABASE", "p2_production_manager_test")
             monkeypatch.setenv("P2_DB_TARGET", "local")
-            monkeypatch.setenv("P2_ANALYTICS_LOCAL_PGDATA", str(opts["directory"]))
+            monkeypatch.setenv("P2_ANALYTICS_LOCAL_PGDATA", str(directory))
             monkeypatch.setenv("P2_READ_TOKEN", "test-reader")
             monkeypatch.setenv("P2_ANALYTICS_READ_TOKEN", "test-analytics-reader")
             monkeypatch.setattr("backend.main.engine_for", lambda *args, **kw: engine)
@@ -119,7 +119,7 @@ def test_actual_step10a_isolated(tmp_path, postgres_enabled, monkeypatch):
                 assert [row["batch_id"] for row in response.json()["data"]["items"]] == [record["batch_id"]]
                 assert client.get(path + "/PENDING-TEST-FIXTURE", headers=auth).status_code == 404
                 assert client.get(path + "/missing", headers=auth).status_code == 404
-                response = client.get(path + "/" + record["batch_id"], headers=auth)
+                response = client.get(path + "/" + loader.BATCH, headers=auth)
                 assert response.status_code == 200
                 assert len(response.json()["data"]["metrics"]) == 4
                 assert "content_hash" not in response.json()["data"]
@@ -135,7 +135,7 @@ def test_operational_approval(tmp_path, postgres_enabled, monkeypatch):
     record, metrics = payload
     with temporary_postgres(tmp_path) as url:
         engine = new_engine(url)
-        opts = dict(port=url.port, directory=tmp_path / "pgdata")
+        directory = tmp_path / "pgdata"
         reason = "Reviewed the four aggregate counts"
         try:
             with engine.begin() as db:
@@ -185,7 +185,7 @@ def test_operational_approval(tmp_path, postgres_enabled, monkeypatch):
                        AND NOT has_table_privilege('app_reader','analytics_data.analysis_batch','UPDATE')
                        AND NOT has_table_privilege('app_reader','analytics_data.analysis_approval','INSERT')
                 """).scalar_one()
-            assert loader.load(engine, payload, apply=True, **opts) == 4
+            assert loader.load(engine, payload, apply=True, port=url.port, directory=directory) == 4
             with engine.begin() as db:
                 db.exec_driver_sql("SET LOCAL SESSION AUTHORIZATION app_reader")
                 assert not db.execute(select(batch)).first()
@@ -196,7 +196,7 @@ def test_operational_approval(tmp_path, postgres_enabled, monkeypatch):
             monkeypatch.setenv("P2_READ_TOKEN", "test-reader")
             monkeypatch.setenv("P2_ANALYTICS_READ_TOKEN", "test-analytics-reader")
             monkeypatch.setattr("backend.main.engine_for", lambda *args, **kw: engine)
-            path = "/api/v1/analytics/batches/" + record["batch_id"]
+            path = "/api/v1/analytics/batches/" + loader.BATCH
             headers = {"Authorization": "Bearer test-analytics-reader"}
             with TestClient(create_app(analytics_data=True)) as client:
                 assert client.get(path, headers=headers).status_code == 404
@@ -223,8 +223,8 @@ def test_operational_approval(tmp_path, postgres_enabled, monkeypatch):
                 db.exec_driver_sql("SET LOCAL SESSION AUTHORIZATION app_reader")
                 assert db.execute(select(batch)).one().review_status == "approved"
                 assert len(db.execute(select(metric)).all()) == 4
-            assert loader.load(engine, payload, **opts) == 0
-            assert loader.load(engine, payload, apply=True, **opts) == 0
+            assert loader.load(engine, payload, port=url.port, directory=directory) == 0
+            assert loader.load(engine, payload, apply=True, port=url.port, directory=directory) == 0
             with pytest.raises(ImportErrorDetail, match="not awaiting"), engine.begin() as db:
                 db.exec_driver_sql("SET LOCAL SESSION AUTHORIZATION analytics_approver_login")
                 review(db, payload, "REVIEWER", reason, apply=True)

@@ -1,0 +1,180 @@
+{
+  "layer": "AGENT_ASGI_MOCK",
+  "method": "GET",
+  "path": "/agent/v1/pm/runs/pmhttp_4addf8d2128649e597aab424e1d6dd86",
+  "request_body": null,
+  "idempotency_key": null,
+  "http_status": 200,
+  "response": {
+    "data": {
+      "run_id": "pmhttp_4addf8d2128649e597aab424e1d6dd86",
+      "project_id": "OFFICE-PRJ-001",
+      "instruction_id": "step08-normal",
+      "status": "REVIEW_REQUIRED",
+      "source": "deterministic_fake",
+      "durability": "PROCESS_LOCAL_ONLY",
+      "message_id": "OFFICE-MSG-002",
+      "project_revision": 3,
+      "poll_path": "/agent/v1/pm/runs/pmhttp_4addf8d2128649e597aab424e1d6dd86",
+      "human_review_required": true,
+      "report": {
+        "project_id": "OFFICE-PRJ-001",
+        "instruction_id": "step08-normal",
+        "run_id": "pmhttp_4addf8d2128649e597aab424e1d6dd86",
+        "task_type": "analyze_inquiry",
+        "status": "REVIEW_REQUIRED",
+        "source": "deterministic_fake",
+        "human_review_required": true,
+        "customer_delivery": "NOT_REQUESTED",
+        "approval": "NOT_REQUESTED",
+        "writes_performed": false,
+        "memory": "process_local",
+        "message_ids": [
+          "OFFICE-MSG-002"
+        ],
+        "source_message_ids": [
+          "OFFICE-MSG-002"
+        ],
+        "document_refs": [],
+        "source_evidence": [
+          {
+            "field": "video_type",
+            "source_type": "office_message",
+            "source_id": "OFFICE-MSG-002",
+            "json_pointer": "/body",
+            "excerpt": "[합성 문의] 기업 홍보영상 제작"
+          },
+          {
+            "field": "budget_krw",
+            "source_type": "office_message",
+            "source_id": "OFFICE-MSG-002",
+            "json_pointer": "/body",
+            "excerpt": "희망 예산 5000000원"
+          },
+          {
+            "field": "location_label",
+            "source_type": "office_message",
+            "source_id": "OFFICE-MSG-002",
+            "json_pointer": "/body",
+            "excerpt": "장소 SYNTH-SET-001"
+          }
+        ],
+        "inquiry_summary": "video_type: 기업 홍보영상; budget_krw: 5000000; location_label: SYNTH-SET-001",
+        "confirmed_conditions": {
+          "video_type": "기업 홍보영상",
+          "budget_krw": 5000000,
+          "location_label": "SYNTH-SET-001"
+        },
+        "missing_information": [
+          "shoot_date",
+          "delivery_date",
+          "deliverable_spec"
+        ],
+        "client_questions_draft": {
+          "visibility": "INTERNAL_ONLY",
+          "questions": [
+            {
+              "question_id": "fake_question_shoot_date",
+              "field": "shoot_date",
+              "kind": "required_missing",
+              "text": "촬영 시작일을 알려주시겠어요?"
+            },
+            {
+              "question_id": "fake_question_delivery_date",
+              "field": "delivery_date",
+              "kind": "required_missing",
+              "text": "delivery_date 정보를 알려주세요."
+            },
+            {
+              "question_id": "fake_question_deliverable_spec",
+              "field": "deliverable_spec",
+              "kind": "required_missing",
+              "text": "deliverable_spec 정보를 알려주세요."
+            }
+          ],
+          "draft": {
+            "project_id": "OFFICE-PRJ-001",
+            "recipients": [],
+            "subject": "Office message question draft",
+            "body": "문의 감사합니다. 다음 희망 사항을 확인했습니다.\nvideo_type: 기업 홍보영상\nbudget_krw: 5000000\nlocation_label: SYNTH-SET-001\n촬영 시작일을 알려주시겠어요?\ndelivery_date 정보를 알려주세요.\ndeliverable_spec 정보를 알려주세요.\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.",
+            "related_estimate_document_id": null
+          }
+        },
+        "next_task_suggestions": [
+          "human_review"
+        ],
+        "errors": [],
+        "dispatch_state": "review_required",
+        "context": {
+          "project_id": "OFFICE-PRJ-001",
+          "revision": 3,
+          "source": "office_message_mock",
+          "persistence": "synthetic_office_fixture",
+          "selected_message_id": "OFFICE-MSG-002",
+          "project_snapshot": {
+            "project_id": "OFFICE-PRJ-001",
+            "title": "합성 Office 문의",
+            "status": "inquiry",
+            "revision": 3
+          },
+          "messages": [
+            {
+              "message_id": "OFFICE-MSG-002",
+              "project_id": "OFFICE-PRJ-001",
+              "author": "client-a",
+              "created_at": "2026-12-09T01:00:00Z",
+              "body": "[합성 문의] 기업 홍보영상 제작\n장소 SYNTH-SET-001, 희망 예산 5000000원입니다.",
+              "project_revision": 3
+            }
+          ],
+          "requirements": {
+            "state": "UNVERIFIED"
+          },
+          "initial_inquiry": {
+            "state": "UNVERIFIED"
+          },
+          "additional_customer_responses": {
+            "state": "NOT_SELECTED"
+          },
+          "production_plan": {
+            "state": "NOT_CONNECTED"
+          },
+          "latest_estimate": {
+            "state": "NOT_CONNECTED"
+          },
+          "approval_history": {
+            "state": "NOT_CONNECTED"
+          },
+          "backend_execution_history": {
+            "state": "NOT_CONNECTED"
+          }
+        },
+        "agent_run_id": "run_4df412cbd117422d9c8df0918a1f8f27",
+        "analysis_limits": [
+          "Selected Office message only; compatibility email object is in-memory, not an email ledger record."
+        ],
+        "provenance": {
+          "input": "synthetic_office_message",
+          "execution": "native_communication",
+          "model": "deterministic_fake",
+          "fixture_result_replay": false
+        },
+        "stop_reason": "HUMAN_REVIEW_REQUIRED",
+        "llm_called": false,
+        "execution": {
+          "source": "deterministic_fake",
+          "provider_requests": 0
+        },
+        "message_id": "OFFICE-MSG-002",
+        "project_revision": 3,
+        "input_source": "office_message",
+        "visibility": "ADMIN_INTERNAL",
+        "execution_run_id": "pmcmd_cb448fb1ecdf42169574767866e35dee"
+      },
+      "error": null
+    }
+  },
+  "authentication_values": "OMITTED",
+  "real_backend": false,
+  "model": "deterministic_fake"
+}
