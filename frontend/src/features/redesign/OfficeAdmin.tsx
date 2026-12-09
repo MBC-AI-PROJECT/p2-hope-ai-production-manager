@@ -1,0 +1,117 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { Link, useSearchParams } from 'react-router-dom'
+import Button from '../../shared/ui/Button'
+import Card from '../../shared/ui/Card'
+import FeaturePage from '../../shared/ui/FeaturePage'
+import { projectStatusLabel } from '../projects/projectStatusLabel'
+import { request, type Message, type Project } from './officeApi'
+
+function useOfficeList<T>(path: string, enabled = true) {
+  return useQuery({
+    queryKey: ['office-admin', path],
+    queryFn: () => request<{items: T[]}>(path),
+    enabled,
+    retry: false,
+    gcTime: 0,
+  })
+}
+
+function ReadState({ loading, failed }: { loading: boolean; failed: boolean }) {
+  if (failed) return <p role="alert">격리 Office 데이터를 불러오지 못했습니다. 세션과 연결을 확인해 주세요.</p>
+  return loading ? <p role="status">불러오는 중입니다.</p> : null
+}
+
+export function OfficeDashboard() {
+  const projects = useOfficeList<Project>('/projects')
+  const inquiries = useOfficeList<Message>('/inquiries')
+  return <FeaturePage title="오늘의 업무" description="격리 Office DB에서 고객 문의와 프로젝트를 조회합니다." showDemoNotice={false}>
+    <section className="col-span-full grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+      <Card className="min-w-0 p-4"><Link to="/inbox" className="font-semibold">접수된 메시지</Link>
+        <p>{inquiries.isError ? '조회 실패' : inquiries.isPending ? '조회 중' : inquiries.data.items.length + '건'}</p>
+      </Card>
+      <Card className="min-w-0 p-4"><Link to="/projects" className="font-semibold">등록된 프로젝트</Link>
+        <p>{projects.isError ? '조회 실패' : projects.isPending ? '조회 중' : projects.data.items.length + '건'}</p>
+      </Card>
+      <Card className="min-w-0 p-4"><h3 className="font-semibold">내 검토 필요</h3><p>승인 현황 미연결</p></Card>
+      <Card className="min-w-0 p-4"><Link to="/admin/manager" className="font-semibold">AI PROJECT MANAGER</Link><p>문의와 업무 지시 준비</p></Card>
+    </section>
+    <ProjectList />
+  </FeaturePage>
+}
+
+function ProjectList() {
+  const projects = useOfficeList<Project>('/projects')
+  return <Card className="col-span-full p-5">
+    <h3 className="mb-3 font-semibold">프로젝트 현황</h3>
+    <ReadState loading={projects.isPending} failed={projects.isError} />
+    {projects.isSuccess && (projects.data.items.length === 0 ? <p>등록된 프로젝트가 없습니다.</p> :
+      <ul className="divide-y divide-slate-200">{projects.data.items.map(p => <li key={p.project_id} className="py-3">
+        <Link className="font-semibold text-primary" to={'/admin/manager?project=' + encodeURIComponent(p.project_id)}>{p.title}</Link>
+        <p className="text-sm text-muted-text">{p.project_id} · {projectStatusLabel(p.status)} · revision {p.revision}</p>
+      </li>)}</ul>)}
+  </Card>
+}
+
+export function OfficeProjects() {
+  return <FeaturePage title="프로젝트" description="격리 Office DB에 등록된 프로젝트입니다." showDemoNotice={false}><ProjectList /></FeaturePage>
+}
+
+export function OfficeInbox() {
+  const inquiries = useOfficeList<Message>('/inquiries')
+  return <FeaturePage title="접수된 문의" description="고객이 격리 Office DB에 등록한 메시지입니다." showDemoNotice={false}>
+    <Card className="col-span-full p-5">
+      <ReadState loading={inquiries.isPending} failed={inquiries.isError} />
+      {inquiries.isSuccess && (inquiries.data.items.length === 0 ? <p>접수된 메시지가 없습니다.</p> :
+        <ul className="divide-y divide-slate-200">{inquiries.data.items.map(m => <li key={m.message_id} className="space-y-2 py-3">
+          <p className="whitespace-pre-wrap break-words">{m.body}</p>
+          <p className="break-words text-sm text-muted-text">{m.author} · {m.created_at} · {m.project_id} · {m.message_id} · revision {m.project_revision}</p>
+          <Link className="text-primary" to={'/admin/manager?' + new URLSearchParams({ project: m.project_id, message: m.message_id })}>AI PM에서 준비</Link>
+        </li>)}</ul>)}
+    </Card>
+  </FeaturePage>
+}
+
+export function OfficeManager() {
+  const [params, setParams] = useSearchParams()
+  const [instruction, setInstruction] = useState('')
+  const projects = useOfficeList<Project>('/projects')
+  const project = projects.isSuccess ? projects.data.items.find(p => p.project_id === params.get('project')) : undefined
+  const messages = useOfficeList<Message>('/projects/' + encodeURIComponent(project?.project_id ?? '') + '/messages', Boolean(project))
+  const message = messages.isSuccess ? messages.data.items.find(m => m.message_id === params.get('message') && m.project_id === project?.project_id) : undefined
+  const field = 'min-w-0 rounded-input border border-slate-300 bg-white p-3'
+
+  return <FeaturePage title="AI PROJECT MANAGER" description="저장된 고객 문의를 선택하고 관리자 업무 지시를 작성하세요." showDemoNotice={false}>
+    <Card className="col-span-full grid gap-4 p-5 lg:grid-cols-2">
+      <section className="grid min-w-0 content-start gap-3">
+        <ReadState loading={projects.isPending} failed={projects.isError} />
+        {projects.isSuccess && <label className="grid gap-1">프로젝트
+          <select className={field} value={project?.project_id ?? ''} onChange={e => setParams(e.target.value ? { project: e.target.value } : {})}>
+            <option value="">{projects.data.items.length ? '프로젝트 선택' : '등록된 프로젝트 없음'}</option>
+            {projects.data.items.map(p => <option key={p.project_id} value={p.project_id}>{p.title} · {p.project_id}</option>)}
+          </select>
+        </label>}
+        {project && <ReadState loading={messages.isPending} failed={messages.isError} />}
+        {project && messages.isSuccess && <label className="grid gap-1">고객 메시지
+          <select className={field} value={message?.message_id ?? ''} onChange={e => setParams({ project: project.project_id, message: e.target.value })}>
+            <option value="">{messages.data.items.length ? '메시지 선택' : '저장된 메시지 없음'}</option>
+            {messages.data.items.map(m => <option key={m.message_id} value={m.message_id}>{m.body.slice(0, 65)} · {m.message_id}</option>)}
+          </select>
+        </label>}
+        {project && messages.isSuccess && params.get('message') && !message && <p role="alert">선택한 프로젝트에서 해당 메시지를 찾을 수 없습니다.</p>}
+        {message && <div className="rounded-input bg-slate-100 p-3">
+          <h3 className="font-semibold">고객 문의 원문 · 분석 자료</h3>
+          <p className="whitespace-pre-wrap break-words">{message.body}</p>
+          <p className="break-words text-sm text-muted-text">{message.project_id} · {message.message_id} · revision {message.project_revision}</p>
+        </div>}
+      </section>
+      <section className="grid min-w-0 content-start gap-3">
+        <label className="grid gap-1">관리자 업무 지시
+          <textarea className={field} rows={5} maxLength={1500} value={instruction} onChange={e => setInstruction(e.target.value)} />
+        </label>
+        <p className="text-sm text-muted-text">AI 실행 미연결 · 업무 지시는 이 화면에서 작성할 수 있습니다.</p>
+        <Button type="button" disabled className="justify-self-start">AI 실행</Button>
+      </section>
+    </Card>
+  </FeaturePage>
+}

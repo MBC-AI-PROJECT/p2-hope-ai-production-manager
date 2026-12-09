@@ -107,13 +107,18 @@ function projectReadProxy(readToken: string | undefined): Plugin {
 }
 
 export default defineConfig(({ command, isPreview }) => {
+  const officeMode = command === 'serve' && !isPreview && process.env.VITE_OFFICE_CANDIDATE === '1'
   const projectReadEnabled =
-    command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
+    !officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
   const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
   const preflightEnabled =
-    command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1'
+    !officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1'
 
   return {
+    server: officeMode ? {
+      host: '127.0.0.1', port: 5174, strictPort: true,
+      proxy: { '/api/v1/office/': { target: 'http://127.0.0.1:8002' } },
+    } : undefined,
     plugins: [
       react(),
       tailwindcss(),

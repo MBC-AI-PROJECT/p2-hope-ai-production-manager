@@ -1,27 +1,30 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  CircleAlert,
-  CircleDollarSign,
   ClipboardCheck,
   FolderKanban,
-  Wallet,
+  Inbox,
+  ListTodo,
 } from 'lucide-react'
-import { demoAgentRuns, demoApprovals, demoProjects } from '../../mocks/ui-demo/demoData'
+import { demoApprovals, demoProjects } from '../../mocks/ui-demo/demoData'
 import type { DemoProject } from '../../mocks/ui-demo/types'
+import {
+  describeProjectReadError,
+  projectReadEnabled,
+  type ProjectDto,
+} from '../../shared/api/projectReadApi'
+import { useBackendProjectList } from '../projects/useProjectReadQueries'
 import Button from '../../shared/ui/Button'
 import Card from '../../shared/ui/Card'
 import DataTable, {
   type DataTableColumn,
 } from '../../shared/ui/DataTable'
 import DemoBadge from '../../shared/ui/DemoBadge'
-import DemoNotice from '../../shared/ui/DemoNotice'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import MetricCard from '../../shared/ui/MetricCard'
-import PortfolioShowcase from './PortfolioShowcase'
 import Step10aAnalysis from './Step10aAnalysis'
 import StatePanel from '../../shared/ui/StatePanel'
-import StatusLabel from '../../shared/ui/StatusLabel'
+import { projectStatusLabel } from '../projects/projectStatusLabel'
 
 const projectColumns: DataTableColumn<DemoProject>[] = [
   {
@@ -53,7 +56,51 @@ const projectColumns: DataTableColumn<DemoProject>[] = [
   },
 ]
 
+const backendColumns: DataTableColumn<ProjectDto>[] = [
+  {
+    key: 'project',
+    header: '프로젝트',
+    render: (project) => (
+      <div>
+        <Link
+          to={`/projects/${encodeURIComponent(project.project_id)}?source=backend`}
+          className="font-semibold text-primary hover:underline"
+        >
+          {project.title}
+        </Link>
+        <p className="mt-1 text-xs text-muted-text">
+          {project.project_id}
+        </p>
+      </div>
+    ),
+  },
+  {
+    key: 'status',
+    header: '상태',
+    render: (project) => projectStatusLabel(project.status),
+  },
+  {
+    key: 'revision',
+    header: '변경 차수',
+    render: (project) => project.revision,
+  },
+]
+
 function DashboardPage() {
+  const [source, setSource] = useState<'mock' | 'backend'>('mock')
+  const backendMode = source === 'backend' && projectReadEnabled
+  const { health, projects: backendProjects } =
+    useBackendProjectList(backendMode)
+
+  const backendRows =
+    backendProjects.data?.pages.flatMap((page) => page.items) ?? []
+
+  const backendError =
+    health.isError
+      ? describeProjectReadError(health.error)
+      : backendProjects.isError
+        ? describeProjectReadError(backendProjects.error)
+        : null
   const [statusFilter, setStatusFilter] = useState('all')
   const projects = useMemo(
     () =>
@@ -66,58 +113,66 @@ function DashboardPage() {
 
   return (
     <FeaturePage
-      title="Dashboard"
-      description={
-        import.meta.env.DEV && import.meta.env.MODE === 'step10a'
-          ? '프로젝트와 승인 시연을 확인하고 STEP 10-A 문서 분석 결과를 살펴봅니다.'
-          : '샘플 프로젝트 현황과 승인 대기 상태를 확인합니다.'
-      }
+      title="오늘의 업무"
+      description="새로 들어온 문의와 검토할 문서를 확인하고 프로젝트 업무를 이어가세요."
       showDemoNotice={false}
     >
-      <PortfolioShowcase />
       <Step10aAnalysis />
-      <DemoNotice />
-      <MetricCard
-        label="프로젝트 현황"
-        value="04"
-        helper="합성 목록 · 운영 데이터 아님"
-        Icon={FolderKanban}
-      />
-      <MetricCard
-        label="승인 대기"
-        value="02"
-        helper="사람 확인 예시 · 상태 미연결"
-        Icon={ClipboardCheck}
-      />
-      <MetricCard
-        label="확인 지급"
-        value="₩4.0M"
-        helper="고정 UI 표시값 · 백엔드 미확인"
-        Icon={CircleDollarSign}
-      />
-      <MetricCard
-        label="미수 잔액"
-        value="미계산"
-        helper="Backend 계산 연동 전"
-        Icon={Wallet}
-      />
-      <MetricCard
-        label="Agent 실패"
-        value="01"
-        helper="실패 화면 시연 데이터"
-        Icon={CircleAlert}
-      />
+      <section aria-label="오늘의 업무 바로가기" className="col-span-full grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Link to="/inbox" className="block focus-visible:outline-2 focus-visible:outline-primary">
+          <MetricCard label="신규 문의" value="고객 상담" helper="문의 목록 · 화면 시연" Icon={Inbox} />
+        </Link>
+        <Link to="/approvals" className="block focus-visible:outline-2 focus-visible:outline-primary">
+          <MetricCard label="내 검토 필요" value="승인 검토" helper="검토 목록 · 화면 시연" Icon={ClipboardCheck} />
+        </Link>
+        <a href="#office-projects" className="block focus-visible:outline-2 focus-visible:outline-primary">
+          <MetricCard label="진행 중 프로젝트" value="목록 보기" helper="시연 또는 Backend 조회" Icon={FolderKanban} />
+        </a>
+        <Link to="/admin/manager" className="block focus-visible:outline-2 focus-visible:outline-primary">
+          <MetricCard label="다음 업무" value="업무 지시" helper="AI 업무 미리보기" Icon={ListTodo} />
+        </Link>
+      </section>
 
-      <Card className="col-span-full p-5 xl:col-span-7">
+      <Card className="col-span-full p-5">
+        <div id="office-projects" className="scroll-mt-24" />
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-navigation">
-              프로젝트 상태별 현황
+              프로젝트 현황
             </h3>
             <p className="mt-1 text-sm text-muted-text">
-              고정된 UI 시각 예시 · 통계 집계가 아닙니다.
+              {backendMode
+                ? 'Backend 조회 · DB 저장 합성 데이터 · 읽기 전용'
+                : '화면 시연 · 합성 프로젝트'}
             </p>
+            {!projectReadEnabled && <p className="mt-1 text-sm text-muted-text">Backend 조회 미연결</p>}
           </div>
+          {projectReadEnabled && (
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                aria-pressed={!backendMode}
+                className={!backendMode ? '' : '!bg-slate-100 !text-navigation'}
+                onClick={() => {
+                  setSource('mock')
+                  setStatusFilter('all')
+                }}
+              >
+                화면 시연
+              </Button>
+              <Button
+                type="button"
+                aria-pressed={backendMode}
+                className={backendMode ? '' : '!bg-slate-100 !text-navigation'}
+                onClick={() => {
+                  setSource('backend')
+                  setStatusFilter('all')
+                }}
+              >
+                Backend 조회
+              </Button>
+            </div>
+          )}
           <label className="grid gap-1 text-sm font-medium text-text">
             프로젝트 상태 필터
             <select
@@ -127,66 +182,74 @@ function DashboardPage() {
               className="min-h-11 rounded-input border border-slate-300 bg-surface px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <option value="all">전체</option>
-              {[...new Set(demoProjects.map((project) => project.statusLabel))].map(
+              {(backendMode
+                ? [...new Set(backendRows.map((project) => project.status))]
+                : [...new Set(demoProjects.map((project) => project.statusLabel))]).map(
                 (status) => (
                   <option key={status} value={status}>
-                    {status}
+                    {backendMode ? projectStatusLabel(status) : status}
                   </option>
                 ),
               )}
             </select>
           </label>
         </div>
-        <DataTable
-          caption="합성 프로젝트 목록"
-          columns={projectColumns}
-          rows={projects}
-          getRowKey={(project) => project.key}
-          emptyMessage="선택한 상태의 합성 프로젝트가 없습니다."
-        />
-      </Card>
-
-      <Card className="col-span-full p-5 xl:col-span-5">
-        <h3 className="text-lg font-semibold text-navigation">
-          상태 분포 미리보기
-        </h3>
-        <p className="mt-1 text-sm text-muted-text">
-          막대 길이와 숫자는 합성 UI 예시입니다.
-        </p>
-        <ul className="mt-5 grid gap-4">
-          {[
-            { label: '제작 중', count: '02', width: 'w-2/3', tone: 'bg-blue-600' },
-            { label: '고객 검토', count: '01', width: 'w-1/3', tone: 'bg-amber-500' },
-            { label: '기획 / 납품', count: '01', width: 'w-1/2', tone: 'bg-slate-500' },
-          ].map((item) => (
-            <li key={item.label}>
-              <div className="mb-2 flex justify-between gap-3 text-sm">
-                <span className="font-medium text-text">{item.label}</span>
-                <span className="text-muted-text">{item.count} · 시연</span>
+        {!backendMode ? (
+          <DataTable
+            caption="합성 프로젝트 목록"
+            columns={projectColumns}
+            rows={projects}
+            getRowKey={(project) => project.key}
+            emptyMessage="선택한 상태의 합성 프로젝트가 없습니다."
+          />
+        ) : backendError ? (
+          <StatePanel
+            state={backendError.state}
+            title={backendError.title}
+            message={backendError.message}
+          />
+        ) : health.isPending || backendProjects.isPending ? (
+          <StatePanel
+            state="loading"
+            message="Backend 프로젝트를 불러오는 중입니다."
+          />
+        ) : (
+          <>
+            <p className="mb-3 text-sm text-muted-text">
+              Backend 조회 · 불러온 프로젝트 {backendRows.length}건
+            </p>
+            <DataTable
+              caption="Backend 조회 프로젝트 목록"
+              columns={backendColumns}
+              rows={backendRows.filter(
+                (project) =>
+                  statusFilter === 'all' || project.status === statusFilter,
+              )}
+              getRowKey={(project) => project.project_id}
+              emptyMessage="조건에 맞는 Backend 프로젝트가 없습니다."
+            />
+            {backendProjects.hasNextPage && (
+              <div className="mt-4 flex justify-center">
+                <Button
+                  type="button"
+                  loading={backendProjects.isFetchingNextPage}
+                  onClick={() => {
+                    void backendProjects.fetchNextPage()
+                  }}
+                >
+                  다음 프로젝트 불러오기
+                </Button>
               </div>
-              <div
-                role="img"
-                aria-label={`${item.label}: 합성 상태 막대 ${item.count}`}
-                className="h-2 overflow-hidden rounded-full bg-slate-100"
-              >
-                <div className={`h-full ${item.width} ${item.tone}`} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <Link
-          to="/projects"
-          className="mt-5 inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-        >
-          프로젝트 목록 열기
-        </Link>
+            )}
+          </>
+        )}
       </Card>
 
       <Card className="col-span-full p-5 xl:col-span-7">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-navigation">
-              승인 대기 목록
+              내 검토 필요 · 예시
             </h3>
             <p className="mt-1 text-sm text-muted-text">
               실제 승인 요청이 아닌 문서 검토 UI 예시입니다.
@@ -227,48 +290,6 @@ function DashboardPage() {
         </ul>
       </Card>
 
-      <Card className="col-span-full p-5 xl:col-span-5">
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-semibold text-navigation">
-              Agent 실행 현황
-            </h3>
-            <p className="mt-1 text-sm text-muted-text">
-              실제 Agent 요청·실행 기록 없음
-            </p>
-          </div>
-          <DemoBadge tone="info">시연 데이터</DemoBadge>
-        </div>
-        <ul className="grid gap-3">
-          {demoAgentRuns.slice(0, 3).map((run) => (
-            <li
-              key={run.scenarioKey}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 last:border-0"
-            >
-              <div>
-                <p className="font-medium text-navigation">{run.roleLabel}</p>
-                <p className="mt-1 text-xs text-muted-text">{run.resultLabel}</p>
-              </div>
-              <StatusLabel status={run.status} />
-            </li>
-          ))}
-        </ul>
-        <Button
-          type="button"
-          disabled
-          className="mt-4 !bg-slate-200 !text-slate-600 hover:!bg-slate-200"
-        >
-          Agent 재실행은 API 연동 후 제공
-        </Button>
-      </Card>
-
-      <section className="col-span-full">
-        <StatePanel
-          state="waiting_human"
-          title="모든 업무 상태는 사람의 확인을 필요로 합니다."
-          message="합성 프로젝트 수치와 상태는 운영 데이터가 아니며, 이 화면에서 승인 또는 금액 계산은 실행되지 않습니다."
-        />
-      </section>
     </FeaturePage>
   )
 }

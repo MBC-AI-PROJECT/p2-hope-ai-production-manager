@@ -16,27 +16,39 @@ import AgentLogPage, {
   AgentRunDetailPage,
 } from '../features/agentLog/AgentLogPage'
 import RoutePlaceholderPage from '../shared/ui/RoutePlaceholderPage'
+import PublicHome from '../features/redesign/PublicHome'
+
+import OfficeCandidate from '../features/redesign/OfficeCandidate'
+
+import { OfficeDashboard, OfficeInbox, OfficeProjects } from '../features/redesign/OfficeAdmin'
+
+const officeMode = import.meta.env.VITE_OFFICE_CANDIDATE === '1'
+const localAdminDemo = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
 
 export const appRouter = createBrowserRouter([
+  { path: '/', element: <PublicHome /> },
+  { path: '/client/*', ...(officeMode ? { element: <OfficeCandidate role="CLIENT" /> } : { lazy: async () => ({ Component: (await import('../features/redesign/ClientOffice')).default }) }) },
   {
     path: '/',
-    element: <AppShell />,
+    element: localAdminDemo ? (officeMode ? <OfficeCandidate role="ADMIN">{(logout, error) => <AppShell logout={logout} error={error} />}</OfficeCandidate> : <AppShell />) : <Navigate to="/" replace />,
     children: [
       {
-        index: true,
+        path: 'admin',
         element: <Navigate to="/dashboard" replace />,
       },
+      { path: 'admin/manager', lazy: async () => ({ Component: (await import('../features/redesign/ProjectManager')).default }) },
+      { path: 'admin/center', lazy: async () => ({ Component: (await import('../features/redesign/AdminCenter')).default }) },
       {
         path: 'dashboard',
-        element: <DashboardPage />,
+        element: officeMode ? <OfficeDashboard /> : <DashboardPage />,
       },
       {
         path: 'inbox',
-        element: <InboxPage />,
+        element: officeMode ? <OfficeInbox /> : <InboxPage />,
       },
       {
         path: 'projects',
-        element: <ProjectsPage />,
+        element: officeMode ? <OfficeProjects /> : <ProjectsPage />,
       },
       {
         path: 'projects/:projectKey',
@@ -65,6 +77,10 @@ export const appRouter = createBrowserRouter([
       {
         path: 'invoices/draft',
         element: <InvoiceDraftPage />,
+      },
+      {
+        path: 'agent-log/reader-preflight',
+        element: <AgentLogPage />,
       },
       {
         path: 'agent-log',
