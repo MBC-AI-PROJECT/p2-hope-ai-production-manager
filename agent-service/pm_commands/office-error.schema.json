@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "DELEGATION_BINDING_MISMATCH",
+            "INVALID_INPUT",
+            "INVALID_IDEMPOTENCY_KEY",
+            "NOT_FOUND",
+            "REQUEST_TIMEOUT",
+            "IDEMPOTENCY_CONFLICT",
+            "REQUEST_TOO_LARGE",
+            "UNSUPPORTED_MEDIA_TYPE",
+            "INTERNAL_ERROR",
+            "RUN_CAPACITY_EXCEEDED",
+            "SERVICE_STOPPING",
+            "ORIGIN_FORBIDDEN"
+          ]
+        }
+      }
+    }
+  }
+}
