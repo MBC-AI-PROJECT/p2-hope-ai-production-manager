@@ -52,3 +52,6 @@ Desktop.ini
 # LOCAL IDE SETTINGS
 .idea/
 .vscode/
+
+# AI local test results and Live cost ledgers (never credentials or source)
+/.release-local/
