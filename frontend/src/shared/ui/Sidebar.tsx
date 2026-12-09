@@ -3,11 +3,12 @@ import { X } from 'lucide-react'
 import FeatureNavigation from './FeatureNavigation'
 
 type SidebarProps = {
+  office?: boolean
   mobileOpen: boolean
   onMobileClose: () => void
 }
 
-function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
+function Sidebar({ office, mobileOpen, onMobileClose }: SidebarProps) {
   const mobileDialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -44,7 +45,7 @@ function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           </div>
         </div>
         <div className="px-3">
-          <FeatureNavigation compact />
+          <FeatureNavigation office={office} compact />
         </div>
       </aside>
 
@@ -95,7 +96,7 @@ function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
               <X aria-hidden="true" className="size-5" />
             </button>
           </div>
-          <FeatureNavigation onNavigate={onMobileClose} />
+          <FeatureNavigation office={office} onNavigate={onMobileClose} />
         </div>
       </dialog>
     </>

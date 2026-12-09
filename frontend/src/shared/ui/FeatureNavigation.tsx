@@ -1,10 +1,9 @@
 import {
-  Activity,
-  Calculator,
-  FileText,
+  Bot,
   Folder,
   Inbox,
   LayoutDashboard,
+  LogOut,
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react'
@@ -15,32 +14,33 @@ const navigationItems: {
   label: string
   Icon: LucideIcon
 }[] = [
-  { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
-  { to: '/inbox', label: 'AI Inbox', Icon: Inbox },
-  { to: '/projects', label: 'Projects', Icon: Folder },
-  { to: '/estimates', label: 'Estimates', Icon: Calculator },
-  { to: '/approvals', label: 'Approvals', Icon: ShieldCheck },
-  { to: '/invoices', label: 'Invoices', Icon: FileText },
-  { to: '/agent-log', label: 'Agent Logs', Icon: Activity },
+  { to: '/dashboard', label: '오늘의 업무', Icon: LayoutDashboard },
+  { to: '/admin/manager', label: 'AI PROJECT MANAGER', Icon: Bot },
+  { to: '/inbox', label: '고객 상담', Icon: Inbox },
+  { to: '/projects', label: '프로젝트', Icon: Folder },
+  { to: '/admin/center', label: '관리자 센터', Icon: ShieldCheck },
+  { to: '/', label: '시연 종료', Icon: LogOut },
 ]
 
 type FeatureNavigationProps = {
+  office?: boolean
   compact?: boolean
   onNavigate?: () => void
 }
 
 function FeatureNavigation({
+  office,
   compact = false,
   onNavigate,
 }: FeatureNavigationProps) {
   return (
-    <nav aria-label="Primary navigation">
+    <nav aria-label="관리자 메뉴">
       <ul className="grid list-none gap-1 p-0">
-        {navigationItems.map(({ to, label, Icon }) => (
+        {navigationItems.filter(({ to }) => !office || to !== '/').map(({ to, label, Icon }) => (
           <li key={to}>
             <NavLink
               to={to}
-              end={to === '/dashboard'}
+              end={to === '/dashboard' || to === '/'}
               title={compact ? label : undefined}
               aria-label={label}
               onClick={onNavigate}
