@@ -55,6 +55,19 @@ def strict_json(raw: bytes) -> object:
     return json.loads(raw, object_pairs_hook=object_pairs, parse_constant=invalid_constant)
 
 
+# Keep aligned with the approved Agent Office command router.
+OFFICE_TASKS = {
+    "analyze_inquiry": "analyze_inquiry",
+    "prepare_client_questions": "prepare_client_questions",
+    "고객 문의를 분석해 주세요": "analyze_inquiry",
+    "고객 문의 분석": "analyze_inquiry",
+    "고객 문의를 확인하고 어떤 영상 제작을 원하는지 분석해 줘. 부족한 정보와 고객에게 확인해야 할 질문을 정리해서 나에게 보고해 줘.": "analyze_inquiry",
+    "문의 분석": "analyze_inquiry",
+    "고객 질문 초안을 작성해 주세요": "prepare_client_questions",
+    "고객 질문 초안 생성": "prepare_client_questions",
+}
+
+
 @dataclass(frozen=True)
 class Command:
     admin_id: str
@@ -147,7 +160,7 @@ class PMGateway:
         if any(data[name] != value for name, value in expected_ids.items()):
             raise HTTPException(502, "AGENT_RESPONSE_MISMATCH")
         report = data.get("report")
-        if report and report["status"] == "REVIEW_REQUIRED" and report["task_type"] != command.task:
+        if report and report["status"] == "REVIEW_REQUIRED" and (OFFICE_TASKS.get(command.task.strip()) is None or report["task_type"] != OFFICE_TASKS[command.task.strip()]):
             raise HTTPException(502, "AGENT_RESPONSE_MISMATCH")
         return payload
 
@@ -215,5 +228,9 @@ class PMGateway:
 def configured_gateway() -> PMGateway | None:
     if os.getenv("P2_OFFICE_PM_ENABLED") != "1":
         return None
+    mode = os.getenv("P2_PM_MODEL_MODE")
+    legacy_mode = os.getenv("P2_OFFICE_PM_EXECUTION_MODE")
+    if mode is not None and legacy_mode is not None and mode != legacy_mode:
+        raise ValueError("Conflicting Office PM execution modes")
     return PMGateway(os.getenv("P2_PM_SERVICE_TOKEN", ""), os.getenv("P2_PM_ACTOR_HMAC_KEY", ""),
-                     execution_mode=os.getenv("P2_OFFICE_PM_EXECUTION_MODE", "deterministic_fake"))
+                     execution_mode=mode if mode is not None else (legacy_mode if legacy_mode is not None else "deterministic_fake"))
