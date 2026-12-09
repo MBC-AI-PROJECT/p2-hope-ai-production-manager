@@ -1,4 +1,4 @@
-﻿// Explicit PRJ-001 read-only preflight client. No approval or mutation APIs.
+// Explicit PRJ-001 read-only preflight client. No approval or mutation APIs.
 // UI owner must label it "Reader preflight", not whole-workflow execution.
 import { preflightConfiguration } from './preflightScope.js'
 const scope = preflightConfiguration.scope
@@ -37,11 +37,21 @@ function validRunId(value: unknown): string {
   return value
 }
 
+export class PreflightRejection extends Error {
+  readonly status: number
+
+  constructor(status: number) {
+    super('Preflight request rejected.')
+    this.status = status
+  }
+}
+
 async function request(path: string, init: RequestInit, signal?: AbortSignal): Promise<RecordValue> {
   // Never retry automatically, even on timeout. Never send a browser credential.
   const response = await fetch(path, { ...init, credentials: 'omit', redirect: 'error',
     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(17_000)]) : AbortSignal.timeout(17_000) })
-  if (response.headers.get('x-p2-execution-scope') !== scope || !response.ok) {
+  if ([400, 401, 403, 404, 413, 422].includes(response.status)) throw new PreflightRejection(response.status)
+  if (response.headers.get('x-p2-execution-scope') !== scope || response.status !== (init.method === 'POST' ? 202 : 200)) {
     throw new Error('Preflight unavailable. Preserve the existing key/run ID; do not automatically restart.')
   }
   if (preflightConfiguration.inputMode && response.headers.get('x-p2-input-mode') !== preflightConfiguration.inputMode) {
@@ -105,7 +115,7 @@ export type PreflightResult = {
   executionScope: typeof scope
 }
 
-export async function readPreflightResult(runId: string, signal?: AbortSignal): Promise<PreflightResult> {
+export async function readPreflightResult(runId: string, signal?: AbortSignal, requestedRevision?: number): Promise<PreflightResult> {
   const id = validRunId(runId)
   const data = await request(`/agent/v1/runs/${id}/result`, { method: 'GET' }, signal)
   if (data.run_id !== id || data.durability !== 'PROCESS_LOCAL_ONLY' ||
@@ -117,7 +127,7 @@ export async function readPreflightResult(runId: string, signal?: AbortSignal): 
   const workspace = data.workspace === null ? null : record(data.workspace)
   if (workspace) {
     const approval = record(workspace.human_approval)
-    if (workspace.mode !== 'business' || approval.approved !== false || approval.execution_enabled !== false) {
+    if (workspace.mode !== 'business' || (requestedRevision !== undefined && workspace.requested_project_revision !== requestedRevision) || approval.approved !== false || approval.execution_enabled !== false) {
       throw new Error('Unexpected preflight approval state.')
     }
   }

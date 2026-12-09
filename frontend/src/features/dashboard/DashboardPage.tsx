@@ -22,6 +22,7 @@ import DataTable, {
 import DemoBadge from '../../shared/ui/DemoBadge'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import MetricCard from '../../shared/ui/MetricCard'
+import Step10aAnalysis from './Step10aAnalysis'
 import StatePanel from '../../shared/ui/StatePanel'
 import { projectStatusLabel } from '../projects/projectStatusLabel'
 
@@ -116,6 +117,7 @@ function DashboardPage() {
       description="새로 들어온 문의와 검토할 문서를 확인하고 프로젝트 업무를 이어가세요."
       showDemoNotice={false}
     >
+      <Step10aAnalysis />
       <section aria-label="오늘의 업무 바로가기" className="col-span-full grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link to="/inbox" className="block focus-visible:outline-2 focus-visible:outline-primary">
           <MetricCard label="신규 문의" value="고객 상담" helper="문의 목록 · 화면 시연" Icon={Inbox} />

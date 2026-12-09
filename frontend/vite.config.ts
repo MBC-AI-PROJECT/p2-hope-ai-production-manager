@@ -142,6 +142,7 @@ export default defineConfig(({ command, isPreview }) => {
     define: {
       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
       __P2_PREFLIGHT_SCOPE_MODE__: JSON.stringify(preflightMode),
+      ...(!officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' && { 'import.meta.env.P2_AGENT_PREFLIGHT_ENABLED': 'true' }),
     },
   }
 })
