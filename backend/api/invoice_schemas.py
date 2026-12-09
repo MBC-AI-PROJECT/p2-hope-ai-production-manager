@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from backend.api.fulfillment_schemas import PositiveMoney
-from backend.api.history_schemas import Invoice
+from backend.api.history_schemas import InvoiceFields
 from backend.api.schemas import Identifier
 from backend.api.write_schemas import Input, Revision, Title
 
@@ -19,8 +19,8 @@ class ReviseInvoice(Input):
     reason: Title
 
 
-class InvoiceCreated(Invoice):
-    status: Literal["draft"]
+class InvoiceCreated(InvoiceFields[Literal["draft"]]):
+    pass
 
 
 class AllocatePayment(Input):

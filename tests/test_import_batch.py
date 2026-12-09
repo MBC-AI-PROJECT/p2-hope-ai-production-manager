@@ -47,15 +47,18 @@ def package(tmp):
                        unit_price_krw=1000, valid_from="2026-12-01", valid_until="2026-12-31",
                        currency="KRW", synthetic=True) for i in range(9)],
     }
+    files: dict[str, str] = {}
+    files[registry] = sha256((root / registry).read_bytes()).hexdigest()
+    row_counts: dict[str, int] = {}
     manifest = dict(batch_id="NEW-BATCH", reference_date="2026-12-07", synthetic=True,
                     source_id="TEST-SOURCE", source_type="independent_synthetic", review_status="TEST",
-                    files={registry: sha256((root / registry).read_bytes()).hexdigest()},
-                    row_counts={}, load_candidate_records=15)
+                    files=files,
+                    row_counts=row_counts, load_candidate_records=15)
     for name, records in rows.items():
         rel = f"load_candidate/{name}.json"
         put(root / rel, records)
-        manifest["files"][rel] = sha256((root / rel).read_bytes()).hexdigest()
-        manifest["row_counts"][rel] = len(records)
+        files[rel] = sha256((root / rel).read_bytes()).hexdigest()
+        row_counts[rel] = len(records)
     put(root / "manifest.json", manifest)
     return root, "NEW-BATCH", "NEW-"
 

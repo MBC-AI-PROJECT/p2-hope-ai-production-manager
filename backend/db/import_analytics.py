@@ -56,7 +56,7 @@ def build(package, *, reviewed=False):
             "Small cell or inconsistent partition")
     # Only one whole-cohort partition is released. Drop period, failure subtype,
     # tag intersections, model labels, and all non-aggregate ZIP members.
-    rows = [dict(id=f"{BATCH}-{key}", batch_id=BATCH, category="document_type", metric_key=key,
+    rows: list[dict[str, str | int]] = [dict(id=f"{BATCH}-{key}", batch_id=BATCH, category="document_type", metric_key=key,
                  value=value, unit="documents", denominator=passed, basis="all_successful_unique_files")
             for key, value in sorted(counts.items())]
     record = dict(batch_id=BATCH, source_key=SOURCE, attempted_count=sum(states.values()),

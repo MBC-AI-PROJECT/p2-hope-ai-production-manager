@@ -60,7 +60,7 @@ def verify_cluster(db, data, port):
 
 
 @contextmanager
-def temporary_postgres(directory):
+def temporary_postgres(directory, *, password: str | None = None):
     pg_bin = find_pg_bin()
 
     def pg(program, *args):
@@ -69,7 +69,7 @@ def temporary_postgres(directory):
 
     data = directory / "pgdata"
     password_file = directory / "init-password"
-    password = token_urlsafe(32)
+    password = password if password is not None else token_urlsafe(32)
     password_file.write_text(password + "\n", encoding="ascii")
     try:
         pg("initdb", "-D", data, "-U", "p2_backend", "--encoding=UTF8",

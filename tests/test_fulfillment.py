@@ -53,6 +53,7 @@ def exercise_fulfillment(client, operator, agent, reader, contract_id, revision,
     assert first["confirmed_deposit_krw"] == first["confirmed_paid_krw"] == 0
     check(post(client, agent, TRANSITION, move), 403, "FORBIDDEN")
     check(post(client, operator, TRANSITION, dict(move, expected_revision=revision - 1)), 409, "STALE_VERSION")
+    confirmed_payment_id = None
     if required:
         failed = check(post(client, operator, TRANSITION, move), 409, "INVALID_TRANSITION")
         assert failed["error"]["details"]["reason"] == "required_deposit_not_confirmed"
@@ -69,6 +70,7 @@ def exercise_fulfillment(client, operator, agent, reader, contract_id, revision,
         confirmed = check(post(client, operator, url, CONFIRM, "confirm-deposit"), 200)
         assert check(post(client, operator, url, CONFIRM, "confirm-deposit"), 200) == confirmed
         amounts = confirmed["data"]
+        confirmed_payment_id = amounts["payment_id"]
         assert amounts["confirmed_deposit_krw"] == amounts["confirmed_paid_krw"] == 500000
         assert amounts["remaining_balance_krw"] == 1436000
         assert amounts["revision"] == 2 and amounts["confirmed_by"] == "OPERATOR"
@@ -117,7 +119,8 @@ def exercise_fulfillment(client, operator, agent, reader, contract_id, revision,
     final = check(client.get(detail, headers=reader), 200)["data"]
     assert final["delivery"]["confirmed_by"] == "OPERATOR" and final["delivery"]["status"] == "accepted"
     assert final["remaining_balance_krw"] == 1436000
-    return delivered["revision"], amounts["payment_id"]
+    assert confirmed_payment_id is not None
+    return delivered["revision"], confirmed_payment_id
 
 
 def test_candidate_fulfillment_contract_preserves_v011(credentials, approver):
