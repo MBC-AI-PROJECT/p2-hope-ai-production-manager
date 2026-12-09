@@ -1,0 +1,53 @@
+{
+  "description": "격리 후보 계약 예시. 식별자와 시각은 자리표시자.",
+  "request": {
+    "title": "제작 문의",
+    "body": "촬영 일정을 상담하고 싶습니다.",
+    "shoot_date": null,
+    "budget_krw": null
+  },
+  "created": {
+    "status": 201,
+    "json": {
+      "project_id": "<project_id>",
+      "message_id": "<message_id>"
+    }
+  },
+  "admin": {
+    "status": 200,
+    "json": {
+      "items": [
+        {
+          "project_id": "<project_id>",
+          "message_id": "<message_id>",
+          "project_revision": 1,
+          "body": "촬영 일정을 상담하고 싶습니다.",
+          "created_at": "<timestamp>",
+          "author": "client-a"
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "status": 401,
+      "detail": "Unauthorized"
+    },
+    {
+      "status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "status": 404,
+      "detail": "Not Found"
+    },
+    {
+      "status": 409,
+      "detail": "Conflict"
+    },
+    {
+      "status": 422,
+      "detail": "Invalid input"
+    }
+  ]
+}

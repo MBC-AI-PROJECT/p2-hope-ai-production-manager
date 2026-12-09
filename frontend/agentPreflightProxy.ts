@@ -72,10 +72,11 @@ export function agentPreflightProxy(clientCredential: string | undefined, mode?:
             }
             const chunks: Buffer[] = []
             let size = 0
-            for await (const chunk of request) {
+            for await (const chunk of request.iterator({ destroyOnReturn: false })) {
               const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
               size += bytes.length
               if (size > 65_536) {
+                response.setHeader('Connection', 'close')
                 reject(response, 413, 'REQUEST_TOO_LARGE')
                 return
               }

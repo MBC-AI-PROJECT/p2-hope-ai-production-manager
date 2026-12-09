@@ -119,22 +119,30 @@ function projectReadProxy(readToken: string | undefined): Plugin {
 }
 
 export default defineConfig(({ command, isPreview }) => {
+  const officeMode = command === 'serve' && !isPreview && process.env.VITE_OFFICE_CANDIDATE === '1'
+  const officeBackendPort = process.env.P2_OFFICE_BACKEND_PORT ?? '8002'
+  if (officeMode && officeBackendPort !== '8002' && officeBackendPort !== '8003') {
+    throw new Error('Unsupported Office Backend port')
+  }
   const preflightMode = resolvePreflightScope(process.env.P2_PREFLIGHT_SCOPE_MODE).mode
   const projectReadEnabled =
-    command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
+    !officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
   const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
 
   return {
+    server: officeMode ? { host: '127.0.0.1', port: 5174, strictPort: true,
+      proxy: { '/api/v1/office/': { target: 'http://127.0.0.1:' + officeBackendPort } } } : undefined,
     plugins: [
       react(),
       tailwindcss(),
       projectReadEnabled && projectReadProxy(readToken?.trim()),
-      command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' &&
+      !officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' &&
         agentPreflightProxy(process.env.P2_AGENT_SERVICE_CLIENT_TOKEN, preflightMode),
     ],
     define: {
       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
       __P2_PREFLIGHT_SCOPE_MODE__: JSON.stringify(preflightMode),
+      ...(!officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' && { 'import.meta.env.P2_AGENT_PREFLIGHT_ENABLED': 'true' }),
     },
   }
 })

@@ -1,3 +1,4 @@
+import { projectStatusLabel } from './projectStatusLabel'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Plus } from 'lucide-react'
@@ -92,7 +93,7 @@ const backendColumns: DataTableColumn<ProjectDto>[] = [
   {
     key: 'status',
     header: '상태',
-    render: (project) => project.status,
+    render: (project) => projectStatusLabel(project.status),
   },
   {
     key: 'revision',
@@ -171,7 +172,7 @@ function ProjectsPage() {
     return allProjects.filter((project) => {
       const matchesQuery =
         !normalizedQuery ||
-        `${project.title} ${project.project_id} ${project.status}`
+        `${project.title} ${project.project_id} ${projectStatusLabel(project.status)}`
           .toLocaleLowerCase()
           .includes(normalizedQuery)
       const matchesStatus =
@@ -195,7 +196,7 @@ function ProjectsPage() {
 
   return (
     <FeaturePage
-      title="Projects"
+      title="프로젝트"
       description={
         mode === 'mock'
           ? '프로젝트 목록과 상세 정보의 Desktop UI를 검토합니다. 생성·수정·상태 변경은 서버와 연결되어 있지 않습니다.'
@@ -267,7 +268,7 @@ function ProjectsPage() {
                 : backendStatuses
               ).map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {mode === 'backend' ? projectStatusLabel(status) : status}
                 </option>
               ))}
             </select>

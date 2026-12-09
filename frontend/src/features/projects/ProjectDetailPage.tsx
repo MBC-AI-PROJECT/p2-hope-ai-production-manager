@@ -1,3 +1,4 @@
+import { projectStatusLabel } from './projectStatusLabel'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   CalendarDays,
@@ -248,7 +249,7 @@ function ProjectDetailPage() {
   if (!useBackend) {
     return (
       <FeaturePage
-        title="Project Detail"
+        title="프로젝트 상세"
         description="요청한 시연 프로젝트를 찾을 수 없습니다."
         breadcrumb={['Projects', 'Detail']}
       >
@@ -342,7 +343,7 @@ function BackendProjectState({
 }) {
   return (
     <FeaturePage
-      title="Project Detail"
+      title="프로젝트 상세"
       description="Backend 조회 · 합성 데이터"
       breadcrumb={['Projects', 'Detail']}
       showDemoNotice={false}
@@ -387,7 +388,7 @@ function BackendProjectDetail({ project }: { project: ProjectDetailDto }) {
       showDemoNotice={false}
       actions={
         <>
-          <DemoBadge tone="info">{project.status}</DemoBadge>
+          <DemoBadge tone="info">{projectStatusLabel(project.status)}</DemoBadge>
           <DemoBadge tone="neutral">revision {project.revision}</DemoBadge>
           <Button type="button" disabled>
             상태 변경 비활성화
@@ -411,7 +412,7 @@ function BackendProjectDetail({ project }: { project: ProjectDetailDto }) {
         <dl className="mt-6 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-2">
           <div>
             <dt className="text-sm font-medium text-muted-text">상태</dt>
-            <dd className="mt-1 text-navigation">{project.status}</dd>
+            <dd className="mt-1 text-navigation">{projectStatusLabel(project.status)}</dd>
           </div>
           <div>
             <dt className="text-sm font-medium text-muted-text">Revision</dt>

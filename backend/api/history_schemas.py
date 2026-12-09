@@ -13,14 +13,14 @@ Hash = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 BasisPoints = Annotated[int, Field(ge=0, le=10000)]
 
 
-class Document(BaseModel):
+class Document[Kind: str, State: str](BaseModel):
     document_version_id: str
     project_id: str
-    target_type: TargetType
+    target_type: Kind
     target_id: str
     target_version: PositiveInt
     content_hash: Hash
-    status: DocumentStatus
+    status: State
     materialization_status: Literal["ready"]
     created_at: AwareDatetime
 
@@ -44,8 +44,7 @@ class Approval(BaseModel):
     created_at: AwareDatetime
 
 
-class EmailDraft(Document):
-    target_type: Literal["EMAIL"]
+class EmailDraft(Document[Literal["EMAIL"], DocumentStatus]):
     recipients: list[str]
     subject: str
     body: str
@@ -54,8 +53,7 @@ class EmailDraft(Document):
     approval_history: list[Approval]
 
 
-class Estimate(Document):
-    target_type: Literal["ESTIMATE"]
+class Estimate(Document[Literal["ESTIMATE"], DocumentStatus]):
     currency: Literal["KRW"]
     subtotal_krw: Money
     fee_krw: Money
@@ -90,8 +88,7 @@ class EstimateDetail(Estimate):
     evidence_refs: list[EvidenceReference]
 
 
-class Invoice(Document):
-    target_type: Literal["INVOICE"]
+class InvoiceFields[State: str](Document[Literal["INVOICE"], State]):
     contract_id: str
     kind: Literal["final"]
     currency: Literal["KRW"]
@@ -99,6 +96,10 @@ class Invoice(Document):
     credited_paid_snapshot_krw: Money
     amount_due_krw: Money
     payment_snapshot_hash: Hash
+
+
+class Invoice(InvoiceFields[DocumentStatus]):
+    pass
 
 
 class InvoiceDetail(Invoice):

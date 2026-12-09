@@ -1,11 +1,7 @@
 """Offline checks of the smoke-test helper itself; no real HTTP requests."""
-import importlib.util
-from pathlib import Path
 import unittest
 
-spec = importlib.util.spec_from_file_location('verify_shared_api', Path(__file__).resolve().parents[1] / 'scripts' / 'verify_shared_api.py')
-api = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(api)
+from scripts import verify_shared_api as api
 
 
 class SmokeHelperTests(unittest.TestCase):
@@ -28,9 +24,10 @@ class SmokeHelperTests(unittest.TestCase):
             api.fetch(8000, 'https://example.com')
 
     def test_batch(self):
-        body = dict(batch_id=api.BATCH, attempted_count=318, success_count=213, failed_count=91, excluded_count=14, metrics=[dict(value=n, denominator=213) for n in (20, 44, 38, 111)])
+        metrics = [dict(value=n, denominator=213) for n in (20, 44, 38, 111)]
+        body = dict(batch_id=api.BATCH, attempted_count=318, success_count=213, failed_count=91, excluded_count=14, metrics=metrics)
         self.assertTrue(api.batch_values(body))
-        body['metrics'][0]['value'] = 21
+        metrics[0]['value'] = 21
         self.assertFalse(api.batch_values(body))
 
 

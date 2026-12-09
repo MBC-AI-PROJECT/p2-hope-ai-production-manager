@@ -8,6 +8,7 @@ import PortfolioCard from './PortfolioCard'
 
 type PortfolioShowcaseProps = {
   items?: Portfolio[]
+  showProjectLinks?: boolean
 }
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
@@ -16,6 +17,7 @@ const AUTO_SCROLL_PIXELS_PER_SECOND = 30
 
 function PortfolioShowcase({
   items = demoPortfolioItems,
+  showProjectLinks = true,
 }: PortfolioShowcaseProps) {
   const headingId = useId()
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -234,6 +236,7 @@ function PortfolioShowcase({
                   <PortfolioCard
                     key={portfolio.scenarioKey}
                     portfolio={portfolio}
+                    showProjectLinks={showProjectLinks}
                   />
                 ))}
               </div>
@@ -246,6 +249,7 @@ function PortfolioShowcase({
                   <PortfolioCard
                     key={`duplicate-${portfolio.scenarioKey}`}
                     portfolio={portfolio}
+                    showProjectLinks={showProjectLinks}
                     duplicate
                   />
                 ))}

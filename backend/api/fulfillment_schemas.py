@@ -43,7 +43,7 @@ class PaymentRecorded(BaseModel):
     remaining_balance_krw: Money
 
 
-class PaymentDetail(BaseModel):
+class PaymentFields[State, Actor, Timestamp](BaseModel):
     payment_id: Identifier
     contract_id: Identifier
     reference: Title
@@ -51,17 +51,19 @@ class PaymentDetail(BaseModel):
     amount_krw: PositiveMoney
     currency: Literal["KRW"]
     paid_at: AwareDatetime
-    confirmation_status: PaymentStatus
+    confirmation_status: State
     evidence_id: Identifier
-    confirmed_by: Identifier | None
-    confirmed_at: AwareDatetime | None
+    confirmed_by: Actor
+    confirmed_at: Timestamp
     revision: Revision
 
 
-class PaymentConfirmed(PaymentDetail, Balance):
-    confirmation_status: Literal["confirmed"]
-    confirmed_by: Identifier
-    confirmed_at: AwareDatetime
+class PaymentDetail(PaymentFields[PaymentStatus, Identifier | None, AwareDatetime | None]):
+    pass
+
+
+class PaymentConfirmed(PaymentFields[Literal["confirmed"], Identifier, AwareDatetime], Balance):
+    pass
 
 
 class RecordDelivery(Input):

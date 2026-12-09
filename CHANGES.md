@@ -279,3 +279,119 @@ LIVE는 실제 Office HTTP + 실제 OpenAI, Backend 연결 Demo는 실제 Office
 - 기존 AI Branch로 이식한 상태에서 `python -B agent-service/pm_commands/verify_r1.py`: **8 PASS/0 FAIL/0 ERROR**. ASGI/SDK MockTransport이며 전체시험 반복이 아니라 다른Git기준으로 옮긴 변경 검증이다. Live/DB/소켓/API Key 파일 읽기 차단, `.release-local/r1-tests` 로그는 Git 제외.
 - 기존 AI Branch에는 Main에 이미 합쳐진 Negotiator/Finance/Verification 일부 자산이 없으므로 전문Agent 전체 회귀는 최신Main 통합소스에서 실행한다. 변경하지 않은 자산을 오늘Commit에 복제하지 않는다.
 - CLI저장인증 부재로 인증된 GitHub Git Data API의 Commit/일반 fast-forward 게시를 사용한다. 원격Main4449c02·AI244164a 읽기확인, force/rebase/새Branch 없음. 실제 게시SHA·결과는 최종결과에서 확인한다.
+
+---
+
+## DAY07 — DATA & BACKEND / FRONTEND INTEGRATION
+
+- Date: 2026-12-09 (KST)
+- Owner: 이진욱
+- Scope: Backend, Data and Frontend integration support
+- Integration baseline: dc1e1e4
+
+### 1. GitHub Integration History
+
+| Commit | Description |
+| --- | --- |
+| b3c6c57 | Backend Office workflow and real service mode |
+| 9e139c7 | Frontend Office integration changes |
+| d5ff636 | Frontend branch merge and compatibility fixes |
+| a96446e | AI DAY07 development handoff |
+| 1491b91 | Local FE/BE/AI integration |
+| 148ca61 | Approved AI DAY07 integration into Main |
+| 4dd5d3f | Synchronization with updated Main |
+| dc1e1e4 | Natural-language PM and live mode compatibility |
+
+Backend and Frontend development commits were published to their
+respective feature branches. The combined integration commit is
+prepared locally for final publication and Main review.
+
+### 2. Backend Development
+
+- Integrated Office customer and administrator workflows.
+- Implemented Office PM Gateway and signed Reader delegation.
+- Preserved ADMIN authentication, CSRF, project/message binding,
+  revision checks and idempotency.
+- Added explicit live execution mode validation.
+- Separated Office session authentication from business API roles.
+- Preserved human approval and customer-delivery boundaries.
+- Added configurable Office TEST database reuse.
+- Retained existing calculation, validation and business API contracts.
+
+### 3. Frontend Integration
+
+- Integrated updated Office customer and administrator screens.
+- Preserved existing STEP10-A analysis components.
+- Resolved 12 Frontend merge conflicts.
+- Preserved Reader Preflight and bound estimate/approval verification.
+- Improved oversized proxy request handling.
+- Removed the unused incompatible AgentPreflightPanel from
+  the combined source.
+- Updated legacy preflight tests to the current API contract.
+- Preserved Korean status labels and Asia/Seoul timestamps.
+- Added distinct credential, session, access and connection errors.
+- Supported configurable Office Backend ports 8002 and 8003.
+
+### 4. AI Live Compatibility
+
+- Preserved the AI DAY07 source and existing CHANGES.md history.
+- Updated Office PM input to accept strings of 1-500 characters.
+- Matched Backend command mapping with the Agent router allowlist.
+- Retained response task-type mismatch rejection.
+- Added P2_PM_MODEL_MODE support.
+- Preserved legacy P2_OFFICE_PM_EXECUTION_MODE compatibility.
+- Rejected conflicting execution mode configuration.
+- Replaced the fixed PM command selector with natural-language input.
+- Preserved explicit deterministic_fake and openai_live labels.
+- No automatic approval, customer delivery or business write by AI.
+
+### 5. Verification Evidence
+
+| Verification | Result |
+| --- | --- |
+| Frontend TypeScript / Vite Build | PASS |
+| Frontend ESLint | PASS |
+| Frontend automated tests | 7 PASS / 0 FAIL |
+| Backend live response provenance test | 1 PASS |
+| AI R1 focused verification | 8 PASS / 0 FAIL |
+| New command/schema/configuration checks | 5 PASS |
+| Python dependency installation | PASS |
+| pip check | PASS |
+| AI source comparison with Main | MATCH |
+| Actual paid OpenAI Full Stack execution | NOT_TESTED |
+
+Python 3.12.10 and OpenAI SDK 3.62.2 were installed in
+the integration worktree virtual environment.
+
+Test counts represent separate executions and must not be
+summed as unique acceptance cases.
+
+Earlier regression results remain historical evidence and
+are not represented as a new full-suite execution.
+
+### 6. Database Direction and Remaining Work
+
+The instructor directed the team to use shared Supabase
+as the service database. Local PostgreSQL remains a preserved
+historical QA/offline environment and is not the service target.
+
+Read-only Supabase inspection confirmed that the existing
+public business tables are present, while office.account,
+office.session and office.message are not present.
+
+No shared database schema, data or access privileges were
+modified during this integration work.
+
+A temporary local Office database previously used for
+integration was no longer available. Its data was not recovered.
+
+Supabase Office migration, least-privilege access configuration
+and Backend connection support remain pending.
+
+The team agreed to publish and integrate the current source
+into Main before applying further shared database changes.
+
+Actual R1 Live execution, real RAG integration, broader business
+workflow verification and final team acceptance remain pending.
+
+ONE TEAM. ONE MAIN. ONE DATABASE.
