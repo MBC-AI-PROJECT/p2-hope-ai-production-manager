@@ -402,3 +402,12 @@ ONE TEAM. ONE MAIN. ONE DATABASE.
 - Dashboard의 승인 바로가기도 선택 ID를 전달한다. Projects 목록·상세와 Header는 명시적 Backend 조회가 비활성 상태일 때 미연결을 표시한다.
 - 변경은 InvoicesPage, ApprovalsPage, AgentLogPage, DashboardPage, ProjectsPage, ProjectDetailPage, Header 및 이 기록에 한정한다.
 - npm test 7 PASS, Lint 및 TypeScript/Vite 빌드 통과. 격리 Chrome에서 3종 목록의 각 두 항목, 프로젝트 연결, 미지정·잘못된 ID 및 Reader 미연결 표시를 확인했다. 실제 Backend E2E는 미실행이다.
+
+## DAY08 · STEP 38-A — Office HTTPS 통합 준비
+
+- 기존 고객 인증·문의·프로젝트와 관리자 Inbox·PM 자연어 실행 경로를 재사용했다. 문의 접수에 저장된 프로젝트 링크를 연결했다. PM 보고는 선택 프로젝트·메시지·revision 및 Run ID와 일치할 때 표시하며, 보고와 질문 초안의 내부 가시성을 확인한다.
+- Office 개발 HTTPS는 127.0.0.1:5176에서 같은 출처의 Office API를 Backend8003으로 프록시한다. 실제 브라우저 Origin 및 Backend Set-Cookie를 그대로 전달한다. 기존 HTTP 시연 모드와 관리자 가드는 유지했다.
+- Frontend 작업 디렉터리에서 process 환경을 설정한다. VITE_OFFICE_CANDIDATE=1, VITE_OFFICE_PM_ENABLED=1, P2_OFFICE_HTTPS=1, P2_OFFICE_FRONTEND_PORT=5176, P2_OFFICE_BACKEND_PORT=8003. P2_OFFICE_TLS_CERT_FILE/P2_OFFICE_TLS_KEY_FILE은 브라우저가 신뢰하고 127.0.0.1 IP SAN이 포함된 로컬 인증서·키 파일의 경로다. npm run dev로 시작한다. 개인 키와 서버 토큰을 VITE 설정이나 Git에 넣지 않는다.
+- STEP37 승인 및 적용 후 Backend의 P2_OFFICE_PUBLIC_ORIGIN=https://127.0.0.1:5176을 맞춘다. Agent8012와 Backend가 Reader Audience를 합의하고 동일 값으로 설정한다. 예시는 office-backend-8003이다. 양쪽 실행 모드는 openai_live, PM Gateway Audience는 pm-agent-8012다. 고객 문의 등록 후 관리자 Inbox에서 동일 ID를 선택하고 접수·보고·권한을 확인한다.
+- 고객 추가 메시지는 기존 프로젝트 메시지 API를 사용한다. 승인된 질문의 고객 공개와 후속 분석 정책 연동은 계약 확인 뒤 진행한다.
+- 기존 자동 테스트 7 PASS, Lint, TypeScript/Vite 빌드 통과. 별도 Chrome에서 HTTPS API 테스트 대역을 사용해 Secure/HttpOnly/SameSite 쿠키 흐름, 로그인 실패, 문의와 관리자 ID 일치, PM 202/내부 보고/AI 502, Backend 503 및 Mock 대체 없음 확인. 공동 Supabase/실제 Agent/OpenAI E2E NOT_TESTED.
