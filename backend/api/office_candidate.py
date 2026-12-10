@@ -111,13 +111,18 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
                reader: "ReaderPolicy | None" = None):
     if engine.url.host != "127.0.0.1" or engine.url.database != TEST or engine.url.port != port:
         raise RuntimeError("Unexpected office target")
-    app = FastAPI(title="Office isolated candidate", docs_url=None, redoc_url=None)
-    router = APIRouter(prefix="/api/v1/office")
-    cookie = "p2_office_session"
     frontend_port = os.getenv("P2_OFFICE_FRONTEND_PORT", "5174")
     if frontend_port not in {"5174", "5175"}:
         raise ValueError("Unsupported Office frontend port")
     office_origins = {None, f"http://127.0.0.1:{frontend_port}", f"http://localhost:{frontend_port}"}
+    return _office_app(engine, lambda db: isolated(db, directory, port), office_origins,
+                       secure=False, gateway=gateway, reader=reader)
+
+
+def _office_app(engine, verify_connection, office_origins, *, secure, gateway=None, reader=None, lifespan=None):
+    app = FastAPI(title="Office", docs_url=None, redoc_url=None, lifespan=lifespan)
+    router = APIRouter(prefix="/api/v1/office")
+    cookie = "p2_office_session"
     if gateway is None and os.getenv("P2_OFFICE_PM_ENABLED") == "1":
         from backend.api.office_pm_gateway import configured_gateway
         gateway = configured_gateway()
@@ -146,7 +151,7 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
 
     def connection():
         with engine.begin() as db:
-            isolated(db, directory, port)
+            verify_connection(db)
             yield db
 
     def actor(req: Request, db=Depends(connection, scope="function")):
@@ -169,7 +174,7 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
         token = token_urlsafe(32)
         db.execute(text("INSERT INTO office.session VALUES (:digest,:id,clock_timestamp()+interval '30 minutes')"),
                    dict(digest=sha256(token.encode()).hexdigest(), id=row["id"]))
-        response.set_cookie(cookie, token, max_age=1800, httponly=True, samesite="strict", path="/api/v1/office")
+        response.set_cookie(cookie, token, max_age=1800, httponly=True, samesite="strict", secure=secure, path="/api/v1/office")
         return {"role": row["role"]}
 
     @router.get("/session")
@@ -180,7 +185,7 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
     def logout(req: Request, response: Response, db=Depends(connection, scope="function")):
         db.execute(text("DELETE FROM office.session WHERE digest=:digest"),
                    dict(digest=sha256(req.cookies.get(cookie, "").encode()).hexdigest()))
-        response.delete_cookie(cookie, path="/api/v1/office")
+        response.delete_cookie(cookie, path="/api/v1/office", secure=secure, httponly=True, samesite="strict")
         return {"logged_out": True}
 
     def owned_project(db, user, key):
@@ -207,7 +212,7 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
                     if reader is None:
                         raise HTTPException(401)
                     db.exec_driver_sql("SET TRANSACTION READ ONLY")
-                isolated(db, directory, port)
+                verify_connection(db)
                 if delegated and reader is not None:
                     message_id, authors = reader.verify(db, request, project_id, messages=include_messages)
                     if include_messages:
@@ -255,7 +260,10 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
             raise HTTPException(403)
         params = dict(author=user["id"], key=key, digest=content_hash(
             {"project": project_id, "input": data.model_dump(mode="json")}))
-        db.execute(text("SELECT id FROM office.account WHERE id=:author FOR UPDATE"), params)
+        if secure:
+            db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended('office:' || :author, 0))"), params)
+        else:
+            db.execute(text("SELECT id FROM office.account WHERE id=:author FOR UPDATE"), params)
         prior = db.execute(text("SELECT message_id,project_id,request_hash FROM office.message "
                                 "WHERE author=:author AND request_key=:key"), params).mappings().first()
         if prior:
@@ -264,7 +272,7 @@ def office_app(engine, directory, port, *, gateway: "PMGateway | None" = None,
             return {"message_id": prior["message_id"], "project_id": prior["project_id"]}
         if isinstance(data, Inquiry):
             fields = requirements(RequirementsInput(shoot_date=data.shoot_date, budget_krw=data.budget_krw))
-            project_id = new_project(db, data.title, user["client_id"], fields)
+            project_id = new_project(db, data.title, user["client_id"], fields, office_hosted=secure)
         else:
             owned_project(db, user, project_id)
         message_id = "MSG-" + uuid4().hex

@@ -119,12 +119,23 @@ def require_open_project(project):
         raise ApiError(409, "project_closed", code="INVALID_TRANSITION")
 
 
-def new_project(db, title, client_id, fields):
-    require_client(db, client_id)
+def new_project(db, title, client_id, fields, *, office_hosted=False):
+    if office_hosted:
+        # The project FK protects the client reference. Hosting does not require
+        # UPDATE privileges on client merely to lock a row during intake.
+        synthetic = db.scalar(select(m.client.c.synthetic).where(m.client.c.id == client_id))
+        if synthetic is None:
+            raise ApiError(404)
+    else:
+        require_client(db, client_id)
+        synthetic = True
     key = "PRJ-" + uuid4().hex
-    db.execute(m.project.insert().values(id=key, client_id=client_id,
+    statement = m.project.insert()
+    if office_hosted:
+        statement = statement.inline()
+    db.execute(statement.values(id=key, client_id=client_id,
                project_family_id="DEV-FAM-" + uuid4().hex, title=title, status="inquiry", revision=1,
-               requirements_json=fields, synthetic=True))
+               requirements_json=fields, synthetic=synthetic))
     return key
 
 
