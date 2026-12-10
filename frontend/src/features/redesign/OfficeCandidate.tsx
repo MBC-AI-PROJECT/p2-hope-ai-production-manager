@@ -1,3 +1,4 @@
+import OfficePMProvider from './OfficePMProvider'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
@@ -96,7 +97,7 @@ export default function OfficeCandidate({ role, children }: { role: Role; childr
   async function logout() {
     try { await request('/logout', {}); window.location.assign('/') } catch (e) { fail(e) }
   }
-  if (!loading && !login && role === 'ADMIN' && children) return children(logout, error)
+  if (!loading && !login && role === 'ADMIN' && children) return <OfficePMProvider>{children(logout, error)}</OfficePMProvider>
   return <main className="mx-auto max-w-4xl space-y-5 px-4 py-5 sm:px-6 text-navigation">
     <header className="flex flex-wrap items-center justify-between gap-3"><Link to="/">HOPE</Link>
       <span>격리 개발 DB · {role === 'CLIENT' ? '고객' : '관리자'}</span>

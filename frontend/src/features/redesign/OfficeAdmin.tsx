@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router-dom'
 import OfficePMCommand from './OfficePMCommand'
@@ -77,12 +76,6 @@ export function OfficeInbox() {
 
 export function OfficeManager() {
   const [params, setParams] = useSearchParams()
-  const requestKeys = useRef(new Map<string, string>())
-  function getRequestKey(identity: string) {
-    const key = requestKeys.current.get(identity) ?? crypto.randomUUID()
-    requestKeys.current.set(identity, key)
-    return key
-  }
   const projects = useOfficeList<Project>('/projects')
   const project = projects.isSuccess ? projects.data.items.find(p => p.project_id === params.get('project')) : undefined
   const messages = useOfficeList<Message>('/projects/' + encodeURIComponent(project?.project_id ?? '') + '/messages', Boolean(project))
@@ -113,8 +106,8 @@ export function OfficeManager() {
           <p className="[overflow-wrap:anywhere] text-sm text-muted-text">{formatOfficeTime(message.created_at)} · {message.project_id} · {message.message_id} · revision {message.project_revision}</p>
         </div>}
       </section>
-      {message ? <OfficePMCommand key={message.message_id + ':' + message.project_revision}
-        message={message} getRequestKey={getRequestKey} />
+      {message ? <OfficePMCommand key={JSON.stringify([message.project_id, message.message_id, message.project_revision])}
+        message={message} />
         : <p className="text-sm text-muted-text">업무를 준비하려면 고객 메시지를 선택하세요.</p>}
     </Card>
   </FeaturePage>
