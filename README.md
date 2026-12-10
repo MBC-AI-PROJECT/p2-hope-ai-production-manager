@@ -740,6 +740,117 @@ Set-Location .\agent-service
 | 502 / invalid response | Gateway·Agent schema·실행 모드·서비스 연결 확인 |
 | Live 모델 실패 | 실패 원인·모델 접근·비용 제한 확인, Fake 성공 대체 금지 |
 
+### 16.7 로컬 Hosted Office 통합 실행 (FE 5176 · BE 8003 · Agent 8012)
+
+> 📘 처음부터 따라 하는 단계별 가이드: **[docs/RUN_LOCAL_HOSTED.md](docs/RUN_LOCAL_HOSTED.md)** (설정 템플릿: `docs/env-templates/`)
+
+한 PC에서 Frontend·Backend·Agent를 모두 띄우고 DB만 공동 Supabase를 사용하는 실행 절차다. 코드 수정 없이 설정 파일만으로 실행한다. 실제 값(DB 비밀번호, 토큰, 키)은 문서·Git·화면 캡처에 남기지 않는다. `.env.*` 파일은 `.gitignore`로 제외된다.
+
+```text
+브라우저 → FE https://127.0.0.1:5176 (Vite Office HTTPS 모드)
+             └ /api/v1/office/* 프록시 → BE http://127.0.0.1:8003 (office_hosted, Supabase runtime 계정)
+                                             ↕ 서명된 Reader HTTP
+                                          Agent http://127.0.0.1:8012 (serve_office_http)
+```
+
+#### 사전 준비 (처음 한 번)
+
+| 준비물 | 방법 |
+| --- | --- |
+| Supabase runtime 계정 | `p2_office_runtime` 역할과 migration `0007_office_service`가 적용되어 있어야 한다. 확인: SQL Editor에서 `select rolname from pg_roles where rolname='p2_office_runtime';`, `select version_num from public.alembic_version;` |
+| Supabase CA 인증서 | Dashboard → Project Settings → Database → SSL Configuration → Download certificate → `C:\workspace\certs\prod-ca-2021.crt` |
+| 로컬 HTTPS 인증서 | `winget install FiloSottile.mkcert` → **VS Code를 완전히 재시작** → `cd C:\workspace\certs`, `mkcert -install`, `mkcert 127.0.0.1` (`127.0.0.1.pem`, `127.0.0.1-key.pem` 생성) |
+| 서비스 토큰·HMAC 키 | Backend와 Agent에 같은 값을 넣는다. 생성: `python -c "import secrets;[print(n+'='+secrets.token_urlsafe(48)) for n in ['P2_PM_SERVICE_TOKEN','P2_PM_ACTOR_HMAC_KEY','P2_OFFICE_READER_SERVICE_TOKEN','P2_OFFICE_READER_HMAC_KEY']]"` |
+
+> 주의
+> - 8003의 `DATABASE_URL`은 **`p2_office_runtime.<project-ref>` 계정**이어야 한다. `postgres.` 관리자 계정은 코드에서 거부된다. 포트 5432, DB `postgres`만 허용된다.
+> - `P2_OFFICE_PUBLIC_ORIGIN`의 로컬 허용값은 **`https://127.0.0.1:5176`** 하나뿐이다. `http://`나 5173은 거부된다.
+> - `P2_OFFICE_READER_HMAC_KEY`는 **Backend 전용**이다. Agent 환경에 있으면 Agent가 실행을 거부한다.
+> - 8000 업무 API(§16.2)는 기존 `.env`, 8003 Office는 `.env.office`를 사용해 DB 계정이 섞이지 않게 한다.
+
+#### 1) Backend 8003 — 루트 `.env.office`
+
+```dotenv
+P2_DB_TARGET=supabase
+P2_OFFICE_MODE=supabase
+DATABASE_URL=postgresql://p2_office_runtime.rpttezfaefshyjqcnnnu:<runtime 비밀번호>@aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres
+P2_OFFICE_SUPABASE_CA=C:\workspace\certs\prod-ca-2021.crt
+P2_OFFICE_PUBLIC_ORIGIN=https://127.0.0.1:5176
+P2_OFFICE_READER_AUDIENCE=office-backend-8003
+P2_OFFICE_PM_ENABLED=1
+P2_OFFICE_READER_ENABLED=1
+P2_PM_MODEL_MODE=deterministic_fake
+P2_PM_SERVICE_TOKEN=<생성값>
+P2_PM_ACTOR_HMAC_KEY=<생성값>
+P2_OFFICE_READER_SERVICE_TOKEN=<생성값>
+P2_OFFICE_READER_HMAC_KEY=<생성값>
+```
+
+```powershell
+python -B -m uvicorn backend.api.office_hosted:create_app --factory --host 127.0.0.1 --port 8003 --workers 1 --env-file .env.office
+```
+
+#### 2) Frontend 5176 — 같은 루트 `.env.office`에 4줄 추가
+
+Backend와 같은 루트 `.env.office` 파일 아래에 다음을 추가한다. Vite는 `VITE_`로 시작하는 값만 브라우저에 노출하므로 DB 주소는 브라우저로 전달되지 않는다.
+
+```dotenv
+VITE_OFFICE_CANDIDATE=1
+P2_OFFICE_HTTPS=1
+P2_OFFICE_TLS_CERT_FILE=C:\workspace\certs\127.0.0.1.pem
+P2_OFFICE_TLS_KEY_FILE=C:\workspace\certs\127.0.0.1-key.pem
+```
+
+```powershell
+cd frontend
+node --env-file=..\.env.office .\node_modules\vite\bin\vite.js
+```
+
+Node.js 20.6 이상이 필요하다. 접속: <https://127.0.0.1:5176>
+
+#### 3) Agent 8012 — 루트 `.env.agent`
+
+Agent는 `.env`를 자동으로 읽지 않으므로 별도 파일을 넘겨 실행한다. 토큰 3개와 Audience는 Backend와 같은 값이다.
+
+```dotenv
+P2_PM_SERVICE_TOKEN=<Backend와 동일>
+P2_PM_ACTOR_HMAC_KEY=<Backend와 동일>
+P2_OFFICE_READER_SERVICE_TOKEN=<Backend와 동일>
+P2_OFFICE_READER_AUDIENCE=office-backend-8003
+P2_OFFICE_READER_BASE_URL=http://127.0.0.1:8003
+P2_PM_MODEL_MODE=deterministic_fake
+```
+
+```powershell
+cd agent-service
+# 처음 한 번: Agent 전용 패키지(httpx2 등) 설치
+..\.venv\Scripts\python.exe -m pip install -r .\pm_commands\requirements-step03-lock.txt
+..\.venv\Scripts\python.exe -m dotenv -f ..\.env.agent run -- ..\.venv\Scripts\python.exe -B -m pm_commands.serve_office_http
+```
+
+연결 확인 후 실제 LLM 호출이 필요하면 Backend와 Agent의 `P2_PM_MODEL_MODE`를 함께 `openai_live`로 바꾼다(유료 호출, 팀 승인 필요).
+
+#### 실행 순서와 오류 확인
+
+1. 8003 Backend → 2. 5176 Frontend → 3. 8012 Agent
+
+| 마지막 오류 줄 | 원인 |
+| --- | --- |
+| `Explicitly select Supabase Office service mode` | `P2_OFFICE_MODE`, `P2_DB_TARGET`이 `supabase`가 아님 |
+| `Set P2_OFFICE_PUBLIC_ORIGIN to the exact HTTPS browser origin` | ORIGIN이 `https://127.0.0.1:5176`이 아님 |
+| `Invalid Supabase Office target, role, port or CA setting` | runtime 계정이 아님, 포트·DB 이름 오류, CA 파일 경로 오류 |
+| `Office service requires revision 0007_office_service` | Office migration 미적용 (docs/step37 참조) |
+| `...unsafe` / `...missing` / `...incomplete` | runtime 계정 권한·RLS 설정 미완료 |
+| `mkcert` 명령을 찾을 수 없음 | 설치 후 VS Code를 완전히 재시작 |
+| `BACKEND_ONLY_READER_KEY_NOT_ALLOWED` | Agent 환경에 `P2_OFFICE_READER_HMAC_KEY`가 들어 있음 |
+| `OFFICE_HTTP_AUTH_CONFIGURATION_REQUIRED` | Agent 토큰·Audience 누락 |
+| `Invalid Office PM service credentials` (8003) | `.env.office`에 PM 토큰·HMAC 키가 없거나 32자 미만 |
+| `No module named 'httpx2'` (Agent) | Agent 패키지 미설치 → `requirements-step03-lock.txt` 설치 |
+
+Agent는 로그를 거의 출력하지 않는다. 오류 없이 대기하면 실행 중이며, `Get-NetTCPConnection -State Listen -LocalPort 5176,8003,8012`로 세 포트를 확인한다.
+
+> 상태: 2026-12-10 작성. 8003·5176·8012 전체 연결은 이 PC에서 재검증 중이다.
+
 ## 17. Repository Structure
 
 기준 Main의 실제 tree에서 핵심 경로를 선별했다. 전체 항목은 761개(파일과 폴더 포함)였다.
