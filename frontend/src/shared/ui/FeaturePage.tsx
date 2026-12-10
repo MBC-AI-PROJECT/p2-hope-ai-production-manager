@@ -6,6 +6,7 @@ type FeaturePageProps = {
   title: string
   description: string
   breadcrumb?: string[]
+  editorialLabel?: string
   actions?: ReactNode
   showDemoNotice?: boolean
   children: ReactNode
@@ -15,10 +16,26 @@ function FeaturePage({
   title,
   description,
   breadcrumb = [],
+  editorialLabel,
   actions,
   showDemoNotice = true,
   children,
 }: FeaturePageProps) {
+  if (editorialLabel) {
+    return (
+      <div className="editorial editorial-page">
+        <header className="editorial-page-intro">
+          <p className="editorial-eyebrow">WORKSPACE / {editorialLabel}</p>
+          <h1>{title}</h1>
+          <p className="editorial-lead">{description}</p>
+          {actions}
+        </header>
+        {showDemoNotice && <DemoNotice />}
+        {children}
+      </div>
+    )
+  }
+
   return (
     <div className="mx-auto grid w-full max-w-[1600px] grid-cols-12 content-start gap-6 p-6">
       <header className="col-span-full flex flex-wrap items-end justify-between gap-4">
