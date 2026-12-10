@@ -13,6 +13,17 @@ from .specialists import SpecialistDispatcher, TASKS
 SUPPORTED = {'analyze_inquiry', 'prepare_client_questions'}
 FUTURE = {'prepare_preliminary_estimate', 'revise_estimate', 'prepare_invoice', 'revise_invoice'}
 PHRASES = {
+    '고객이 어떤 영상 제작을 원하는지 분석해 줘': 'analyze_inquiry',
+    '고객이 어떤 영상을 원하는지 분석해 줘': 'analyze_inquiry',
+    '고객 문의를 확인하고 필요한 정보를 정리해 줘': 'analyze_inquiry',
+    '고객 문의를 분석해 줘': 'analyze_inquiry',
+    '고객 문의를 분석해줘': 'analyze_inquiry',
+    '고객 문의를 정리해 줘': 'analyze_inquiry',
+    '고객 문의 분석해줘': 'analyze_inquiry',
+    '부족한 정보와 고객에게 질문할 내용을 알려줘': 'prepare_client_questions',
+    '고객에게 추가로 확인할 질문 초안을 만들어 줘': 'prepare_client_questions',
+    '고객에게 확인할 질문을 정리해 줘': 'prepare_client_questions',
+    '고객 질문 초안을 작성해 줘': 'prepare_client_questions',
     '고객 문의를 분석해 주세요': 'analyze_inquiry',
     '고객 문의 분석': 'analyze_inquiry',
     '고객 문의를 확인하고 어떤 영상 제작을 원하는지 분석해 줘. 부족한 정보와 고객에게 확인해야 할 질문을 정리해서 나에게 보고해 줘.': 'analyze_inquiry',
@@ -20,6 +31,24 @@ PHRASES = {
     '고객 질문 초안을 작성해 주세요': 'prepare_client_questions',
     '고객 질문 초안 생성': 'prepare_client_questions',
 }
+
+def normalize_command(command):
+    return " ".join(command.split()).rstrip(".?!。？！").rstrip()
+
+
+NORMALIZED_PHRASES = {
+    normalize_command(phrase): task
+    for phrase, task in PHRASES.items()
+}
+
+
+def resolve_command(command):
+    command = command.strip()
+    if command in SUPPORTED | FUTURE | TASKS:
+        return command
+    return NORMALIZED_PHRASES.get(normalize_command(command))
+
+
 ID = {'type': 'string', 'minLength': 1, 'maxLength': 128, 'pattern': '^[A-Za-z0-9][A-Za-z0-9_.:-]*$'}
 REQUEST_SCHEMA = {'$schema': 'https://json-schema.org/draft/2020-12/schema',
     'type': 'object', 'additionalProperties': False,
@@ -69,8 +98,7 @@ class CommandRouter:
                 raise ServiceError('UNAUTHENTICATED', 401)
             for permission in ('pm:command', 'read', 'run'):
                 principal.require(pid, permission)
-            command = request['command'].strip()
-            task = PHRASES.get(command, command if command in SUPPORTED | FUTURE | TASKS else None)
+            task = resolve_command(request['command'])
             report['task_type'] = task
             if task is None:
                 raise ServiceError('AMBIGUOUS_COMMAND', 409)

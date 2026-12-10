@@ -402,3 +402,37 @@ ONE TEAM. ONE MAIN. ONE DATABASE.
 - Dashboard의 승인 바로가기도 선택 ID를 전달한다. Projects 목록·상세와 Header는 명시적 Backend 조회가 비활성 상태일 때 미연결을 표시한다.
 - 변경은 InvoicesPage, ApprovalsPage, AgentLogPage, DashboardPage, ProjectsPage, ProjectDetailPage, Header 및 이 기록에 한정한다.
 - npm test 7 PASS, Lint 및 TypeScript/Vite 빌드 통과. 격리 Chrome에서 3종 목록의 각 두 항목, 프로젝트 연결, 미지정·잘못된 ID 및 Reader 미연결 표시를 확인했다. 실제 Backend E2E는 미실행이다.
+
+## 2026-12-10 — DAY08 STEP03-B: PM Natural Language Command
+
+### Implementation
+- Expanded deterministic natural-language command mappings.
+- Added whitespace and trailing punctuation normalization.
+- Preserved existing command IDs and task allowlists.
+- No additional LLM routing calls.
+
+### Changed Files
+- agent-service/pm_commands/router.py
+- agent-service/tests/test_pm_office.py
+
+### Verification
+- Baseline hash verification: PASS
+- Python syntax verification: PASS
+- Focused tests: 11 PASS / 0 FAIL / 0 ERROR
+- Execution time: 1.124 seconds
+- Scope: Mock / ASGI
+- Four new tests and seven regression tests.
+
+### Safety
+- ADMIN authorization preserved.
+- Project / Message / Revision binding preserved.
+- Duplicate execution and customer isolation checks passed.
+- Human review and customer delivery boundaries preserved.
+- No Frontend, Backend or database modifications.
+- No paid OpenAI calls.
+
+### Limitations
+- Natural-language routing remains deterministic and allowlisted.
+- Actual Office Backend integration: NOT_TESTED.
+- Full Stack R1 Live execution: NOT_TESTED.
+- STEP37 integration pending.
