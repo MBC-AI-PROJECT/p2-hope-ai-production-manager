@@ -55,10 +55,20 @@ def strict_json(raw: bytes) -> object:
     return json.loads(raw, object_pairs_hook=object_pairs, parse_constant=invalid_constant)
 
 
-# Keep aligned with the approved Agent Office command router.
-OFFICE_TASKS = {
-    "analyze_inquiry": "analyze_inquiry",
-    "prepare_client_questions": "prepare_client_questions",
+# Match Agent PR #16 normalization while keeping the Office allowlist narrow.
+OFFICE_TASK_IDS = frozenset({"analyze_inquiry", "prepare_client_questions"})
+OFFICE_PHRASES = {
+    "고객이 어떤 영상 제작을 원하는지 분석해 줘": "analyze_inquiry",
+    "고객이 어떤 영상을 원하는지 분석해 줘": "analyze_inquiry",
+    "고객 문의를 확인하고 필요한 정보를 정리해 줘": "analyze_inquiry",
+    "고객 문의를 분석해 줘": "analyze_inquiry",
+    "고객 문의를 분석해줘": "analyze_inquiry",
+    "고객 문의를 정리해 줘": "analyze_inquiry",
+    "고객 문의 분석해줘": "analyze_inquiry",
+    "부족한 정보와 고객에게 질문할 내용을 알려줘": "prepare_client_questions",
+    "고객에게 추가로 확인할 질문 초안을 만들어 줘": "prepare_client_questions",
+    "고객에게 확인할 질문을 정리해 줘": "prepare_client_questions",
+    "고객 질문 초안을 작성해 줘": "prepare_client_questions",
     "고객 문의를 분석해 주세요": "analyze_inquiry",
     "고객 문의 분석": "analyze_inquiry",
     "고객 문의를 확인하고 어떤 영상 제작을 원하는지 분석해 줘. 부족한 정보와 고객에게 확인해야 할 질문을 정리해서 나에게 보고해 줘.": "analyze_inquiry",
@@ -66,6 +76,20 @@ OFFICE_TASKS = {
     "고객 질문 초안을 작성해 주세요": "prepare_client_questions",
     "고객 질문 초안 생성": "prepare_client_questions",
 }
+
+
+def normalize_command(command: str) -> str:
+    return " ".join(command.split()).rstrip(".?!。？！").rstrip()
+
+
+NORMALIZED_OFFICE_PHRASES = {normalize_command(phrase): task for phrase, task in OFFICE_PHRASES.items()}
+
+
+def resolve_office_command(command: str) -> str | None:
+    command = command.strip()
+    if command in OFFICE_TASK_IDS:
+        return command
+    return NORMALIZED_OFFICE_PHRASES.get(normalize_command(command))
 
 
 @dataclass(frozen=True)
@@ -139,7 +163,7 @@ class PMGateway:
             raise HTTPException(502, "AGENT_INVALID_RESPONSE") from None
         expected = 202 if method == "POST" else 200
         if status != expected:
-            if method == "POST" and status == 409 and ERROR.is_valid(payload) and payload == {
+            if method == "POST" and status == 409 and isinstance(payload, dict) and ERROR.is_valid(payload) and payload == {
                 "error": {"code": "IDEMPOTENCY_CONFLICT"},
             }:
                 raise HTTPException(409, "IDEMPOTENCY_CONFLICT")
@@ -160,8 +184,10 @@ class PMGateway:
         if any(data[name] != value for name, value in expected_ids.items()):
             raise HTTPException(502, "AGENT_RESPONSE_MISMATCH")
         report = data.get("report")
-        if report and report["status"] == "REVIEW_REQUIRED" and (OFFICE_TASKS.get(command.task.strip()) is None or report["task_type"] != OFFICE_TASKS[command.task.strip()]):
-            raise HTTPException(502, "AGENT_RESPONSE_MISMATCH")
+        if report and report["status"] == "REVIEW_REQUIRED":
+            task = resolve_office_command(command.task)
+            if task is None or report["task_type"] != task:
+                raise HTTPException(502, "AGENT_RESPONSE_MISMATCH")
         return payload
 
     @staticmethod
