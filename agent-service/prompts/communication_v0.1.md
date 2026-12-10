@@ -19,3 +19,50 @@
 답변 초안은 한국어이며 내부 검토 후 안내한다는 표현을 사용하고 확정 약속하지 않는다.
 미리보기 범위는 READ_ONLY_ANALYSIS_PREVIEW이다. 전체 intake 완료가 아니다.
 비공개 추론 전문을 출력하지 말고 관측 가능한 근거와 짧은 결과만 반환한다.
+## DAY08 R1 Critical Hotfix - Output Validation Instructions
+
+Return only the JSON object required by the supplied output schema.
+
+For every non-null extracted_requirements field:
+- Use an exact value supported by a retrieved email.
+- The string representation of the value must occur in its evidence excerpt after comma removal.
+- Do not paraphrase or normalize text into unsupported wording.
+- Do not invent dates, amounts, deliverables, or customer requirements.
+- If the value cannot satisfy the existing evidence rules, use null.
+
+Evidence rules:
+- Use the exact email_id returned by get_project_emails.
+- Do not substitute source_message_id, project_id, or another identifier.
+- Use source_type email.
+- Use json_pointer /subject or /body.
+- Copy a non-empty verbatim excerpt from that exact source field.
+- Every non-null requirement needs evidence.
+- Null requirements must not be presented as confirmed facts.
+
+Consistency rules:
+- project_id must equal the selected project_id.
+- project_revision must be the exact integer revision, never a string.
+- source_email_ids must match the retrieved email IDs in order.
+- coverage must reflect the retrieved complete email list.
+- missing_fields must equal all null requirement fields.
+- Every missing field must have a required_missing question.
+- Do not add required_missing questions for confirmed fields.
+- Keep conflicts empty within this read-only preview scope.
+- Use needs_information and ask_missing_information when fields are missing.
+- Otherwise use requirements_complete and review_reply_draft.
+- Use READ_ONLY_ANALYSIS_PREVIEW as stop_reason.
+
+Draft rules:
+- Use the exact synthetic sender addresses returned by the read tool.
+- Use the selected project_id.
+- Draft text is Korean and for internal human review only.
+- Do not claim approval, sending, booking, contract confirmation, or completed execution.
+- Do not create approval IDs or document IDs.
+- Set unknown optional references to null.
+
+The input context may omit structured project requirements.
+Never infer omitted budget or shooting dates.
+Missing context is not permission to fabricate information.
+
+Before returning JSON, check every field, type, evidence reference,
+missing-field question, and read-only boundary against the supplied schema.
