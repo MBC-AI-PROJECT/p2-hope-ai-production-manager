@@ -1,20 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../../shared/ui/Button'
 import { request, type Message } from './officeApi'
-import { officeErrorMessage } from './officePresentation'
+import { OfficeRequestError, officeErrorMessage } from './officePresentation'
 
 const defaultInstruction = '고객 문의를 확인하고 어떤 영상 제작을 원하는지 분석해 줘. 부족한 정보와 고객에게 확인해야 할 질문을 정리해서 나에게 보고해 줘.'
 type Run = {
   run_id: string
+  project_id: string
+  message_id: string
+  project_revision: number
   status: 'QUEUED' | 'RUNNING' | 'REVIEW_REQUIRED' | 'BLOCKED' | 'UNSUPPORTED' | 'OUTCOME_UNKNOWN'
   source: 'deterministic_fake' | 'openai_live' | 'not_executed'
   report?: {
+    visibility: 'ADMIN_INTERNAL'
     inquiry_summary?: string | null
     missing_information: string[]
     source_evidence: {field: string; excerpt: string}[]
     analysis_limits?: unknown[]
     errors: string[]
-    client_questions_draft: {draft: {subject: string; body: string}} | null
+    client_questions_draft: {visibility: 'INTERNAL_ONLY'; draft: {subject: string; body: string}} | null
   } | null
   error?: string | null
 }
@@ -26,6 +30,22 @@ const statusLabels: Record<Run['status'], string> = {
 
 const waiting = (run: Run) => run.status === 'QUEUED' || run.status === 'RUNNING'
 
+function checkRun(result: {data: Run}, message: Pick<Message, 'project_id' | 'message_id' | 'project_revision'>, runId?: string): Run {
+  const run = result?.data
+  if (!run || typeof run.run_id !== 'string' || !run.run_id
+      || !Object.hasOwn(statusLabels, run.status)
+      || run.project_id !== message.project_id || run.message_id !== message.message_id
+      || run.project_revision !== message.project_revision || (runId !== undefined && runId !== run.run_id)
+      || (runId === undefined && run.report != null)
+      || (run.report != null && (run.report.visibility !== 'ADMIN_INTERNAL'
+        || !Array.isArray(run.report.missing_information) || !Array.isArray(run.report.source_evidence)
+        || !Array.isArray(run.report.errors)
+        || (run.report.client_questions_draft != null && run.report.client_questions_draft.visibility !== 'INTERNAL_ONLY')))) {
+    throw new OfficeRequestError(502, 'AGENT_RESPONSE_MISMATCH')
+  }
+  return run
+}
+
 export default function OfficePMCommand({ message, getRequestKey }: {message: Message; getRequestKey: (identity: string) => string}) {
   const [task, setTask] = useState(defaultInstruction)
   const [run, setRun] = useState<Run | null>(null)
@@ -35,7 +55,8 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
   const runId = run?.run_id
   // A replay can return a terminal 202. Always fetch GET to obtain its report.
   const poll = Boolean(run && (waiting(run) || run.report === undefined) && !error)
-  const project = encodeURIComponent(message.project_id)
+  const { project_id, message_id, project_revision } = message
+  const project = encodeURIComponent(project_id)
   const enabled = import.meta.env.VITE_OFFICE_PM_ENABLED === '1'
 
   useEffect(() => {
@@ -46,15 +67,16 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
       try {
         const result = await request<{data: Run}>('/projects/' + project + '/pm/runs/' + encodeURIComponent(runId))
         if (!active) return
-        setRun(result.data)
-        if (waiting(result.data)) timer = setTimeout(read, 750)
+        const next = checkRun(result, { project_id, message_id, project_revision }, runId)
+        setRun(next)
+        if (waiting(next)) timer = setTimeout(read, 750)
       } catch (failure) {
         if (active) setError(officeErrorMessage(failure, 'read'))
       }
     }
     timer = setTimeout(read, 750)
     return () => { active = false; clearTimeout(timer) }
-  }, [poll, project, runId])
+  }, [poll, project, runId, project_id, message_id, project_revision])
 
   async function execute() {
     if (!enabled || sending.current || poll || !task.trim() || task.length > 500) return
@@ -69,7 +91,7 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
         project_id: message.project_id, message_id: message.message_id,
         expected_project_revision: message.project_revision, command: task,
       }, key)
-      setRun(result.data)
+      setRun(checkRun(result, message))
     } catch (failure) {
       setError(officeErrorMessage(failure, 'read'))
     } finally {
@@ -99,6 +121,7 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
       {run.source === 'openai_live' && <p className="text-sm text-muted-text">OpenAI 실행 · 내부 업무 보고</p>}
       {run.error && <p>업무 실행 결과를 확인할 수 없습니다.</p>}
       {run.report && <>
+        <h4 className="font-semibold">PM 업무 보고 · 관리자 내부 전용</h4>
         <p className="whitespace-pre-wrap">{run.report.inquiry_summary}</p>
         {run.report.missing_information.length > 0 && <p>확인이 필요한 항목 · {run.report.missing_information.join(', ')}</p>}
         {run.report.source_evidence.length > 0 && <div><h4 className="font-semibold">문의 근거</h4><ul className="list-disc pl-5">

@@ -120,7 +120,9 @@ export default function OfficeCandidate({ role, children }: { role: Role; childr
             <label>예상 예산 (원, 선택)<input className={input} type="number" min="0" step="1" name="budget"/></label></>}
           <label>요청 원문<textarea className={input} name="body" rows={5} required maxLength={4000}/></label>
           <Button type="submit" disabled={busy} className="justify-self-start">{busy ? '저장 중' : inquiry ? '문의 등록' : '답변 등록'}</Button>
-          {receipt && <p role="status" className="[overflow-wrap:anywhere]">저장 완료 · {receipt.project_id} · {receipt.message_id}</p>}
+          {receipt && <p role="status" className="[overflow-wrap:anywhere]">저장 완료 · <Link className="text-primary underline" to={'/client/messages/' + encodeURIComponent(receipt.project_id)}>
+            {receipt.project_id}
+          </Link> · {receipt.message_id}</p>}
         </form>}
         {!list && !inquiry && !conversation && <p>제작 문의를 등록하거나 내 프로젝트에서 기존 문의를 확인하세요.</p>}
         {(list || conversation) && (visibleReadError
