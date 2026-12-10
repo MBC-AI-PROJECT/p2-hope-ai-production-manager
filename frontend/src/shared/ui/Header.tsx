@@ -3,6 +3,7 @@ import { Menu } from 'lucide-react'
 import { useLocation, useMatch } from 'react-router-dom'
 import { usesBackendProjectData } from '../../features/projects/projectReadMode'
 import ModeLabel from './ModeLabel'
+import { projectReadEnabled } from '../api/projectReadApi'
 
 const pageTitles: Record<string, string> = {
   '/dashboard': '오늘의 업무',
@@ -47,6 +48,7 @@ function Header({
   const project = useMatch('/projects/:projectKey')
   const integrationDemo = pathname === '/agent-log/reader-preflight' || ((projects || project) &&
     usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey))
+  const readerUnavailable = Boolean((projects || project) && new URLSearchParams(search).get('source') === 'backend' && !projectReadEnabled)
   const title = getPageTitle(pathname)
   const dashboardWithAnalysis =
     pathname === '/dashboard' && import.meta.env.DEV && import.meta.env.MODE === 'step10a'
@@ -75,7 +77,7 @@ function Header({
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {!office && <ModeLabel mode={dashboardWithAnalysis ? '시연 모드' : integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />}
+        {!office && (readerUnavailable ? <span className="text-sm text-muted-text">Backend 미연결</span> : <ModeLabel mode={dashboardWithAnalysis ? '시연 모드' : integrationDemo ? 'INTEGRATION DEMO' : 'UI MOCK'} />)}
         {actions}
       </div>
     </header>

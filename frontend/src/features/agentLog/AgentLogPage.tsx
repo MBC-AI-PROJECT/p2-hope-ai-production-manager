@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import { demoAgentRuns, demoProjects } from '../../mocks/ui-demo/demoData'
 import type { AgentExecutionStatus } from '../../shared/ui/StatusLabel'
@@ -50,9 +50,9 @@ const columns: DataTableColumn<(typeof demoAgentRuns)[number]>[] = [
   {
     key: 'action',
     header: '상세',
-    render: () => (
+    render: (run) => (
       <Link
-        to="/agent-log/details"
+        to={`/agent-log/details?id=${encodeURIComponent(run.scenarioKey)}`}
         className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
       >
         상세 보기
@@ -80,7 +80,7 @@ function AgentLogPage() {
       breadcrumb={['Agent Logs']}
     >
       <Link to="/agent-log/reader-preflight" className="col-span-full underline">
-        실제 Reader preflight · PRJ-001 읽기 전용 연결
+        Reader Preflight · PRJ-001 연결 확인
       </Link>
       <Card className="col-span-full p-5">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
@@ -125,7 +125,8 @@ function AgentLogPage() {
 export default AgentLogPage
 
 export function AgentRunDetailPage() {
-  const [selectedKey, setSelectedKey] = useState(demoAgentRuns[0]?.scenarioKey ?? '')
+  const [params, setParams] = useSearchParams()
+  const selectedKey = params.get('id') ?? ''
   const [retryDialogOpen, setRetryDialogOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const run = demoAgentRuns.find((item) => item.scenarioKey === selectedKey)
@@ -164,7 +165,7 @@ export function AgentRunDetailPage() {
                   aria-label="실행 상태 시나리오 선택"
                   value={selectedKey}
                   onChange={(event) => {
-                    setSelectedKey(event.target.value)
+                    setParams({ id: event.target.value })
                     setNotice('')
                   }}
                   className="min-h-11 rounded-input border border-slate-300 bg-surface px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -195,7 +196,7 @@ export function AgentRunDetailPage() {
             <dl className="mt-4 grid gap-4 border-t border-slate-200 pt-4">
               <div>
                 <dt className="text-sm font-medium text-muted-text">Agent 직무</dt>
-                <dd className="mt-1 text-text">{run.roleLabel}</dd>
+                <dd className="mt-1 text-text">{run.roleLabel}<span className="block">{run.scenarioKey} · {project.key}</span></dd>
               </div>
               <div>
                 <dt className="text-sm font-medium text-muted-text">프로젝트</dt>

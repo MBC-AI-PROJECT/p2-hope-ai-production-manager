@@ -10,6 +10,7 @@ import {
 import { demoProjects } from '../../mocks/ui-demo/demoData'
 import {
   describeProjectReadError,
+  projectReadEnabled,
   type ProjectDetailDto,
 } from '../../shared/api/projectReadApi'
 import Button from '../../shared/ui/Button'
@@ -29,6 +30,12 @@ function ProjectDetailPage() {
     projectKey,
     useBackend,
   )
+
+  if (searchParams.get('source') === 'backend' && !projectReadEnabled) {
+    return <FeaturePage title="프로젝트 상세" description="Backend 조회 미연결" showDemoNotice={false}>
+      <StatePanel state="blocked" title="Backend 조회가 활성화되지 않았습니다." message="Reader 연결 설정을 확인해 주세요." />
+    </FeaturePage>
+  }
 
   if (mockProject && !useBackend) {
     const project = mockProject
