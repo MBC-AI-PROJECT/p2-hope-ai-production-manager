@@ -79,6 +79,8 @@ def test_append_only_import_and_api(tmp_path, postgres_enabled, monkeypatch, cap
         engine = new_engine(url)
         try:
             with engine.begin() as db:
+                # The latest Office migration requires a separately provisioned runtime.
+                db.exec_driver_sql("CREATE ROLE p2_office_runtime LOGIN NOINHERIT")
                 migrate(db, "head")
                 seed(db)  # Baseline in the disposable fixture only, before the import.
             before = snapshot(engine)

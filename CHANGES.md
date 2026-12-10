@@ -460,3 +460,45 @@ ONE TEAM. ONE MAIN. ONE DATABASE.
 - All four post-merge Git checks returned exit code 0.
 - No manual Frontend source modifications.
 - Full Stack Live integration remains NOT_TESTED.
+## DAY08 · 2026-12-10 · 이진욱 — Supabase Office 준비
+
+- 0007 Office 후보 migration, 전용 Runtime 권한 및 읽기 전용 시작 검사.
+- 기존 Office 계약을 사용하는 명시적 Supabase 앱과 격리 LOCAL 경로 유지.
+- 설정, 승인 적용, 데이터 보존 롤백 및 인계는 [STEP37 Office 가이드](docs/step37-office-supabase.md) 참조.
+- 공동 데이터베이스 Migration 및 E2E는 미실행.
+
+## DAY08 · STEP 37-E — Office Runtime RLS 및 적용 절차
+
+김형석 담당자의 0007, 전용 Runtime Role과 RLS 정책 및 합성 QA 계정·데이터 조건부 승인을 반영했다. 0007은 네 public 정책과 기존 열별 권한을 함께 적용한다. Runtime 미발급 시 일반 적용 경로에서도 중단한다. Hosted 프로젝트 쓰기는 암시적 RETURNING 없이 수행한다. 실제 Migration, 백업 복원, Live E2E는 NOT_TESTED다. 실행 명령은 STEP37 가이드에 기록했다.
+
+## DAY08 · STEP 37 FINAL — Office Gateway PR #16 정합
+
+- Office PM Gateway의 자연어 11종과 공백·마침표·물음표·느낌표 정규화를 최신 Agent Router와 일치시켰다. 기존 두 Office 업무만 허용하고, 보고 task_type이 선택 작업과 다르면 502로 차단한다. 원본 command와 서명·멱등성 입력은 유지한다.
+- DB 및 Agent 실제 호출 없이 명령 매핑과 잘못된 보고를 시험했다. 집중 Mock 테스트 30 PASS.
+
+## DAY08 - STEP37 Supabase Live Verification
+
+- Migration 0007 applied successfully.
+- Existing client/project/principal counts: 10/10/4 preserved.
+- Existing row fingerprints matched before and after migration.
+- Existing RLS policies and checked role attributes preserved.
+- Dedicated p2_office_runtime role provisioned.
+- Four public and six Office RLS policies verified.
+- Three synthetic QA accounts registered.
+- Backend 8003 startup: PASS.
+- Exact HTTPS loopback origin 127.0.0.1:5176 enabled.
+- Frontend HTTPS 5176: PASS.
+- Client A, Client B and Admin authentication: PASS.
+- Live Supabase inquiry persistence: PASS.
+- Client project list isolation: PASS.
+- Cross-client project and message access: HTTP 404 PASS.
+- Admin inquiry retrieval and matching source IDs: PASS.
+- PM screen project/message binding: PASS.
+- Idempotent inquiry retry: PASS.
+- Duplicate request produced one project and one message.
+- Final project count: 12 (10 existing + 2 synthetic QA).
+- Final Office message count: 2.
+- Gateway command mapping focused tests: 30 PASS.
+- Backup restore verification: NOT_TESTED.
+- Full Stack OpenAI Live R1: NOT_TESTED.
+- Deployment: NOT_TESTED.

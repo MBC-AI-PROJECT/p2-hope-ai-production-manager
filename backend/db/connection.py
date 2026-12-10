@@ -27,7 +27,7 @@ def engine_for(name, *, prompt=True):
                          connect_args={"options": "-c timezone=UTC -c search_path=public", "connect_timeout": 5})
 
 
-def engine_for_url(database_url):
+def engine_for_url(database_url, *, hide_parameters=False):
     url = make_url(database_url)
     if url.drivername not in ("postgresql", "postgresql+psycopg"):
         raise ValueError("DATABASE_URL must use PostgreSQL")
@@ -39,6 +39,7 @@ def engine_for_url(database_url):
     return create_engine(
         url,
         pool_pre_ping=True,
+        hide_parameters=hide_parameters,
         connect_args={"options": "-c timezone=UTC -c search_path=public", "connect_timeout": 5,
                       "sslmode": url.query.get("sslmode", "require")},
     )
