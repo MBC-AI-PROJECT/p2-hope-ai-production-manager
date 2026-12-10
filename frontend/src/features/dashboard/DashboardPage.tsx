@@ -274,7 +274,7 @@ function DashboardPage() {
               >
                 <div className="min-w-0">
                   <Link
-                    to="/approvals/review"
+                    to={`/approvals/review?id=${encodeURIComponent(approval.scenarioKey)}`}
                     className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     {approval.title}

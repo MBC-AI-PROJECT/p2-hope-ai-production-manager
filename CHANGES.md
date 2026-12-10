@@ -395,3 +395,10 @@ Actual R1 Live execution, real RAG integration, broader business
 workflow verification and final team acceptance remain pending.
 
 ONE TEAM. ONE MAIN. ONE DATABASE.
+
+## DAY08 · 2026-12-10 · STEP 40-A — Frontend 상세 참조 수정
+
+- Invoice, Approval 및 Agent Run 목록의 선택 ID를 상세 URL에 전달한다. 연결 프로젝트와 대상 문서 또는 실행 결과가 선택에 맞게 표시되며, 미지정·알 수 없는 ID는 빈 상태로 처리한다.
+- Dashboard의 승인 바로가기도 선택 ID를 전달한다. Projects 목록·상세와 Header는 명시적 Backend 조회가 비활성 상태일 때 미연결을 표시한다.
+- 변경은 InvoicesPage, ApprovalsPage, AgentLogPage, DashboardPage, ProjectsPage, ProjectDetailPage, Header 및 이 기록에 한정한다.
+- npm test 7 PASS, Lint 및 TypeScript/Vite 빌드 통과. 격리 Chrome에서 3종 목록의 각 두 항목, 프로젝트 연결, 미지정·잘못된 ID 및 Reader 미연결 표시를 확인했다. 실제 Backend E2E는 미실행이다.
