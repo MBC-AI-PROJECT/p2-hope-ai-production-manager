@@ -41,7 +41,7 @@ http://127.0.0.1:5174 에서 고객 공간으로 들어가 client-a로 로그인
 
 office.account → public.client, office.session → office.account, office.message → office.account 및 public.project. 새 프로젝트는 기존 B02 서비스와 동일한 생성 함수를 사용한다. 작성자 행 잠금과 (author, request_key) 유일 제약을 적용한다. 최초 프로젝트와 메시지는 같은 트랜잭션에서 저장한다. 웹 문의 원문은 별도 메시지 테이블에 저장하며 수신 이메일 원장은 유지한다.
 
-세션 수명은 30분이다. 비밀번호는 계정별 salt와 PBKDF2 검증값으로, 세션은 임의 토큰의 SHA-256으로 저장한다. 브라우저 쿠키에는 HttpOnly와 SameSite=Strict를 적용한다. HTTP loopback 개발 후보이며 운영 HTTPS, 계정 발급·회수, 로그인 시도 제한, 데이터 보존 정책과 정식 마이그레이션은 공동 검토 대상이다. ADMIN은 기존 승인 토큰을 발급받지 않는다.
+초기 후보의 세션 수명은 30분이었다. 현재 세션 정책은 [Hosted Office 실행 가이드](step37-office-supabase.md#office-session-01)를 따른다. 비밀번호는 계정별 salt와 PBKDF2 검증값으로, 세션은 임의 토큰의 SHA-256으로 저장한다. 브라우저 쿠키에는 HttpOnly와 SameSite=Strict를 적용한다. HTTP loopback 개발 후보이며 운영 HTTPS, 계정 발급·회수, 로그인 시도 제한, 데이터 보존 정책과 정식 마이그레이션은 공동 검토 대상이다. ADMIN은 기존 승인 토큰을 발급받지 않는다.
 
 ## AI PM 인계
 

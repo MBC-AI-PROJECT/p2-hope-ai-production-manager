@@ -157,7 +157,8 @@ def _office_app(engine, verify_connection, office_origins, *, secure, gateway=No
     def actor(req: Request, db=Depends(connection, scope="function")):
         digest = sha256(req.cookies.get(cookie, "").encode()).hexdigest()
         user = db.execute(text("""SELECT a.id,a.role,a.client_id FROM office.session s JOIN office.account a
-            ON a.id=s.account_id WHERE s.digest=:digest AND expires_at>clock_timestamp()"""),
+            ON a.id=s.account_id WHERE s.digest=:digest
+            AND s.expires_at = TIMESTAMPTZ 'infinity'"""),
             dict(digest=digest)).mappings().first()
         if not user:
             raise HTTPException(401)
@@ -170,11 +171,11 @@ def _office_app(engine, verify_connection, office_origins, *, secure, gateway=No
         if not row or not compare_digest(check, bytes(row["verifier"])):
             raise HTTPException(401)
         old = sha256(req.cookies.get(cookie, "").encode()).hexdigest()
-        db.execute(text("DELETE FROM office.session WHERE digest=:old OR expires_at<=clock_timestamp()"), dict(old=old))
+        db.execute(text("DELETE FROM office.session WHERE digest=:old"), dict(old=old))
         token = token_urlsafe(32)
-        db.execute(text("INSERT INTO office.session VALUES (:digest,:id,clock_timestamp()+interval '30 minutes')"),
+        db.execute(text("INSERT INTO office.session (digest, account_id, expires_at) VALUES (:digest, :id, TIMESTAMPTZ 'infinity')"),
                    dict(digest=sha256(token.encode()).hexdigest(), id=row["id"]))
-        response.set_cookie(cookie, token, max_age=1800, httponly=True, samesite="strict", secure=secure, path="/api/v1/office")
+        response.set_cookie(cookie, token, httponly=True, samesite="strict", secure=secure, path="/api/v1/office")
         return {"role": row["role"]}
 
     @router.get("/session")
