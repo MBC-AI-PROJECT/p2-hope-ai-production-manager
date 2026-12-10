@@ -172,6 +172,12 @@ python -c "import secrets;[print(n+'='+secrets.token_urlsafe(48)) for n in ['P2_
 
 모든 터미널은 `(.venv)`가 켜진 상태에서 시작한다.
 
+VS Code 터미널 오른쪽 위의 **분할(⫴) 버튼**을 두 번 눌러 한 화면에 터미널 3칸을 만들고, 왼쪽부터 ①·②·③ 명령을 하나씩 입력한다. 세 칸 모두 저장소 루트에서 시작한다.
+
+![터미널 3칸에 ① Backend 8003, ② Frontend 5176, ③ Agent 8012 실행 명령을 입력한 화면](images/run-local-3-terminals.png)
+
+*왼쪽 ① Backend 8003 · 가운데 ② Frontend 5176 · 오른쪽 ③ Agent 8012. 앞 서버가 뜬 것을 확인한 뒤 다음 칸에서 Enter를 누른다.*
+
 ### ① Backend 8003 — 터미널 ①
 
 ```powershell
@@ -187,8 +193,7 @@ python -B -m uvicorn backend.api.office_hosted:create_app --factory --host 127.0
 ### ② Frontend 5176 — 터미널 ② (새 터미널)
 
 ```powershell
-cd C:\workspace\p2-hope-ai-production-manager\frontend
-node --env-file=..\.env.office .\node_modules\vite\bin\vite.js
+cd frontend; node --env-file=..\.env.office .\node_modules\vite\bin\vite.js
 ```
 
 성공 표시: `Local: https://127.0.0.1:5176/`
@@ -197,8 +202,7 @@ node --env-file=..\.env.office .\node_modules\vite\bin\vite.js
 ### ③ Agent 8012 — 터미널 ③ (새 터미널)
 
 ```powershell
-cd C:\workspace\p2-hope-ai-production-manager\agent-service
-..\.venv\Scripts\python.exe -m dotenv -f ..\.env.agent run -- ..\.venv\Scripts\python.exe -B -m pm_commands.serve_office_http
+cd agent-service; ..\.venv\Scripts\python.exe -m dotenv -f ..\.env.agent run -- ..\.venv\Scripts\python.exe -B -m pm_commands.serve_office_http
 ```
 
 성공 표시: **아무 로그 없이 커서만 대기.** (Agent는 로그를 일부러 거의 출력하지 않는다.)
@@ -216,6 +220,17 @@ Get-NetTCPConnection -State Listen -LocalPort 5176,8003,8012
 ```
 
 세 포트가 모두 보이면 세 서버가 켜진 것이다.
+
+세 서버가 정상 실행된 화면은 다음과 같다.
+
+![세 서버 실행 성공 화면: 왼쪽 터미널 8003 Application startup complete, 가운데 5176 Vite 주소, 오른쪽 8012 대기, 위쪽 브라우저에 https://127.0.0.1:5176 HOPE / STUDIO 화면](images/run-local-success.png)
+
+| 위치 | 확인할 것 |
+|---|---|
+| 왼쪽 터미널 ① | `Application startup complete.` / `Uvicorn running on http://127.0.0.1:8003` |
+| 가운데 터미널 ② | `Local: https://127.0.0.1:5176/` |
+| 오른쪽 터미널 ③ | 로그 없이 커서만 대기 |
+| 위쪽 브라우저 | `https://127.0.0.1:5176`에 HOPE / STUDIO 화면 (8003 주소의 `Not Found`는 정상) |
 
 **전체 흐름 확인** (서버가 켜진 것과 서로 통신하는 것은 별개):
 
@@ -244,6 +259,7 @@ Get-NetTCPConnection -State Listen -LocalPort 5176,8003,8012
 | `Office service requires revision 0007_office_service` | ① | Office migration 미적용 → step37 문서 |
 | `...unsafe` / `...missing` / `...incomplete` | ① | runtime 계정 권한·RLS 설정 미완료 → 팀 담당자 |
 | `Invalid Office PM service credentials` | ① | `.env.office`에 토큰 4개 누락 또는 32자 미만 |
+| 화면에 `AI 실행 미연결` | ② | `.env.office`에 `P2_OFFICE_PM_ENABLED=1`이 있는지 확인 후 ② 재시작 (2026-12-10부터 Frontend가 이 값을 자동으로 따라감. 따로 끄려면 `VITE_OFFICE_PM_ENABLED=0`) |
 | 로그에 `http://localhost:5173` | ② | `.env.office` 미저장 또는 Frontend 4줄 누락 |
 | `Office HTTPS requires a local certificate and private-key file` | ② | `.pem` 경로 오류 → §5 |
 | `node: .env.office: not found` | ② | `--env-file=..\.env.office` (앞에 `..\`) |
