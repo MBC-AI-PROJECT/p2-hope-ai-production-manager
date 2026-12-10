@@ -6,7 +6,7 @@ function Card({ className = '', ...props }: CardProps) {
   return (
     <div
       className={[
-        'rounded-card border border-slate-200 bg-surface shadow-sm',
+        'hope-card rounded-card border border-slate-200 bg-surface',
         className,
       ].join(' ')}
       {...props}
