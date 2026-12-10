@@ -780,7 +780,7 @@ p2-hope-ai-production-manager/
 
 ## 18. Team & Contributions
 
-| 팀원 | 담당과 확인된 개발 기여 |
+| 팀원&nbsp;이름 | 담당과 확인된 개발 기여 |
 | --- | --- |
 | **강신영** | Frontend & UI/UX — 정보 구조·화면 설계·Design System·API Mapping·Dashboard·Reader Preflight 표시 및 화면 시험·발표 자료 |
 | **이진욱** | Data & Backend — 데이터·DB·ERD·API·계산·검증·인증·Office Gateway/Reader 및 FE·BE·AI 통합 개발, PR #12 병합 |
