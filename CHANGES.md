@@ -502,3 +502,36 @@ ONE TEAM. ONE MAIN. ONE DATABASE.
 - Backup restore verification: NOT_TESTED.
 - Full Stack OpenAI Live R1: NOT_TESTED.
 - Deployment: NOT_TESTED.
+
+## DAY08 R1 Critical Hotfix - Focused Regression (2026-12-10)
+
+### Purpose and Changes
+- Applied the CENTRAL PM-approved local critical hotfix for R1 OUTPUT_INVALID.
+- Updated communication_v0.1.md to clarify verbatim grounding, exact evidence IDs, missing-field questions, revision types, JSON Schema compliance, and human review boundaries.
+- Added internal allowlisted validation diagnostics in communication_harness.py.
+- Retained existing validation checks, OUTPUT_INVALID blocking behavior, and the public response contract.
+- Diagnostic diag_* identifiers are internal correlation IDs, not PM Run IDs.
+
+### Actual Focused Regression Results
+- Eight validation cases and one diagnostic field-path redaction check: 9/9 PASS.
+- Regression process exit code: 0.
+- Valid grounded output accepted.
+- Unsupported extraction, unsupported budget, incorrect evidence ID, missing required question, revision/schema errors, and draft approval-boundary violations rejected.
+- Tested sensitive sentinel and customer-body strings were absent from diagnostic logs.
+- Unapproved field-path strings were redacted.
+- Network blocked; Live generation requests: 0.
+- Regression script changed no product files.
+
+### Remaining Limitations
+- Prompt effectiveness on an actual model response: NOT_TESTED.
+- Original Live root cause: UNCONFIRMED.
+- R1-CTX-01 remains confirmed and unresolved: shoot_date, budget_krw, and original project title are not fully delivered to the model context.
+- Post-hotfix Live retest: NOT_TESTED.
+- The original failed Live ledger must remain preserved.
+- No Backend, OfficeContextBuilder, or common API Contract changes are included.
+- Commit, Push, PR, and Merge require separate CENTRAL PM review and approval.
+
+### Changed Files
+- agent-service/prompts/communication_v0.1.md
+- agent-service/communication_harness.py
+- CHANGES.md
