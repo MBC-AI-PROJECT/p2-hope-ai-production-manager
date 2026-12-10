@@ -96,7 +96,7 @@ def validate_response(payload, method, execution_mode):
         if data['source'] in {'deterministic_fake', 'fixture_replay', 'not_executed'}:
             require(count == 0)
         elif success:
-            require(count > 0)
+            require(type(count) is int and count > 0)
         if 'llm_called' in execution:
             require(execution['llm_called'] is (data['source'] == 'openai_live'))
 
