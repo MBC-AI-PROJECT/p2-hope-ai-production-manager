@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { CircleCheck, CircleX } from 'lucide-react'
 import { demoApprovals, demoProjects } from '../../mocks/ui-demo/demoData'
 import type { DemoApproval } from '../../mocks/ui-demo/types'
@@ -43,9 +43,9 @@ const columns: DataTableColumn<DemoApproval>[] = [
   {
     key: 'action',
     header: '상세',
-    render: () => (
+    render: (approval) => (
       <Link
-        to="/approvals/review"
+        to={`/approvals/review?id=${encodeURIComponent(approval.scenarioKey)}`}
         className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
       >
         검토 화면
@@ -142,7 +142,8 @@ function ApprovalsPage() {
 export default ApprovalsPage
 
 export function ApprovalReviewPage() {
-  const [selectedKey, setSelectedKey] = useState(demoApprovals[0]?.scenarioKey ?? '')
+  const [params, setParams] = useSearchParams()
+  const selectedKey = params.get('id') ?? ''
   const [reason, setReason] = useState('')
   const [dialogAction, setDialogAction] = useState<'approve' | 'reject' | null>(
     null,
@@ -187,7 +188,7 @@ export function ApprovalReviewPage() {
                   aria-label="검토 대상 선택"
                   value={selectedKey}
                   onChange={(event) => {
-                    setSelectedKey(event.target.value)
+                    setParams({ id: event.target.value })
                     setReason('')
                     setNotice('')
                   }}
@@ -216,6 +217,7 @@ export function ApprovalReviewPage() {
               <div>
                 <p className="text-sm text-muted-text">
                   {project.title} · {approval.documentTypeLabel}
+                  <span className="block">{approval.scenarioKey} · {project.key}</span>
                 </p>
                 <h3 className="mt-1 text-xl font-semibold text-navigation">
                   {approval.title}

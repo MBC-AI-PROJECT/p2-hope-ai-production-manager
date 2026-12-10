@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { FileText } from 'lucide-react'
 import { demoInvoices, demoProjects } from '../../mocks/ui-demo/demoData'
 import type { DemoInvoice } from '../../mocks/ui-demo/types'
@@ -37,9 +37,9 @@ const columns: DataTableColumn<DemoInvoice>[] = [
   {
     key: 'detail',
     header: '상세',
-    render: () => (
+    render: (invoice) => (
       <Link
-        to="/invoices/draft"
+        to={`/invoices/draft?id=${encodeURIComponent(invoice.scenarioKey)}`}
         className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
       >
         초안 보기
@@ -94,7 +94,8 @@ function InvoicesPage() {
 export default InvoicesPage
 
 export function InvoiceDraftPage() {
-  const invoice = demoInvoices[0]
+  const [params] = useSearchParams()
+  const invoice = demoInvoices.find((item) => item.scenarioKey === params.get('id'))
   const project = demoProjects.find((item) => item.key === invoice?.projectKey)
 
   if (!invoice || !project) {
@@ -107,7 +108,7 @@ export function InvoiceDraftPage() {
         <section className="col-span-full">
           <StatePanel
             state="empty"
-            title="청구서 시연 자료가 없습니다."
+            title="선택한 청구서를 찾을 수 없습니다."
             message="청구서 목록으로 돌아가세요."
           />
         </section>
@@ -118,7 +119,7 @@ export function InvoiceDraftPage() {
   return (
     <FeaturePage
       title="Invoice Draft"
-      description={`${project.title} · 실제 청구가 아닌 출력 레이아웃 시연입니다.`}
+      description={`${invoice.title} · ${project.title} · Backend 미연결`}
       breadcrumb={['Invoices', 'Draft']}
       actions={<DemoBadge tone="warning">DRAFT · UI MOCK</DemoBadge>}
     >
@@ -132,6 +133,8 @@ export function InvoiceDraftPage() {
           <div>
             <dt className="text-sm font-medium text-muted-text">문서 버전</dt>
             <dd className="mt-1 text-text">{invoice.versionLabel}</dd>
+            <dt className="mt-2 text-sm text-muted-text">청구서 ID · 프로젝트 ID</dt>
+            <dd className="break-words text-text">{invoice.scenarioKey} · {project.key}</dd>
           </div>
           <div>
             <dt className="text-sm font-medium text-muted-text">계약 총액</dt>
