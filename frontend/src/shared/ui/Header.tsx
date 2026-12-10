@@ -50,16 +50,17 @@ function Header({
     usesBackendProjectData(new URLSearchParams(search), project?.params.projectKey))
   const readerUnavailable = Boolean((projects || project) && new URLSearchParams(search).get('source') === 'backend' && !projectReadEnabled)
   const title = getPageTitle(pathname)
+  const editorialPage = office && ['/dashboard', '/inbox', '/projects', '/admin/manager'].includes(pathname)
   const dashboardWithAnalysis =
     pathname === '/dashboard' && import.meta.env.DEV && import.meta.env.MODE === 'step10a'
 
   return (
-    <header className="sticky top-0 z-30 flex h-header items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-6">
+    <header className={office ? 'editorial-admin-header' : 'sticky top-0 z-30 flex h-header items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-6'}>
       <div className="flex min-w-0 items-center gap-3">
         <button
           ref={menuButtonRef}
           type="button"
-          aria-label="Open navigation menu"
+          aria-label={office ? "메뉴 열기" : "Open navigation menu"}
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
           onClick={onMenuClick}
@@ -69,11 +70,9 @@ function Header({
         </button>
         <div className="min-w-0">
           <p className="hidden text-xs text-muted-text sm:block">
-            {office ? 'HOPE / 격리 관리자' : 'HOPE / 관리자 시연'}
+            {office ? 'HOPE / ADMIN' : 'HOPE / 관리자 시연'}
           </p>
-          <h1 className="truncate text-base font-semibold text-navigation">
-            {title}
-          </h1>
+          {!editorialPage && <h1 className="truncate text-base font-semibold text-navigation">{title}</h1>}
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
