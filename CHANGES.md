@@ -411,3 +411,52 @@ ONE TEAM. ONE MAIN. ONE DATABASE.
 - STEP37 승인 및 적용 후 Backend의 P2_OFFICE_PUBLIC_ORIGIN=https://127.0.0.1:5176을 맞춘다. Agent8012와 Backend가 Reader Audience를 합의하고 동일 값으로 설정한다. 예시는 office-backend-8003이다. 양쪽 실행 모드는 openai_live, PM Gateway Audience는 pm-agent-8012다. 고객 문의 등록 후 관리자 Inbox에서 동일 ID를 선택하고 접수·보고·권한을 확인한다.
 - 고객 추가 메시지는 기존 프로젝트 메시지 API를 사용한다. 승인된 질문의 고객 공개와 후속 분석 정책 연동은 계약 확인 뒤 진행한다.
 - 기존 자동 테스트 7 PASS, Lint, TypeScript/Vite 빌드 통과. 별도 Chrome에서 HTTPS API 테스트 대역을 사용해 Secure/HttpOnly/SameSite 쿠키 흐름, 로그인 실패, 문의와 관리자 ID 일치, PM 202/내부 보고/AI 502, Backend 503 및 Mock 대체 없음 확인. 공동 Supabase/실제 Agent/OpenAI E2E NOT_TESTED.
+
+## 2026-12-10 — DAY08 STEP03-B: PM Natural Language Command
+
+### Implementation
+- Expanded deterministic natural-language command mappings.
+- Added whitespace and trailing punctuation normalization.
+- Preserved existing command IDs and task allowlists.
+- No additional LLM routing calls.
+
+### Changed Files
+- agent-service/pm_commands/router.py
+- agent-service/tests/test_pm_office.py
+
+### Verification
+- Baseline hash verification: PASS
+- Python syntax verification: PASS
+- Focused tests: 11 PASS / 0 FAIL / 0 ERROR
+- Execution time: 1.124 seconds
+- Scope: Mock / ASGI
+- Four new tests and seven regression tests.
+
+### Safety
+- ADMIN authorization preserved.
+- Project / Message / Revision binding preserved.
+- Duplicate execution and customer isolation checks passed.
+- Human review and customer delivery boundaries preserved.
+- No Frontend, Backend or database modifications.
+- No paid OpenAI calls.
+
+### Limitations
+- Natural-language routing remains deterministic and allowlisted.
+- Actual Office Backend integration: NOT_TESTED.
+- Full Stack R1 Live execution: NOT_TESTED.
+- STEP37 integration pending.
+
+### DAY08 STEP03-J — Main Integration
+- Integrated origin/main commit 246cf45 into the AI feature branch.
+- Resolved the CHANGES.md merge conflict.
+- Preserved existing history, Frontend entries and AI entries.
+- Frontend files merged automatically without manual edits.
+- CHANGES.md history preservation check: PASS.
+- Post-merge integration verification: pending.
+- AI source preservation: PASS.
+- Frontend source preservation: PASS.
+- Feature diff check: PASS.
+- Merge diff check with CRLF allowance: PASS.
+- All four post-merge Git checks returned exit code 0.
+- No manual Frontend source modifications.
+- Full Stack Live integration remains NOT_TESTED.
