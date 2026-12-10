@@ -3,6 +3,8 @@ import asyncio
 from copy import deepcopy
 from dataclasses import dataclass
 import json
+import logging
+from uuid import uuid4
 import re
 import time
 
@@ -29,6 +31,59 @@ class Limits:
                 raise ValueError('Limits must be positive finite numbers')
             if name not in ('total_seconds', 'call_seconds') and not isinstance(value, int):
                 raise ValueError('Count/size limits must be integers')
+
+
+
+_SAFE_DIAGNOSTIC_FIELDS = frozenset((
+    "analysis_result", "draft_preview", "result_version",
+    "project_id", "project_revision", "source_email_ids",
+    "coverage", "email_count", "complete", "next_cursor",
+    "extracted_requirements", "missing_fields",
+    "video_type", "budget_krw", "shoot_date",
+    "location_label", "delivery_date", "deliverable_spec",
+    "field_evidence", "field", "source_type", "source_id",
+    "json_pointer", "excerpt", "conflicts", "questions",
+    "question_id", "kind", "text", "additional_details",
+    "key", "value", "source_email_id", "outcome",
+    "next_action", "stop_reason", "recipients", "subject",
+    "body", "related_estimate_document_id"
+))
+
+
+def _safe_field_path(parts):
+    return [
+        part if type(part) is int and 0 <= part <= 10000
+        else part if isinstance(part, str)
+        and part in _SAFE_DIAGNOSTIC_FIELDS
+        else "[redacted]"
+        for part in parts
+    ]
+
+
+def _log_output_validation(
+    diagnostic_id, mode, stage, rule, field_path=(),
+    category="semantic_error"
+):
+    try:
+        record = {
+            "failure_stage": stage,
+            "validation_rule_id": rule,
+            "field_path": _safe_field_path(field_path),
+            "error_category": category,
+            "run_id": diagnostic_id,
+            "execution_mode": {
+                "live": "live",
+                "sdk_mock": "sdk_mock",
+                "fake": "fake"
+            }.get(mode, "unknown")
+        }
+        logging.getLogger(__name__).warning(
+            "R1_VALIDATION_DIAGNOSTIC %s",
+            json.dumps(record, ensure_ascii=True)
+        )
+    except Exception:
+        # Diagnostics must never change validation behavior.
+        pass
 
 
 def reject(code):
@@ -128,6 +183,7 @@ class Harness:
         events, counts = [], {'model_calls': 0, 'tool_calls': 0}
         started = time.monotonic()
         self.registry.retrieved = {}
+        diagnostic_id = "diag_" + uuid4().hex
 
         def check_deadline():
             if time.monotonic() - started >= self.limits.total_seconds:
@@ -193,17 +249,39 @@ class Harness:
                 if set(self.registry.retrieved) != {'project_response', 'emails_response'}:
                     reject('CONTEXT_INCOMPLETE')
                 if not isinstance(turn.final, str) or len(turn.final.encode('utf-8')) > self.limits.max_output_bytes:
+                    _log_output_validation(
+                        diagnostic_id, self.model.kind,
+                        "output_format", "OUTPUT_FORMAT_INVALID",
+                        category="format_error"
+                    )
                     reject('OUTPUT_INVALID')
                 def invalid_constant(value):
                     raise ValueError('Non-standard number')
+                stage = "json_parse"
+                rule = "JSON_PARSE_INVALID"
+                field_path = ()
+                category = "parse_error"
                 try:
                     output = json.loads(turn.final, object_pairs_hook=unique_object, parse_constant=invalid_constant)
+                    stage = "schema_validation"
+                    rule = "JSON_SCHEMA_INVALID"
+                    category = "schema_error"
                     Draft202012Validator(current['output_schema'], format_checker=FormatChecker()).validate(output)
+                    stage = "semantic_validation"
+                    rule = "EVIDENCE_VALUE_MISMATCH"
+                    category = "semantic_error"
                     for field, value in output['analysis_result']['extracted_requirements'].items():
                         if value is not None:
                             excerpts = [e['excerpt'] for e in output['analysis_result']['field_evidence'] if e['field'] == field]
                             if not any(str(value) in excerpt.replace(',', '') for excerpt in excerpts):
+                                field_path = (
+                                    "analysis_result",
+                                    "extracted_requirements",
+                                    field
+                                )
                                 reject('OUTPUT_INVALID')
+                    rule = "DRAFT_BOUNDARY_VIOLATION"
+                    field_path = ("draft_preview",)
                     draft_text = output['draft_preview']['subject'] + '\n' + output['draft_preview']['body']
                     if re.search(r'승인\s*완료|발송\s*완료|계약\s*확정|waiting_human|approval_id', draft_text, re.I):
                         reject('OUTPUT_INVALID')
@@ -215,8 +293,36 @@ class Harness:
                             'sending': {'state': 'not_requested', 'send_record_id': None}, 'activity': []}
                     selected = {'backend': deepcopy(self.registry.retrieved), 'view_model': view}
                     package = {'schemas': self.registry.schemas, 'scenarios': {'normal_inquiry': selected}}
+                    rule = "SEMANTIC_VALIDATION_FAILED"
+                    field_path = ()
                     checked = preview(self.registry.request, 'normal_inquiry', package)
-                except (ValueError, TypeError, KeyError, ValidationError, AgentError):
+                except (ValueError, TypeError, KeyError, ValidationError, AgentError) as exc:
+                    if isinstance(exc, ValidationError):
+                        stage = "schema_validation"
+                        rule = "JSON_SCHEMA_INVALID"
+                        category = "schema_error"
+                        field_path = tuple(exc.absolute_path)
+                    elif isinstance(exc, AgentError):
+                        semantic_rules = {
+                            "근거 이메일을 찾지 못했습니다.": (
+                                "EVIDENCE_SOURCE_MISMATCH",
+                                ("analysis_result", "field_evidence", "source_id")
+                            ),
+                            "누락 필드의 확인 질문이 일치하지 않습니다.": (
+                                "MISSING_QUESTION_MISMATCH",
+                                ("analysis_result", "questions")
+                            ),
+                            "근거가 원문에 없습니다.": (
+                                "EVIDENCE_EXCERPT_MISMATCH",
+                                ("analysis_result", "field_evidence", "excerpt")
+                            )
+                        }
+                        if exc.message in semantic_rules:
+                            rule, field_path = semantic_rules[exc.message]
+                    _log_output_validation(
+                        diagnostic_id, self.model.kind,
+                        stage, rule, field_path, category
+                    )
                     reject('OUTPUT_INVALID')
                 check_deadline()
                 log('output_validated')
