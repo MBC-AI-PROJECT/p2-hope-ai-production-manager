@@ -1,122 +1,62 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useState, useSyncExternalStore } from 'react'
 import Button from '../../shared/ui/Button'
-import { request, type Message } from './officeApi'
-import { OfficeRequestError, officeErrorMessage } from './officePresentation'
+import type { Message } from './officeApi'
+import { OfficePMContext } from './officePMContext'
+import { officeRunScope, statusLabels, type Run } from './officePMRuns'
 
 const defaultInstruction = '고객 문의를 확인하고 어떤 영상 제작을 원하는지 분석해 줘. 부족한 정보와 고객에게 확인해야 할 질문을 정리해서 나에게 보고해 줘.'
-type Run = {
-  run_id: string
-  project_id: string
-  message_id: string
-  project_revision: number
-  status: 'QUEUED' | 'RUNNING' | 'REVIEW_REQUIRED' | 'BLOCKED' | 'UNSUPPORTED' | 'OUTCOME_UNKNOWN'
-  source: 'deterministic_fake' | 'openai_live' | 'not_executed'
-  report?: {
-    visibility: 'ADMIN_INTERNAL'
-    inquiry_summary?: string | null
-    missing_information: string[]
-    source_evidence: {field: string; excerpt: string}[]
-    analysis_limits?: unknown[]
-    errors: string[]
-    client_questions_draft: {visibility: 'INTERNAL_ONLY'; draft: {subject: string; body: string}} | null
-  } | null
-  error?: string | null
+
+export default function OfficePMCommand({ message }: {message: Message}) {
+  const runs = useContext(OfficePMContext)
+  if (!runs) throw new Error('Office PM requires an authenticated admin session')
+  return <CommandPanel message={message} runs={runs} />
 }
 
-const statusLabels: Record<Run['status'], string> = {
-  QUEUED: '접수됨', RUNNING: '분석 중', REVIEW_REQUIRED: '사람 검토 필요',
-  BLOCKED: '실행 차단', UNSUPPORTED: '지원하지 않는 요청', OUTCOME_UNKNOWN: '실행 결과 확인 불가',
-}
-
-const waiting = (run: Run) => run.status === 'QUEUED' || run.status === 'RUNNING'
-
-function checkRun(result: {data: Run}, message: Pick<Message, 'project_id' | 'message_id' | 'project_revision'>, runId?: string): Run {
-  const run = result?.data
-  if (!run || typeof run.run_id !== 'string' || !run.run_id
-      || !Object.hasOwn(statusLabels, run.status)
-      || run.project_id !== message.project_id || run.message_id !== message.message_id
-      || run.project_revision !== message.project_revision || (runId !== undefined && runId !== run.run_id)
-      || (runId === undefined && run.report != null)
-      || (run.report != null && (run.report.visibility !== 'ADMIN_INTERNAL'
-        || !Array.isArray(run.report.missing_information) || !Array.isArray(run.report.source_evidence)
-        || !Array.isArray(run.report.errors)
-        || (run.report.client_questions_draft != null && run.report.client_questions_draft.visibility !== 'INTERNAL_ONLY')))) {
-    throw new OfficeRequestError(502, 'AGENT_RESPONSE_MISMATCH')
-  }
-  return run
-}
-
-export default function OfficePMCommand({ message, getRequestKey }: {message: Message; getRequestKey: (identity: string) => string}) {
+function CommandPanel({ message, runs }: {message: Message; runs: NonNullable<React.ContextType<typeof OfficePMContext>>}) {
   const [task, setTask] = useState(defaultInstruction)
-  const [run, setRun] = useState<Run | null>(null)
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState('')
-  const sending = useRef(false)
-  const runId = run?.run_id
-  // A replay can return a terminal 202. Always fetch GET to obtain its report.
-  const poll = Boolean(run && (waiting(run) || run.report === undefined) && !error)
-  const { project_id, message_id, project_revision } = message
-  const project = encodeURIComponent(project_id)
+  const scope = officeRunScope(message)
+  const entries = useSyncExternalStore(runs.subscribe, () => runs.entries(scope))
+  const latest = entries.at(-1)
+  const phase = latest?.phase
+  const blocked = phase !== undefined && phase !== 'finished'
   const enabled = import.meta.env.VITE_OFFICE_PM_ENABLED === '1'
 
   useEffect(() => {
-    if (!runId || !poll) return
-    let active = true
-    let timer: ReturnType<typeof setTimeout> | undefined
-    const read = async () => {
-      try {
-        const result = await request<{data: Run}>('/projects/' + project + '/pm/runs/' + encodeURIComponent(runId))
-        if (!active) return
-        const next = checkRun(result, { project_id, message_id, project_revision }, runId)
-        setRun(next)
-        if (waiting(next)) timer = setTimeout(read, 750)
-      } catch (failure) {
-        if (active) setError(officeErrorMessage(failure, 'read'))
-      }
-    }
-    timer = setTimeout(read, 750)
-    return () => { active = false; clearTimeout(timer) }
-  }, [poll, project, runId, project_id, message_id, project_revision])
-
-  async function execute() {
-    if (!enabled || sending.current || poll || !task.trim() || task.length > 500) return
-    sending.current = true
-    setPending(true)
-    setError('')
-    setRun(null)
-    const identity = JSON.stringify([message.project_id, message.message_id, message.project_revision, task])
-    const key = getRequestKey(identity)
-    try {
-      const result = await request<{data: Run}>('/pm/commands', {
-        project_id: message.project_id, message_id: message.message_id,
-        expected_project_revision: message.project_revision, command: task,
-      }, key)
-      setRun(checkRun(result, message))
-    } catch (failure) {
-      setError(officeErrorMessage(failure, 'read'))
-    } finally {
-      sending.current = false
-      setPending(false)
-    }
-  }
+    if (latest?.phase !== 'waiting' || !enabled) return
+    const timer = setTimeout(() => void runs.readRun(scope), 750)
+    return () => clearTimeout(timer)
+  }, [latest, runs, scope, enabled])
 
   return <section className="grid min-w-0 content-start gap-3">
     <label className="grid gap-1">관리자 업무 지시
       <textarea rows={5} maxLength={500} className="w-full rounded-input border border-slate-300 bg-white p-3"
-        value={task} disabled={pending || poll} onChange={event => {
-          setTask(event.target.value); setRun(null); setError('')
-        }}>
-
-
-      </textarea>
+        value={task} disabled={blocked} onChange={event => setTask(event.target.value)} />
     </label>
     {!enabled && <p className="text-sm text-muted-text">AI 실행 미연결</p>}
-    <Button type="button" disabled={!enabled || pending || poll || !task.trim() || task.length > 500} className="justify-self-start" onClick={() => void execute()}>
-      {pending ? '요청 중' : error ? '같은 요청 다시 확인' : 'AI 실행'}
+    <Button type="button" disabled={!enabled || blocked || !task.trim() || task.length > 500}
+      className="justify-self-start" onClick={() => void runs.start(message, task)}>
+      {phase === 'posting' ? '요청 중' : entries.length ? '새 Run 실행' : 'AI 실행'}
     </Button>
-    {error && <p role="alert">{error}</p>}
-    {run && <div aria-live="polite" className="grid gap-3 rounded-card border border-slate-200 p-4 [overflow-wrap:anywhere]">
+    {enabled && phase === 'post-error' && <Button type="button" className="justify-self-start"
+      onClick={() => void runs.retryPost(scope)}>기존 요청 다시 확인</Button>}
+    {enabled && phase === 'read-error' && <Button type="button" className="justify-self-start"
+      onClick={() => void runs.readRun(scope)}>기존 Run 다시 조회</Button>}
+    {entries.length > 0 && <div aria-live="polite" className="grid gap-3">
+      {[...entries].reverse().map((entry) => <section key={entry.key} className="grid gap-2">
+        <h3 className="font-semibold">{entry === latest ? '현재 실행' : '이전 실행 결과'}</h3>
+        <p className="whitespace-pre-wrap text-sm text-muted-text">{entry.payload.command}</p>
+        {entry.error && <p role="alert">{entry.error}</p>}
+        {entry.phase === 'posting' && <p>요청을 보내는 중입니다.</p>}
+        {entry.run && <RunReport run={entry.run} />}
+      </section>)}
+    </div>}
+  </section>
+}
+
+function RunReport({ run }: {run: Run}) {
+  return <div className="grid gap-3 rounded-card border border-slate-200 p-4 [overflow-wrap:anywhere]">
       <h3 className="font-semibold">{statusLabels[run.status]}</h3>
+      <p className="text-sm text-muted-text">Run ID · {run.run_id} · {run.source}</p>
       {run.source === 'deterministic_fake' && <p className="text-sm text-muted-text">결정적 테스트 모델 · 내부 업무 보고</p>}
       {run.source === 'openai_live' && <p className="text-sm text-muted-text">OpenAI 실행 · 내부 업무 보고</p>}
       {run.error && <p>업무 실행 결과를 확인할 수 없습니다.</p>}
@@ -135,6 +75,5 @@ export default function OfficePMCommand({ message, getRequestKey }: {message: Me
         </div>}
         {run.report.errors.length > 0 && <p>실행 상태 · {run.report.errors.join(', ')}</p>}
       </>}
-    </div>}
-  </section>
+    </div>
 }
