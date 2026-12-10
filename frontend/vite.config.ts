@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import type { ServerResponse } from 'node:http'
 import { defineConfig, type Plugin } from 'vite'
 import { agentPreflightProxy } from './agentPreflightProxy.js'
@@ -120,7 +121,19 @@ function projectReadProxy(readToken: string | undefined): Plugin {
 
 export default defineConfig(({ command, isPreview }) => {
   const officeMode = command === 'serve' && !isPreview && process.env.VITE_OFFICE_CANDIDATE === '1'
-  const officeBackendPort = process.env.P2_OFFICE_BACKEND_PORT ?? '8002'
+  const officeHttps = officeMode && process.env.P2_OFFICE_HTTPS === '1'
+  const officeBackendPort = process.env.P2_OFFICE_BACKEND_PORT ?? (officeHttps ? '8003' : '8002')
+  const officePort = Number(process.env.P2_OFFICE_FRONTEND_PORT ?? (officeHttps ? '5176' : '5174'))
+  if (officeMode && (!Number.isInteger(officePort) || officePort < 1024 || officePort > 65535)) {
+    throw new Error('Invalid Office frontend port')
+  }
+  let https: { cert: Buffer; key: Buffer } | undefined
+  if (officeHttps) {
+    const cert = process.env.P2_OFFICE_TLS_CERT_FILE
+    const key = process.env.P2_OFFICE_TLS_KEY_FILE
+    if (!cert || !key) throw new Error('Office HTTPS requires a local certificate and private-key file')
+    https = { cert: readFileSync(cert), key: readFileSync(key) }
+  }
   if (officeMode && officeBackendPort !== '8002' && officeBackendPort !== '8003') {
     throw new Error('Unsupported Office Backend port')
   }
@@ -130,7 +143,7 @@ export default defineConfig(({ command, isPreview }) => {
   const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
 
   return {
-    server: officeMode ? { host: '127.0.0.1', port: 5174, strictPort: true,
+    server: officeMode ? { host: '127.0.0.1', port: officePort, strictPort: true, https,
       proxy: { '/api/v1/office/': { target: 'http://127.0.0.1:' + officeBackendPort } } } : undefined,
     plugins: [
       react(),
