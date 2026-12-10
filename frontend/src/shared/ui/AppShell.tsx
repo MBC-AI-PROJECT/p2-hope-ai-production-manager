@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { BookOpenText } from 'lucide-react'
+import '../../features/redesign/editorial.css'
 import EvidencePanel from '../../features/evidence/EvidencePanel'
 import Button from './Button'
 import Header from './Header'
@@ -25,7 +26,7 @@ function AppShell({ logout, error }: { logout?: () => Promise<void>; error?: str
   }, [evidenceOpen])
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className={logout ? 'editorial editorial-shell editorial-admin' : 'flex min-h-screen bg-background'}>
       <Sidebar
         office={Boolean(logout)}
         mobileOpen={mobileMenuOpen}
@@ -56,7 +57,7 @@ function AppShell({ logout, error }: { logout?: () => Promise<void>; error?: str
             }
           />
           <main id="main-content" className="min-w-0">
-            {error && <p role="alert" className="px-6 py-3">{error}</p>}
+            {error && <p role="alert" className={logout ? 'editorial-alert mx-4 my-3' : 'px-6 py-3'}>{error}</p>}
             <Outlet />
           </main>
         </div>
