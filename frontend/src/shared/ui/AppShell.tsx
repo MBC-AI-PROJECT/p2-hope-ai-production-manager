@@ -26,7 +26,7 @@ function AppShell({ logout, error }: { logout?: () => Promise<void>; error?: str
   }, [evidenceOpen])
 
   return (
-    <div className={logout ? 'editorial editorial-shell editorial-admin' : 'flex min-h-screen bg-background'}>
+    <div className={logout ? 'editorial editorial-shell editorial-admin hope-tone' : 'hope-tone editorial-shell editorial-admin'}>
       <Sidebar
         office={Boolean(logout)}
         mobileOpen={mobileMenuOpen}
@@ -47,7 +47,7 @@ function AppShell({ logout, error }: { logout?: () => Promise<void>; error?: str
                 aria-controls="evidence-panel"
                 aria-expanded={evidenceOpen}
                 onClick={() => setEvidenceOpen((open) => !open)}
-                className="hidden !bg-slate-100 !text-navigation hover:!bg-slate-200 xl:inline-flex"
+                className="editorial-button-quiet hidden !border !border-slate-200 !bg-transparent !text-primary hover:!bg-slate-100 xl:inline-flex"
               >
                 <BookOpenText aria-hidden="true" className="size-4" />
                 근거 보기
@@ -57,7 +57,7 @@ function AppShell({ logout, error }: { logout?: () => Promise<void>; error?: str
             }
           />
           <main id="main-content" className="min-w-0">
-            {error && <p role="alert" className={logout ? 'editorial-alert mx-4 my-3' : 'px-6 py-3'}>{error}</p>}
+            {error && <p role="alert" className="editorial-alert mx-4 my-3">{error}</p>}
             <Outlet />
           </main>
         </div>

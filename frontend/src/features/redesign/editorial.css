@@ -981,3 +981,202 @@ textarea.editorial-field {
     align-items: stretch;
   }
 }
+
+/* ------------------------------------------------------------------
+   HOPE TONE — 홈 화면(PublicHome) 톤을 관리자·고객 전체 화면에 적용
+   Tailwind 색상 변수를 홈 팔레트(종이색·딥그린·클레이)로 다시 매핑합니다.
+   홈 화면 자체에는 적용되지 않습니다(.hope-tone 범위 한정).
+------------------------------------------------------------------- */
+.hope-tone {
+  --office-ink: #202e2a;
+  --office-paper: #fcfaf3;
+  --office-field: #f0f1e9;
+  --office-rail: #192824;
+  --office-green: #2e574e;
+  --office-green-dark: #23463f;
+  --office-sage: #dce5da;
+  --office-neutral: #e8ebe2;
+  --office-muted: #53685f;
+  --office-line: #d2d8c9;
+  --office-clay: #963f28;
+  --office-peach: #f0dbcf;
+
+  /* 프로젝트 토큰 */
+  --color-primary: var(--office-green);
+  --color-navigation: var(--office-ink);
+  --color-background: var(--office-paper);
+  --color-surface: var(--office-paper);
+  --color-text: var(--office-ink);
+  --color-muted-text: var(--office-muted);
+  --color-white: var(--office-paper);
+  --radius-card: 0.65rem;
+  --radius-input: 0.35rem;
+
+  /* 회색(slate) → 세이지 뉴트럴 */
+  --color-slate-50: #f6f5ee;
+  --color-slate-100: #f0f1e9;
+  --color-slate-200: #d2d8c9;
+  --color-slate-300: #c3cbb9;
+  --color-slate-400: #8c9a90;
+  --color-slate-500: #6b7c73;
+  --color-slate-600: #53685f;
+  --color-slate-700: #3d4f48;
+  --color-slate-800: #2a3a35;
+
+  /* 파랑(blue) → 딥그린 */
+  --color-blue-50: #e2eaea;
+  --color-blue-300: #a7bfbf;
+  --color-blue-600: #2e574e;
+  --color-blue-800: #23463f;
+  --color-blue-900: #244a4c;
+
+  /* 노랑(amber, 안내·주의) → 피치·클레이 */
+  --color-amber-50: #f6e9df;
+  --color-amber-100: #f0dbcf;
+  --color-amber-200: #ead0bf;
+  --color-amber-300: #ddb59f;
+  --color-amber-900: #7a3a26;
+  --color-amber-950: #5e2c1d;
+
+  /* 초록(emerald, 완료) → 세이지 그린 */
+  --color-emerald-50: #e6ede3;
+  --color-emerald-100: #d6e2d3;
+  --color-emerald-300: #9fb8a8;
+  --color-emerald-800: #2e574e;
+  --color-emerald-900: #23463f;
+
+  /* 빨강(red, 오류) → 클레이 레드 */
+  --color-red-50: #f7e5de;
+  --color-red-100: #f0d2c6;
+  --color-red-200: #e6bcad;
+  --color-red-300: #d9a08c;
+  --color-red-600: #a3402c;
+  --color-red-700: #963f28;
+  --color-red-800: #7d321f;
+  --color-red-900: #66291a;
+
+  /* 보라(violet) → 웜 그레이 */
+  --color-violet-50: #ece9e1;
+  --color-violet-300: #c7bfa9;
+  --color-violet-900: #4a4232;
+
+  min-height: 100svh;
+  color: var(--office-ink);
+  background: var(--office-paper);
+}
+
+.hope-tone :where(a, button, select, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--office-green);
+  outline-offset: 3px;
+}
+
+.hope-tone :is(.editorial-sidebar, .editorial-mobile-sidebar) a:focus-visible {
+  outline-color: #f0c7a6;
+}
+
+/* 페이지 머리말 — 홈의 키커·세리프 제목 톤 */
+.hope-page {
+  padding: clamp(1rem, 2vw, 2rem) var(--office-page-padding, 1.4rem) 2.5rem;
+  overflow-wrap: anywhere;
+}
+
+.hope-page-intro {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--office-line);
+}
+
+.hope-tone .editorial-eyebrow {
+  color: var(--office-clay);
+  letter-spacing: 0.04em;
+}
+
+.hope-page-title {
+  margin: 0.45rem 0 0.4rem;
+  color: var(--office-ink);
+  font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+  font-size: clamp(1.9rem, 2.8vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+  word-break: keep-all;
+}
+
+/* 카드 — 그림자 없이 얇은 선, 종이 배경 */
+.hope-tone .hope-card {
+  border-color: var(--office-line);
+  background: var(--office-paper);
+  box-shadow: none;
+}
+
+.hope-tone :is(h2, h3, h4) {
+  letter-spacing: -0.03em;
+}
+
+/* 입력칸 — 홈의 필드 톤 */
+.hope-tone :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  background-color: var(--office-field);
+  border-color: var(--office-line);
+  color: var(--office-ink);
+}
+
+.hope-tone :is(input, textarea)::placeholder {
+  color: var(--office-muted);
+}
+
+/* 표 */
+.hope-tone table thead {
+  color: var(--office-muted);
+  background: var(--office-neutral);
+}
+
+/* 버튼 변형 (홈과 동일) */
+.hope-tone .editorial-button-secondary {
+  background: var(--office-peach);
+  color: var(--office-clay);
+}
+
+.hope-tone .editorial-button-secondary:hover {
+  background: #e9cbb9;
+}
+
+.hope-tone :is(a, button).editorial-button-quiet {
+  background: transparent;
+  color: var(--office-green);
+  border: 1px solid var(--office-line);
+}
+
+.hope-tone :is(a, button).editorial-button-quiet:hover:not(:disabled) {
+  background: var(--office-neutral);
+}
+
+.hope-tone .editorial-button:hover:not(:disabled):not(.editorial-button-quiet):not(.editorial-button-secondary) {
+  background: var(--office-green-dark);
+}
+
+/* 고객 화면 */
+.hope-client {
+  padding-inline: clamp(1rem, 4.2vw, 5rem);
+}
+
+.hope-pill {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--office-line);
+  border-radius: 99px;
+  color: var(--office-muted);
+  font-weight: 700;
+}
+
+.hope-pill:hover {
+  color: var(--office-ink);
+  background: var(--office-neutral);
+}
+
+.hope-pill-active,
+.hope-pill-active:hover {
+  border-color: var(--office-green);
+  color: var(--office-paper);
+  background: var(--office-green);
+}

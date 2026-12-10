@@ -6,11 +6,11 @@ type RoutePlaceholderPageProps = {
 
 function RoutePlaceholderPage({ title }: RoutePlaceholderPageProps) {
   return (
-    <div className="grid grid-cols-4 gap-4 p-4 sm:p-6 lg:grid-cols-8 xl:grid-cols-12">
+    <div className="hope-page grid grid-cols-4 gap-4 lg:grid-cols-8 xl:grid-cols-12">
       <section className="col-span-full" aria-labelledby="placeholder-title">
         <h2
           id="placeholder-title"
-          className="mb-4 text-2xl font-bold text-navigation"
+          className="hope-page-title mb-4"
         >
           {title}
         </h2>

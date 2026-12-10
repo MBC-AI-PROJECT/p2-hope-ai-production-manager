@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react'
 import { Link, NavLink, useParams } from 'react-router-dom'
 import Button from '../../shared/ui/Button'
 import Card from '../../shared/ui/Card'
+import './editorial.css'
 
 const pages = [
   { path: '', label: '홈', example: '제작 문의를 작성하거나 프로젝트 진행 예시를 확인할 수 있습니다.' },
@@ -27,19 +28,19 @@ function InquiryPreview() {
   return (
     <>
       <form onSubmit={showPreview} onChange={() => setPreview(null)} className="grid gap-4">
-        <label className="grid gap-1 text-sm font-medium">
+        <label className="grid gap-1 text-sm font-bold">
           영상 제목
-          <input name="title" required maxLength={100} placeholder="제품 소개 영상" className="min-h-11 rounded-input border border-slate-300 px-3" />
+          <input name="title" required maxLength={100} placeholder="제품 소개 영상" className="editorial-field" />
         </label>
-        <label className="grid gap-1 text-sm font-medium">
+        <label className="grid gap-1 text-sm font-bold">
           제작 요청
-          <textarea name="details" required maxLength={1000} rows={4} placeholder="영상 목적과 원하는 납기를 적어 주세요." className="rounded-input border border-slate-300 p-3" />
+          <textarea name="details" required maxLength={1000} rows={4} placeholder="영상 목적과 원하는 납기를 적어 주세요." className="editorial-field" />
         </label>
         <p className="text-sm text-muted-text">예시 내용만 입력해 주세요. 입력은 이 화면의 미리보기에 사용됩니다.</p>
         <Button type="submit" className="justify-self-start">문의 미리보기</Button>
       </form>
       {preview && (
-        <section aria-live="polite" className="space-y-2 rounded-card bg-slate-100 p-4">
+        <section aria-live="polite" className="editorial-receipt space-y-2">
           <h2 className="font-semibold">미리보기 · 전송 전</h2>
           <p className="break-words">{preview.title}</p>
           <p className="whitespace-pre-wrap break-words text-sm">{preview.details}</p>
@@ -53,28 +54,30 @@ export default function ClientOffice() {
   const page = useParams()['*'] ?? ''
   const current = pages.find((entry) => entry.path === page)
   return (
-    <div className="min-h-screen bg-background text-navigation">
-      <header className="border-b border-slate-200 bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-          <p className="font-bold">HOPE / 고객 시연</p>
-          <Link to="/" className="font-semibold text-primary hover:underline">시연 종료</Link>
+    <div className="hope-tone hope-client min-h-screen">
+      <header className="public-header">
+        <Link className="public-brand" to="/">HOPE / STUDIO</Link>
+        <p className="public-nav !ml-auto">CLIENT</p>
+        <div className="public-entry">
+          <Link to="/" className="editorial-button editorial-button-secondary">시연 종료</Link>
         </div>
       </header>
-      <div className="mx-auto max-w-5xl px-5 py-7">
-        <nav aria-label="고객 메뉴" className="mb-6 flex flex-wrap gap-2">
+      <div className="mx-auto max-w-[98rem] py-8">
+        <nav aria-label="고객 메뉴" className="mb-7 flex flex-wrap gap-2">
           {pages.map(({ path, label }) => (
             <NavLink key={path} to={path ? `/client/${path}` : '/client'} end
-              className={({ isActive }) => `rounded-input px-3 py-2 text-sm font-semibold ${isActive ? 'bg-navigation text-white' : 'bg-surface hover:bg-slate-100'}`}>
+              className={({ isActive }) => `hope-pill ${isActive ? 'hope-pill-active' : ''}`}>
               {label}
             </NavLink>
           ))}
         </nav>
         <main>
-          <Card className="space-y-4 p-6">
-            <h1 className="text-2xl font-bold">{current?.label ?? '페이지를 찾을 수 없습니다'}</h1>
+          <p className="editorial-eyebrow">CLIENT / {current?.label ?? '—'}</p>
+          <h1 className="hope-page-title mb-5">{current?.label ?? '페이지를 찾을 수 없습니다'}</h1>
+          <Card className="space-y-4 p-6 sm:p-8">
             <p className="text-sm text-muted-text">고객 화면 시연 · 합성 예시 · 고객 인증과 업무 데이터 연결 준비 중</p>
-            {page === 'inquiry' ? <InquiryPreview /> : <p>{current?.example}</p>}
-            {page === '' && <Link to="/client/inquiry" className="font-semibold text-primary hover:underline">제작 문의 작성</Link>}
+            {page === 'inquiry' ? <InquiryPreview /> : <p className="text-lg leading-relaxed">{current?.example}</p>}
+            {page === '' && <Link to="/client/inquiry" className="editorial-button">제작 문의 작성</Link>}
           </Card>
         </main>
       </div>

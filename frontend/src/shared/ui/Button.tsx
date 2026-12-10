@@ -24,8 +24,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={[
-          'inline-flex min-h-11 items-center justify-center gap-2 rounded-input px-4 py-2',
-          'bg-primary font-medium text-white transition-colors hover:bg-blue-800',
+          'inline-flex min-h-11 items-center justify-center gap-2 rounded-input px-[1.15rem] py-2',
+          'bg-primary font-bold text-surface transition-colors hover:bg-blue-800',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           'disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500',
           className,

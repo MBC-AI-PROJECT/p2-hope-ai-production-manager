@@ -55,12 +55,12 @@ function Header({
     pathname === '/dashboard' && import.meta.env.DEV && import.meta.env.MODE === 'step10a'
 
   return (
-    <header className={office ? 'editorial-admin-header' : 'sticky top-0 z-30 flex h-header items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-6'}>
+    <header className="editorial-admin-header sticky top-0 z-30">
       <div className="flex min-w-0 items-center gap-3">
         <button
           ref={menuButtonRef}
           type="button"
-          aria-label={office ? "메뉴 열기" : "Open navigation menu"}
+          aria-label="메뉴 열기"
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
           onClick={onMenuClick}
@@ -69,10 +69,10 @@ function Header({
           <Menu aria-hidden="true" className="size-5" />
         </button>
         <div className="min-w-0">
-          <p className="hidden text-xs text-muted-text sm:block">
+          <p className="hidden text-xs font-extrabold tracking-wide text-muted-text sm:block">
             {office ? 'HOPE / ADMIN' : 'HOPE / 관리자 시연'}
           </p>
-          {!editorialPage && <h1 className="truncate text-base font-semibold text-navigation">{title}</h1>}
+          {!editorialPage && <h1 className="truncate text-base font-extrabold tracking-tight text-navigation">{title}</h1>}
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
