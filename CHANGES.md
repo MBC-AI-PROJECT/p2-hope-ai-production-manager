@@ -535,3 +535,100 @@ ONE TEAM. ONE MAIN. ONE DATABASE.
 - agent-service/prompts/communication_v0.1.md
 - agent-service/communication_harness.py
 - CHANGES.md
+
+## DAY08 - Controlled Multi-Run and Task-Based Execution
+
+Date: 2026-12-10
+Owner: Kim Hyung Suk
+Branch: feature/ai-controlled-multi-run
+Baseline: e94ae2ff339ba85069817c14388d58368a051b1a
+
+### Implementation
+
+- Added server-controlled TaskPolicyRegistry and independent RunQuota.
+- Added persistent SQLite UsageLedger with integer micro-USD accounting.
+- Added independent Multi-Run Runtime and per-run CommunicationExecutor.
+- Added durable HTTP request admission and idempotency protection.
+- Added atomic cost reservations and cumulative budget enforcement.
+- Added startup manifest validation, legacy cost reconciliation and exclusive ledger ownership.
+- Preserved the existing single-experiment runtime.
+- Added response model identity verification.
+- Clarified the optional local_file type annotation.
+
+### Approved Cost Policy
+
+- Total cumulative test budget: USD 4.00.
+- Current supported tasks: analyze_inquiry and prepare_client_questions.
+- Maximum one generation and three SDK operations per current R1 run.
+- Input limit: 8000 tokens.
+- Output limit: 2048 tokens.
+- Automatic retries: zero.
+- Current conservative reservation: USD 0.036480 per run.
+
+### Actual Verification Results
+
+- Task Policy and RunQuota: 13/13 PASS.
+- Persistent Usage Ledger: 11/11 PASS.
+- Independent Multi-Run Runtime: 8/8 PASS.
+- HTTP integration: 21/21 PASS, including 12 regression executions.
+- Safe Runtime Activation: 13/13 PASS, including two regression executions.
+- Final safety tests: 2/2 PASS, including one regression execution.
+- Unique new tests: 53.
+- Regression executions: 15.
+- Total test executions: 68/68 PASS.
+- Additional paid OpenAI calls: zero.
+- Production ledger initialized: NO.
+- Production server started: NO.
+
+### Legacy Cost Evidence
+
+Backend owner reported:
+- Initial R1 estimated usage: USD 0.005612.
+- PR18 retest estimated usage: USD 0.005963.
+- Combined estimated usage: USD 0.011575.
+- Combined reservations: USD 0.072960.
+- Conservative unresolved reservation: USD 0.061385.
+- Provisional remaining budget for these two ledgers: USD 3.927040.
+
+Legacy source ledgers and settlement evidence require reconciliation
+before production ledger provisioning.
+
+### Safety and Limitations
+
+- Existing schema, evidence validation and human review retained.
+- OUTPUT_INVALID remains fail-closed.
+- No automatic Fake fallback or model retries.
+- No shared Supabase or business DB changes.
+- Full Business Report persistence remains out of scope.
+- R1-CTX-01 remains unresolved.
+- PR18 final Live workflow outcome: NOT VERIFIED.
+- Pylance display verification: pending.
+- FE/BE integration and independent QA17: pending.
+- Actual Multi-Run Live verification: NOT_TESTED.
+- Commit, Push, PR and Merge require separate approval.
+
+
+### Final Release Candidate Verification
+
+- Date: 2026-12-10.
+- Final focused offline verification: 56/56 PASS.
+- Includes 53 new tests and 3 existing safety regression tests.
+- Failures, errors and skipped tests: zero.
+- Previous development-stage executions: 68/68 PASS.
+- Final verification is a separate rerun, not additional unique tests.
+- Additional paid OpenAI calls: zero.
+- Real network access blocked during application tests.
+- Approved release scope: 14 files.
+- Existing untracked files excluded from release: 17.
+- Production ledger initialization and server activation: not performed.
+- Actual Multi-Run Live and independent QA17: pending.
+
+Official technical documentation:
+
+- TD03 AI System Architecture V0.3:
+  https://docs.google.com/document/d/1iplanOiJQ_of9DVjkqH2hgcMq3UK2PbYo7Gnbmn4SI0/edit
+- TD04 AI Harness Engineering V0.3:
+  https://docs.google.com/document/d/1Z6SUuP_0DzK95KkLx51sTlBGQ7ymKcmX9mHOiUUxXlI/edit
+
+Release approval covers commit, push and pull request only.
+Main merge and paid Live execution require separate approval.

@@ -1,5 +1,6 @@
 """Host-configured Communication execution; never accepts model/provider settings from requests."""
 from copy import deepcopy
+from pathlib import Path
 from uuid import uuid4
 from agent_runtime import ServiceError
 from communication_agent import load_package
@@ -10,7 +11,7 @@ from .llm_preparation import load_settings, LOCAL_FILE
 
 class CommunicationExecutor:
     def __init__(self, *, mode='deterministic_fake', approved=False, transport=None, fixture_turns=None, prefetch=False,
-                 local_file=LOCAL_FILE, request_gate=None):
+                 local_file: Path | str | None=LOCAL_FILE, request_gate=None, limits=None):
         if mode not in ('deterministic_fake', 'fixture_replay', 'openai_live'):
             raise ValueError('INVALID_MODEL_MODE')
         if mode != 'openai_live' and transport is not None:
@@ -24,6 +25,13 @@ class CommunicationExecutor:
         self.prefetch = prefetch
         self.last_execution = {}
         self.local_file, self.request_gate = local_file, request_gate
+        if limits is not None and type(limits) is not Limits:
+            raise ValueError('INVALID_RUN_LIMITS')
+        self.limits = limits or Limits(
+            max_model_calls=3, max_tool_calls=2,
+            total_seconds=60, call_seconds=15,
+            max_output_tokens=2048
+        )
         if transport is not None:
             import httpx2
             if type(transport) is not httpx2.MockTransport:
@@ -69,8 +77,7 @@ class CommunicationExecutor:
             context = {'system': PROMPT.read_text(encoding='utf-8'), 'prompt_version': PROMPT_VERSION,
                 'request': request, 'messages': [], 'output_schema': output_schema(schemas['agent_proposal'])}
             result = await Harness(model, registry, allow_live=self.approved,
-                limits=Limits(max_model_calls=3, max_tool_calls=2, total_seconds=60, call_seconds=15,
-                              max_output_tokens=2048)).run(context)
+                limits=self.limits).run(context)
             self.provider_requests += getattr(model, 'request_count', 0)
             if 'error' in result:
                 raise ServiceError(result['error']['code'], 409)
