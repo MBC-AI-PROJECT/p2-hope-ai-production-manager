@@ -1,715 +1,879 @@
+<div align="center">
+
+<img src="frontend/readme-review/v0.3/docs/readme-draft-assets/01-cover.png" alt="TEAM HOPE — MY AI OFFICE, V0.2 original editorial cover concept reused in V0.3" width="100%" />
+
 # AI PRODUCTION MANAGER
 
-## V3.5 final verified presentation baseline
+**영상 제작 회사의 운영 업무를 AI Project Manager와 함께 관리하는 웹서비스**
 
-Frontend 담당 협의 완료 후 준비된 최소패치 적용, Build 및 지정 화면 집중 브라우저 E2E PASS. 견적 4,912,600원/draft와 별도 Approval approved, 현재8010 읽기전용 Handoff를 확인했다. [최종 결과](docs/multi-agent-integration/evidence/v35-closing/FINAL_RESULT.md)와 [최종 게시 승인 범위](docs/multi-agent-integration/evidence/v34-closing/PUBLICATION_PLAN.md)를 따른다. 기존6캡처 보존·새보안4캡처 확보, 전체7-Agent Live E2E REVIEW_REQUIRED. 코드변경 종료, 15:00 개발동결, Stage·Commit·Push 승인대기. 아래 V3.4/V3.2 상태는 당시 이력이다.
+ONE HUMAN. ONE AI PROJECT MANAGER. SIX SPECIALIZED AI AGENTS. ONE COMPANY.
 
-## V3.4 closing / 2026-12-08 — current status
+**TEAM HOPE · 강신영 · 이진욱 · 김형석**  
+MBC AI 데이터 저널리즘 PROJECT 2 · 2026.12.01–12.11
 
-[최신 통합 마감·게시 준비](docs/multi-agent-integration/V34_CLOSING_REPORT_20261208.md)를 기준으로 아래 과거 기록을 해석한다. Backend V0.15 및 Integration f4f1d11 이후 로컬 변경을 유지한다. 견적 4,912,600원/draft와 별도 내부 Approval approved를 B21 GET으로 확인했다. 기존 전용 브라우저 조회는 부분 통과이며 캡처 6장을 보존한다.
+[![React](https://img.shields.io/badge/React-19-45695e)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-6-45695e)](https://www.typescriptlang.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Python-45695e)](https://fastapi.tiangolo.com/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-45695e)](https://www.postgresql.org/)
 
-Frontend 강신영님 협의 전 제품 수정은 대기한다. Reader Preflight 제목 누락, B21 승인 표시, 현재 run Handoff projection은 전달용 최소 패치만 준비했다. 신규 후보 직렬화 검사 6개 그룹은 메모리 검증이며 live PM 실행이 아니다. 17번 QA·18번 발표 인계와 정확한 Git 후보/Commit Message는 마감 문서에 연결했다. 실제 공개 Handoff, 수정 후 브라우저 E2E·최종 캡처 및 Commit·Push는 미완료/승인 대기다. 기존 전체 QA를 반복하지 않았다.
+[GitHub Source](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager) · [공식 프로젝트 문서](https://drive.google.com/drive/folders/12i2kVbPpF05v0bwA6YI27f8qarDOxVdR) · [Quick Start](#16-installation--quick-start) · [최종 산출물](#19-data-journalism--final-deliverables)
 
-15:00 DEVELOPMENT FREEZE. Main V0.16은 정적 호환성만 확인했으며 Analytics 활성화·V0.16 실행 전환·DB 변경·merge/rebase/reset은 수행하지 않았다.
+</div>
 
-## V3.2 current baseline / 2026-12-08
+> **README · PROFESSIONAL EDITORIAL PORTFOLIO · V0.3 웹 검토본의 구성 적용 · 2026.12.10 (KST)**  
+> 기준 Main: [`7b86be9ad120435f7a710e2757f769f2222f3b2e`](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/commit/7b86be9ad120435f7a710e2757f769f2222f3b2e) · [PR #20](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/20) · [Main CI SUCCESS](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/actions/runs/48514605104). 소스 병합과 CI 성공은 실제 업무 E2E 성공과 별개다.
+> 12/10 STEP37~39 담당자 검증 보고: 공동 Supabase Office Migration 0007, 로그인·문의 등록·관리자 조회 등 선별 시험 PASS. 화면 증거의 Dashboard 프로젝트 16건·DB 프로젝트 16건 및 메시지 6건 표시를 확인했다. 최초 Live R1은 FAIL, Hotfix 이후 재시험은 Provider 응답 수신 보고이나 최종 업무 결과 NOT VERIFIED. PR #20의 Controlled Multi-Run과 복구 지원 소스는 Main에 병합되었다. 전체 7-Agent Live E2E 및 최종 공동 검증은 REVIEW_REQUIRED. 아래 UI 이미지는 개념 시안이며 실제 최신 화면이 아니다.
+> [기존 대표 README 전체 기록](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/7b86be9ad120435f7a710e2757f769f2222f3b2e/README.md) · [V0.3 원본 웹페이지 HTML(파일 보기)](frontend/readme-review/v0.3/index.html) · [원본 검토용 README](frontend/readme-review/v0.3/README.md). 기존 실행 이력과 상세 설치 가이드는 이전 커밋 링크에 보존했다.
 
-- Published authorized 15-file commit: `f4f1d1108175e0438605cd47476539c2efd5c86f`, branch `feature/ai-multi-agent-integration`. User PowerShell Push completed; independent GitHub branch-ref query confirms Local/Remote SHA MATCH. Older unpublished/8bfb76d notes below are historical.
-- Actual human B20 approval, Estimate Version 1 / content hash / KRW 4,912,600 remain preserved. No actual customer acceptance, contract, payment, invoice or email delivery.
-- New local `integration/final_readonly_flow.py` reuses existing PM dispatch/state methods for Verification -> Negotiator -> Finance read-only handoffs. Input is a previously fetched actual snapshot, not fresh HTTP business execution. Communication/Producer/Estimator reuse historical actual receipts.
-- Three focused methods PASS: normal handoff, stale approval binding block, timeout stop. Result REVIEW_REQUIRED / PM waiting_review / business_api_calls=0. No additional whole-Test-ID PASS counted against the existing 88 designs.
-- 8010 remains Reader Preflight. Full PM live Executor, Negotiator/Finance Backend workflows and seven-agent live E2E remain incomplete. Frontend actual connection evidence will be reported separately.
-- V3.2 PM/Frontend changes and this documentation supplement are local after f4f1d11, NOT included in that published commit.
+<sub>**PART 01  /  THE PRODUCT**</sub>
 
+## 01. Project Cover
 
-### Multi-Agent AI Production Management System
+### THE PROBLEM — 촬영을 만드는 사람들의 시간
 
-MBC AI Data Journalism Project 2 | TEAM HOPE
+촬영이 끝나도 제작자의 일은 끝나지 않는다. 고객의 문의에 답하고, 일정을 맞추고, 견적을 다시 작성하고, 승인과 납품, 입금 여부를 확인해야 한다. 창작에 집중하고 싶지만 하루의 많은 시간이 이런 관리 업무에 쓰인다.
 
-**ONE HUMAN. MULTIPLE AI AGENTS. ONE COMPANY.**
+우리는 이 익숙한 문제에서 출발했다. 기획과 제작을 위해 모인 사람이 관리 업무 때문에 창작에 쓸 시간을 잃지 않으면 좋겠다고 생각했다. 여러 AI 직원에게 일일이 설명하지 않아도, 한 명의 AI Project Manager에게 일을 맡기고 필요한 결과를 보고받는 사무실을 상상했다. 복잡한 기술은 내부에서 일하고, 사람에게는 다음에 해야 할 일이 분명하게 보이는 서비스. **MY AI OFFICE**라는 이름에는 그 생각이 담겨 있다.
+
+**SIMPLE OUTSIDE. INTELLIGENT INSIDE. HUMAN-IN-THE-LOOP.**
+
+### 한눈에 보는 프로젝트
+
+| 우리가 만든 것 | 우리가 확인한 것 | 아직 확인할 것 |
+| --- | --- | --- |
+| 고객·관리자 업무 공간, AI PM, 전문 직무 6개와 Backend API | FE·BE·AI Main 통합, CI SUCCESS; 공동 Supabase Office 선별 기능 PASS(담당자 보고), 기존 실제 견적·내부 승인 조회 | 실제 OpenAI R1 최종 업무 결과, 전체 업무 E2E·독립 QA |
+
+**읽는 순서:** 제품을 보고 싶다면 [Service Demonstration](#03-service-demonstration), 기술을 이해하고 싶다면 [System Architecture](#06-system-architecture), 직접 실행하려면 [Quick Start](#16-installation--quick-start), 성과와 한계를 확인하려면 [QA](#15-test--quality-assurance)로 이동한다.
+
+### Contents
+
+| PART | CONTENTS |
+| --- | --- |
+| 01 — The Product | [01. Cover](#01-project-cover) · [02. Overview](#02-project-overview) · [03. Demonstration](#03-service-demonstration) · [04. Workflow](#04-business-workflow) |
+| 02 — The Technology | [05. AI Organization](#05-ai-organization) · [06. Architecture](#06-system-architecture) · [07. Stack](#07-tech-stack--technical-decisions) · [08. Frontend](#08-uiux--frontend) · [09. Backend](#09-database--backend) · [10. AI Engineering](#10-ai-engineering) · [11. Data & RAG](#11-data--rag) · [12. Research](#12-bert--llm--hybrid-research) |
+| 03 — The Development | [13. History](#13-project-development-history) · [14. Troubleshooting](#14-troubleshooting) · [15. QA](#15-test--quality-assurance) |
+| 04 — Getting Started | [16. Quick Start](#16-installation--quick-start) · [17. Repository](#17-repository-structure) |
+| 05 — Team & Deliverables | [18. Team](#18-team--contributions) · [19. Deliverables](#19-data-journalism--final-deliverables) · [20. Roadmap](#20-limitations--roadmap) |
 
 ---
 
-## 01. PROJECT OVERVIEW — 프로젝트 개요
+## 02. Project Overview
 
-AI PRODUCTION MANAGER는 영상 제작 회사의
-반복적인 운영 및 관리 업무를 AI Agent로 자동화하고,
-사람이 최종 의사결정과 승인을 담당하는 웹서비스이다.
+### THE IDEA — 관리 업무를 하나의 프로젝트로
 
-영상 자체를 자동 제작하거나 편집하는 서비스가 아니라,
-영상 제작 회사의 Business Workflow를 관리하는 시스템이다.
+소규모 제작사는 한 사람이 여러 역할을 맡는 경우가 있다. 문의 내용은 메일에, 견적은 스프레드시트에, 결정 사항은 메시지에 흩어지기 쉽다. 수정 견적과 최신 승인본을 구분하거나, 누락된 조건을 다시 확인하는 일도 사람의 기억에 의존한다. AI PRODUCTION MANAGER는 이 업무를 하나의 프로젝트 문맥에 모으려는 시도다.
 
-- 프로젝트명: AI PRODUCTION MANAGER
-- 팀명: HOPE
-- 개발 기간: 2026.12.01 ~ 2026.12.11
-- 예비발표: 2026.12.09
-- 최종발표: 2026.12.11
-- 교육 과정: MBC AI 데이터 저널리즘
-- 기준 문서: MASTER PLAN V0.3
-- README Version: V0.1
-- Updated: 2026.12.02
-- Status: Development Setup / Draft
+| 기존 업무 방식 | 우리가 지향하는 방식 |
+| --- | --- |
+| 메일과 메시지를 오가며 요구사항 확인 | 문의에서 필요한 조건과 부족한 정보 추출 |
+| 매번 제작 계획과 견적 항목을 새로 작성 | 정책·단가 근거를 찾아 초안 구성 |
+| 금액과 문서 버전을 사람이 반복 확인 | Backend의 계산·검증·버전 관리 |
+| 승인·수정 여부를 개별 대화에서 확인 | 최신 문서와 명시적 승인 근거 연결 |
+| 각 기능을 직접 찾아 실행 | 한 명의 AI PM을 통한 업무 지시와 보고 |
 
-## 02. PROJECT VISION — 프로젝트 비전
+영상 생성·자동 편집 프로그램을 만드는 것이 아니다. 영상이 만들어지기 전과 후의 **사람, 정보, 결정, 돈의 흐름을 연결하는 업무 시스템**이다. 시간 절감률과 상용 서비스 효과는 아직 실측·검증되지 않았다.
 
-ONE HUMAN. MULTIPLE AI AGENTS. ONE COMPANY.
+**핵심 원칙:** AI는 분석하고 제안한다. Backend는 계산하고 검증한다. 최종 결정은 사람이 내린다.
 
-한 사람이 여러 AI 직원과 협력하여
-영상 제작 회사의 운영 업무를 효율적으로 관리한다.
+기획 기준: [MASTER PLAN V0.3](https://docs.google.com/document/d/133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup/edit) · [PRODUCT REDESIGN V1.0](https://docs.google.com/document/d/10UCkoRl3G6aJCQMnBtQpEMp-bzEKoTFc/edit). V0.4는 승인 확인 전 공식 기준을 대체하지 않는다.
 
-핵심 목표:
+## 03. Service Demonstration
 
-- 반복적인 고객 응대 업무 자동화
-- 제작 요구사항 분석
-- 근거 기반 제작 계획
-- 견적서 및 업무 문서 초안 생성
-- 수정 요청 및 협상 관리
-- 승인 및 검증 관리
-- 인보이스 및 정산 관리
-- 모든 업무 과정의 추적 가능성 확보
+### THE DESIGN — 처음 방문한 고객부터 관리자의 결정까지
 
-AI는 제안하고, Backend는 계산하고 검증하며,
-사람이 최종 결정한다.
+좋은 업무 시스템은 처음 방문한 고객에게 기술 구조를 설명하라고 요구하지 않는다. 고객은 필요한 영상을 이야기하고, 관리자는 무엇을 확인해야 할지 알 수 있어야 한다. 아래 네 화면은 그 경험을 설명하는 **CONCEPT MOCKUP — NOT LIVE**다. 실제 Main의 화면 캡처가 아니며 문의·계정·보고 문구는 합성 시안이다.
 
-## 03. TEAM HOPE — 개발팀
+### 03.1 Public Home — 첫 만남
 
-| 담당자 | 역할 | 작업 폴더 | 상태 |
-|---|---|---|---|
-| 강신영 | Frontend & UI/UX | frontend/ | 확정 |
-| 이진욱 | Data & Backend | backend/ | 공동 확인 필요 |
-| 김형석 | AI Agent & Automation | agent-service/ | 본인 선택 |
-| 김은주 | Instructor & Reviewer | - | 강사 |
+![공개 홈페이지 임시 디자인 시안](frontend/readme-review/v0.3/docs/readme-draft-assets/05-public-home-mock.png)
 
-ONE TEAM. ONE REPOSITORY. ONE MASTER PLAN.
+고객이 회사와 서비스를 이해하고 문의를 시작하는 공간. 처음부터 기술 용어를 보여주기보다 제작 의도를 전달할 수 있도록 한다. Main에는 `PublicHome` 경로가 있다. 외부 운영 배포 완료를 뜻하지 않는다.
 
-각자 담당 기능을 독립적으로 개발하고,
-공통 API Contract를 통해 시스템을 통합한다.
+### 03.2 CLIENT — 제작을 요청하는 사람
 
-## 04. SYSTEM ARCHITECTURE — 시스템 구조
+![CLIENT 제작 문의 임시 디자인 시안](frontend/readme-review/v0.3/docs/readme-draft-assets/06-client-mock.png)
 
-다음은 MASTER PLAN V0.3 기준 설계 제안이다.
+프로젝트 제목과 제작 요청을 남기고 본인의 프로젝트를 확인한다. 일정과 예산이 미정이어도 문의할 수 있다. 고객별 접근 제한은 서버의 인증·권한 확인에 의존하며, 문서 공개 및 고객 회신의 전체 연결은 검증 대기다.
 
-```mermaid
-flowchart TD
-    H[Human Executive Producer] --> FE[Frontend]
-    FE --> AI[AI Agent Service]
-    FE --> BE[Backend API]
-    AI --> PM[PM Orchestrator]
-    PM --> C[Communication Agent]
-    PM --> P[Producer Agent]
-    PM --> E[Estimator Agent]
-    PM --> W[Negotiation and Finance Workflow]
-    C --> BE
-    P --> BE
-    E --> BE
-    W --> BE
-    BE --> DB[(Database)]
-    BE --> RAG[RAG Service]
-    BE --> V[Calculation and Validation]
-    BE --> A[Approval and Audit Log]
-```
+### 03.3 ADMIN — 일을 관리하는 사람
 
-Frontend는 화면 및 사용자 상호작용을 담당한다.
+![ADMIN 고객 상담 임시 디자인 시안](frontend/readme-review/v0.3/docs/readme-draft-assets/07-admin-mock.png)
 
-Backend는 데이터, 계산, 검증, 권한,
-승인 및 업무 상태를 담당한다.
+고객의 원문과 프로젝트를 확인하고 AI PM에게 할 일을 전달한다. 업무 지시와 고객 문의를 구분한다. STEP37에서 고객 문의 등록 및 관리자의 조회·권한 경계를 실제 환경에서 선별 검증했다는 담당자 보고가 있다.
 
-AI Agent는 업무 판단, 구조화된 출력,
-도구 호출 및 Workflow를 담당한다.
+### 03.4 AI Project Manager — 사람과 AI의 대화
 
-## 05. AI ORGANIZATION — AI 조직
+![AI PM 업무 보고 임시 디자인 시안](frontend/readme-review/v0.3/docs/readme-draft-assets/08-pm-mock.png)
 
-| AI 직무 | 주요 역할 |
-|---|---|
-| Project Manager | 업무 배정, 실행 관리, 중단 및 재시도 |
-| Communication Manager | 고객 문의 및 요구사항 분석 |
-| Producer | 제작 계획 및 근거 검색 |
-| Estimator | 견적 항목 구성 및 계산 API 호출 |
-| Negotiator | 수정 요청 및 협상 Workflow |
-| Verification Manager | 검증 결과 및 오류 설명 |
-| Finance Manager | 계약, 지급, 인보이스 초안 관리 |
+관리자는 "고객 문의를 분석하고 부족한 정보를 정리해 줘"라고 요청한다. PM은 허용된 명령 범위에서 전문 직무에 업무를 연결하고 검토용 보고서를 제공한다. AI의 내부 보고는 고객에게 보내는 문서나 실제 업무 승인이 아니다.
 
-P0 구현 계획:
+### 03.5 기존 실제 확인 사례 — 견적과 내부 승인
 
-- PM Orchestrator
-- Communication Agent
-- Producer Agent
-- Estimator Agent
-- Negotiation Workflow
-- Verification Rules
-- Finance Workflow
+12월 8일 Reader Preflight의 지정 브라우저 검증 기록에는 실제 조회 견적 **4,912,600원**, 문서 `draft`, 별도 내부 Approval `approved`(version 1)가 남아 있다. 현재 run의 Handoff는 읽기 전용이며 전체 7-Agent Live 업무 완주가 아니다.
 
-7개의 AI 직무가 7개의 독립 모델이나 서버를
-의미하는 것은 아니다.
+[기존 실제 캡처 4종 및 검증 보고서](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/48fac303523cfbd2bc7974b5d1e218b1847e3568/docs/multi-agent-integration/evidence/v35-closing) — 기존 저장소 증거를 재사용할 후보. 이번 초안에서 실제 이미지 픽셀과 최신 화면은 재검증하지 않았다.
 
-## 06. BUSINESS WORKFLOW — 업무 흐름
+### 실제 화면 확보 및 공개 검토 (DAY08)
 
-```mermaid
-flowchart TD
-    A[Customer Inquiry] --> B[Requirements Analysis]
-    B --> C[Production Planning]
-    C --> D[RAG Evidence Search]
-    D --> E[Estimate Draft]
-    E --> F[Backend Validation]
-    F --> G[Human Internal Approval]
-    G --> H[Separate Email Approval and Simulated Send]
-    H --> I{Customer Response}
-    I -->|Revision Requested| E
-    I -->|Unclear or Conditional| J[Request Clarification]
-    J --> I
-    I -->|No Response| K[Wait]
-    I -->|Rejected| L[Human Review]
-    I -->|Explicit Acceptance| M[Human Confirmation]
-    M --> N[Contract Record]
-    N --> O[Deposit Conditions]
-    O --> P[Production and Delivery]
-    P --> Q[Invoice Draft]
-    Q --> R[Validation and Human Approval]
-    R --> S[Confirmed Payment and Settlement]
-    S --> T[Project Completion]
-```
-
-고객의 침묵, 불명확한 답변 및 조건부 승인은
-최종 승인으로 처리하지 않는다.
-
-## 07. MVP SCOPE — 개발 범위
-
-### P0: Core MVP
-
-- 합성 이메일 및 프로젝트 등록
-- 요구사항 분석 및 부족 정보 확인
-- 제작 계획 및 RAG 근거 검색
-- 견적 초안 및 Backend 계산
-- 검증 및 사람 승인
-- 수정 견적 및 고객 응답 관리
-- 계약 기준 선금 및 지급 관리
-- 납품 및 인보이스 초안
-- Dashboard 및 Agent 실행 이력
-- Offline Demo Mode
-
-### P1: Optional Features
-
-- 테스트 Gmail 및 Google Drive 연동
-- n8n Automation
-- 고급 협상 Workflow
-- 다중 통화
-- 클라우드 배포
-
-P1은 P0 및 공식 필수 산출물 확보 후 검토한다.
-
-위 항목은 개발 목표이며 구현 완료 목록이 아니다.
-
-## 08. TECHNOLOGY STACK — 기술 스택
-
-| 영역 | 기술 후보 | 상태 |
+| 화면 | 적용 기준 | 상태 |
 |---|---|---|
-| Frontend | React, TypeScript, Tailwind CSS | 공동 합의 필요 |
-| Backend | Python, FastAPI | 공동 합의 필요 |
-| Database | SQLite / PostgreSQL | 공동 합의 필요 |
-| AI Model | Gemini API / 승인된 LLM | 공동 합의 필요 |
-| Agent | Python Workflow, Tool Calling | 개발 후보 |
-| RAG | Chroma / FAISS | 공동 합의 필요 |
-| Automation | n8n / Python | 개발 후보 |
-| IDE | Visual Studio Code | 사용 중 |
-| Version Control | Git / GitHub | 사용 중 |
-| Documentation | Google Drive / Markdown | 사용 중 |
+| Public Home / CLIENT / ADMIN / AI PM | STEP39 실제 내부 캡처 9장 확인. Dashboard 프로젝트 16건, 메시지 6건; DB 프로젝트 16건 표시 일치 | 공개용 이미지 별도 검토 전 원본 미게시. AI PM 준비 화면은 실행 성공 증거 아님 |
+| 기존 Reader Preflight / 견적 / 승인 / 업무 전달 | [12/8 실제 조회 캡처 및 결과](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/docs/multi-agent-integration/evidence/v35-closing/FINAL_RESULT.md) | 기존 범위의 기록, 최신 Office와 혼용 금지 |
+| 정적 Dashboard 분석 | STEP 10-A 정적 JSON 결과와 승인 Analytics API 조회 결과 구분 | 12/8 검증 근거 재사용; 최신 화면 대기 |
 
-기술 버전, 의존성, 실행 포트 및 API Contract는
-팀 합의 후 확정한다.
+Mockup 4종은 V0.3 원본 그대로 유지한다. 실제 화면과 혼동하지 않도록 NOT LIVE 표기를 유지한다. STEP39 캡처는 내부 증거이므로 신규 원본과 내부 식별자는 이 공개 README에 포함하지 않는다. 표시 건수 일치는 권한·데이터 경로의 독립 검증이나 전체 E2E 성공을 뜻하지 않는다.
 
-## 09. REPOSITORY STRUCTURE — 코드 구조
+## 04. Business Workflow
 
-    p2-hope-ai-production-manager/
-    ├── .github/
-    │   └── PULL_REQUEST_TEMPLATE.md
-    ├── frontend/
-    ├── backend/
-    ├── agent-service/
-    ├── shared/
-    ├── fixtures/
-    ├── docs/
-    ├── .env.example
-    ├── .gitignore
-    ├── AGENTS.md
-    ├── CONTRIBUTING.md
-    └── README.md
+아래는 제품의 전체 목표 업무 흐름(TO-BE)이다. 실제 Office R1의 첫 목표는 **고객 문의 저장 → 관리자 확인 → AI PM 분석 → 내부 보고**까지이며 이후 업무는 연결·검증 범위를 따로 확인해야 한다.
 
-각 폴더의 내부 구현 구조는 담당자가 관리한다.
+```mermaid
+flowchart TD
+    A[고객 제작 문의] --> B[프로젝트 및 원문 저장]
+    B --> C[AI PM 업무 지시]
+    C --> D[Communication 요구사항 분석]
+    D --> E{필수 정보 충분?}
+    E -->|부족| F[추가 질문 초안]
+    F --> G[사람 검토 및 별도 전달 승인]
+    G --> H[고객 회신]
+    H --> D
+    E -->|충분| I[Producer 제작 계획 및 RAG]
+    I --> J[Estimator 항목 제안]
+    J --> K[Backend 계산 및 검증]
+    K --> L{내부 승인}
+    L -->|반려 또는 수정| J
+    L -->|승인| M[별도 전달 승인 및 모의 전달]
+    M --> N{고객의 명시적 수락?}
+    N -->|질문 또는 수정| D
+    N -->|무응답 또는 조건부| O[대기 또는 확인 요청]
+    O --> N
+    N -->|거절| P[사람의 보류 또는 취소]
+    N -->|명시적 수락| Q[사람 확인 및 계약 기록]
+    Q --> R[선금 조건 확인 및 제작]
+    R --> S[납품 확인]
+    S --> T[Finance 인보이스 초안]
+    T --> U[Backend 검증 및 사람 승인]
+    U --> V[확인 지급 및 정산 조건 검토]
+```
 
-shared/와 fixtures/ 등 공통 영역은
-관련 담당자 협의 후 변경한다.
+고객의 침묵은 동의가 아니다. 조건부 승인은 명시적 수락이 아니다. 새 견적 버전은 재검증과 재승인이 필요하다. 입금은 확인된 것만 합산하며 선금을 두 번 차감하지 않는다. 수업용 P0는 실제 금융 거래·세금계산서 발행·외부 발송을 수행하지 않는다.
 
-## 10. DEVELOPMENT SETUP — 개발 환경
+---
 
-### 10.1 저장소 및 Python 준비
+<sub>**PART 02  /  THE TECHNOLOGY**</sub>
 
-팀 계정으로 [비공개 GitHub 저장소](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager)에 접근할 수 있어야 한다. Windows 11 PowerShell에서 각자의 작업 경로를 사용한다. 개인 절대 경로는 공통 코드에 넣지 않는다.
+## 05. AI Organization
 
-처음 설치할 때 실행한다.
+![Main PM과 전문 AI 직무 6개 시스템 맵 — 설계 개념도](frontend/readme-review/v0.3/docs/readme-draft-assets/02-system-map.png)
+
+실제 제작 현장에서 PM이 촬영감독, 프로듀서, 회계 담당자와 협업하듯, AI 조직도 한 명의 PM이 모든 전문 지식을 흉내 내기보다 역할마다 입력과 출력, 권한과 중단 조건을 나누었다. 이 구조는 7개의 독립 모델이나 서버를 의미하지 않는다.
+
+| AI 직무 | 입력 → 출력 | 허용 업무와 경계 |
+| --- | --- | --- |
+| Main AI Project Manager | 사람의 명령·프로젝트 → 업무 분류·배정·보고 | 허용된 실행 경로, 상태·중단 관리. 자기 승인 금지 |
+| Communication | 고객 원문 → 요구사항·누락·질문 초안 | 원문과 프로젝트 조회, 초안. 명시적 수락 대신 확정 금지 |
+| Producer | 요구사항·근거 → 제작 계획·인력·장비 | RAG·정책 조회. 실제 인력 예약 금지 |
+| Estimator | 계획·단가 → 견적 항목과 계산 요청 | 단가 및 계산 API. 임의 금액 확정 금지 |
+| Negotiator | 수정 조건·견적 → 변경안·확인 질문 | 새 버전 제안. 자동 할인·계약 체결 금지 |
+| Verification | 문서·근거·서버 검증 → 오류 설명 | 실패 규칙 무효화 금지 |
+| Finance | 계약·납품·확인 지급 → 인보이스 초안 | 청구 조건과 지급 조회. 실제 청구·송금·입금 확인 금지 |
+
+7개 직무의 소스 통합은 확인했으나 7-Agent Live 전체 업무 시험은 `REVIEW_REQUIRED`다. 기존 Verification·Negotiator·Finance의 읽기 전용 Handoff를 실제 계약·청구 실행과 구분한다.
+
+## 06. System Architecture
+
+### THE ENGINEERING — 세 사람이 하나의 시스템을 만들다
+
+사용자에게는 하나의 사무실처럼 보여야 하지만 내부에는 서로 다른 책임이 있다. Frontend는 사람이 일을 맡기는 창구, Backend는 정확한 업무 기록, AI는 요청을 이해하고 정리하는 동료다. 각자의 구현이 같은 계약을 바라볼 때 비로소 서비스가 된다.
+
+### AS-IS — Office 통합 구조
+
+```mermaid
+flowchart LR
+    C[CLIENT Browser] --> FE[React / Vite]
+    H[ADMIN Browser] --> FE
+    FE -->|same-origin proxy| BE[FastAPI Backend]
+    BE -->|Office session / scope| DB[(PostgreSQL)]
+    BE -->|PM Gateway / signed delegation| PM[Agent Service]
+    PM --> RT[Command Router / Context]
+    RT --> AG[Specialist Runtime]
+    AG -->|Scoped Office Reader| BE
+    AG -.->|explicit Live mode| LLM[OpenAI API]
+    BE --> RAG[Policy RAG / Search]
+    PM -->|run report| BE
+```
+
+구현 및 계약 구조를 요약한 도식이다. 모든 화살표의 결합 환경 실행이 확인된 것은 아니다. [Hosted Office PR #17](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/17) 및 [Migration 0007 가이드](docs/step37-office-supabase.md) 참조. 실제 0007 적용과 세 포트 연결·선별 업무 PASS는 담당자 검증 보고이며, 최초 Live R1 FAIL, Hotfix 재시험 최종 업무 결과 NOT VERIFIED다. 기존 Reader Preflight는 읽기 전용 진단 경로다.
+
+### Office PM Sequence — 요청 접수와 보고의 분리
+
+```mermaid
+sequenceDiagram
+    actor A as ADMIN
+    participant F as Frontend
+    participant B as Backend PM Gateway
+    participant P as Agent PM
+    participant R as Office Reader
+    A->>F: 프로젝트 및 문의 선택 후 명령 입력
+    F->>B: PM 업무 요청
+    B->>B: Session / CSRF / Revision / Scope 검사
+    B->>P: POST commands + signed delegation
+    P-->>B: 202 Accepted, run_id
+    P->>R: 제한된 프로젝트 및 메시지 조회
+    R-->>P: 현재 문맥 및 원문
+    P->>P: 분석 / 구조화 / 검토 경계 적용
+    F->>B: Run polling
+    B->>P: GET run
+    P-->>B: 상태 및 내부 report
+    B->>B: Schema / ID / Run ownership 검증
+    B-->>F: 내부 보고 또는 오류
+    F-->>A: 사람 검토 대기
+```
+
+HTTP 202는 업무 접수이며 HTTP 200은 상태 조회 성공이다. `REVIEW_REQUIRED`·`BLOCKED`·`OUTCOME_UNKNOWN`을 업무 완료로 표현하지 않는다.
+
+### Deployment map — 환경별 구분
+
+| 환경 | 포트 및 상태 |
+| --- | --- |
+| **DAY08 실제 통합 환경** | FE HTTPS 5176 / FastAPI 8003 / AI 8012 / 공동 Supabase / `openai_live` (승인된 실행 환경); 실제 연결과 선별 시험 보고, 전체 Live 업무 결과 미확인 |
+| 기존 발표 환경 | FE 5173 / BE 8000 / Agent 8010 — 과거 Reader Preflight |
+| Office 격리 후보 | FE 5174 / BE 8002 / 별도 TEST PostgreSQL — 이전 검증 환경 |
+| DAY07 Live 통합 인계 | FE 5175 / BE 8003 / Agent 8012 — 수신 PC 통합용 기록, 최신 Live R1 미검증 |
+| 공동 Supabase | Migration 0007 적용 및 전용 Runtime Role/RLS 확인 보고; 운영 배포·백업 복원은 별도 검증 |
+
+포트는 환경별 기록이다. 실제 실행은 §16의 모드별 안내를 따른다.
+
+## 07. Tech Stack & Technical Decisions
+
+| Layer | 기술 및 선언 버전 | 선택 이유 |
+| --- | --- | --- |
+| Frontend | React ^19.3.1, TypeScript ~6.0.3 | 화면 재사용 및 데이터 계약의 타입 안정성 |
+| UI / Build | Tailwind CSS ^4.3.5, Vite ^8.4.0 | 공통 디자인 및 빠른 개발 피드백 |
+| Routing / State | React Router ^7.18.7, TanStack Query ^5.108.4 | 역할별 화면 이동과 서버 상태 구분 |
+| Backend | Python 3.12.10(개발 기록), FastAPI 0.165.0, Uvicorn 0.55.0 | 명확한 HTTP 계약 및 Python 기반 AI 연동 |
+| Validation | Pydantic 2.14.4, JSON Schema 4.25.1 | 구조화 응답과 오류 경계 검증 |
+| Data | PostgreSQL / Supabase, SQLAlchemy 2.1.9, Psycopg 3.3.9, Alembic 1.20.1 | 관계·트랜잭션·문서 버전 및 공통 데이터 관리 |
+| RAG | sentence-transformers 6.3.0, FAISS CPU 1.16.0, Transformers 5.25.0 | 고정 모델·근거 검색 실험 |
+| AI | OpenAI SDK 3.62.2(Agent 인계 기록), 명시적 Live/Fake Adapter | 분석과 업무 실행 분리, 실패 출처 추적 |
+| QA | pytest 9.2.0, Node test, ESLint, GitHub CI | 계약과 회귀·통합 검사 |
+
+버전은 [Frontend package.json](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/frontend/package.json), [Backend requirements](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/requirements.txt), [RAG requirements](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/requirements-rag.txt), Agent 실행 문서의 선언·기록 기준이다. 새 환경 설치 및 FE lockfile 정확한 버전은 최종 검토 항목이다.
+
+기술 선택에서 가장 중요한 것은 기능 수가 아니라 책임의 경계였다. LLM에게 총액을 계산하게 하는 대신 Backend 계산을 사용하고, 직접 DB 접근 대신 제한된 API를 사용했다. 초기 SQLite·Chroma·Gemini·n8n 등은 검토 후보였으며 현재 사용 사실로 기입하지 않는다. 선택 대안의 상세 비교·결정 일시는 팀 기술 문서를 추가 대조한다.
+
+## 08. UI/UX & Frontend
+
+공개 홈은 진입을, CLIENT는 본인의 문의와 프로젝트를, ADMIN은 업무 판단과 AI PM의 보고를 중심으로 구성한다. 사용자가 기술 내부 구조를 몰라도 다음에 할 일을 찾을 수 있는 것이 목표다.
+
+```mermaid
+flowchart TD
+    HOME[Public Home /] --> CLIENT[CLIENT /client/*]
+    HOME --> ADMIN[ADMIN /admin]
+    CLIENT --> INQ[제작 문의 / 내 프로젝트]
+    CLIENT --> MSG[메시지 / 문서]
+    ADMIN --> DASH[Dashboard /dashboard]
+    ADMIN --> INBOX[Inbox /inbox]
+    ADMIN --> PRJ[Projects /projects]
+    ADMIN --> PM[AI PM /admin/manager]
+    ADMIN --> CENTER[Admin Center /admin/center]
+    PRJ --> EST[Estimates /estimates]
+    EST --> APR[Approvals /approvals]
+    PRJ --> INV[Invoices /invoices]
+    CENTER --> LOG[Agent Log /agent-log]
+```
+
+위 Sitemap은 `frontend/src/app/router.tsx`에서 확인한 주요 라우트와 개편 사용자 흐름의 요약이다. 화면 간 실제 메뉴 연결은 최신 실행에서 재확인한다. `VITE_OFFICE_CANDIDATE`에 따라 Office 후보와 기존 UI가 분기하며, 기존 Mock 화면을 Live로 표시하지 않는다.
+
+- [Frontend 설계 문서](https://drive.google.com/drive/folders/1HfnZq5QyGdqhhBJzauz3Sq7aE4sF81Be): Sitemap, Wireframe, User Flow, Design System, API Mapping. 초기 설계와 최신 구현의 차이는 갱신 필요.
+- [Frontend 개발일지 12/8](https://drive.google.com/file/d/1lz2hB-sFWwaOaySGIoRGliKyFCXaeMG8/view): Reader Preflight 오류 처리, Dashboard 분석, 화면 시험.
+- [현재 router.tsx](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/frontend/src/app/router.tsx): 실제 경로 확인.
+
+**임시 디자인 가이드(README 시안):** 차콜과 아이보리의 대비, 세이지 그린과 테라코타의 절제된 색, 편집 디자인의 여백과 영화 제작의 프레임 감각. 업무 중심의 자연스러운 한국어 문구. 위 Mockup의 색상·배치·카피는 제안이며 실제 제품 Design System을 변경하지 않았다.
+
+### 기존 UI Design System과 개편 검수 기준
+
+| 요소 | 기존 MVP 기준 또는 개편 목표 |
+|---|---|
+| 레이아웃 | 기존 240px Sidebar, 64px Header, 12-column grid, 380px Evidence panel |
+| 화면 범위 | 기존 Desktop 목표 1440×900, 1280×720 / 1920×1080 검증 범위. 개편 최종 viewport 재검증 |
+| 색상·글꼴·간격 | 기존 Tailwind v4 디자인 토큰·4px 간격 체계 재사용. 개편 최종 색상·글꼴·반응형은 실제 소스 확인 후 확정 |
+| 컴포넌트 | 버튼·카드·테이블·폼·상태 패널 공통화. 오류 및 로딩·빈 목록 구분 |
+| 사용자 언어 | 기술 용어 대신 다음 행동을 먼저 안내. 상세 Hash·Run ID·Revision은 기술 상세보기로 이동 |
+| 안전한 상태 표현 | 시연, 읽기 전용, 초안, 추가 검토 필요를 실제 승인·처리 완료로 표시하지 않음 |
+| 접근성 | 키보드·읽기 쉬운 대비·색상 외 상태 표시 목표. 전체 접근성 인증은 미실행 |
+
+| 기술 표현 | 사용자 안내 |
+|---|---|
+| UI MOCK | 화면 시연 모드 |
+| INTEGRATION DEMO | 데이터 연동 시연 모드 |
+| REVIEW_REQUIRED | 추가 검토 필요 |
+| PREPARED_READ_ONLY | 검토용 자료 준비 |
+| CANDIDATE_ONLY | 초안 후보 준비 |
+
+자료: [Design System](https://docs.google.com/document/d/190AEXKnlvZkQKs-UsBqdzQbvtBswNYpr8F1hzI7Dvcw/edit) · [Wireframe](https://docs.google.com/document/d/1DwNXxhYjOaa7USLRvGr90oNwZnQw_N5Lw3ZtIHO8VGs/edit) · [User Flow](https://docs.google.com/document/d/1f3IBg-GW742kAcJ7MIdM5sdQMemZye-YjCuJp6Un0Ik/edit) · [화면설계서](https://docs.google.com/document/d/1IJWYqg40u1CxdRHSH3ewArQi9jetxFPlVN-uHWHDpws/edit). 모두 기존 설계 기준이며 개편 실제 화면·디자인 변경과 대조한다.
+
+## 09. Database & Backend
+
+Backend는 저장과 계산, 권한·문서 상태의 기준이다. 고객 요청이 바뀌어도 기존 이메일 원장과 새 Office 메시지의 출처를 섞지 않고, 승인된 버전과 현재 버전을 구분하는 것이 중요하다.
+
+### Office ERD — 기존 후보 관계도와 Migration 0007
+
+![Office 후보 데이터 관계도 — 실제 운영 DB 전체 ERD 아님](frontend/readme-review/v0.3/docs/readme-draft-assets/04-office-erd.png)
+
+```mermaid
+erDiagram
+    CLIENT o|--o{ ACCOUNT : optional_client
+    ACCOUNT ||--o{ SESSION : authenticates
+    ACCOUNT ||--o{ MESSAGE : authors
+    PROJECT ||--o{ MESSAGE : contains
+    CLIENT {
+        text id PK
+    }
+    PROJECT {
+        text id PK
+    }
+    ACCOUNT {
+        text id PK
+        text role
+        text client_id FK
+        bytea salt
+        bytea verifier
+    }
+    SESSION {
+        text digest PK
+        text account_id FK
+        timestamptz expires_at
+    }
+    MESSAGE {
+        text message_id PK
+        text project_id FK
+        text author FK
+        text body
+        timestamptz created_at
+        uuid request_key
+        text request_hash
+    }
+```
+
+근거: [기존 후보 SQL](backend/db/office_candidate.sql) 및 [Migration 0007 적용·권한 가이드](docs/step37-office-supabase.md). Office `account`, `session`, `message` 3개 테이블, 각각의 PK/FK와 `(author, request_key)` 유일 제약으로 중복 요청을 제어한다. 위 도식은 전체 DB ERD가 아니다. 공동 Supabase 0007 적용 및 최소 권한 검증은 담당자 보고이며 최신 전체 스키마·백업 복원·실제 운영 배포는 별도 확인한다.
+
+### 업무 데이터 관계 — MASTER PLAN의 설계 목표
+
+```mermaid
+erDiagram
+    CLIENT ||--o{ PROJECT : requests
+    PROJECT ||--o{ DOCUMENT_VERSION : owns
+    DOCUMENT_VERSION ||--o{ VALIDATION : validates
+    DOCUMENT_VERSION ||--o{ APPROVAL : requests
+    PROJECT ||--o{ ESTIMATE : versions
+    ESTIMATE ||--o| CONTRACT : accepted_as
+    CONTRACT ||--o{ PAYMENT : records
+    CONTRACT ||--o{ DELIVERY : tracks
+    CONTRACT ||--o{ INVOICE : generates
+    PAYMENT ||--o{ PAYMENT_ALLOCATION : allocates
+    INVOICE ||--o{ PAYMENT_ALLOCATION : reconciles
+```
+
+이 도식은 V0.3의 업무 관계를 단순화한 TO-BE 그림이다. 전체 실제 ERD는 [Backend ERD 패키지](https://drive.google.com/file/d/1y309tiNP-QJVNdWRzDCaetzefhdGWe-s/view)와 최신 Migration·DB introspection 대조 후 교체한다.
+
+### 주요 API와 인증
+
+| 경로 | 목적 | 권한/조건 |
+| --- | --- | --- |
+| `GET /api/v1/health` | Backend 상태 확인 | 기존 B41 |
+| `POST /api/v1/office/login` | Office 로그인 | CLIENT/ADMIN 계정 |
+| `POST /api/v1/office/inquiries` | 문의 저장 | CLIENT, 멱등 키 |
+| `GET /api/v1/office/inquiries` | 문의 조회 | ADMIN |
+| `GET /api/v1/office/projects/{project_id}/messages` | 프로젝트 메시지 | 세션 및 프로젝트 범위, Reader는 별도 서명 |
+| `POST /api/v1/office/pm/commands` | PM 업무 접수 | ADMIN session/CSRF 및 프로젝트·메시지 검사 |
+| `GET /api/v1/office/projects/{project_id}/pm/runs/{run_id}` | Run 상태 조회 | ADMIN/Run 소유권 |
+| `POST /agent/v1/pm/commands` | Agent 업무 접수 | 서비스 Bearer 및 서명된 위임 |
+| `GET /agent/v1/pm/runs/{run_id}` | Agent 결과 조회 | 동일 ADMIN·프로젝트 범위 |
+
+상세 계약: [Backend Architecture V0.3](https://docs.google.com/document/d/1cZmouC2DAHpGnzhzKTROr-uFGu_oX6KCIsJygbbwUzY/edit) · [Agent API Contract](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/agent-service/pm_commands/API_CONTRACT.md).
+
+권한은 CLIENT/ADMIN session과 기존 업무 API Reader·Operator·Approver·Agent 역할을 구분한다. 서명된 Reader는 선택한 프로젝트·메시지에 제한되며 최대 60초 유효하다. Backend만 Reader HMAC Key를 보유한다. 문서 버전·hash·revision·Idempotency Key가 일치하지 않으면 진행을 보류한다.
+
+### 식별자와 데이터 규칙
+
+| 식별자/필드 | 규칙·활용 |
+|---|---|
+| PRJ-001 | 기존 합성 프로젝트 식별 예시. 개편의 실제 생성 ID 형식은 최종 계약 확인 |
+| DOC-* / EST-* | 문서 버전 ID와 견적 논리 대상 ID를 구분. B17은 문서 버전 참조 |
+| APR-* / run_* | 승인 기록과 Reader 진단 실행 참조. 승인과 실행 성공은 별도 |
+| revision / target_version | 변경 충돌 및 버전 관리. 수정의 새 버전 생성과 이전 이력 보존 |
+| content_hash | 64자리 SHA-256 형식 문서 해시 연결. 해시 일치가 사람 승인 자체는 아님 |
+| Idempotency-Key | 동일 요청 중복 처리 방지. 같은 키·다른 내용 충돌 처리 |
+| 미정 날짜·예산 | 개편 선별 시험에서 null 보존, 임의 날짜/0원 생성 금지 |
+
+### 기존 Business API — 개편 Office와 별도
+
+`GET /api/v1/projects` (B03), `GET /api/v1/projects/{id}` (B04), `POST /api/v1/rag/search` (B12), `GET /api/v1/estimates/{id}` (B17), `GET /api/v1/approvals` (B21). [기존 v0.16 후보 OpenAPI](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/docs/openapi-v0.16-candidate.json). 실제 최신 계약의 호환성은 Backend 담당자가 검토한다. 승인·생성·수정 API는 읽기 시연에서 실행하지 않는다.
+
+## 10. AI Engineering
+
+좋은 AI Agent는 말을 그럴듯하게 만드는 모델만으로 완성되지 않는다. 어떤 데이터를 읽을 수 있는지, 어떤 도구를 호출할 수 있는지, 실패했을 때 어디서 멈춰야 하는지까지 설계해야 한다.
+
+```mermaid
+flowchart LR
+    A[Instruction + IDs] --> B[Context and scope]
+    B --> C[Command Router]
+    C --> D[Specialist Runtime]
+    D --> E[LLM Adapter / Tool Calling]
+    E --> F[Structured Output]
+    F --> G[Schema and semantic checks]
+    G --> H{Allowed outcome?}
+    H -->|Yes| I[Internal PM report]
+    H -->|No| J[Blocked or review required]
+    I --> K[Human review]
+```
+
+| 기술 | 이 프로젝트에서의 의미 |
+| --- | --- |
+| Harness Engineering | 모델 출력·도구·권한·시간 제한·오류를 제어하는 실행 환경 |
+| Prompt Engineering | 직무별 목적, 금지 행위, 출력 형식, 누락 처리 정의 |
+| Orchestration | PM이 명령을 분류하고 기존 전문 Agent를 재사용 |
+| Tool Calling | 허용된 Backend API를 통해 조회·계산·검증 요청 |
+| Structured Output | JSON Schema로 입력·응답·상태·대상 ID 및 교차 필드 검증 |
+| Project Memory | 프로젝트와 메시지·revision에 연결된 문맥. 현재 Office Run은 process-local이며 재시작 복원 미구현 |
+| Error Handling | 권한·스키마 불일치, 연결 실패, timeout, 결과 불명확 시 중단 |
+| Human-in-the-loop | AI가 승인하지 않고 사람에게 검토할 근거와 다음 행동 제공 |
+
+주요 파일: `pm_commands/router.py`, `context.py`, `office_bridge.py`, `office_reader_http.py`, `office_response.py`, `business_report.py`, `providers/openai_candidate.py`. 경로 존재는 확인했으며 함수별 호출 관계는 후속 코드 리뷰 대상이다.
+
+실행 모드는 `deterministic_fake`와 `openai_live`를 명시적으로 구분한다. Live 실패를 Fake 성공으로 바꾸지 않는다. 이전 합성 문의 1건의 제한적 OpenAI 시험은 실제 모델 응답 기록이 있으나 Backend Mock 환경이었다. 최신 Office Live 전체 성공의 증거가 아니다.
+
+[AI 기술 문서](https://drive.google.com/drive/folders/176WTRJdEiRRdF3wf_7lM4pe7cdUI0Yrq) · [DAY07 AI 개발 마감](https://docs.google.com/document/d/1cJbO5aAfxcH7ijhkeF9PHbq9q7pGS5fQ4kUjbAXh76A/edit).
+
+### REAL SERVICE MODE v1.1 — 개발자 보고 및 검증 구분
+
+이전 Office HTTP Reader/Communication SDK Mock·격리 8 PASS 및 [PR #18 Hotfix](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/18)의 집중 9/9 PASS를 실제 Live E2E와 구분한다. 최초 실제 R1은 FAIL, Hotfix 재시험에서 Provider 응답은 수신했으나 최종 업무 결과는 NOT VERIFIED(담당자 보고). 추가 AI Runtime 집중·회귀 66/66 PASS 및 추가 유료 호출 0회는 팀 보고이며 전체 검증 합산 근거가 아니다. [PR #20](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/20)는 명시적 새 Run에 신규 Key, 불확실 POST 재전송에 기존 Key·payload 유지, GET 재조회, 이전/신규 결과 분리, 중복 클릭 차단을 소스에 반영했다. 최종 Live 업무 검증 및 7-Agent Live E2E는 별도 REVIEW_REQUIRED.
+
+### Office Class / Module 관계 (설명용 개념도)
+
+```mermaid
+flowchart LR
+    HTTP[PMHTTPApp] --> AUTH[OfficeAuthorizer]
+    HTTP --> ROUTE[CommandRouter]
+    ROUTE --> BRIDGE[OfficeBackendBridge]
+    BRIDGE --> VALID[validate_response 함수]
+    ROUTE --> COMM[CommunicationExecutor]
+    HTTP --> MEM[MemoryRunStore]
+STEP07의 책임을 설명하는 개념도이며 최신 클래스명·호출 관계의 완전한 실측 다이어그램이 아니다. PR #20의 Admin 세션별 Run 상태 관리 및 복구는 [변경 코드](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/20/files) 참조.
+
+STEP07 클래스·함수 책임을 설명하기 위한 논리적 모듈 관계 초안이다. 입출력 시그니처·정확한 코드 호출 방향·상속 및 의존 관계는 최종 소스 검토 후 확정한다. 함수 중심 부분을 클래스 상속도로 만들어내지 않는다.
+
+## 11. Data & RAG
+
+![분석 기법 및 검증 흐름 개념도](frontend/readme-review/v0.3/docs/readme-draft-assets/09-analysis-methods.png)
+
+데이터는 AI의 답변을 뒷받침하는 근거이자 실제 계산의 출발점이다. 수업용 데이터는 합성 업무 자료와 이용 조건을 확인한 공개 자료를 구분하고, 실제 고객 및 개인 사업 자료를 혼합하지 않는 것을 원칙으로 한다.
+
+| 분석 기법 | 목적 | 검증 경계 |
+| --- | --- | --- |
+| 데이터 정제 및 구조 집계 | 파일·레코드의 판독, 중복, 누락 파악 | 원본과 정제본·제외 사유 분리 |
+| 기술통계·비율 비교 | 품질과 데이터 구성 설명 | 분모·측정 범위 명시, 산업 전체로 일반화 금지 |
+| Vector Search / RAG | 정책·제작 지식의 관련 근거 검색 | Source/Evidence ID 추적, 검색 점수는 사실 확률 아님 |
+| 6-class 의도 분류 | 고객 응답 유형과 위험 오류 평가 | 합성 holdout test, 공식 가짜뉴스 탐지와 별개 |
+| 규칙 검증·Fact-check | 수치·권한·문서 또는 기사 주장 확인 | 제품 QA와 기사 팩트체크 원장 분리 |
+
+기존 검색 기록에는 BGE-M3/FAISS 기반 정책 검색과 근거 복구 시험이 포함되어 있다. 전체 Office RAG 연동은 최신 검증 대기다. `source_id`, `chunk_id` 등은 검색 결과를 원문과 연결하기 위한 참조이며, 실제 기사 생성·교차 검증·사람 승인과 동일하지 않다.
+
+Backend 보고에는 공개 Reference 293건 및 별도 구조 집계가 존재한다. 데이터 저널리즘 최종 보고서에서 원천·라이선스·원본 행의 추가 확인이 필요하다고 명시한다.
+
+### 데이터 수집·정제·분석
+
+12/8 기준 RAW 처리 시도 318개, 성공한 고유 파일 213개, 판독 실패 91개, 제외 14개(정확 중복 13·보류 1). 성공한 파일의 문서 유형은 견적서 44, 인보이스 38, 예산서 20, 미분류 111개다. 분모는 성공 213개이며 전체 산업 분포를 대표하지 않는다. 공개 Reference 293건 및 승인된 운영 단가 20건은 별도 관리한다.
+
+승인 Analytics 배치 STEP10A-20261208-V02 1건 및 지표 4건은 공동 Supabase에 반영하고 승인 후 전용 조회를 검증했다(12/8 보고서). 원본 파일명·개별 거래 금액·개인정보는 Analytics 적재 범위에서 제외했다. 과거 단가·운영 단가를 혼용하지 않는다. 정적 Dashboard 데이터와 DB/API 직접 조회, 실제 운영 정보를 각각 구분한다.
+
+[데이터 재현 패키지](https://drive.google.com/file/d/1LIhKZwdsCxhSymwbYkstMYVFiIGyF89n/view) · [종합 분석 보고서](https://docs.google.com/document/d/1TN96cpPL3OT6wvaxbak6q5k5qguu_IZN7yReKg3Hrrk/edit) · [Analytics 승인·검증](https://docs.google.com/document/d/16cWDdvOQghhHGfZOMWbioNQwfGue6s41X-jrjdbeD-I/edit)
+
+독립 RAG holdout 9질의 중 정답이 있는 6질의 Hit@1 5/6, 평균 Recall@5 0.75, 무정답 질의 3건 오반환 0건(기존 합성 정책 5개). 신규 공개 지식 후보 4건은 원문·버전·이용조건 및 팀 승인 전이며 실제 적재하지 않은 상태로 보고되었다. [후보 매핑](https://drive.google.com/file/d/1E7-0mskTGe3DgxkTYIPp6rcULv0WxmGH/view). 정책 업무 RAG와 RAG 기사 생성은 별개다.
+
+## 12. BERT / LLM / Hybrid Research
+
+![BERT LLM Hybrid 비교 연구 — 보고서 수치 기반](frontend/readme-review/v0.3/docs/readme-draft-assets/03-research.png)
+
+고객의 답장을 분류하는 AI가 "조건을 확인한 뒤 승인하겠다"는 말을 "승인했다"고 해석하면 제작이 잘못 시작될 수 있다. 이 연구에서는 평균 정확도뿐 아니라 **업무상 위험한 오류**를 함께 비교했다.
+
+- 연구 데이터: 합성 고객 응답 총 210건(개발 기록), 최종 Test 60건, 한국어·영어 각각 30건, 6개 클래스 각 10건.
+- 클래스: question, unclear, revision_requested, conditional_acceptance, explicit_acceptance, rejected.
+- BERT V1.0 checkpoint와 Validation threshold 0.50 고정. LLM 비교 모델은 보고서상 `gpt-6.2-sol`. 제품 Live R1의 모델 기록과 다른 실험이다.
+- 평가: Accuracy, Macro Precision, Macro Recall, Macro-F1, 언어별 성능, 클래스별 오류, Confusion Matrix.
+
+| 모델 | Accuracy | Macro Precision | Macro Recall | Macro-F1 | 조건부 → 명시적 오류 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BERT | 60.00% | 57.22% | 60.00% | 0.5606 | 4/10 |
+| LLM Only | 98.33% | 98.48% | 98.33% | 0.9833 | 0/10 |
+| Hybrid 응답 재사용 | 98.33% | 98.48% | 98.33% | 0.9833 | 0/10 |
+
+```mermaid
+flowchart LR
+    A[Customer response] --> B[BERT classifier]
+    B --> C{Fixed routing rule}
+    C -->|Confidence ≥ 0.50| D[BERT result]
+    C -->|Confidence < 0.50| E[Stored LLM result]
+    D --> F[Human review / Backend gates]
+    E --> F
+```
+
+**해석의 한계:** 고정 Confidence 0.50, BERT 17건·저장 LLM 응답 43건·추가 호출 0건(연구 원본 비교). Hybrid 수치는 저장 LLM 응답을 재사용한 결과이며 독립 Live Hybrid 비용·시간 절감 실증은 아니다. LLM/Hybrid는 명시적 수락을 unclear로 분류한 오류 1건이 보고됐다. 표본은 합성 데이터이므로 실제 고객 전체로 일반화할 수 없다.
+
+**Confusion Matrix:** 원본 연구 브랜치의 평가 CSV·보고서에서 확인한다. 연구 원본과 일치하는 값만 사용하며 근거 없는 행렬을 만들지 않는다.
+
+[최종 비교분석 V1.0](https://docs.google.com/document/d/17oySddw0xG4rfspNUBeYKkG8V8swkhty/edit) · [BERT 실험 Branch](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/experiment/ai-communication-bert). 독립 연구이며 제품 적용 및 강사 공식 가짜뉴스 탐지 대체 승인은 미확인이다.
+
+---
+
+<sub>**PART 03  /  THE DEVELOPMENT**</sub>
+
+## 13. Project Development History
+
+### THE CHALLENGE — 기능을 만드는 것에서 업무를 연결하는 것으로
+
+각자의 화면과 API, AI Agent를 만들던 첫 며칠에는 자기 모듈이 제대로 작동하는지가 우선이었다. 그러나 한 사람의 업무를 처음부터 끝까지 따라가 보니, 개별 기능이 성공했다는 사실만으로는 부족했다. 읽기 전용 진단과 Mock 화면을 통해 확인한 한계를 바탕으로 12월 8~9일에 MY AI OFFICE 개편을 추진했다. 고객 문의에서 관리자 보고까지를 첫 연결 목표로 좁히고, 이후 업무는 검증된 범위부터 이어가기로 했다.
+
+이 과정에서 중요한 것은 새 코드를 많이 쓰는 것보다 기존 기능을 보존하며 계약을 맞추는 일이었다.
+
+| 일정 | 핵심 과정 |
+| --- | --- |
+| DAY01 · 12/1 | MASTER PLAN V0.3, 역할 분리, 업무 흐름 및 UI 설계 |
+| DAY02 · 12/2 | 공통 환경·API 계약, Communication Agent 및 Backend 기반 |
+| DAY03 · 12/3 | Producer·Estimator·RAG·PM 연결 준비 및 조회 통합 |
+| DAY04 · 12/4 | 검증 역할, 견적 및 상태 처리, Frontend 연동 기록 |
+| DAY05 · 12/7 | Negotiator·Finance, 공통 Runtime 및 Multi-Agent 통합 |
+| DAY06 · 12/8 | PR #10 병합, 읽기 전용 발표 기준, BERT 비교 연구 |
+| DAY07 · 12/9 | MY AI OFFICE 개편, Office PM Gateway, Live Adapter, PR #12 통합 |
+| DAY08 · 12/10 | Hosted Office PR #17, R1 Hotfix PR #18, Controlled Multi-Run/Recovery PR #20 Main 병합; STEP37~39 선별 검증 보고 |
+| 12/11 | 최종발표·제출 예정; 최종 공동 QA 및 시연 범위 확인 |
+
+개발일지와 Git 이력의 주요 사건을 요약했다.
+
+- [CHANGES.md — 실제 개발 이력](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/CHANGES.md)
+- [PR #10](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/10) · [PR #12](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/12)
+- [DAY06–07 중앙 PM 일지](https://docs.google.com/document/d/1Skv4kPS-cFd9kldV29es-vNqMtoZdmW4/edit) · [DAY07 Backend 일지](https://docs.google.com/document/d/1v203H9y2Frhc-g-u97sHQOEldU6_8w9f047o4OuEfdY/edit)
+
+## 14. Troubleshooting
+
+개발 중 가장 어려웠던 것은 AI를 호출하는 코드보다, 여러 시스템의 판단과 권한을 한 업무 흐름으로 연결하는 일이었다. 오류를 감추는 대신 재현하고, 해결된 범위와 아직 남은 문제를 구분했다.
+
+| 문제 | 해결 방법 | 확인 범위 / 남은 한계 |
+| --- | --- | --- |
+| 개별 Agent 중심 개발과 실제 UX의 간격 | MY AI OFFICE로 개편, 첫 목표를 문의→PM 보고로 좁힘 | Main 코드 통합, 전체 RD18 미실행 |
+| 이메일 문맥과 Office Message 계약 불일치 | 원문·project/message/revision을 결합한 Office Adapter | 격리 계약 및 실제 호출 일부 검증; Context 전달 일부 누락·최종 업무 결과 검증 대기 |
+| 잘못된 APPROVED/SENT 응답을 정상으로 처리 | 전체 Schema, provenance 및 사람 검토 경계 검사 강화 | V3.4 독립 재시험에서 FIX VERIFIED — ISOLATED MOCK |
+| FE 병합 충돌 12건 | 파일 단위 비교, 기존 UI와 최신 Office 및 분석 화면 보존 | PR #12 병합, Main CI SUCCESS |
+| Reader 오류를 일반 오류로 표시 | 404·502 구분 및 B04 실패 시 진단 중지 | FE 개발일지의 테스트 응답 브라우저 검증 |
+| PostgreSQL 임시 환경 재시작·수명 문제 | DB 소유 프로세스 분리와 reuse 실행기 설계 | 일부 격리 시험. 이후 임시 DB 유실 원인 미확인 |
+| Live/Fake 실행 결과 혼동 위험 | 명시적 모드 및 응답 출처 검증, 자동 fallback 금지 | 최초 R1 FAIL; Hotfix 재시험 최종 업무 결과 NOT VERIFIED |
+| 중복 실행 및 결과 혼동 | PR #20 신규 Run vs 기술적 재전송·GET 복구·이전 결과 분리 | 소스 병합 및 CI SUCCESS; 최종 통합 검증별도 |
+
+참고: [AI 문제해결 및 회고 V1.0](https://docs.google.com/document/d/1ShtTns6trdxNKCQ8PfwYOJRTpRAtGDa0n953dK7OLIU/edit) · [Backend 문제해결 및 회고](https://docs.google.com/document/d/1if5TXs9S7CXdIUH9nINkmK-5F7gqmZUqZ60vWACwwUU/edit). 상세 사례의 원본 로그와 변경 파일을 최종 검토 때 연결한다.
+
+## 15. Test & Quality Assurance
+
+### THE EVIDENCE — 무엇을 확인했고, 어디서 멈췄는가
+
+AI가 만든 그럴듯한 결과보다 재현할 수 있는 증거가 더 중요하다. 성공한 시험은 정확한 범위로 기록하고, 실패한 시험은 수정 이전의 이력으로 남긴다.
+
+### 확인된 통합 기준과 독립 검증의 구분
+
+| 검증 | 보고된 결과 | 의미 |
+| --- | --- | --- |
+| PR #12 / Main CI | MERGED / SUCCESS | 소스 통합 및 저장소 검사, 직접 재조회 |
+| DAY07 Backend 회귀 | 255 PASS | 담당자 보고, 특정 개발 환경 |
+| 최종 통합 Frontend | 7 PASS, Build/Lint PASS | 담당자 보고, 통합 후보 |
+| Backend Live provenance | 1 PASS | 집중 시험 |
+| AI R1 집중 검증 | 8 PASS | SDK Mock·격리 범위 |
+| 명령·Schema·설정 | 5 PASS | 별도 실행 |
+| STEP22 독립 FE/BE 격리 API·DB | 10 PASS | QA17 기록 |
+| V3.4 독립 재검증 | 15 PASS | 이전 결함 재시험, 격리 Mock |
+| DAY07 기존 독립 QA 단위 | 63 PASS / 1 FAIL | 역사 판정 보존, 재시험과 합산 금지 |
+| Hosted Office STEP37 선별 시험 | PASS (담당자 보고) | 공동 Supabase 0007, 로그인, 문의 등록/관리자 조회, 고객 격리 및 멱등성 |
+| 최초 실제 OpenAI R1 | FAIL | Provider 응답 이후 최종 업무 처리 실패 |
+| PR #18 Hotfix 집중 시험 | 9/9 PASS | 격리 회귀 시험 |
+| Hotfix 이후 실제 R1 재시험 | NOT VERIFIED | Provider 응답 수신 보고, 최종 업무 결과 미확인 |
+| DAY08 AI Runtime 집중·회귀 | 66/66 PASS (담당자 보고) | 추가 OpenAI 호출 0회; 별도 시험 |
+| PR #20 Controlled Multi-Run / Recovery | MERGED / [CI SUCCESS](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/actions/runs/48514605104) | 소스 및 저장소 CI만 확인; 최신 실제 Live E2E 미검증 |
+| 전체 7-Agent Live E2E | REVIEW_REQUIRED | 미연결 업무·사람 승인 경계 검증 필요 |
+| RD-T01~18 전체 인수 | NOT_TESTED | 관련 집중 시험을 전체로 승격 금지 |
+
+시험 대상·분모·환경이 다르므로 PASS 개수를 합산해 제품 정확도나 완성률을 만들지 않는다. 이번 README 제작에서 테스트를 새로 실행하지 않았다.
+
+### DAY07 독립 QA 상세 (기존 고정 스냅샷)
+
+| 시험 단계 | 환경 또는 범위 | PASS | FAIL |
+|---|---|---:|---:|
+| [AI V2](https://docs.google.com/document/d/1vMl1shUrzDHl10eOMW3zTAkXefxufuMK/edit) | 격리 ASGI·Mock | 10 | 0 |
+| [FE/BE STEP22](https://docs.google.com/document/d/1rykSEKnCpsnWPsCJcVkRYtc5UL6N7Ihl/edit) | 격리 PostgreSQL, 실제 로컬 API·선별 브라우저 | 10 | 0 |
+| [Office V3.3](https://docs.google.com/document/d/1zwQp_NzVEAahn0YVjePZAuARsxPHzuQS/edit) | 격리 Mock | 28 | 1 |
+| [Office V3.4](https://docs.google.com/document/d/1THzVJwr5FlIPu11GjiXFER0h-njPQfqM/edit) | 기존 실패 재실행 및 선별 응답 검증 | 15 | 0 |
+| 합계 | 선별 판정 단위 | **63** | **1** |
+
+**63/64 = 98.44%**는 버전별 선별 독립 QA 누적 판정 비율이다. 기존 QA88(15 PASS, 30 REVIEW_REQUIRED, 43 NOT_TESTED), 개발자 자체시험, 공식 RD18과 단순 합산하지 않는다. 실제 전체 제품 통과율도 아니다.
+
+주요 결과: 고정 소스 SHA-256 무결성, 실제 문의 저장·관리자 조회, CLIENT/ADMIN·고객 격리, Revision/Idempotency, Prompt Injection 및 사람 승인 경계, 오류 시 모의 성공 자동 대체 차단. STEP22의 문의 작성 UI 직접 제출은 미실행이다. V3.3 P1 결함은 V3.4의 동일 격리 Mock 시험에서 내부 502 / AGENT_INVALID_RESPONSE 오류로 차단된 것을 확인했다. 공개 HTTP 경로를 실제로 호출해 본 시험은 아니다.
+
+[QA17 공식 증거 Index](https://docs.google.com/document/d/1YBC9kPw1PJizf-ryvpPFwIkhO07ya9Vu/edit) · [기존 QA88](https://docs.google.com/document/d/1_LZGNWAl8TfZj12RZO4CDATn7it73Guv/edit)
+
+### 모드와 증거의 경계
+
+| 구분 | 의미 |
+| --- | --- |
+| UI MOCK | Frontend 합성 데이터 화면 |
+| FIXTURE / REPLAY | 저장 데이터 또는 통제된 대역을 이용한 재현 |
+| READ-ONLY | 실제 저장 정보의 조회 및 제한된 진단 |
+| LIVE | 실제 외부 모델/API와 업무 환경 연결. 실제 실행 증거 필수 |
+| OFFLINE DEMO | 외부 연결 없이 수행. 실제 DB·계산·검증·승인 로직과 대체된 AI 응답을 구분 |
+
+[DAY07 독립 QA Evidence Index](https://docs.google.com/document/d/1YBC9kPw1PJizf-ryvpPFwIkhO07ya9Vu/edit) · [V3.5 실제 확인 보고서](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/docs/multi-agent-integration/evidence/v35-closing/FINAL_RESULT.md).
+
+---
+
+<sub>**PART 04  /  GETTING STARTED**</sub>
+
+## 16. Installation & Quick Start
+
+> **현재 승인된 Hosted Office 환경:** Python 3.12.10, React/Vite HTTPS 5176, FastAPI HTTP 8003, AI Service 8012, 공동 Supabase PostgreSQL. 이전 로컬 TEST/기존 5173·8000 환경은 아래에 이력으로 보존한다. [STEP37 Hosted Office 실행·권한 가이드](docs/step37-office-supabase.md) 및 [Agent Office README](agent-service/pm_commands/README.md)를 먼저 확인한다. 새 PC에서 실행을 직접 재현한 결과는 아니며 FREEZE 중 승인 없는 DB 변경·서버 재시작·유료 호출을 하지 않는다.
+
+읽기 전용 상태 확인(저장소 루트):
+
+```powershell
+git rev-parse HEAD
+git status --short --branch
+.\\.venv\\Scripts\\python.exe --version
+Get-NetTCPConnection -State Listen -LocalPort 5176,8003,8012
+```
+
+LISTEN은 전체 업무 성공을 뜻하지 않는다. 기존 대표 README의 상세 개발환경·Business API 실행 절차는 [이전 README 기록](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/7b86be9ad120435f7a710e2757f769f2222f3b2e/README.md)에서 확인한다.
+
+### 과거 모드별 재현 안내 (현재 Hosted Office와 구분)
+
+| 목적 | 시작 위치 | 제한 |
+| --- | --- | --- |
+| 제품 UI와 구조 이해 | §16.1 → §16.3 | 기존 화면·Mock 모드 가능 |
+| 기존 업무 조회 | §16.1 → §16.2 → §16.3 | 승인된 DB/Reader 인증 필요 |
+| Office 격리 시험 | §16.4 → §16.5 | 승인된 TEST 환경 및 인증 계약 필요 |
+| 오프라인 Agent 재현 | §16.6 | 전문 직무 일부의 격리 시험이며 전체 E2E 아님 |
+
+### 16.1 준비 및 저장소
+
+과거 독립 재현 환경은 Windows PowerShell, Python 3.12.10, Node.js/npm, Git, 승인된 DB 접근 권한을 사용한다. 현재 Hosted Office 실행은 위 STEP37 가이드와 팀 승인 절차를 우선하고, 공동 DB를 임의 초기화하지 않는다.
 
 ```powershell
 git clone https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager.git
 Set-Location .\p2-hope-ai-production-manager
-```
-
-이미 Clone했다면 저장소 루트에서 `git status --short --branch`로 작업 중인 파일을 확인한다. 변경 사항을 정리한 뒤 아래 명령으로 로컬 `main`을 갱신한다. 팀 작업 브랜치에 최신 `main`을 반영할 때는 팀의 PR 절차를 따른다.
-
-```powershell
-git fetch origin
-git switch main
-git pull --ff-only origin main
-```
-
-Python 3.12.10 설치를 확인하고 저장소 루트에서 가상환경을 만든다. 이미 같은 버전의 가상환경이 있다면 생성 단계는 생략한다.
-
-```powershell
+git status --short --branch
 py -3.12 --version
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python --version
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-PowerShell 정책 때문에 활성화가 차단되면 명령의 `python`을 `& .\.venv\Scripts\python.exe`로 바꿔 직접 실행한다.
+이미 작업 중인 checkout/venv가 있다면 중복 생성하거나 변경 사항을 덮어쓰지 않는다. 권한 문제로 가상환경 활성화가 안 되면 공식 기존 실행 가이드를 참고한다.
 
-### 10.2 DB 설정과 Backend 실행
+### 16.2 Backend — 기존 업무 조회 환경
 
-`README.md`와 같은 저장소 루트에 `.env`를 둔다. 최초 한 번만 `.env.example`을 복사하고 필요한 항목을 채운다. 기존 `.env`는 재사용하고, 실제 DB URL·비밀번호·토큰은 Git이나 팀 채팅에 올리지 않는다.
+기존 `.env`를 보존하고 처음에만 `.env.example`을 복사한다. `APP_MODE`, `P2_DB_TARGET`, `DATABASE_URL` 또는 승인된 LOCAL TEST 설정, 역할별 토큰을 담당자에게 안전하게 인계받는다. 실제 값은 문서·Git·브라우저에 넣지 않는다.
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
     Copy-Item -LiteralPath .env.example -Destination .env
 }
-```
-
-| 접속 대상 | `.env` 설정 | 준비 조건 |
-| --- | --- | --- |
-| 공동 Supabase (기본) | `APP_MODE=development`, `P2_DB_TARGET=supabase`, `DATABASE_URL=<팀에서 발급한 PostgreSQL 접속 URI>` | 승인된 DB 계정과 Session pooler(5432) 사용. URL에 TLS 설정을 포함한다. |
-| LOCAL PostgreSQL (격리 테스트) | `APP_MODE=development`, `P2_DB_TARGET=local`, `P2_API_DATABASE=p2_production_manager_test`, `P2_DB_PASSWORD=<로컬 p2_backend 비밀번호>` | PostgreSQL 서비스가 `localhost:5432`에서 실행 중이고 합성 TEST 데이터가 준비돼 있어야 한다. LOCAL은 `DATABASE_URL`을 사용하지 않는다. |
-
-Supabase URL의 비밀번호에 특수 문자가 있으면 URL 인코딩한다. 팀에서 CA 인증서를 받은 경우 `sslmode=verify-full`과 `sslrootcert`를 설정한다. 공동 DB에는 자료 조회부터 확인하고, 마이그레이션·seed·쓰기 시나리오는 합의된 환경에서만 실행한다. [Supabase PostgreSQL 연결 안내](https://supabase.com/docs/guides/database/connecting-to-postgres)
-
-가상환경을 활성화한 터미널에서 실행한다. 이전 실행에서 같은 이름으로 설정된 PowerShell 프로세스 환경변수는 `.env`보다 우선하므로 대상 전환 시 새 터미널에서 실행하는 편이 안전하다.
-
-```powershell
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --env-file .env
 ```
 
-다른 터미널에서 DB 연결을 확인한다. 성공하면 HTTP 200과 `data.status = "ok"`가 반환된다. Swagger는 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)에서 열고, 작업이 끝나면 서버 터미널에서 **Ctrl+C**를 누른다.
+별도 터미널에서 확인:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
 ```
 
-### 10.3 역할별 인증과 팀원 연결
+Swagger: <http://127.0.0.1:8000/docs>. 보호된 조회는 승인된 Reader 인증이 필요하다. 이 실행 명령만으로 Office 기능이 공동 Supabase에 연결되지는 않는다.
 
-`APP_MODE`, `P2_DB_TARGET=supabase`, 유효한 `DATABASE_URL` 세 가지로 서버 시작, Swagger 열기, 인증이 없는 B41 Health 및 DB 연결 확인이 가능하다. 프로젝트 목록·상세 등 보호된 조회에는 Read 토큰이 필요하고, 쓰기에는 해당 역할의 토큰과 principal 설정이 필요하다.
-
-| 용도 | Backend 서버의 환경변수 | 호출 범위 |
-| --- | --- | --- |
-| Reader | `P2_READ_TOKEN` | 프로젝트 목록 B03, 상세 B04 등 보호된 GET |
-| Operator | `P2_OPERATOR_TOKEN`, `P2_OPERATOR_PRINCIPAL_ID` | 사람 Operator의 쓰기 및 상태 전이 B29 등 |
-| Agent | `P2_AGENT_TOKEN`, `P2_AGENT_PRINCIPAL_ID` | 허용된 쓰기. 이메일 초안 B08, 견적 생성 B14 등 |
-| Approver | `P2_APPROVER_TOKEN`, `P2_APPROVER_PRINCIPAL_ID` | 사람 Approver의 승인 결정 B20 등 |
-
-토큰은 역할마다 다른 값을 쓰고, 쓰기 principal ID는 대상 DB에 등록된 활성 계정의 종류·역할과 일치해야 한다. Swagger **Authorize**에 `DemoReadToken` 또는 `DemoWriteToken` 값을 입력한다. HTTP 요청에서는 `Authorization: Bearer <토큰>` 헤더를 사용한다. 쓰기 요청의 `Idempotency-Key`는 새 작업마다 새 값으로 지정하고, 동일 요청 재시도에는 기존 키와 동일한 본문을 사용한다.
-
-기존 설치는 `APP_MODE=demo`와 `P2_DEMO_*`로도 계속 실행된다. 전환할 때는 모드를 `development`로 지정하고 서버의 환경변수 이름을 표의 이름으로 바꾼다. 새 Reader 변수가 있으면 그 값이 우선한다. 쓰기 역할은 새 토큰 또는 새 principal 변수가 하나라도 있으면 새 변수에서 두 값을 함께 읽는다. 빈 값도 설정된 변수로 취급하므로 역할별 두 항목을 함께 옮긴다. Backend 모드 이름을 바꿔도 기존 Swagger 인증 이름, HTTP 헤더, Health·Agent Run·모의 발송의 API 필드는 유지된다.
-
-Operator와 Approver는 공동 DB 담당자가 승인된 사람별 ID를 `principal`에 등록한 뒤 연결한다. 각 행은 `kind=human`, `role=operator` 또는 `role=approver`, `active=true`여야 한다. 기존 행을 덮어쓰지 않고 ID·역할·활성 상태를 먼저 확인한다. 토큰은 DB에 저장하지 않고 Backend 실행 환경에만 설정한다.
-
-PowerShell에서 조회할 때는 Backend에 설정한 Read 토큰을 입력한다. 아래 명령은 토큰을 화면에 표시하지 않는다.
+### 16.3 Frontend — 기존 실행 및 정적 검사
 
 ```powershell
-$secret = Read-Host 'Backend Read 토큰' -AsSecureString
-try {
-    $token = [System.Net.NetworkCredential]::new('', $secret).Password
-    Invoke-RestMethod http://127.0.0.1:8000/api/v1/projects -Headers @{
-        Authorization = "Bearer $token"
-    }
-} finally {
-    Remove-Variable token -ErrorAction SilentlyContinue
-    $secret.Dispose()
-}
+npm --prefix .\frontend ci
+npm --prefix .\frontend run dev
+npm --prefix .\frontend run build
+npm --prefix .\frontend run lint
+npm --prefix .\frontend test
 ```
 
-- **강신영 · Frontend** — 같은 PC의 Backend 주소는 `http://127.0.0.1:8000`이다. 연동 설정에 이 주소와 조회용 토큰을 사용해 `GET /api/v1/projects`의 `data.items`와 `GET /api/v1/projects/{id}`의 `data`를 매핑한다. 별도 포트에서 브라우저로 호출할 때는 Frontend 개발 서버의 프록시를 통해 `/api/v1`을 같은 출처로 전달하는 방식이 필요하다. 공통 템플릿의 `BACKEND_API_URL`은 주소 인계용이며 현재 UI 연결이나 `VITE_*` 변수 적용이 확정됐다는 의미는 아니다.
-- **김형석 · AI Agent** — Agent의 실제 HTTP 연동 설정에 Backend 주소를 지정하고, 조회에는 Read 토큰, 쓰기에는 Agent 토큰을 사용한다. Agent principal ID는 Backend 서버에 설정한다. Operator·Approver 토큰은 사람 업무용으로 관리한다. `BACKEND_SERVICE_TOKEN`은 현재 FastAPI 역할별 인증에 사용되지 않는다. Agent 실행 명령과 설정 키는 각 Agent 브랜치의 문서를 따른다.
-- 각자의 PC에서 위 방식으로 Backend를 띄우면 같은 공동 Supabase를 사용하면서도 API 주소는 각 PC의 `127.0.0.1:8000`이다. 다른 PC에서 이 주소에 직접 접속할 수 없다. Frontend나 Agent에서 PostgreSQL 자격 증명을 사용할 필요는 없다.
+브라우저에서 Vite가 출력한 로컬 주소를 연다. 기존 발표 환경 기준 FE 5173. `npm ci`는 의존성 설치 작업이므로 기존 개발 환경을 보호하고 승인된 사본에서만 수행한다. 모드에 따라 UI Mock 또는 승인된 Backend 연동이 달라진다.
 
-### 10.4 RAG 준비 및 오프라인 Demo
+### 16.4 Office 격리 후보 — 승인된 TEST 환경만
 
-B12 검색이 필요한 PC에서만 인터넷 연결 중 CPU 의존성과 고정 버전 모델을 준비한다. 모델 캐시는 가상환경과 별개로 로컬에 저장된다. B12에는 등록된 합성 정책 코퍼스와 Operator 또는 Agent 인증도 필요하다.
+[Office 후보 실행 문서](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/docs/step22-office-candidate.md)와 [DB reuse 안내](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/docs/step23b1b-office-db-reuse.md)를 읽는다. 이전 격리 실행기는 임시 DB를 만들고 소유 터미널 종료 시 정리하므로 **현재 팀의 단일 Supabase 방향과 기존 환경 보호 정책을 확인한 뒤에만** 사용한다. 공동 DB 초기화·Migration·Seed 명령은 제공하지 않는다.
+
+격리 Office FE는 기존 문서의 다음 명령으로 진입할 수 있지만 대응하는 승인된 BE 프록시가 필요하다.
 
 ```powershell
-python -m pip install 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements-rag.txt
-python -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-m3', revision='5617a9f61b028005a4858fdac845db406aefb181')"
+Set-Location .\frontend
+$env:VITE_OFFICE_CANDIDATE='1'
+npm run dev -- --host 127.0.0.1 --port 5174 --strictPort
 ```
 
-오프라인에서는 준비된 LOCAL TEST PostgreSQL과 합성 데이터를 사용한다. 아직 준비되지 않은 TEST는 [TEST 도구 및 인계 문서](docs/P2_BE_STEP04-16-E_CommunicationAgent_TEST연동환경_이진욱_20261203_v0.2.md)를 참고한다. 아래 실행 스크립트는 루프백에서 실행되며 로컬 DB 암호와 서로 다른 32자 이상의 조회·Agent 토큰을 입력받는다. Agent 쓰기에는 `DEMO-AGENT`가 등록돼 있어야 한다.
+### 16.5 Agent — Office HTTP 인계 실행
+
+[Agent DAY07 README](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/agent-service/pm_commands/README.md)의 별도 의존성·인증 절차를 따른다. 승인된 통합 checkout의 루트에서 설치 후 `agent-service`로 이동한다.
 
 ```powershell
-$env:P2_DB_TARGET = 'local'
-$env:HF_HUB_OFFLINE = '1'
-$env:TRANSFORMERS_OFFLINE = '1'
-.\scripts\run_test_backend.ps1
+.\.venv\Scripts\python.exe -m pip install -r .\agent-service\pm_commands\requirements-step03-lock.txt
+.\.venv\Scripts\python.exe -m pip check
+Set-Location .\agent-service
+..\.venv\Scripts\python.exe -B -m pm_commands.serve_office_http
 ```
 
-Health → 프로젝트 목록 → 상세 순서로 확인한다. 스크립트는 Operator·Approver 인증을 실행 중 제외하므로 사람이 가진 권한이 필요한 시연은 10.2의 LOCAL `.env` 방식으로 실행한다. Swagger 화면 리소스는 인터넷이 필요한 경우가 있어 오프라인에서는 PowerShell의 `Invoke-RestMethod` 등 HTTP 클라이언트를 사용한다. 전체 Frontend·Agent 오프라인 통합은 별도 검증 대상이다.
+실행 전 Backend와 Agent의 `P2_PM_SERVICE_TOKEN`, `P2_PM_ACTOR_HMAC_KEY`, `P2_OFFICE_READER_SERVICE_TOKEN`, `P2_OFFICE_READER_AUDIENCE`, `P2_PM_MODEL_MODE` 및 Reader 주소를 일치시킨다. `P2_OFFICE_READER_HMAC_KEY`는 Backend 전용이다. Live에서는 승인된 모델 및 OpenAI 키·사용량 기록이 필요하다. 비용이 드는 실제 호출과 사람의 업무 승인은 별개다. 해당 진입점은 8012에 bind하며 필요한 설정이 없으면 중단한다. 실제 Live 실행 성공은 아직 입증되지 않았다.
 
-### 10.5 내부 Analytics 후보
+### 16.6 Offline Demo 및 오류 확인
 
-기본값은 비활성이다. 승인된 서버만 `P2_ANALYTICS_DATA=1`과 별도의 `P2_ANALYTICS_READ_TOKEN`을 설정한다. 운영 조회는 사람이 승인한 배치를 대상으로 한다. 토큰은 Frontend 서버 프록시 또는 Agent 서버 어댑터에서 관리한다. [운영 승인 및 권한 설정](docs/step10b6d-analytics-approval.md)
+기존 [Agent integration README](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/agent-service/integration/README.md)는 Communication → PM → Producer의 격리 CLI 및 저장 응답/합성 도구 시험을 안내한다. 이는 전체 DB·승인·정산 Offline E2E가 아니다. 모든 업무 흐름이 외부 연결 없이 완주하는 최종 Demo 가이드는 추가 검증 후 확정한다.
 
-### 10.6 주요 오류
-
-| 증상 | 확인 방법 |
+| 문제 | 확인할 사항 |
 | --- | --- |
-| 포트 8000 사용 중 | 기존 서버를 종료하거나 `--port 8001`처럼 변경하고 호출 주소도 맞춘다. |
-| Health `503` | `APP_MODE`, DB 대상, LOCAL 서비스 또는 Supabase URL·TLS·계정, 이전 프로세스 환경변수를 확인한다. |
-| 보호된 조회 `503`인데 Health는 정상 | Backend 실행 환경의 `P2_READ_TOKEN`을 확인하고 서버를 재시작한다. |
-| `401` 또는 `403` | Bearer 헤더와 역할별 토큰, 쓰기 principal ID 및 DB의 활성 상태를 확인한다. 조회 토큰은 쓰기에 사용할 수 없다. |
-| 브라우저에서만 요청 실패 | Backend Health가 열리는지 확인한 뒤 Frontend 개발 프록시와 요청 주소를 확인한다. |
-| B12 검색 `503` 또는 검토 필요 응답 | 모델 캐시·고정 버전·로컬 코퍼스와 원문 정합성을 확인한다. |
+| 포트 충돌 | 기존 발표·QA 서버를 임의 종료하지 말고 담당자와 사용 환경 확인 |
+| HTTP 401/403 | 토큰·역할·세션·Reader 범위를 안전하게 확인 |
+| 409 / stale revision | 최신 프로젝트 상태 및 기존 run 확인, 무조건 반복 금지 |
+| 502 / invalid response | Gateway·Agent schema·실행 모드·서비스 연결 확인 |
+| Live 모델 실패 | 실패 원인·모델 접근·비용 제한 확인, Fake 성공 대체 금지 |
 
-### 10.7 공동 Supabase 실행 및 통합 검증 (2026-12-08)
+## 17. Repository Structure
 
-기준 main: `405cb80a0f6da88ef0fee38ac3a59d861721554a`. 운영 DB는 공동 Supabase 하나를 사용한다. LOCAL PostgreSQL은 격리 테스트 및 오프라인 시연용이며 운영 DB가 아니다. 조직 Owner/Administrator와 PostgreSQL 로그인은 별개다. 웹서비스는 `p2_backend`, 마이그레이션은 승인된 유지보수 계정으로 분리한다. `p2_backend` 전환은 전체 업무 호환성 검증 후 확정한다.
+기준 Main의 실제 tree에서 핵심 경로를 선별했다. 전체 항목은 761개(파일과 폴더 포함)였다.
 
-**환경 준비 — Windows PowerShell, 저장소 루트**
-
-```powershell
-py -3.12 --version
-# .venv가 없는 경우에만 생성
-if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-node --version
-npm.cmd --version
-npm.cmd --prefix frontend ci
+```text
+p2-hope-ai-production-manager/
+├── frontend/                  # UI / UX / API adapters
+│   ├── src/app/router.tsx      # 주요 화면 라우트
+│   ├── src/features/redesign/ # Office UI 및 PM 명령
+│   └── tests/                 # Frontend 검사
+├── backend/                   # 업무 API / DB / validation
+│   ├── api/                   # Office Gateway / Reader / schema
+│   ├── db/office_candidate.sql
+│   └── migrations/            # 기존 DB migration
+├── agent-service/             # 전문 Agent / orchestration
+│   ├── pm_commands/           # Router / Context / Office HTTP / Live
+│   ├── integration/           # 공통 Runtime 및 Handoff
+│   └── tests/
+├── data/                      # 데이터 관련 자료
+├── docs/                      # 기술 문서 / OpenAPI / evidence
+├── fixtures/                  # 합성 입출력 및 계약
+├── scripts/                   # 실행 및 검증 도구
+├── shared/                    # 공통 자료
+├── tests/                     # Backend / 통합 검사
+├── requirements.txt
+├── requirements-rag.txt
+├── .env.example
+├── AGENTS.md
+├── CHANGES.md
+└── README.md
 ```
 
-Python 3.12.10을 기준으로 한다. Node.js는 설치한 Vite의 engine 조건에 맞는 버전을 사용한다. 기존 .env를 덮어쓰지 않는다. 실제 DB URL, CA 파일, 토큰은 Git 및 브라우저에 공개하지 않는다.
-
-| 환경변수 | 설정 및 사용 위치 |
-| --- | --- |
-| APP_MODE | development (Backend) |
-| P2_DB_TARGET | supabase (Backend) |
-| DATABASE_URL | 승인된 p2_backend의 Session pooler URI; TLS verify-full 및 CA 경로 권장 |
-| P2_READ_TOKEN | Backend와 신뢰된 Frontend 서버 프록시 및 Agent Reader |
-| P2_AGENT_TOKEN / P2_AGENT_PRINCIPAL_ID | Backend의 Agent 인증; Agent에 자신의 토큰만 전달 |
-| P2_OPERATOR_TOKEN / P2_OPERATOR_PRINCIPAL_ID | Backend의 사람 Operator 인증 |
-| P2_APPROVER_TOKEN / P2_APPROVER_PRINCIPAL_ID | Backend의 사람 Approver 인증 |
-| P2_REFERENCE_CATALOG | 1: Reference API 등록, 0 또는 미설정: 비활성 |
-| P2_ANALYTICS_DATA | 기본 0; 공동 DB 적용·권한·사람 승인 검증 후 1 |
-| P2_ANALYTICS_READ_TOKEN | Analytics 전용 별도 서버 토큰; 다른 역할 토큰과 중복 금지 |
-| P2_ENABLE_PROJECT_READ | Frontend Vite 서버에서만 1 |
-
-DATABASE_URL 형식 예시 (비밀값 없음): `postgresql+psycopg://p2_backend.<project-ref>:<URL-encoded-password>@<session-pooler-host>:5432/postgres?sslmode=verify-full&sslrootcert=<URL-encoded-CA-path>`.
-환경변수는 .env보다 기존 프로세스 설정이 우선하므로 새 터미널을 사용한다. 검증용 8001 서버는 별도 실행용이며 기존 Frontend는 8000으로 고정 연결된다. 기존 8000 서버를 정식 전환할 때에는 팀원과 조율하고, 중복 실행하지 않는다.
-
-**터미널 A — Backend (공동 Supabase)**
-
-```powershell
-$env:P2_REFERENCE_CATALOG = '1'
-$env:P2_ANALYTICS_DATA = '0' # 승인된 배포 전에는 0 유지
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --env-file .env
-```
-
-Swagger: http://127.0.0.1:8000/docs ; Health: http://127.0.0.1:8000/api/v1/health. Health 200 및 서버 로그 target=SUPABASE 확인. Health만으로 계정 권한 전체를 검증했다고 판단하지 않는다. Swagger의 DemoReadToken에 API Reader 토큰을 입력한다(DB 비밀번호 아님).
-
-**터미널 B — Frontend**
-
-```powershell
-cd frontend
-$readToken = Read-Host 'Backend Read token' -AsSecureString
-$env:P2_ENABLE_PROJECT_READ = '1'
-try {
-    $env:P2_READ_TOKEN = [System.Net.NetworkCredential]::new('', $readToken).Password
-    npm.cmd run dev -- --host localhost --port 5173 --strictPort
-} finally {
-    Remove-Item Env:P2_READ_TOKEN, Env:P2_ENABLE_PROJECT_READ -ErrorAction SilentlyContinue
-    $readToken.Dispose()
-}
-```
-
-http://localhost:5173/dashboard 및 http://localhost:5173/projects 접속. Projects에서 Backend 조회를 선택한다. 기준 main의 프록시는 Health, 프로젝트 목록·상세 GET만 허용한다. Dashboard·Reference·Analytics 실시간 연동은 후속 Frontend 작업이다. `VITE_*`에 DB URL/토큰을 넣지 않는다. 각 PC에서 localhost는 자기 PC만 가리킨다. Agent는 별도 승인된 서버 어댑터와 담당자의 통합 브랜치 문서를 따른다 (후보 포트 8010). Agent/Frontend에 DB 로그인이나 사람 승인 토큰을 전달하지 않는다.
-
-**터미널 C — 읽기 전용 API 검사**
-
-```powershell
-.\.venv\Scripts\python.exe scripts/verify_shared_api.py --port 8000
-# 검증 서버를 사용 중일 경우 --port 8001
-# Analytics 적재 후 승인 전: --analytics pending
-# 실제 사람 승인 후: --analytics approved
-```
-
-공동 DB에 POST/PATCH/DELETE를 보내지 않는다. Reference category는 `crew_role`, `equipment_model`, `facility`, `production_type`, `price_observation`이다. 숫자 기준은 2026-12-08 스냅샷이며 팀원의 정상 업무 변경이 생기면 근거 확인 후 테스트 기준을 갱신한다.
-
-**격리 회귀 및 Frontend 검사 — 저장소 루트**
-
-```powershell
-$env:P2_TEST_PG_BIN = 'C:\Program Files\PostgreSQL\18\bin'
-$env:P2_ANALYTICS_TEST_ZIP = (Read-Host '검증된 STEP10-A ZIP 전체 경로').Trim('"')
-$env:P2_IMPORT_TEST_PACKAGE = 'data/imports/step08'
-# STEP08-D 및 승인 selection, 고정 RAG 모델 캐시 필요
-.\scripts\verify_rag.ps1 -IncludePostgreSQL
-npm.cmd --prefix frontend test
-npm.cmd --prefix frontend run lint
-npm.cmd --prefix frontend run build
-```
-
-검증 결과: 기능 커밋 340e3cd에서 전체 회귀 244 PASS / 2 SKIP / 0 FAIL, ZIP 환경변수 설정 후 Analytics 집중 8 PASS. 단일 246 PASS 실행으로 표기하지 않는다. 초기 고객 응답 HTTP 500 3건은 재실행에서 실패 보고 없음, 근본 원인 미확인. 신규 읽기 전용 스크립트 및 팀 통합 최종 코드의 실제 실행은 별도 확인한다.
-
-
-## 11. GITHUB COLLABORATION — 공동 개발
-
-Feature Branch + Pull Request 방식을 사용한다.
-
-- feature/fe-*
-- feature/be-*
-- feature/ai-*
-- feature/shared-*
-
-main 직접 Push 및 Force Push를 금지한다.
-
-다른 팀원 최소 1명의 Review와 필요한 테스트를 거쳐
-합의된 담당자가 main에 병합한다.
-
-AI Coding Assistant는 사람 승인 없이
-Commit, Push, Merge, Deploy를 실행하지 않는다.
-
-현재 무료 Private Repository의 Branch Ruleset
-강제 적용 제한은 공동 협업 지침으로 보완한다.
-
-이 지침은 기술적인 Branch Protection을 대체하지 않는다.
-
-상세 규칙:
-
-- [AI Development Instructions](AGENTS.md)
-- [Team Collaboration Guide](CONTRIBUTING.md)
-- [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md)
-
-## 12. SECURITY AND DATA POLICY
-
-교육용 합성 데이터 및 이용 조건이 확인된
-공개 자료만 사용한다.
-
-실제 고객 정보, 회사 기밀, 개인 사업 데이터,
-STUDIO45 실무 자료 및 PROJECT 1 데이터는 사용하지 않는다.
-
-AI Agent는 Backend DB를 직접 수정하지 않는다.
-
-AI Agent는 자신의 결과물을 승인할 수 없다.
-
-금액, 세금, 지급 및 잔액의 최종 계산은
-Backend가 담당한다.
-
-P0에서는 실제 계약, 외부 이메일 발송,
-청구, 결제, 송금 및 세금계산서 발행을 하지 않는다.
-
-## 13. OFFLINE DEMO MODE
-
-인터넷 또는 LLM API 없이 시연할 수 있는
-Offline Demo Mode를 개발 목표로 한다.
-
-AI 출력은 저장된 Fixture로 대체할 수 있으며,
-RAG는 로컬 검색 또는 저장된 검색 결과를 사용할 수 있다.
-
-다음 기능은 실제 코드로 실행해야 한다.
-
-- Database
-- Calculation
-- Validation
-- Human Approval
-- Document Version
-- Payment and Balance
-- State Transition
-
-실제 API 호출 성공과 Fixture 재생 성공을 구분한다.
-
-## 14. TESTING AND QUALITY ASSURANCE
-
-테스트 상태:
-
-- PASS
-- FAIL
-- REVIEW_REQUIRED
-- NOT_TESTED
-
-정상 및 오류 상황을 모두 테스트한다.
-
-중요 검증 항목:
-
-- 요구사항 누락
-- 근거 누락 및 충돌
-- 견적 계산
-- 승인 우회
-- 문서 버전 불일치
-- 중복 실행 및 청구
-- 선금 및 잔금 계산
-- 고객의 모호한 답변
-- API 및 모델 장애
-- Prompt Injection
-- Offline Demo
-
-실행하지 않은 테스트는 PASS로 표시하지 않는다.
-
-## 15. OFFICIAL ASSIGNMENT REQUIREMENTS
-
-공식 과제는 AI 기반 데이터 탐사보도 및 기사 자동화이다.
-
-공식 필수 요구사항:
-
-- 공익적 탐사보도
-- 공개 데이터 수집, 정제 및 분석
-- BERT 기반 가짜 뉴스 탐지
-- RAG 기반 기사 및 근거 추적
-- 주장 30종 팩트체크
-- 사람 승인 및 정정 이력
-- 뉴스저널 및 공식 제출물
-
-도메인 파인튜닝은 권장 항목이며,
-AI Agent는 선택적 고도화 기술이다.
-
-AI PRODUCTION MANAGER의 주제 및 공식 필수 과제
-대체 인정 여부는 강사의 명시적 승인 확인이 필요하다.
-
-제품 QA 30건은 공식 주장 30종 팩트체크와 다르다.
-
-강사 승인 없이 공식 필수 요구사항을 생략하지 않는다.
-
-## 16. OFFICIAL DOCUMENTATION
-
-### MASTER PLAN V0.3
-
-https://docs.google.com/document/d/133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup/edit
-
-### Official Project Instructions V1.5
-
-https://drive.google.com/file/d/1ltuf_zBvG4YwSWD19A_CwCp3ksTeRaYE/view
-
-### TEAM HOPE Google Drive
-
-https://drive.google.com/drive/folders/12i2kVbPpF05v0bwA6YI27f8qarDOxVdR
-
-### API Contract
-
-https://drive.google.com/drive/folders/1AK3MpPwfRCxVeTDyYA8SXRj6PEN_HTHz
-
-### Decision Log
-
-https://drive.google.com/drive/folders/1XInge5F766Hn3fdk8ySc5GuamvGtjvfp
-
-### Daily Development Log
-
-https://drive.google.com/drive/folders/18EG1D3dT-0DH0BlkkevV0ur7fxtBg8se
-
-### Technical Handover
-
-https://drive.google.com/drive/folders/1yiU0RceR8Tu4nUd_npv1aV7Ork2hDCRy
-
-GitHub는 코드와 개발 이력을 관리한다.
-
-Google Drive는 기획, 기술 문서, 테스트 증거,
-의사결정 및 공식 제출물을 관리한다.
-
-## 17. DEVELOPMENT STATUS
-
-- [x] GitHub Organization 생성
-- [x] Private Repository 생성
-- [x] Repository Organization 이전
-- [x] 김형석 로컬 VS Code 환경 설정
-- [x] 공통 폴더 구조 초기화
-- [x] .gitignore 및 .env.example 작성
-- [x] AGENTS.md 초안 작성
-- [x] CONTRIBUTING.md 초안 작성
-- [x] Pull Request Template 초안 작성
-- [ ] 공통 문서 최종 검증
-- [ ] GitHub Actions 적용 여부 검토
-- [ ] 공통 SETUP Pull Request 및 팀원 Review
-- [ ] main 병합 및 팀원 환경 동기화
-- [ ] 기술 스택 및 공통 API 최종 합의 확인
-- [ ] Frontend 구현 및 통합 확인
-- [ ] Backend 구현 및 통합 확인
-- [ ] AI Agent 구현 및 통합 확인
-- [ ] Offline Demo 검증
-- [ ] 공식 과제 승인 및 필수 산출물 확인
-- [ ] 최종 발표 및 제출
-
-이 목록은 2026.12.02 기준 확인된 공통 SETUP 기록이다.
-
-팀원의 개별 개발 상황은 별도 확인 후 갱신한다.
-
-## 18. DEFINITION OF DONE
-
-- [ ] 구현 완료
-- [ ] 실제 실행 확인
-- [ ] 정상 및 오류 테스트
-- [ ] 개발 과정 문서화
-- [ ] 공식 Google Drive 저장
-- [ ] GitHub 코드 링크 기록
-- [ ] 실행 및 인계 가이드
-- [ ] 팀원 검토 및 필요한 재현 확인
-
-본 문서는 팀원 공동 검토 전 초안이다.
+[Main 소스 기준](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/7b86be9ad120435f7a710e2757f769f2222f3b2e). V0.3 웹 검토본은 `frontend/readme-review/v0.3/`에 이미 게시되어 있으며 대표 README에서 기존 9개 이미지 자산을 상대 경로로 참조한다. 제품 코드와 기존 웹 검토본 파일을 수정하지 않는다.
 
 ---
 
-# TEAM HOPE
+<sub>**PART 05  /  THE TEAM & DELIVERABLES**</sub>
 
-**ONE HUMAN. MULTIPLE AI AGENTS. ONE COMPANY.**
+## 18. Team & Contributions
 
-**ONE TEAM. ONE REPOSITORY. ONE MASTER PLAN.**
+| 팀원 | 담당과 확인된 개발 기여 |
+| --- | --- |
+| **강신영** | Frontend & UI/UX — 정보 구조·화면 설계·Design System·API Mapping·Dashboard·Reader Preflight 표시 및 화면 시험·발표 자료 |
+| **이진욱** | Data & Backend — 데이터·DB·ERD·API·계산·검증·인증·Office Gateway/Reader 및 FE·BE·AI 통합 개발, PR #12 병합 |
+| **김형석** | AI Agent & Automation / 중앙 PM — 제품 기획·업무 흐름·Agent 직무·Prompt/Schema/Tool Calling·PM Orchestration·개편 및 통합 조율·연구·기술 문서 |
 
+기여는 개발일지와 Git 기록 기준이며 최종 문구는 팀 공동 검토 대상이다. AI 도구는 구현·조사·테스트·문서화를 지원했다.
+
+화면을 설계하는 사람은 사용자의 다음 행동을 고민했고, 데이터를 맡은 사람은 기록과 계산의 일관성을 고민했으며, AI를 맡은 사람은 요청을 어떻게 안전한 업무로 연결할지 고민했다. 서로 다른 역할이 같은 계약 안에서 만나야 했다. 그것이 이 프로젝트의 협업 방식이었고, 개발 결과만큼 중요한 학습 경험이었다. 이 문장은 팀의 작업 분담과 개발일지에 근거한 편집 서술이며 개인별 발언을 직접 인용한 것이 아니다.
+
+**ONE TEAM. ONE MAIN. ONE README.**
+
+## 19. Data Journalism & Final Deliverables
+
+연구 질문: **AI는 영상 제작 회사의 업무를 어디까지 자동화할 수 있는가?** 제작 관리 시스템의 사례를 통해 데이터 기반 업무 자동화와 사람 승인 시스템의 필요성을 연구한다. 제품 개발 완료와 공식 데이터 저널리즘 과제 충족은 별도 판정이다.
+
+| 산출물 | 링크 / 현재 확인 범위 |
+| --- | --- |
+| 공식 기획서 | [MASTER PLAN V0.3](https://docs.google.com/document/d/133msaCq6sn0nCfEWRg5E9ZLeXq5s1Bup/edit) |
+| 소스 및 개발 이력 | [GitHub Main](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/main) · [CHANGES](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/blob/48fac303523cfbd2bc7974b5d1e218b1847e3568/CHANGES.md) |
+| 데이터·RAG 자료 | [공식 폴더](https://drive.google.com/drive/folders/11kspXUoqADNiJG4oxrc3flwZi2T_JLsT) — 원천·정제·출처 추가 대조 |
+| 모델 비교 연구 | [BERT·LLM·Hybrid](https://docs.google.com/document/d/17oySddw0xG4rfspNUBeYKkG8V8swkhty/edit) — 고객 의도 분류, 대체 승인 미확인 |
+| 분석 보고서 및 기사 원고 | [V0.1 REVIEW](https://docs.google.com/document/d/1cNTQYzh7CAD_C5L13mrkiBDrVIRTMRf7ndpVoRWLjWw/edit) — 기사 초안, 실제 RAG 생성 기사 미확인 |
+| Evidence Registry / Fact-check | [V0.1 REVIEW](https://docs.google.com/document/d/1HWJHyevkHA8ZxcOBTF5lVi46kfV-NoipRQ4jsHNxksM/edit) — 17개 근거, 기사 주장 30개, 사람 판정 대기 |
+| QA | [DAY07 Evidence](https://docs.google.com/document/d/1YBC9kPw1PJizf-ryvpPFwIkhO07ya9Vu/edit) |
+| 뉴스저널 | [분석·뉴스저널 폴더](https://drive.google.com/drive/folders/1sxodVREKwm71qzodSTTh9iROnIC0TnDw) — 원고 준비, 최종 승인본 확인 필요 |
+| PPT 및 발표 | [발표 폴더](https://drive.google.com/drive/folders/1oYNG8zTbt-B41Ktf1XapzBqWu2BpKS8w) · [AI 기술 Q&A](https://docs.google.com/document/d/1uq7WlnBceL3HATFa0EN6BbnflBChmyqTRKXNDGvx4SU/edit) — 최신 확정 PPT 확인 필요 |
+| 통합 README 원자료 | [김형석 README v0.2](https://drive.google.com/file/d/1mNohgchwKzLBRFdo9v3YHBTBnFn6JhS2/view) / [원본 ZIP](https://drive.google.com/file/d/12_BRoEXTvyktlDv9ANujIT1cWuI2ZJV3/view) — 원본 보존 |
+| 전체 문서 Index | [김형석 문서 Index](https://docs.google.com/document/d/1NBK6mApZ1ZkLJCglnpM9IWijBtrY4GpSj8HPsy74c88/edit) — 157 문서군 및 별도 46 참고 문서군. 팀 전체 Index는 강신영 자료 확인 필요 |
+| 요구사항 검토 | [강사 요구사항 체크리스트](https://drive.google.com/file/d/1FR6UEuuUHwcS7_5HsP9VnTXMX0ARN1_0/view) |
+
+공익 주제 및 공개 데이터, BERT 가짜뉴스 탐지, RAG 기사, 주장 팩트체크, 사람 승인·정정·감사, 뉴스저널 및 전체 Offline Demo에 대한 공식 충족 또는 대체 인정은 미확정 항목을 포함한다. 강사 명시 승인 없이 생략했다고 기록하지 않는다. 외부 평가자가 Drive 링크를 열 수 있는지 최종 검토하되 공유 권한을 임의 변경하지 않는다.
+
+### 뉴스저널 및 제출 보완 현황 (DAY07 기준)
+
+[데이터 저널리즘 최종분석보고서 v0.1 REVIEW](https://docs.google.com/document/d/1cNTQYzh7CAD_C5L13mrkiBDrVIRTMRf7ndpVoRWLjWw/edit) · [Evidence Registry & Fact-check Matrix v0.1 REVIEW](https://docs.google.com/document/d/1HWJHyevkHA8ZxcOBTF5lVi46kfV-NoipRQ4jsHNxksM/edit)
+
+- 17개 연구 근거, 기사 주장 30개(C01~C30), 시각화 수치·캡션 8종, HOPE DATA JOURNAL VOL.01 편집 구성안을 확보했다. 보고서 및 원장은 REVIEW 상태다.
+- 기사 근거 상태: VERIFIED 21건(70%), PARTIALLY_VERIFIED 9건(30%). AI 초벌 검토 결과이며 공식 의미 판정·사람 승인·팀 간 상호 검증은 미완료(PENDING_HUMAN). 제품 QA와 합산하지 않는다.
+- 8종 시각화 대상: RAW 판독, 성공 파일 문서 유형, 공개 Reference, 응답 모델 비교, BERT 동의 오분류, RAG Recall@5, Hybrid 시뮬레이션, 감사 추적. 원자료·분모·출처 재대조 및 차트 디자인·시각화 연계 CSV 제출본은 보완 필요.
+- B12 업무용 RAG 구현 및 기존 검색 시험과 실제 RAG 기사 생성은 별개다. REAL SERVICE 공개 지식 후보 4건은 원문·버전·이용조건·팀 승인 전이며 적재 및 검색 완료로 표기하지 않는다. [후보 매핑](https://drive.google.com/file/d/1E7-0mskTGe3DgxkTYIPp6rcULv0WxmGH/view).
+- 공식 과제 인정 범위, 부분 검증 9건, 실제 기사 생성·검색 로그, 뉴스저널 최종 디자인·편집 승인·교차검토는 남아 있다. Hybrid 비용/호출 절감은 시뮬레이션이며 실제 업무 절감은 미측정.
+
+최종 산출물 Index와 발표 PPT는 공동 검토·최종 승인 대상으로 별도 관리한다. 공식 체크리스트 AC-03·AC-04b·AC-05·AC-07·AC-08의 인정 또는 완료 조건을 최종 확인한다.
+
+## 20. Limitations & Roadmap
+
+| 현재 한계 | 다음 단계 |
+| --- | --- |
+| 공동 Supabase 0007 적용 및 선별 권한 보호 확인 보고 | 최신 전체 DB 스키마, 백업 복원·배포 및 독립 검증 |
+| 최초 OpenAI R1 FAIL, Hotfix 재시험 최종 업무 결과 NOT VERIFIED | Run별 증거·Context 전달·최종 승인된 통합 시험 |
+| 반복 견적·고객 회신·Finance 전체 연결 미완료 | 승인과 버전을 연결한 정상·오류 E2E |
+| Process-local Run / Memory; PR #20 복구·다중 Run 지원 소스 통합 | 재시작 복원 및 실제 공동 E2E 검증 |
+| 실제 최신 Office RAG 연동 미검증 | 근거 검색·원문·부족 정보·실패 차단 검증 |
+| 운영 배포·보안 미완료 | HTTPS, 계정 수명, rate limit, 비밀 관리 및 독립 보안 검토 |
+| 공식 저널리즘 요구 및 산출물 일부 미확정 | 강사 승인·기사 검토·최종 저널·전체 산출물 검증 |
+
+### Security & Ethics
+
+교육용 합성 데이터 및 이용 조건이 확인된 자료를 사용한다. 실제 개인 정보, 기밀 원본, 개별 거래 금액 및 자격증명은 공개하지 않는다. AI는 고객 원문을 관리자 명령으로 승격하지 않으며 무단 계약·외부 이메일 발송·결제·송금·실제 금융 거래를 수행하지 않는다. 사람 승인, 문서 버전, 공개 수신 대상은 구분한다. 고객별 격리와 오류 처리는 최종 통합에서도 재검증한다.
+
+**최종 작업 범위:** 신규 시스템 개발은 이진욱(Frontend/Backend/System Integration) 및 김형석(AI Agent/Automation)이 담당한다. 강신영은 기존 Frontend 기여를 보존하고 최종 README, 발표 PPT, Index, 뉴스저널 및 리허설 구성에 집중한다.
+
+### 다음 버전에서 완성할 README 자산
+
+- [x] STEP39 실제 내부 캡처 9장 확인(공개 원본 미게시)
+- [ ] 캡처 실행 SHA·모드 및 공개용 이미지 팀 승인
+- [ ] 기존 실제 견적·승인·검증 화면 재사용 검토 및 민감정보 검사
+- [ ] 팀원이 확인한 전체 AS-IS ERD, Deployment 및 주요 함수·Module Diagram
+- [ ] 연구 원본 6×6 Confusion Matrix 및 차트 데이터 대조
+- [ ] 최신 실행 가이드 재현, Office·Live·Offline 모드별 시험 상태 갱신
+- [ ] 최종 강사 승인 및 산출물 Index·PPT·뉴스저널·링크 권한 확인
+- [ ] 강신영·이진욱·김형석의 공동 검토, GitHub Markdown 렌더링, 게시 승인 및 CHANGES 기록
+
+### 문서 개정 기록
+
+| 버전 | 변경 | 상태 |
+| --- | --- | --- |
+| V0.1 | 20개 기술 섹션, 초기 그래픽 및 UI 시안 | 공동 검토 초안 |
+| V0.2 | 기존 시각 자료 8종(표지 포함) 재디자인, 분석 기법 도식 추가, 읽는 순서와 이야기 흐름·Quick Start 모드 안내 개선 | 김형석 공동 검토 초안 |
+| V0.3 | 20개 섹션 및 원본 그래픽 9종 보존, 강신영 기술 문서(v0.2)의 UI/ID/QA/Analytics/저널/한계 보강 | 기존 GitHub 검토 폴더 게시 |
+| V0.3 대표 README 적용안 | 기존 웹 검토본의 20개 섹션·9개 그래픽·목차 유지, DAY08 #17/#18/#20 및 검증 상태 갱신, 기존 README 이력 링크 보존 | 공동 검토 / PR 대상 |
+
+### THE FUTURE — 사람이 결정하는 사무실
+
+AI가 사람의 일을 모두 대신한다는 약속보다, 사람이 더 중요한 결정을 할 수 있도록 돕는 기술을 만들고 싶었다. 고객의 말을 잘 이해하고, 빠진 정보를 묻고, 숫자를 정확하게 확인하고, 결정해야 할 순간에는 멈출 수 있는 시스템. 그것이 TEAM HOPE가 생각하는 좋은 AI 사무실이다.
+
+이번 프로젝트에서 배운 것은 기술의 이름만큼이나 역할을 나누고, 근거를 기록하고, 서로의 작업을 이해하는 과정이 중요하다는 점이다. 아직 완성되지 않은 부분도 있다. 어디까지 만들었는지, 무엇을 검증했고 무엇을 다시 확인해야 하는지 남기는 것 자체가 다음 개발의 출발점이다.
+
+<div align="center">
+
+**DOCUMENTATION FIRST. NO DOCUMENTATION, NO COMPLETION.**  
 **DEVELOP INDEPENDENTLY. LEARN TOGETHER.**
 
-**DOCUMENTATION FIRST.**
+TEAM HOPE · MBC AI 데이터 저널리즘 · 2026
 
-**NO DOCUMENTATION, NO COMPLETION.**
-
-## Integration DAY06 V2.9 — Frontend 인계
-
-**V3.1 최신 업무 상태:** 사람 B20 결과와 실제 재조회 일치. PRJ-001 estimating/revision4, EstimateVersion1 총4,912,600원, Approval `APR-58498eae90a5497ab43f51eef514670c` approved. 문서draft와 별도승인record를 구분한다. 실제 고객수락·계약·지급·청구는 없으며 Negotiator/Finance는 실제승인견적 기반 후속handoff와 기존offline 합성시험으로 연결한다. V3.x 신규코드·문서는 로컬미커밋이며 게시8bfb76d에 포함됐다고 주장하지 않는다.
-
-**최신 게시 상태:** 사용자가 일반 PowerShell에서 Push 완료. Branch `feature/ai-multi-agent-integration`, Local/Remote SHA 모두 `8bfb76d8df687af710c3175ff078745bfd09d06f`, 중앙 Chat GitHub 독립 대조 PASS(사용자 전달). 아래 미게시·인증차단 내용은 이전 기록이다. [원격 Branch](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/tree/feature/ai-multi-agent-integration)에서 해당 commit을 checkout한다. 이 상태 갱신을 포함한 후속 문서는 로컬 미커밋으로 보존하며 재Commit/Push하지 않았다.
-
-강신영님 및 BRAINSTORM #06 전달 자료는 [Frontend 실행·API·게시 인계](docs/multi-agent-integration/evidence/v27-handover/EXECUTOR_FRONTEND_HANDOVER.md) 한 문서에 정리한다. [통합 보고서](docs/multi-agent-integration/SPRINT02_IMPLEMENTATION_REPORT_20261207_v0.1.md)는 실제 업무 증거와 승인 경계를 유지한다.
-
-- 로컬 branch `feature/ai-multi-agent-integration`, HEAD `31f0501d5ec910eb5283b518d8107d46458c52c9`. Agent 소스는 로컬에 있으나 대부분 untracked이며 이 HEAD에 포함되지 않는다. 중앙 확인상 원격 integration branch 미게시; 이번 직접 원격 조회는 인증 불가로 완료하지 못했다. 사용자 제공 최신 main은 `fb8a846ba473ba1e15b145883145fc4e97ffeb97`이다. 현재 HEAD만 checkout해서 동일 실행을 기대하면 안 된다.
-- 현재 장기 실행 가능한 8010 factory는 `integration.service_business_preflight:from_env`: 실제 Backend B04 Reader 연결만 수행한다. 전체 Producer–Estimator 업무 Executor 연결 완료가 아니다. G03는 차단되며 사람 승인 API가 아니다.
-- 저장소 루트의 `agent-service`를 Working Directory로 사용한다. 별도 승인 환경에 [고정 의존성](agent-service/integration/requirements-preflight.txt)을 준비하고 `python -B -m uvicorn integration.service_business_preflight:from_env --factory --host 127.0.0.1 --port 8010 --no-access-log`로 실행한다. 필수 process env와 frontend paired launch는 위 인계문서 참조. [.env.example](agent-service/integration/.env.example)은 비밀값 없는 템플릿이며 자동 로드되지 않는다.
-- RAG 복구와 POL-01/POL-02 실제 검색 검증 완료. PRJ-001 planning/revision3, Option A Plan Version1 실제 저장·재조회 완료, 사람 Plan Review 대기. 견적/최종승인 미실행. Frontend 패치 미적용, 5173 E2E NOT_TESTED. 통합 상태 REVIEW_REQUIRED.
-- 게시 승인 대상은 [정확한 stage 파일 목록](docs/multi-agent-integration/evidence/v29/frontend-stage-manifest.txt). DAY06 사용자 승인으로108경로를 확인했고 변경 없는 tracked OpenAPI1개를 제외한107개 파일을 Stage했다. 위 HEAD·untracked 설명은 게시 전 기준 기록이다. 게시 후 실행 기준은 이 문서를 포함한 Integration commit이며 최종 원격 SHA 대조 결과를 따른다. main으로 임의 rebase/merge하지 않는다.
-
-### V3.2 Frontend actual HTTP evidence
-
-Approved lock-only npm ci completed (180 packages); build PASS, no lock version changes. Existing frontend now exposes `/agent-log/reader-preflight`. Actual 5173 -> 8010 / 8000: B04 200, G01 202, G02 200, result 200, B17 200. Run `run_a133580cef45461c9817f055885bbe76` is process-local Reader preflight, not a business execution run. G02 status is `failed` with `WORKFLOW_REVIEW_REQUIRED`; result is a review boundary, NOT completed business work.
-
-B17 uses the document-version resource `DOC-35aeb5273f3b467a8ef678f3b37bfb10`, not the EST logical target. An initial EST-path 404 was corrected against the existing Backend adapter contract. Actual amount/version/hash match the preserved approved estimate. PRJ-001 remains estimating/revision4. Secrets stay server-process-only; new business writes=0.
-
-HTTP evidence: `docs/multi-agent-integration/evidence/v32-frontend/live-http-results.json`. Browser click/screenshot E2E is pending: browser host unavailable and unrelated existing Chrome window access rejected by automatic approval review. Requested a dedicated local Frontend window. Full Frontend E2E is NOT_TESTED. These frontend source changes remain local/unpublished after f4f1d11.
-
-## V3.2 final readonly service connection ? 2026-12-08
-
-Current 8010 explicitly selects `integration.service_final_readonly:from_env`; the original B04 Reader factory remains available unchanged. Current 5173 selects `P2_PREFLIGHT_SCOPE_MODE=final_readonly`. New scope is `PRJ-001-FINAL-READONLY-DIAGNOSTIC-NO-BUSINESS-EXECUTION`; input mode is `FRESH-GET-BASELINE-CHECK-THEN-LOCAL-SNAPSHOT-REPLAY`. No automatic fallback or full business execution claim.
-
-Actual TCP diagnostic and actual Backend B04/B17/B21/B16 GETs PASS: latest project/estimate/approval match the preserved baseline and estimate list. Existing PM dispatches local Verification, Negotiator and Finance handoff functions, returning REVIEW_REQUIRED. Historical Communication/Producer/Estimator receipts and Plan/policy/B18 evidence are reused, not freshly executed. Sequential reads are not an atomic snapshot.
-
-Actual 5173 -> 8010/8000 run `run_1d3d324173814f64bfd06406ac92aa86`: B04 200, G01 202, G02 200, result 200, B17 200. Project estimating/revision4, Estimate Version1/hash unchanged, total KRW4,912,600. Existing B20 record matches. Facade human_approval=false means this execution grants no approval; it does not negate the stored approved B20. Backend writes=0, paid calls=0, tokens persisted=false.
-
-New scoped tests: service factory 4 methods PASS (in-process transport, separate from real HTTP evidence); Frontend display 3 checks PASS; explicit mode 9 assertions PASS; final-mode build PASS. Do not add these counts to the original 88 whole cases or repeat prior suites. G02 failed/human_review_boundary and allowed error codes are now displayed with request/observed revision and bound document tuple. Browser click/render E2E remains NOT_TESTED pending the dedicated local window; no screenshot evidence is claimed.
-
-Evidence: `evidence/v32-flow/live-service-result.json`, `paired-final-http-results.json`; `evidence/v32-frontend/display-check-results.json`, `mode-check-results.json`, `build-final-mode.log`. These changes are local after published f4f1d11, with no additional Stage/Commit/Push. Full seven-agent live business E2E, durable Run/Event, original Negotiator/Finance live business adapters and actual customer/financial stages remain incomplete.
-
-
-## V3.6 최종 추가 — 2026-12-08
-
-목적: 승인된 FE-FIX-01~03 마감 및 공식 FE-R 매핑. 기존 6개 최소 패치와 미커밋 변경을 보존했고 추가 제품 수정은 없다. 원인/수정: Header route 매핑 누락, 문서/Approval 상태 혼용 및 run 응답 Projection 누락을 기존 패치로 해결했다. 실제 시험: 공식 FE-R PASS11, REVIEW_REQUIRED2(04/05 브라우저 오류 렌더링 미검증); 격리 proxy 오류2건 PASS, Lint exit0, 동일소스 Build PASS 재사용. 재현/Expected/Observed/Evidence는 FE_R01_13_FINAL.md에 기록했다. 기존 디자인·PRJ-001·견적v1/4,912,600원/hash/B20 및 기존6캡처 보존. 전체7-Agent live REVIEW_REQUIRED, 새 B18/업무 쓰기/유료LLM 없음. Runtime5173/8000/8010 유지. Stage/Commit/Push는 미실행, 별도 승인 대기.
-# Isolated release candidate — STEP02 (2026-12-08)
-
-Pinned Main `0d2fcdbce97a7cf49b9746dea494cdac114427c3` + Integration Freeze `244164a5665069cebaeb45ee238b8ab827ed07b7`. This working tree is an **uncommitted candidate**. PR #9 setup guidance and instructor tests below are preserved; they do not authorize shared DB changes or Analytics activation.
-
-See [single-repository reproduction](docs/multi-agent-integration/release/REPRODUCTION.md), [focused evidence](docs/multi-agent-integration/release/FOCUSED_RESULTS.json), and [closing report](docs/multi-agent-integration/V34_CLOSING_REPORT_20261208.md). Bundled Negotiator/Finance Mock execution and recorded Snapshot preparation are verified. V0.16 live Backend compatibility and full seven-agent business E2E remain unverified; no presentation service was replaced.
+</div>
