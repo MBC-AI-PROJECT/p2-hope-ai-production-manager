@@ -14,7 +14,7 @@ Migration `0007_office_service`는 `0006_analytics_approval` 다음에 private `
 
 Office의 RLS 정책은 전용 Backend 역할에만 필요한 명령을 허용한다. HTTP 고객 소유권은 기존 세션에서 읽은 client_id로 확인한다. 요청 작성과 project/message 저장은 같은 트랜잭션이다. Hosted에서는 작성자별 트랜잭션 advisory lock과 UNIQUE를 사용한다. 신규 프로젝트의 synthetic 값은 연결 고객에서 가져온다. 기존 B13/B14 등 합성 범위 제한이 있는 업무는 별도 검증·합의 대상이다.
 
-`office`를 Supabase Data API 노출 스키마에서 제외하고 PUBLIC, anon, authenticated, service_role 사용 권한이 없는지 확인한다. RLS와 스키마·테이블 ACL은 별개다. Agent는 서명된 Reader HTTP를 사용한다. 계정 비밀번호와 세션 토큰은 각각 기존 PBKDF2 검증자와 SHA-256 다이제스트로 저장한다. hosted 쿠키는 Secure/HttpOnly/SameSite=Strict 및 30분 만료로 발급한다. 브라우저 쓰기는 정확히 일치하는 HTTPS Origin과 기존 커스텀 헤더를 요구한다. 공개 전 프록시에서 로그인 시도 제한과 TLS를 검증한다.
+`office`를 Supabase Data API 노출 스키마에서 제외하고 PUBLIC, anon, authenticated, service_role 사용 권한이 없는지 확인한다. RLS와 스키마·테이블 ACL은 별개다. Agent는 서명된 Reader HTTP를 사용한다. 계정 비밀번호와 세션 토큰은 각각 기존 PBKDF2 검증자와 SHA-256 다이제스트로 저장한다. hosted 쿠키는 Secure/HttpOnly/SameSite=Strict 브라우저 세션 쿠키로 발급한다. 브라우저 쓰기는 정확히 일치하는 HTTPS Origin과 기존 커스텀 헤더를 요구한다. 공개 전 프록시에서 로그인 시도 제한과 TLS를 검증한다.
 
 [Supabase Data API 보안](https://supabase.com/docs/guides/api/securing-your-api)
 [Supabase PostgreSQL 및 TLS 연결](https://supabase.com/docs/guides/database/connecting-to-postgres)
@@ -147,3 +147,12 @@ Invoke-RestMethod "$office/logout" -Method Post -WebSession $crm -Headers $hdr -
 ```
 
 별도 세션으로 QA-B의 해당 프로젝트·메시지 조회가 404인지, QA-ADMIN 문의함에 동일한 두 ID가 보이는지 확인한다. 합성 계정 또는 문의가 한 건이라도 저장되면 downgrade를 실행하지 않는다. 문제가 있으면 Office 라우팅을 비활성화하고 데이터를 보존한다.
+
+
+## OFFICE-SESSION-01
+
+2026-12-10 이진욱의 결정에 따라 교육용 Office의 ADMIN 및 CLIENT 세션에 시간 제한을 두지 않는다. 신규 로그인은 기존 `expires_at timestamptz NOT NULL` 열에 PostgreSQL `infinity`를 기록한다. 인증은 만료 제한 없이 발급된 세션의 다이제스트와 계정 관계로 확인한다. 로그아웃은 세션 행을 삭제하고 쿠키를 지운다. 로그인할 때 브라우저가 제시한 기존 세션 행을 교체한다. 기존 Runtime Role의 SELECT, INSERT, DELETE 권한으로 실행한다.
+
+로그인 쿠키는 Max-Age와 Expires를 생략한다. 열린 브라우저에서는 유휴 시간이나 로그인 후 경과 시간으로 Office가 로그아웃시키지 않는다. 브라우저 종료, 사이트 데이터 삭제, 자체 저장 정책에 따라 쿠키가 사라질 수 있고, 세션 복원 설정에 따라 재시작 후 유지될 수도 있다. 전환 시 구버전의 유한한 만료값을 가진 세션은 인증 대상에서 제외한다. 기존 사용자도 한 번 다시 로그인하면 시간 제한 없는 세션 쿠키를 받는다. [브라우저 쿠키 수명](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+
+토큰이 유출되면 로그아웃이나 관리자가 해당 세션을 회수할 때까지 재사용될 수 있고, 브라우저 종료만으로 DB 세션이 정리되지 않는다. 장기 운영 시 세션 회수와 보존 정책이 필요하다.
