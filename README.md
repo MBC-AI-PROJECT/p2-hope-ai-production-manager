@@ -780,11 +780,11 @@ p2-hope-ai-production-manager/
 
 ## 18. Team & Contributions
 
-| 팀원&nbsp;이름 | 담당과 확인된 개발 기여 |
+| 팀원 | 담당과 확인된 개발 기여 |
 | --- | --- |
-| **강신영** | Frontend & UI/UX — 정보 구조·화면 설계·Design System·API Mapping·Dashboard·Reader Preflight 표시 및 화면 시험·발표 자료 |
-| **이진욱** | Data & Backend — 데이터·DB·ERD·API·계산·검증·인증·Office Gateway/Reader 및 FE·BE·AI 통합 개발, PR #12 병합 |
-| **김형석** | AI Agent & Automation / 중앙 PM — 제품 기획·업무 흐름·Agent 직무·Prompt/Schema/Tool Calling·PM Orchestration·개편 및 통합 조율·연구·기술 문서 |
+| **강&#8288;신&#8288;영** | Frontend & UI/UX — 정보 구조·화면 설계·Design System·API Mapping·Dashboard·Reader Preflight 표시 및 화면 시험·발표 자료 |
+| **이&#8288;진&#8288;욱** | Data & Backend — 데이터·DB·ERD·API·계산·검증·인증·Office Gateway/Reader 및 FE·BE·AI 통합 개발, PR #12 병합 |
+| **김&#8288;형&#8288;석** | AI Agent & Automation / 중앙 PM — 제품 기획·업무 흐름·Agent 직무·Prompt/Schema/Tool Calling·PM Orchestration·개편 및 통합 조율·연구·기술 문서 |
 
 기여는 개발일지와 Git 기록 기준이며 최종 문구는 팀 공동 검토 대상이다. AI 도구는 구현·조사·테스트·문서화를 지원했다.
 
