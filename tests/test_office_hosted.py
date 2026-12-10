@@ -1,4 +1,7 @@
 from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from http.cookies import SimpleCookie
 from secrets import token_urlsafe
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -65,36 +68,112 @@ def test_missing_migration_stops_startup_without_local_fallback(monkeypatch, tmp
     assert connect.call_count == 1
 
 
-def test_office_https_cookie_and_origin_with_database_fixture(monkeypatch, tmp_path):
+@pytest.mark.parametrize("username, role", [("fixture-admin", "ADMIN"), ("fixture-client", "CLIENT")])
+def test_office_https_session_lifecycle(monkeypatch, tmp_path, username, role):
     from backend.api.office_candidate import verifier
 
     settings(monkeypatch, tmp_path)
     password = token_urlsafe(24)
     salt = b"x" * 16
-    db = Mock()
-    db.execute.return_value.mappings.return_value.first.return_value = {
-        "salt": salt, "verifier": verifier(password, salt), "id": "fixture-admin", "role": "ADMIN",
+    account = {
+        "salt": salt, "verifier": verifier(password, salt), "id": username, "role": role,
+        "client_id": "client-a" if role == "CLIENT" else None,
     }
+    identity = {key: account[key] for key in ("id", "role", "client_id")}
+    now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+    legacy = token_urlsafe(32)
+    sessions = {sha256(legacy.encode()).hexdigest(): now + timedelta(minutes=30)}
+    db = Mock()
+
+    def execute(statement, params):
+        sql = " ".join(str(statement).split())
+        result = Mock()
+        if sql.startswith("SELECT * FROM office.account"):
+            row = account if params["id"] == username else None
+        elif sql.startswith("SELECT a.id,a.role,a.client_id FROM office.session"):
+            assert "s.expires_at = TIMESTAMPTZ 'infinity'" in sql
+            assert "clock_timestamp" not in sql
+            stored = sessions.get(params["digest"], now)
+            row = identity if stored is None else None
+        elif sql == "DELETE FROM office.session WHERE digest=:old":
+            sessions.pop(params["old"], None)
+            return result
+        elif sql == "DELETE FROM office.session WHERE digest=:digest":
+            sessions.pop(params["digest"], None)
+            return result
+        elif sql.startswith("INSERT INTO office.session"):
+            assert "TIMESTAMPTZ 'infinity'" in sql
+            assert params["id"] == username
+            sessions[params["digest"]] = None
+            return result
+        elif sql.startswith("SELECT id AS project_id,title,revision,status FROM public.project"):
+            assert "client_id=:client OR :admin" in sql
+            owner = {"project-a": "client-a", "project-b": "client-b"}[params["key"]]
+            assert params["client"] == account["client_id"]
+            assert params["admin"] == (role == "ADMIN")
+            row = {"project_id": params["key"]} if params["admin"] or owner == params["client"] else None
+        else:
+            raise AssertionError(f"Unexpected SQL: {sql}")
+        result.mappings.return_value.first.return_value = row
+        return result
+
+    db.execute.side_effect = execute
 
     @contextmanager
     def begin():
         yield db
 
-    monkeypatch.setattr(service, "engine_for_url", Mock(return_value=SimpleNamespace(begin=begin, dispose=Mock())))
+    @contextmanager
+    def connect():
+        yield SimpleNamespace(begin=begin, execute=db.execute)
+
+    engine = SimpleNamespace(begin=begin, connect=connect, dispose=Mock())
+    monkeypatch.setattr(service, "engine_for_url", Mock(return_value=engine))
     monkeypatch.setattr(service, "verify_target", Mock())
     monkeypatch.setattr(service, "check_ready", Mock())
-    with TestClient(service.create_app(), base_url="https://office.example.org") as http:
-        login = "/api/v1/office/login"
-        payload = {"username": "fixture-admin", "password": password}
-        csrf = {"X-Office-Request": "1"}
-        assert http.post(login, json=payload, headers=csrf).status_code == 403
-        csrf["Origin"] = "https://office.example.org"
+    prefix = "/api/v1/office"
+    origin = "https://office.example.org"
+    csrf = {"X-Office-Request": "1", "Origin": origin}
+    cookie_name = "p2_office_session"
+    with TestClient(service.create_app(), base_url=origin) as http:
+        login = prefix + "/login"
+        session = prefix + "/session"
+        logout = prefix + "/logout"
+        payload = {"username": username, "password": password}
+        assert http.get(session).status_code == 401
+        for invalid in ({"X-Office-Request": "1"}, {"Origin": origin},
+                        {**csrf, "Origin": "null"}, {**csrf, "Origin": "https://foreign.invalid"}):
+            assert http.post(login, json=payload, headers=invalid).status_code == 403
         assert http.post(login, json=dict(payload, password="different"), headers=csrf).status_code == 401
-        accepted = http.post(login, json=payload, headers=csrf)
-        assert accepted.status_code == 200
-        cookie = accepted.headers["Set-Cookie"].lower()
-        assert all(part in cookie for part in ("secure", "httponly", "samesite=strict", "max-age=1800"))
-        assert http.post("/api/v1/office/logout", headers=csrf).status_code == 200
+        assert http.post(login, json=dict(payload, role="ADMIN"), headers=csrf).status_code == 422
+        with TestClient(http.app, base_url=origin) as old:
+            old.cookies.set(cookie_name, legacy, path=prefix)
+            assert old.get(session).status_code == 401
+            accepted = old.post(login, json=payload, headers=csrf)
+            login_cookie = SimpleCookie()
+            login_cookie.load(accepted.headers["set-cookie"])
+            attrs = login_cookie[cookie_name]
+            assert accepted.json() == {"role": role}
+            assert attrs["secure"] and attrs["httponly"] and attrs["samesite"] == "strict"
+            assert attrs["path"] == prefix and not attrs["expires"] and not attrs["max-age"]
+            assert http.get(session, headers={"Cookie": f"{cookie_name}={legacy}"}).status_code == 401
+            for elapsed in (timedelta(minutes=31), timedelta(days=90)):
+                now += elapsed
+                assert old.get(session).json() == {"role": role}
+            if role == "CLIENT":
+                assert old.get(prefix + "/inquiries").status_code == 403
+            assert old.get(prefix + "/projects/project-a").status_code == 200
+            assert old.get(prefix + "/projects/project-b").status_code == (200 if role == "ADMIN" else 404)
+            assert old.post(logout, headers={**csrf, "Origin": "https://foreign.invalid"}).status_code == 403
+            logged_out = old.post(logout, headers=csrf)
+            assert logged_out.json() == {"logged_out": True}
+            deletion = SimpleCookie()
+            deletion.load(logged_out.headers["set-cookie"])
+            assert deletion[cookie_name]["max-age"] == "0" and deletion[cookie_name]["path"] == prefix
+            assert old.get(session).status_code == 401
+            assert http.get(session, headers={"Cookie": f"{cookie_name}={attrs.value}"}).status_code == 401
+            assert http.get(session, headers={"Cookie": f"{cookie_name}=invalid"}).status_code == 401
+            assert not sessions
 
 
 def test_office_migration_is_single_head():
