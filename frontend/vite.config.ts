@@ -1,8 +1,10 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { ServerResponse } from 'node:http'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { agentPreflightProxy } from './agentPreflightProxy.js'
 import { approvedEstimatePath, validateBoundEstimate, boundApprovalPath, validateBoundApprovalPage } from './src/shared/api/agentPreflightApi.js'
 import { resolvePreflightScope } from './src/shared/api/preflightScope.js'
@@ -119,7 +121,7 @@ function projectReadProxy(readToken: string | undefined): Plugin {
   }
 }
 
-export default defineConfig(({ command, isPreview }) => {
+export default defineConfig(({ command, isPreview, mode }) => {
   const officeMode = command === 'serve' && !isPreview && process.env.VITE_OFFICE_CANDIDATE === '1'
   const officeHttps = officeMode && process.env.P2_OFFICE_HTTPS === '1'
   const officeBackendPort = process.env.P2_OFFICE_BACKEND_PORT ?? (officeHttps ? '8003' : '8002')
@@ -141,6 +143,12 @@ export default defineConfig(({ command, isPreview }) => {
   const projectReadEnabled =
     !officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_PROJECT_READ === '1'
   const readToken = process.env.P2_READ_TOKEN ?? process.env.P2_DEMO_READ_TOKEN
+  // Office mode: enable the AI PM button when the Backend PM gateway flag is set in the same env file.
+  // An explicit VITE_OFFICE_PM_ENABLED (frontend .env files or process env) still takes precedence.
+  const officePmEnabled = officeMode
+    ? loadEnv(mode, dirname(fileURLToPath(import.meta.url)), 'VITE_').VITE_OFFICE_PM_ENABLED ??
+      process.env.P2_OFFICE_PM_ENABLED
+    : undefined
 
   return {
     server: officeMode ? { host: '127.0.0.1', port: officePort, strictPort: true, https,
@@ -155,6 +163,7 @@ export default defineConfig(({ command, isPreview }) => {
     define: {
       __P2_PROJECT_READ_ENABLED__: JSON.stringify(projectReadEnabled),
       __P2_PREFLIGHT_SCOPE_MODE__: JSON.stringify(preflightMode),
+      ...(officePmEnabled !== undefined && { 'import.meta.env.VITE_OFFICE_PM_ENABLED': JSON.stringify(officePmEnabled) }),
       ...(!officeMode && command === 'serve' && !isPreview && process.env.P2_ENABLE_AGENT_PREFLIGHT === '1' && { 'import.meta.env.P2_AGENT_PREFLIGHT_ENABLED': 'true' }),
     },
   }
