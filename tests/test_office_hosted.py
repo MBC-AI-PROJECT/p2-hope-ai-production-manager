@@ -82,7 +82,9 @@ def test_office_https_session_lifecycle(monkeypatch, tmp_path, username, role):
     identity = {key: account[key] for key in ("id", "role", "client_id")}
     now = datetime(2026, 12, 10, tzinfo=timezone.utc)
     legacy = token_urlsafe(32)
-    sessions = {sha256(legacy.encode()).hexdigest(): now + timedelta(minutes=30)}
+    sessions: dict[str, datetime | None] = {
+        sha256(legacy.encode()).hexdigest(): now + timedelta(minutes=30)
+    }
     db = Mock()
 
     def execute(statement, params):
