@@ -189,6 +189,7 @@ class HTTPReaderTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r['source'],'deterministic_fake')
 
     async def test_backend_http_bridge_relays_capability_and_keeps_validation(self):
+        self.data['OFFICE-PRJ-001']['project']['requirements'] = {'shoot_date': '2026-12-10', 'budget_krw': 5000000}
         async def actor(_):return VerifiedOfficeActor('admin-1','ADMIN')
         async def access(_actor,pid):return pid=='OFFICE-PRJ-001'
         bridge=OfficeBackendBridge(service_token=self.token,signing_key=self.key,resolve_actor=actor,authorize_project=access,
@@ -198,6 +199,12 @@ class HTTPReaderTests(unittest.IsolatedAsyncioTestCase):
             status,a=await bridge.submit({},self.body,'read-1',reader_headers=rh);self.assertEqual(status,202)
             await asyncio.gather(*list(self.app.tasks));self.now+=61
             status,result=await bridge.poll({},self.body['project_id'],a['data']['run_id']);self.assertEqual(status,200)
+            report = result['data']['report']
+            self.assertEqual(report['confirmed_conditions']['shoot_date'], '2026-12-10')
+            self.assertEqual(report['confirmed_conditions']['budget_krw'], 5000000)
+            self.assertNotIn('shoot_date', report['missing_information'])
+            self.assertNotIn('budget_krw', report['missing_information'])
+            self.assertTrue(any(item['source_type'] == 'office_project_requirements' for item in report['source_evidence']))
             rid=a['data']['run_id'];self.app.jobs[rid]['report']['approval']='APPROVED'
             with self.assertRaises(ServiceError) as caught:await bridge.poll({},self.body['project_id'],rid)
             self.assertEqual(caught.exception.http_status,502)

@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 
 import Button from '../../shared/ui/Button'
 import './editorial.css'
-import { formatOfficeTime, OfficeRequestError, officeErrorMessage } from './officePresentation'
+import { formatOfficeRequirements, formatOfficeTime, OfficeRequestError, officeErrorMessage } from './officePresentation'
 import { request, type Role, type Project, type Message } from './officeApi'
 
 export default function OfficeCandidate({ role, children }: { role: Role; children?: (logout: () => Promise<void>, error: string) => ReactNode }) {
@@ -204,6 +204,7 @@ export default function OfficeCandidate({ role, children }: { role: Role; childr
               <div>
                 <h2>{visibleView.projects[0]?.title}</h2>
                 <p className="editorial-meta">{visibleView.projects[0]?.project_id}</p>
+                <p className="editorial-meta">희망 촬영일 {formatOfficeRequirements(visibleView.projects[0]?.requirements).shootDate} · 희망 예산 {formatOfficeRequirements(visibleView.projects[0]?.requirements).budget}</p>
               </div>
               {visibleView.messages.length === 0 ? <p>저장된 메시지가 없습니다.</p> :
                 <ul className="editorial-list">{visibleView.messages.map(message => (

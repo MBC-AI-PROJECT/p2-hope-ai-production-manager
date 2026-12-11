@@ -5,7 +5,7 @@ No undocumented response envelope or pagination is guessed here.
 """
 from copy import deepcopy
 from hashlib import sha256
-from datetime import datetime
+from datetime import date, datetime
 import httpx2
 from agent_runtime import ServiceError, canonical_hash
 from .router import CommandRouter, REQUEST_SCHEMA, ID, SUPPORTED
@@ -14,11 +14,41 @@ OFFICE_REQUEST_SCHEMA=deepcopy(REQUEST_SCHEMA)
 OFFICE_REQUEST_SCHEMA['required'].append('message_id')
 OFFICE_REQUEST_SCHEMA['properties']['message_id']=deepcopy(ID)
 
+REQUIREMENT_FIELDS = ('video_type', 'budget_krw', 'shoot_date', 'location_label', 'delivery_date', 'deliverable_spec')
+PROJECT_FIELDS = {'project_id', 'title', 'revision', 'status'}
+
+
+def decode_requirements(payload):
+    if not isinstance(payload, dict) or set(payload) - {*REQUIREMENT_FIELDS, 'missing_fields'}:
+        raise ValueError('INVALID_OFFICE_REQUIREMENTS')
+    values = {field: payload.get(field) for field in REQUIREMENT_FIELDS}
+    for field, value in values.items():
+        if value is None:
+            continue
+        if field == 'budget_krw':
+            valid = type(value) is int and 0 <= value <= 9_007_199_254_740_991
+        else:
+            valid = isinstance(value, str) and 0 < len(value) <= 2000 and '\x00' not in value
+            if valid and field in ('shoot_date', 'delivery_date'):
+                valid = date.fromisoformat(value).isoformat() == value
+        if not valid:
+            raise ValueError('INVALID_OFFICE_REQUIREMENTS')
+    missing = [field for field, value in values.items() if value is None]
+    if 'missing_fields' in payload:
+        declared = payload['missing_fields']
+        if (not isinstance(declared, list) or not all(isinstance(field, str) for field in declared)
+                or len(declared) != len(missing) or set(declared) != set(missing)):
+            raise ValueError('INVALID_OFFICE_REQUIREMENTS')
+    return {**values, 'missing_fields': missing}
+
+
 def decode_step22_project(payload):
-    if not isinstance(payload,dict) or set(payload)!={'project_id','title','revision','status'}:
+    if not isinstance(payload, dict) or set(payload) not in (PROJECT_FIELDS, PROJECT_FIELDS | {'requirements'}):
         raise ValueError('INVALID_STEP22_PROJECT')
     if not isinstance(payload['title'],str) or not isinstance(payload['status'],str):
         raise ValueError('INVALID_STEP22_PROJECT')
+    if 'requirements' in payload:
+        return {**payload, 'requirements': decode_requirements(payload['requirements'])}
     return payload
 
 def decode_step22_messages(payload):
@@ -98,16 +128,19 @@ class OfficeContextBuilder:
         if selected['project_revision']!=revision: raise ServiceError('MESSAGE_REVISION_INVALID',409)
         # Compatibility-only in-memory representation; never writes the email ledger.
         alias='office_'+sha256(message_id.encode()).hexdigest()
-        fields=('video_type','budget_krw','shoot_date','location_label','delivery_date','deliverable_spec')
+        form = project.get('requirements')
+        requirements = deepcopy(form) if form is not None else decode_requirements({})
         compat_project=dict(project_id=project_id,revision=revision,client_id='OFFICE-COMPAT',
             project_family_id=project_id,title='Office message analysis',status='inquiry',synthetic=True,
-            requirements={**dict.fromkeys(fields),'missing_fields':list(fields)},contract_id=None,contract=None)
+            requirements=requirements,contract_id=None,contract=None)
         email=dict(email_id=alias,project_id=project_id,source_message_id=message_id,
             sender='office-compat@example.invalid',received_at=selected['created_at'],
             subject=selected['body'],body=selected['body'],synthetic=True)
         context=dict(project_id=project_id,revision=revision,source='office_message_mock' if self.backend.is_mock else 'office_message_http',
             persistence='synthetic_office_fixture' if self.backend.is_mock else 'backend_office',selected_message_id=message_id,
-            project_snapshot=project,messages=[deepcopy(selected)],requirements={'state':'UNVERIFIED'},
+            project_snapshot=project,messages=[deepcopy(selected)],
+            requirements={'state': 'CUSTOMER_PROVIDED' if form and any(
+                form[field] is not None for field in REQUIREMENT_FIELDS) else 'UNVERIFIED'},
             initial_inquiry={'state':'UNVERIFIED'},additional_customer_responses={'state':'NOT_SELECTED'},
             production_plan={'state':'NOT_CONNECTED'},latest_estimate={'state':'NOT_CONNECTED'},
             approval_history={'state':'NOT_CONNECTED'},backend_execution_history={'state':'NOT_CONNECTED'})
@@ -137,7 +170,34 @@ class OfficeCommandRouter(CommandRouter):
             draft=report['client_questions_draft']['draft']
             draft['recipients']=[]; draft['subject']='Office message question draft'
             report['provenance']['input']='synthetic_office_message' if self.context.backend.is_mock else 'backend_office_message'
-            report['analysis_limits']=['Selected Office message only; compatibility email object is in-memory, not an email ledger record.']
+            report['analysis_limits']=['Only the selected Office message and the project form are in scope.']
+            apply_form_requirements(report)
             from .business_report import present_business_report
             present_business_report(report)
         return report
+
+
+def apply_form_requirements(report):
+    project = report['context']['project_snapshot']
+    provided = {field: project.get('requirements', {}).get(field) for field in REQUIREMENT_FIELDS}
+    provided = {field: value for field, value in provided.items() if value is not None}
+    if not provided:
+        return
+
+    confirmed = report['confirmed_conditions']
+    conflicts = {}
+    for field, value in provided.items():
+        report['source_evidence'].append({
+            'field': field, 'source_type': 'office_project_requirements',
+            'source_id': project['project_id'], 'json_pointer': '/requirements/' + field,
+            'excerpt': str(value),
+        })
+        from_message = confirmed.get(field)
+        if from_message is not None and from_message != value:
+            conflicts[field] = {'form': value, 'message': confirmed.pop(field)}
+        else:
+            confirmed[field] = value
+    report['requirement_conflicts'] = conflicts
+    report['missing_information'] = [field for field in report['missing_information'] if field not in provided]
+    draft = report['client_questions_draft']
+    draft['questions'] = [question for question in draft['questions'] if question['field'] not in provided]

@@ -80,6 +80,19 @@ class OfficeLiveTests(HTTPReaderTests):
         self.assertIn('고객의 제작 목적',data['report']['inquiry_summary'])
         self.assertEqual(len(data['report']['execution']['usage']),1)
 
+    async def test_live_wire_includes_structured_form_without_repeating_it_in_draft(self):
+        form = {'shoot_date': '2026-12-10', 'budget_krw': 5000000}
+        self.data['OFFICE-PRJ-001']['project']['requirements'] = form
+        data = await self.result()
+        self.assertEqual(data['status'], 'REVIEW_REQUIRED', data)
+        report = data['report']
+        self.assertEqual(report['confirmed_conditions']['shoot_date'], form['shoot_date'])
+        self.assertEqual(report['confirmed_conditions']['budget_krw'], form['budget_krw'])
+        self.assertNotIn('shoot_date', report['missing_information'])
+        self.assertFalse(any(q['field'] in form for q in report['client_questions_draft']['questions']))
+        self.assertIn('customer_form_requirements', json.dumps(self.generation))
+        self.assertEqual(len(self.sdk_calls), 3)
+
     async def test_live_input_limit_stops_before_generation(self):
         self.token_count=8001;data=await self.result()
         self.assertEqual(data['status'],'BLOCKED');self.assertEqual(len(self.sdk_calls),2)
