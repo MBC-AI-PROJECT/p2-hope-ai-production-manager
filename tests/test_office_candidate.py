@@ -44,7 +44,7 @@ def test_isolated_office_workflow(postgres_enabled):
         for suffix in ("","/messages","/documents"):
             assert b.get(prefix+path+suffix).status_code == 404
         assert post(b,path+"/messages",{"body":"wrong owner"}).status_code == 404
-        assert set(a.get(prefix+path).json()) == {"project_id","revision","title","status"}
+        assert set(a.get(prefix+path).json()) == {"project_id","revision","title","status","requirements"}
         assert a.get(prefix+path+"/documents").json() == {"items":[]}
         msg = a.get(prefix+path+"/messages").json()["items"][0]
         assert msg == admin.get(prefix+"/inquiries").json()["items"][0]

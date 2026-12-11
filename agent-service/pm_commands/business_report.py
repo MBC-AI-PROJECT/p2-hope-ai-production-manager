@@ -33,6 +33,13 @@ def present_business_report(report):
     if report['source']=='deterministic_fake':
         for question in draft['questions']:
             if question.get('field') in QUESTIONS:question['text']=QUESTIONS[question['field']]
+    has_form = 'requirement_conflicts' in report
+    # Use the validated field list so free-text model drafts cannot repeat answered questions.
+    if has_form:
+        draft['questions'] = [
+            dict(question, text=QUESTIONS[question['field']])
+            for question in draft['questions'] if question['field'] in report['missing_information']
+        ]
     questions=[q['text'] for q in draft['questions']]
     if not purposes:questions.insert(0,'이 영상으로 이루고 싶은 목적과 주요 시청 대상을 알려주세요.')
     missing=[LABELS.get(field,field) for field in report['missing_information']]
@@ -41,16 +48,22 @@ def present_business_report(report):
         questions.insert(0,'여러 제작 목적 중 가장 우선하는 목적을 확인해 주세요.')
     provided='\n'.join(f'- {LABELS.get(k,k)}: {display(k)}' for k in values) or '- 구조화해서 확인된 제작 조건 없음'
     question_text='\n'.join(f'{i}. {q}' for i,q in enumerate(questions,1)) or '현재 분석 항목 외에 추가 요구사항이 있는지 확인해 주세요.'
+    conflicts = report.get('requirement_conflicts', {})
+    conflict_lines = '\n'.join(
+        f'- {LABELS[field]}: 입력 폼 {pair["form"]} / 문의 원문 분석 {pair["message"]}'
+        for field, pair in conflicts.items()
+    )
+    review = '\n\n관리자 검토 필요 — 입력값 불일치\n' + conflict_lines if conflicts else ''
     report['inquiry_summary']=(
         f'고객의 제작 목적 (명시한 원문)\n{purpose}\n\n'
         f'요청한 영상 및 납품 범위\n영상 종류: {display("video_type")}\n납품 범위: {display("deliverable_spec")}\n\n'
-        f'고객이 제공한 정보\n{provided}\n고객 문의 원문:\n{body}\n\n'
+        f'고객이 제공한 정보\n{provided}{review}\n\n고객 문의 원문:\n{body}\n\n'
         f'부족한 정보\n{", ".join(missing) if missing else "현재 분석 항목에서 누락 없음 — 관리자 확인 필요"}\n\n'
         f'고객에게 확인할 질문\n{question_text}\n\n'
         '다음 업무 제안\n관리자가 분석과 질문 초안을 검토하고 고객 전달 여부를 결정해 주세요. '
         '고객 답변 확인 후 제작 계획과 예비 견적 검토를 진행할 수 있습니다.\n'
         '상태: 내부 검토용 초안. 승인·고객 발송·견적 확정은 수행하지 않았습니다.')
-    if report['source']=='deterministic_fake':
+    if has_form or report['source']=='deterministic_fake':
         draft['draft']['body']=('문의 감사합니다. 다음 제작 조건을 확인했습니다.\n'+provided+
             '\n\n추가로 확인 부탁드립니다.\n'+question_text+
             '\n제작 가능 일정과 견적은 내부 검토 후 안내드리겠습니다.')

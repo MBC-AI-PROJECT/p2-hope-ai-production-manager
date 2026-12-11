@@ -16,8 +16,8 @@ from backend.db.connection import engine_for_url, verify_target
 
 PROJECT_REF = "rpttezfaefshyjqcnnnu"
 RUNTIME = "p2_office_runtime"
-REVISION = "0007_office_service"
-PRIOR_REVISION = "0006_analytics_approval"
+REVISION = "0008_office_requirements_read"
+PRIOR_REVISION = "0007_office_service"
 
 
 def hosted_url(value: str, ca: str, *, role: str = RUNTIME) -> URL:
@@ -114,7 +114,7 @@ def check_ready(db) -> None:
                 raise RuntimeError("Office runtime column privileges are excessive")
     for table, required in {
         "public.client": {"SELECT": "id synthetic"},
-        "public.project": {"SELECT": "id client_id title revision status",
+        "public.project": {"SELECT": "id client_id title revision status requirements_json",
                            "INSERT": "id client_id project_family_id title status revision requirements_json synthetic"},
     }.items():
         for permission, columns in required.items():
