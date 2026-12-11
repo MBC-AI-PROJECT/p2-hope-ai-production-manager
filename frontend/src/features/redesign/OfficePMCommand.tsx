@@ -114,7 +114,9 @@ function RunReport({ run }: { run: Run }) {
         </div>
       </div>
       {run.error && <p role="alert" className="editorial-alert">업무 실행 결과를 확인할 수 없습니다.</p>}
-      {report && (
+      {hasError && report?.errors.includes('MODEL_AUTHENTICATION_FAILED') &&
+        <p role="alert" className="editorial-alert">AI 모델 인증에 실패했습니다. 서버의 OpenAI 인증 설정을 확인해 주세요.</p>}
+      {needsReview && report && (
         <div className="pm-report-grid">
           <div>
             <h4>파악한 내용</h4>
@@ -132,7 +134,7 @@ function RunReport({ run }: { run: Run }) {
         <div className="editorial-stack">
           <p className="editorial-meta">실행 소스 · {run.source === 'deterministic_fake' ? '결정적 테스트 모델' : run.source === 'openai_live' ? 'OpenAI 실행' : '미실행'}</p>
           {report && report.source_evidence.length > 0 && <div><h4>문의 근거</h4>
-            <ul className="list-disc pl-5">{report.source_evidence.map((item, index) => <li key={index}>{item.excerpt}</li>)}</ul>
+            <ul className="list-disc pl-5">{report.source_evidence.map((item, index) => <li key={index}>{item.source_type === 'office_project_requirements' ? '고객 입력 폼' : '문의 원문'} · {reportFieldLabels.get(item.field) ?? item.field} · {item.excerpt}</li>)}</ul>
           </div>}
           {limits && limits.length > 0 && <div><h4>분석 한계</h4><p>{limits.join(' · ')}</p></div>}
           {report?.client_questions_draft && <div><h4>고객 확인 질문 초안 · 내부 전용</h4>

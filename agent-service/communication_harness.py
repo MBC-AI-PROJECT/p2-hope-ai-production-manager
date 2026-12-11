@@ -118,9 +118,10 @@ class ToolRegistry:
                  'maxLength': 200, 'pattern': '^[A-Za-z0-9][A-Za-z0-9_.:-]*$'}},
                  'required': ['project_id'], 'additionalProperties': False}
 
-    def __init__(self, request, inputs, schemas):
+    def __init__(self, request, inputs, schemas, *, office_form=False):
         self.request, self.inputs, self.schemas = deepcopy(request), deepcopy(inputs), deepcopy(schemas)
         self.retrieved = {}
+        self.office_form = office_form
 
     @property
     def declarations(self):
@@ -167,6 +168,8 @@ class ToolRegistry:
         self.retrieved[key] = response
         if call.name == 'get_project':
             public = {key: data[key] for key in ('project_id', 'revision', 'title', 'status', 'synthetic')}
+            if self.office_form:
+                public['customer_form_requirements'] = data['requirements']
         else:
             public = {'items': [{key: email[key] for key in ('email_id', 'project_id', 'source_message_id',
                        'sender', 'received_at', 'subject', 'body', 'synthetic')} for email in data['items']],

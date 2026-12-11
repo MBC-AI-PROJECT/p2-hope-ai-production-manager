@@ -6,6 +6,7 @@ HTTP ownership and terminal report finalization are handled by the host.
 
 import asyncio
 import json
+import logging
 from decimal import Decimal
 
 import httpx2
@@ -21,8 +22,11 @@ from .task_policy import (
 from .usage_ledger import LedgerError, micros
 from .providers.openai_candidate import (
     ExperimentBudget, OpenAIError, MODEL_ID,
-    INPUT_USD, OUTPUT_USD,
+    INPUT_USD, OUTPUT_USD, safe_error_diagnostics,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 class RunExecutionGate:
@@ -75,7 +79,7 @@ class RunExecutionGate:
         self.ledger.before_operation(self.run_id)
 
     async def __call__(self, client, request):
-
+        stage = "request_preflight"
         try:
             if self.used:
                 raise OpenAIError("GENERATION_LIMIT")
@@ -115,6 +119,7 @@ class RunExecutionGate:
                 raise OpenAIError("RUN_RESERVATION_MISMATCH")
 
             # SDK operation 1: model access.
+            stage = "model_access"
             self.operation()
 
             model = await client.models.retrieve(MODEL_ID)
@@ -129,6 +134,7 @@ class RunExecutionGate:
                 "reasoning", "text"
             )
 
+            stage = "input_token_count"
             self.operation()
 
             count = await client.responses.input_tokens.count(
@@ -137,6 +143,7 @@ class RunExecutionGate:
             )
 
             # SDK operation 3: reserve generation before transport.
+            stage = "generation_reservation"
             self.quota.before_generation(
                 count.input_tokens,
                 request["max_output_tokens"]
@@ -159,8 +166,14 @@ class RunExecutionGate:
             self.stop()
             raise
 
-        except Exception:
+        except Exception as exc:
             self.stop()
+            diagnostics = safe_error_diagnostics(exc)
+            logger.warning("PM_PROVIDER_FAILURE %s", json.dumps({
+                "run_id": self.run_id, "stage": stage, **diagnostics,
+            }))
+            if diagnostics["http_status"] == 401:
+                raise OpenAIError("MODEL_AUTHENTICATION_FAILED") from None
             raise OpenAIError("MODEL_TRANSPORT_ERROR") from None
 
     def record_usage(self, usage, metadata):

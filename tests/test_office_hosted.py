@@ -82,7 +82,9 @@ def test_office_https_session_lifecycle(monkeypatch, tmp_path, username, role):
     identity = {key: account[key] for key in ("id", "role", "client_id")}
     now = datetime(2026, 12, 10, tzinfo=timezone.utc)
     legacy = token_urlsafe(32)
-    sessions = {sha256(legacy.encode()).hexdigest(): now + timedelta(minutes=30)}
+    sessions: dict[str, datetime | None] = {
+        sha256(legacy.encode()).hexdigest(): now + timedelta(minutes=30)
+    }
     db = Mock()
 
     def execute(statement, params):
@@ -106,12 +108,31 @@ def test_office_https_session_lifecycle(monkeypatch, tmp_path, username, role):
             assert params["id"] == username
             sessions[params["digest"]] = None
             return result
-        elif sql.startswith("SELECT id AS project_id,title,revision,status FROM public.project"):
+        elif sql.startswith("SELECT id AS project_id, title, revision, status, requirements_json AS requirements FROM public.project"):
             assert "client_id=:client OR :admin" in sql
             owner = {"project-a": "client-a", "project-b": "client-b"}[params["key"]]
             assert params["client"] == account["client_id"]
             assert params["admin"] == (role == "ADMIN")
-            row = {"project_id": params["key"]} if params["admin"] or owner == params["client"] else None
+            row = {
+                "project_id": params["key"],
+                "title": "TEST PROJECT",
+                "revision": 1,
+                "status": "inquiry",
+                "requirements": {
+                    "video_type": None,
+                    "budget_krw": 5000000,
+                    "shoot_date": "2026-12-10",
+                    "location_label": None,
+                    "delivery_date": None,
+                    "deliverable_spec": None,
+                    "missing_fields": [
+                        "video_type",
+                        "location_label",
+                        "delivery_date",
+                        "deliverable_spec"
+                    ]
+                }
+            } if params["admin"] or owner == params["client"] else None
         else:
             raise AssertionError(f"Unexpected SQL: {sql}")
         result.mappings.return_value.first.return_value = row
@@ -162,7 +183,14 @@ def test_office_https_session_lifecycle(monkeypatch, tmp_path, username, role):
                 assert old.get(session).json() == {"role": role}
             if role == "CLIENT":
                 assert old.get(prefix + "/inquiries").status_code == 403
-            assert old.get(prefix + "/projects/project-a").status_code == 200
+            response = old.get(prefix + "/projects/project-a")
+
+            assert response.status_code == 200
+
+            requirements = response.json()["requirements"]
+
+            assert requirements["budget_krw"] == 5000000
+            assert requirements["shoot_date"] == "2026-12-10"
             assert old.get(prefix + "/projects/project-b").status_code == (200 if role == "ADMIN" else 404)
             assert old.post(logout, headers={**csrf, "Origin": "https://foreign.invalid"}).status_code == 403
             logged_out = old.post(logout, headers=csrf)
@@ -217,3 +245,44 @@ def test_office_migration_requires_role_and_only_owns_new_public_policies(monkey
     }
     assert sql.index("IF EXISTS") < sql.index("DROP POLICY")
     assert "DROP SCHEMA office;" in sql and "CASCADE" not in sql
+
+
+def test_office_requirements_revision_grant_is_transactional(tmp_path, postgres_enabled):
+    from alembic import command
+    from tests.postgres_cluster import migrate, new_engine, temporary_postgres
+
+    with temporary_postgres(tmp_path) as url:
+        engine = new_engine(url)
+        try:
+            with engine.begin() as db:
+                db.exec_driver_sql("CREATE ROLE p2_office_runtime LOGIN")
+                migrate(db, service.PRIOR_REVISION)
+            privilege = """
+                SELECT has_column_privilege('p2_office_runtime', 'public.project', 'requirements_json', 'SELECT'),
+                       has_column_privilege('p2_office_runtime', 'public.project', 'requirements_json', 'INSERT')
+            """
+
+            def state(db):
+                return (db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalar_one(),
+                        tuple(db.exec_driver_sql(privilege).one()),
+                        tuple(db.exec_driver_sql("SELECT schemaname, tablename, policyname FROM pg_policies ORDER BY 1,2,3").all()))
+
+            with engine.connect() as db:
+                before = state(db)
+            assert before[:2] == (service.PRIOR_REVISION, (False, True))
+            with pytest.raises(RuntimeError, match="abort verification"):
+                with engine.begin() as db:
+                    migrate(db, service.REVISION)
+                    assert state(db) == (service.REVISION, (True, True), before[2])
+                    raise RuntimeError("abort verification")
+            with engine.connect() as db:
+                assert state(db) == before
+            with engine.begin() as db:
+                migrate(db, service.REVISION)
+            with engine.begin() as db:
+                config = Config("alembic.ini")
+                config.attributes["connection"] = db
+                command.downgrade(config, service.PRIOR_REVISION)
+                assert state(db) == before
+        finally:
+            engine.dispose()

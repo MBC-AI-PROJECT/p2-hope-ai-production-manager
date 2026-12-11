@@ -1,7 +1,10 @@
 import { OfficeRequestError } from './officePresentation'
 
 export type Role = 'CLIENT' | 'ADMIN'
-export type Project = { project_id: string; title: string; revision: number; status: string }
+export type Project = { project_id: string; title: string; revision: number; status: string; requirements?: {
+  shoot_date: string | null
+  budget_krw: number | null
+} }
 export type Message = { project_id: string; message_id: string; author: string; created_at: string; body: string; project_revision: number }
 
 export async function request<T>(path: string, body?: object, key?: string, signal?: AbortSignal): Promise<T> {
