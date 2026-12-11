@@ -213,8 +213,8 @@ export default function OfficeCandidate({ role, children }: { role: Role; childr
                   </li>
                 ))}</ul>}
               <form onSubmit={submit} className="editorial-stack">
-                <label>답변 내용<textarea className="editorial-field" name="body" rows={4} required maxLength={4000} /></label>
-                <Button type="submit" disabled={busy} className="justify-self-start">{busy ? '저장 중' : '답변 등록'}</Button>
+                <label>문의 내용<textarea className="editorial-field" name="body" rows={4} required maxLength={4000} /></label>
+                <Button type="submit" disabled={busy} className="justify-self-start">{busy ? '저장 중' : '문의 등록'}</Button>
               </form>
             </>}
           </section>)}

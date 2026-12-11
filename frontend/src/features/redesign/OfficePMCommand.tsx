@@ -47,7 +47,9 @@ function CommandPanel({ message, runs }: {message: Message; runs: NonNullable<Re
             </div>
             {latest.error && <p role="alert" className="editorial-alert">{latest.error}</p>}
             {phase === 'posting' && <p role="status">요청을 보내는 중입니다.</p>}
-            {phase === 'reading' && <p role="status">실행 결과를 확인하는 중입니다.</p>}
+            {(phase === 'waiting' || phase === 'reading') && (
+              <p role="status">실행 결과를 확인하는 중입니다.</p>
+            )}
             {latest.run && <RunReport run={latest.run} />}
           </section>
         </div>
