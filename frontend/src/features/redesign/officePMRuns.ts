@@ -22,7 +22,7 @@ export type Run = Scope & {
     visibility: 'ADMIN_INTERNAL'
     inquiry_summary?: string | null
     missing_information: string[]
-    source_evidence: {field: string; excerpt: string}[]
+    source_evidence: {field: string; excerpt: string; source_type?: string}[]
     analysis_limits?: unknown[]
     errors: string[]
     client_questions_draft: {visibility: 'INTERNAL_ONLY'; draft: {subject: string; body: string}} | null

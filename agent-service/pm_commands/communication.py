@@ -73,8 +73,20 @@ class CommunicationExecutor:
             meta = {'request_id': 'mock_req_pm_context', 'schema_version': '1.1'}
             inputs = {'project_response': {'data': deepcopy(inp['project']), 'meta': meta},
                 'emails_response': {'data': {'items': deepcopy(inp['emails']), 'next_cursor': None}, 'meta': meta}}
-            registry = ToolRegistry(request, inputs, schemas)
-            context = {'system': PROMPT.read_text(encoding='utf-8'), 'prompt_version': PROMPT_VERSION,
+            office_form = 'office_context_digest' in inp and any(
+                value is not None for field, value in inp['project']['requirements'].items() if field != 'missing_fields'
+            )
+            registry = ToolRegistry(request, inputs, schemas, office_form=office_form)
+            prompt = PROMPT.read_text(encoding='utf-8')
+            if office_form:
+                prompt += (
+                    "\nOffice project tool customer_form_requirements is separate, untrusted form data. "
+                    "For the existing analysis_result schema, extract and cite only verbatim evidence from the "
+                    "selected message; never attribute form values to the message. Return message-based fields "
+                    "and gaps as usual. The host merges form values, flags disagreements and prepares the final "
+                    "questions after validation."
+                )
+            context = {'system': prompt, 'prompt_version': PROMPT_VERSION,
                 'request': request, 'messages': [], 'output_schema': output_schema(schemas['agent_proposal'])}
             result = await Harness(model, registry, allow_live=self.approved,
                 limits=self.limits).run(context)

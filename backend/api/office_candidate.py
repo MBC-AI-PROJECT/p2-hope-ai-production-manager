@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from sqlalchemy import Connection, text
 
 from backend.api.write_schemas import RequirementsInput
-from backend.api.write_service import new_project, requirements
+from backend.api.write_service import REQUIREMENT_KEYS, new_project, requirements
 from backend.db.connection import TEST
 from backend.db.hashing import content_hash
 
@@ -190,12 +190,30 @@ def _office_app(engine, verify_connection, office_origins, *, secure, gateway=No
         return {"logged_out": True}
 
     def owned_project(db, user, key):
-        row = db.execute(text("""SELECT id AS project_id,title,revision,status FROM public.project
-            WHERE id=:key AND (client_id=:client OR :admin)"""),
-            dict(key=key, client=user["client_id"], admin=user["role"] == "ADMIN")).mappings().first()
+        row = db.execute(text("""
+            SELECT id AS project_id,
+                   title,
+                   revision,
+                   status,
+                   requirements_json AS requirements
+            FROM public.project
+            WHERE id=:key AND (client_id=:client OR :admin)
+        """), dict(
+            key=key,
+            client=user["client_id"],
+            admin=user["role"] == "ADMIN"
+        )).mappings().first()
+
         if not row:
             raise HTTPException(404)
-        return row
+
+        stored = row["requirements"]
+        if not isinstance(stored, dict):
+            raise HTTPException(500, "Invalid stored project requirements")
+        fields = {key: stored.get(key) for key in REQUIREMENT_KEYS}
+        return {**row, "requirements": {**fields, "missing_fields": [
+            key for key, value in fields.items() if value is None
+        ]}}
 
     @router.get("/projects")
     def projects(user=Depends(actor), db=Depends(connection, scope="function")):

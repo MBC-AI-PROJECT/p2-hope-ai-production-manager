@@ -55,10 +55,49 @@ def validate_response(payload, method, execution_mode):
     require(report['human_review_required'] is True and report['writes_performed'] is False)
     require(report['customer_delivery'] == 'NOT_REQUESTED' and report['visibility'] == 'ADMIN_INTERNAL')
     require(report['message_ids'] in ([], [mid]) and report['source_message_ids'] == report['message_ids'])
+    context = report.get('context')
+    snapshot = context.get('project_snapshot', {}) if isinstance(context, dict) else {}
+    form = snapshot.get('requirements', {}) if isinstance(snapshot, dict) else {}
+    require(isinstance(form, dict))
+    fields = {'video_type', 'budget_krw', 'shoot_date', 'location_label', 'delivery_date', 'deliverable_spec'}
+    provided = {field for field in fields if form.get(field) is not None}
+    form_evidence = set()
+    message_evidence = set()
     for evidence in report['source_evidence']:
-        require(isinstance(evidence, dict))
-        require(evidence.get('source_type') == 'office_message' and evidence.get('source_id') == mid)
-        require(evidence.get('json_pointer') == '/body' and isinstance(evidence.get('excerpt'), str))
+        require(isinstance(evidence, dict) and isinstance(evidence.get('excerpt'), str))
+        field = evidence.get('field')
+        if evidence.get('source_type') == 'office_project_requirements':
+            require(isinstance(field, str) and field in provided and field not in form_evidence)
+            require(snapshot.get('project_id') == pid and snapshot.get('revision') == data['project_revision'])
+            require(evidence.get('source_id') == pid and evidence.get('json_pointer') == '/requirements/' + field)
+            require(evidence['excerpt'] == str(form[field]))
+            form_evidence.add(field)
+        else:
+            require(evidence.get('source_type') == 'office_message' and evidence.get('source_id') == mid)
+            require(evidence.get('json_pointer') == '/body')
+            if isinstance(field, str):
+                message_evidence.add(field)
+
+    if data['status'] == 'REVIEW_REQUIRED' and provided:
+        conflicts = report.get('requirement_conflicts')
+        require(isinstance(conflicts, dict) and set(conflicts) <= provided)
+        require(form_evidence == provided and not provided.intersection(report['missing_information']))
+        question_draft = report.get('client_questions_draft')
+        require(isinstance(question_draft, dict) and isinstance(question_draft.get('questions'), list))
+        for question in question_draft['questions']:
+            require(isinstance(question, dict) and isinstance(question.get('field'), str)
+                    and question['field'] not in provided)
+        confirmed = report['confirmed_conditions']
+        for field in provided:
+            if field in conflicts:
+                pair = conflicts[field]
+                require(field in message_evidence and field not in confirmed and isinstance(pair, dict))
+                require(set(pair) == {'form', 'message'} and pair['form'] == form[field] and pair['message'] != pair['form'])
+                require(any(e.get('source_type') == 'office_message' and e.get('field') == field
+                            and str(pair['message']) in e['excerpt'].replace(',', '')
+                            for e in report['source_evidence']))
+            else:
+                require(type(confirmed.get(field)) is type(form[field]) and confirmed[field] == form[field])
 
     success = data['status'] == 'REVIEW_REQUIRED'
     if success:

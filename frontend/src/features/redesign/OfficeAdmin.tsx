@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import OfficePMCommand from './OfficePMCommand'
 import FeaturePage from '../../shared/ui/FeaturePage'
 import { projectStatusLabel } from '../projects/projectStatusLabel'
-import { formatOfficeTime, officeErrorMessage } from './officePresentation'
+import { formatOfficeRequirements, formatOfficeTime, officeErrorMessage } from './officePresentation'
 import { request, type Message, type Project } from './officeApi'
 
 function useOfficeList<T>(path: string, enabled = true) {
@@ -139,7 +139,15 @@ export function OfficeManager() {
   const [params, setParams] = useSearchParams()
   const projects = useOfficeList<Project>('/projects')
   const project = projects.isSuccess ? projects.data.items.find(item => item.project_id === params.get('project')) : undefined
-  const messages = useOfficeList<Message>('/projects/' + encodeURIComponent(project?.project_id ?? '') + '/messages', Boolean(project))
+  const detailPath = '/projects/' + encodeURIComponent(project?.project_id ?? '')
+  const detail = useQuery({
+    queryKey: ['office-admin', detailPath],
+    queryFn: ({ signal }) => request<Project>(detailPath, undefined, undefined, signal),
+    enabled: Boolean(project),
+    retry: false,
+  })
+  const conditions = formatOfficeRequirements(detail.data?.requirements)
+  const messages = useOfficeList<Message>(detailPath + '/messages', Boolean(project))
   const message = messages.isSuccess ? messages.data.items.find(item => item.message_id === params.get('message') && item.project_id === project?.project_id) : undefined
   const field = 'editorial-field'
 
@@ -164,6 +172,10 @@ export function OfficeManager() {
               </select>
             </label>}
           </div>
+          {project && <div>
+            <ReadState loading={detail.isPending} failed={detail.isError} error={detail.error} />
+            {detail.isSuccess && <p className="editorial-meta">희망 촬영일 {conditions.shootDate} · 희망 예산 {conditions.budget}</p>}
+          </div>}
           {project && messages.isSuccess && params.get('message') && !message && <p role="alert" className="editorial-alert">선택한 프로젝트에서 해당 메시지를 찾을 수 없습니다.</p>}
           {message && (
             <div className="editorial-original pm-source">

@@ -43,3 +43,11 @@ export function officeErrorMessage(error: unknown, action: 'login' | 'read' | 's
   return action === 'save' ? '저장 결과를 확인하지 못했습니다. 같은 내용으로 다시 시도할 수 있습니다.'
     : '요청을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.'
 }
+
+export function formatOfficeRequirements(requirements?: { shoot_date: string | null; budget_krw: number | null }) {
+  const budget = requirements?.budget_krw
+  return {
+    shootDate: requirements ? requirements.shoot_date ?? '미입력' : '확인 불가',
+    budget: requirements ? budget == null ? '미입력' : new Intl.NumberFormat('ko-KR').format(budget) + '원' : '확인 불가',
+  }
+}

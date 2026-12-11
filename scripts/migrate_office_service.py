@@ -13,7 +13,6 @@ from backend.api.office_hosted import PRIOR_REVISION, PROJECT_REF, REVISION, hos
 from backend.db.connection import engine_for_url, verify_target
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNTS = (10, 10, 4)
 
 
 def business_counts(db):
@@ -28,7 +27,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--action", choices=("check", "upgrade", "downgrade"), default="check")
     parser.add_argument("--confirm")
+    parser.add_argument("--expected-counts", nargs=3, type=int, metavar=("CLIENT", "PROJECT", "PRINCIPAL"))
     args = parser.parse_args()
+    if args.action != "check" and (args.expected_counts is None or min(args.expected_counts) < 0):
+        parser.error("Explicit approved client, project and principal counts are required")
     if args.action != "check" and args.confirm != f"{args.action}:{PROJECT_REF}:{REVISION}":
         parser.error("Explicit matching project and revision confirmation is required")
     with warnings.catch_warnings():
@@ -47,6 +49,8 @@ def main():
             if len(heads) != 1 or heads[0] not in (PRIOR_REVISION, REVISION):
                 raise RuntimeError("Unexpected shared database migration revision")
             current = heads[0]
+            if args.action != "check":
+                db.exec_driver_sql("LOCK TABLE public.client, public.project, public.principal IN SHARE MODE")
             before = business_counts(db)
             print(f"Business counts (client, project, principal): {before}")
             if args.action == "check":
@@ -59,16 +63,16 @@ def main():
                 return
             config = Config(str(ROOT / "alembic.ini"))
             config.attributes.update(connection=db, hosted_office=True)
+            if before != tuple(args.expected_counts):
+                raise RuntimeError("Approved business baseline does not match")
             if args.action == "upgrade" and current == PRIOR_REVISION:
-                if before != EXPECTED_COUNTS:
-                    raise RuntimeError("Approved business baseline (10, 10, 4) does not match")
                 command.upgrade(config, REVISION)
-                if business_counts(db) != before:
-                    raise RuntimeError("Business counts changed during Office migration")
             elif args.action == "downgrade" and current == REVISION:
                 command.downgrade(config, PRIOR_REVISION)
             else:
                 raise RuntimeError("Requested action does not match current revision")
+            if business_counts(db) != before:
+                raise RuntimeError("Business counts changed during Office migration")
     except SQLAlchemyError:
         raise SystemExit("Office migration inspection or operation failed; no change was committed") from None
     finally:

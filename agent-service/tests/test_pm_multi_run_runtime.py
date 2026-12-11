@@ -239,6 +239,24 @@ class MultiRunRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row["generation_requests"], 0)
         self.assertEqual(row["unresolved_micros"], 36480)
 
+    async def test_model_access_401_is_classified_without_generation(self):
+        admission = self.admit(1)
+        executor, gate = self.executor(admission)
+        self.provider_status = 401
+        with self.assertLogs("pm_commands.multi_run_runtime", level="WARNING") as logs:
+            with self.assertRaises(ServiceError) as error:
+                await self.execute(executor)
+        self.assertEqual(error.exception.code, "MODEL_AUTHENTICATION_FAILED")
+        self.assertTrue(gate.budget.halted)
+        self.assertEqual(len(self.calls), 1)
+        self.assertIn('"stage": "model_access"', logs.output[0])
+        self.assertIn('"http_status": 401', logs.output[0])
+        row = self.ledger.get(admission.run_id)
+        self.assertEqual(row["sdk_operations"], 1)
+        self.assertEqual(row["generation_requests"], 0)
+        self.assertEqual(row["accounted_micros"], 0)
+        self.assertEqual(row["unresolved_micros"], row["reserved_micros"])
+
     async def test_provider_failure_does_not_poison_next_run(self):
         a = self.admit(1)
         first, gate_a = self.executor(a)
