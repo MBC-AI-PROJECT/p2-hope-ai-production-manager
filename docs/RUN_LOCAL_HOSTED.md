@@ -82,12 +82,28 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```sql
 select rolname from pg_roles where rolname = 'p2_office_runtime';
 select version_num from public.alembic_version;
+select has_column_privilege(rolname, 'public.project', 'requirements_json', 'SELECT') as requirements_select,
+       has_column_privilege(rolname, 'public.project', 'requirements_json', 'INSERT') as requirements_insert
+from pg_roles where rolname = 'p2_office_runtime';
 ```
 
 | 결과 | 판단 |
 |---|---|
-| `p2_office_runtime` 1행, `0007_office_service` | ✅ 다음 단계로 |
-| 결과 없음 / 다른 revision | ❌ Office 설정 미완료 → [docs/step37-office-supabase.md](step37-office-supabase.md) 절차가 먼저 필요 |
+| `p2_office_runtime` 존재, `0008_office_requirements_read`, 두 열 권한 모두 `true` | 다음 단계로 진행 |
+| `0007_office_service` | 0008 적용 승인과 점검 시간 확보가 필요하다. 열 권한을 수동으로 부여한 DB도 0008 revision을 기록해야 한다. |
+| 역할 없음, 다른 revision 또는 권한 누락 | [Hosted Office 권한 가이드](step37-office-supabase.md)를 확인하고 팀 담당자와 조치한다. |
+
+점검 및 적용은 저장소 루트에서 수행한다. `check`는 읽기 전용이며 유지보수용 PostgreSQL URI는 숨김으로 입력한다. `.env.office`는 TLS CA 설정에 사용한다. 0008 적용 전에 백업 또는 복구 지점을 확인하고, `check`에 나온 고객·프로젝트·Principal 건수를 승인받는다. 아래 건수는 예시다.
+
+```powershell
+.\.venv\Scripts\python.exe -m dotenv -f .env.office run -- .\.venv\Scripts\python.exe -B -m scripts.migrate_office_service --action check
+
+# 아래 세 숫자를 적용 직전 승인한 고객·프로젝트·Principal 건수로 바꾼다.
+$approvedCounts = @(10, 22, 4)
+.\.venv\Scripts\python.exe -m dotenv -f .env.office run -- .\.venv\Scripts\python.exe -B -m scripts.migrate_office_service --action upgrade --confirm 'upgrade:rpttezfaefshyjqcnnnu:0008_office_requirements_read' --expected-counts @approvedCounts
+```
+
+적용 명령은 revision과 승인 건수를 확인한 뒤 마이그레이션과 적용 후 건수 비교를 한 트랜잭션에서 수행한다. 불일치 시 중단한다. 적용 후 `check` 및 위 SQL로 revision·권한을 다시 확인한다. `downgrade`도 승인 건수와 대상 revision에 맞는 확인 문자열이 필요하며, 0008의 열 조회 권한을 회수하므로 별도 승인 후 실행한다.
 
 ---
 
@@ -256,7 +272,7 @@ Get-NetTCPConnection -State Listen -LocalPort 5176,8003,8012
 | `Set P2_OFFICE_PUBLIC_ORIGIN to the exact HTTPS browser origin` | ① | 값을 정확히 `https://127.0.0.1:5176`으로 |
 | `Invalid Supabase Office target, role, port or CA setting` | ① | runtime 계정이 아님 / 포트·DB명 오류 / CA 파일 경로 오류 |
 | `Office database connection or schema check failed` | ① | 비밀번호 오류 또는 연결 실패 |
-| `Office service requires revision 0007_office_service` | ① | Office migration 미적용 → step37 문서 |
+| `Office service requires revision 0008_office_requirements_read` | ① | Office DB revision 불일치 → §3. 메시지가 0007을 요구하면 실행 중인 Backend의 소스 버전을 확인 |
 | `...unsafe` / `...missing` / `...incomplete` | ① | runtime 계정 권한·RLS 설정 미완료 → 팀 담당자 |
 | `Invalid Office PM service credentials` | ① | `.env.office`에 토큰 4개 누락 또는 32자 미만 |
 | 화면에 `AI 실행 미연결` | ② | `.env.office`에 `P2_OFFICE_PM_ENABLED=1`이 있는지 확인 후 ② 재시작 (2026-12-10부터 Frontend가 이 값을 자동으로 따라감. 따로 끄려면 `VITE_OFFICE_PM_ENABLED=0`) |
@@ -272,13 +288,27 @@ Get-NetTCPConnection -State Listen -LocalPort 5176,8003,8012
 
 ---
 
-## 13. 실제 LLM(OpenAI)으로 전환 (선택)
+## 13. 실제 OpenAI 실행
 
-연결 확인이 끝난 뒤에만 진행한다. **유료 호출**이므로 팀 승인이 필요하다.
+실행할 PC와 비용 범위를 승인받은 다음 설정한다. Backend와 Agent는 모두 `P2_PM_MODEL_MODE=openai_live`를 사용한다. Backend에 기존 `P2_OFFICE_PM_EXECUTION_MODE`가 있다면 값이 일치해야 한다. Agent 전용 설정은 다음과 같다.
 
-- `.env.office`와 `.env.agent`의 `P2_PM_MODEL_MODE`를 **둘 다** `openai_live`로 변경
-- Agent 쪽에 승인된 OpenAI 설정이 필요하다 → [agent-service/pm_commands/README.md](../agent-service/pm_commands/README.md)
-- ①·③ 재시작
+| Agent 설정 | 값 |
+|---|---|
+| `P2_PM_LIVE_EXECUTION_POLICY` | `controlled_multi_run` |
+| `P2_PM_LIVE_APPROVED`, `P2_PM_MULTI_RUN_APPROVED` | 승인 후 각각 `1` |
+| `OPENAI_MODEL` | `gpt-6.1-terra` |
+| `OPENAI_API_KEY` | 해당 모델 접근이 승인된 프로젝트 키 |
+| `P2_PM_MULTI_RUN_MANIFEST_SHA256` | 이 PC에서 사용할 승인 Manifest 파일의 SHA-256 |
+
+Agent에는 Backend DB URI, `PGPASSWORD`, Reader HMAC 서명 키를 전달하지 않는다. OpenAI SDK는 시작 조건이 검사하는 `3.62.2`를 사용한다. OpenAI 인증 오류가 나면 공식 모델 목록과 모델 메타데이터 조회로 인증과 모델 접근을 각각 확인한다. `MODEL_AUTHENTICATION_FAILED` 발생 시 생성 요청을 반복하기 전에 키 전달과 권한을 확인한다.
+
+### PC별 승인 Manifest와 원장
+
+- 실행 저장소 루트의 `.release-local/r1-results/`에 `multi-run-approval.json`과 승인서가 참조하는 비용 증거 파일을 둔다. Manifest는 `execution_host`와 `multi-run-usage.sqlite3`의 절대 경로를 검증한다. 다른 PC나 Worktree로 전환할 때는 새 경로와 누적 비용·미정산 예약을 반영해 승인받는다.
+- 승인된 PC에서 관리 절차로 `provision_approved_ledger(runtime_directory(), approved_sha)`를 한 번 실행하면 `multi-run-usage.sqlite3`와 `multi-run-provisioned.json`이 생성된다. Agent 시작은 기존 파일과 승인 해시·파일 식별자를 검증한다. 시작 명령으로 원장을 새로 생성하거나 다른 PC의 원장을 복사해 활성화하지 않는다.
+- 같은 PC와 경로에서 다시 시작할 때는 기존 Manifest와 원장을 유지한다. 백업 복사본은 복구 증거로 보존한다. 실패한 Run의 예약을 해제하려면 정산 증거와 별도 승인이 필요하다. 관측 토큰 기반 추정액과 공급자 청구 확정액은 구분한다.
+
+승인과 설정 검사가 끝나면 §9대로 Backend와 Agent를 시작한다. 실제 시연 실행은 승인된 횟수와 비용 범위 안에서만 수행한다.
 
 ---
 
