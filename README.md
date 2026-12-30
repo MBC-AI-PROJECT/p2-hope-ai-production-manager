@@ -457,6 +457,8 @@ flowchart LR
     BRIDGE --> VALID[validate_response 함수]
     ROUTE --> COMM[CommunicationExecutor]
     HTTP --> MEM[MemoryRunStore]
+```
+
 STEP07의 책임을 설명하는 개념도이며 최신 클래스명·호출 관계의 완전한 실측 다이어그램이 아니다. PR #20의 Admin 세션별 Run 상태 관리 및 복구는 [변경 코드](https://github.com/MBC-AI-PROJECT/p2-hope-ai-production-manager/pull/20/files) 참조.
 
 STEP07 클래스·함수 책임을 설명하기 위한 논리적 모듈 관계 초안이다. 입출력 시그니처·정확한 코드 호출 방향·상속 및 의존 관계는 최종 소스 검토 후 확정한다. 함수 중심 부분을 클래스 상속도로 만들어내지 않는다.
